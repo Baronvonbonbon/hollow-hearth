@@ -198,8 +198,23 @@ ea43ffe (drives+ladder), 98074c6 (director+telemetry), 12a2d08 (belief).
 - 61 tests green; determinism + snapshot-resume preserved; validator baseline
   intact for 7-day runs (threat is short-run-quiet).
 
+**Phase 1c — moods & memories — DONE** (commit b8ce7a0). `engine/moods.py`:
+episodic memories (valence + decaying intensity) as the substrate; mood
+(cheer/gloom/fear/anger) as their readout plus needs/weather. Closes the loop
+with threat — anger disinhibits, fear restrains the drives; cheer/gloom/fear
+tint action choice; threat rungs lay fear memories on the quarry. Bio shows
+what a resident "carries with them." Snapshotted; 65 tests.
+
+**Known issue (pre-dates 1c, tracked):** a cross-PROCESS hash-order determinism
+leak in the rumor-reaction path — same seed can diverge between process
+invocations under different PYTHONHASHSEED (localized to ~the reaction pipeline;
+worldgen is stable; SAME-process runs are deterministic, so snapshot/replay and
+the stream-hash test hold). Fix: find the str/tuple-keyed collection iterated
+into an RNG/order decision and sort it. `test_sleuth_beats_bystander` was made
+tolerant of the jitter meanwhile.
+
 **Remaining before Phase 1 is complete:**
-- Life-sim pillars 1c–1f (moods/memories → venues → home/gifting → farm).
+- Life-sim pillars 1d–1f (venues → home/gifting → farm).
 - Refinements: `accuse` as a belief-shifting public speech act (currently only
   the mystery accuse exists; `report` is the working belief lever); repeated
   bind-overs of the same stalker should escalate to removal (currently they
