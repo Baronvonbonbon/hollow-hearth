@@ -101,7 +101,7 @@ def advance(sim, ticks, player=None):
     lt = sim.tuning.life
     for _ in range(max(0, ticks)):
         sim.step()
-        if sim.player_jailed:
+        if sim.player_jailed or sim.player_slain:
             return
         if (player is not None and player.alive and player.action != "sleep"
                 and player.needs["energy"] <= lt.collapse_floor):
@@ -113,7 +113,7 @@ def _collapse(sim, player):
     player.action = "sleep"
     for _ in range(lt.collapse_hours * TICKS_PER_HOUR):
         sim.step()
-        if sim.player_jailed:
+        if sim.player_jailed or sim.player_slain:
             break
     player.action = "idle"
     sim.player_notices.append(
@@ -1578,6 +1578,13 @@ def repl(sim, player):
         choose_job(sim, player)
     total = sim.days * TICKS_PER_DAY if sim.days > 0 else None
     while True:
+        if sim.player_slain:
+            print("\n" + "=" * 74)
+            print(sim.player_slain["text"])
+            print("A LIFE CUT SHORT — GAME OVER")
+            print("=" * 74)
+            print("\n".join(sim.report_lines()))
+            return
         if sim.player_jailed:
             v = sim.player_jailed
             print("\n" + "=" * 74)

@@ -173,7 +173,10 @@ def candidate(sim, r):
             continue
         s = g.next_step()
         if s is None:
-            g.state = "done"
+            # threat arcs are lifecycle-managed by threat.daily (they re-arm
+            # the next rung); the executor must not retire them between rungs.
+            if g.kind != "threat":
+                g.state = "done"
             continue
         if not _act_allows(sim, g):
             continue
@@ -209,6 +212,8 @@ def candidate(sim, r):
         score = tn.base_weight * g.urgency
         if s.covert:
             score += 0.3          # the appointed hour concentrates the mind
+        if g.kind == "threat":
+            score += sim.tuning.threat.score_bonus   # fixation crowds the day out
         return (score, place, g, s)
     return None
 

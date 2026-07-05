@@ -68,6 +68,11 @@ class Sim:
         self.player_arrears = 0.0
         self.player_worked = set()       # days on which the player worked
         self.player_jailed = None        # verdict dict once the town convicts
+        self.player_slain = None         # set if a threat arc reaches the player
+        # --- phase 1b: emergent threat ---
+        self.drives = {}                 # a_rid -> {b_rid -> {grievance,obsession}}
+        self.desperation = {}            # a_rid -> float
+        self._drives_mark = 0            # ledger index processed for wound-spikes
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
         self.gathering = None            # (tick, place, text): funeral etc.
@@ -708,6 +713,9 @@ class Sim:
                 rumor.daily_reputation(self)
                 from . import plots
                 plots.check_escalations(self)
+                from . import drives, threat
+                drives.daily(self)       # psychological pressure updates first
+                threat.daily(self)       # ...then the ladder spawns/climbs
                 from . import justice
                 justice.daily(self)
                 self.advance_acts()

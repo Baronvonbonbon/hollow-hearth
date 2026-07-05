@@ -196,6 +196,11 @@ def to_state(sim):
         "player_arrears": sim.player_arrears,
         "player_worked": sorted(sim.player_worked),
         "player_jailed": sim.player_jailed,
+        "player_slain": sim.player_slain,
+        "drives": {str(a): {str(b): dict(v) for b, v in tgts.items()}
+                   for a, tgts in sim.drives.items()},
+        "desperation": {str(a): v for a, v in sim.desperation.items()},
+        "drives_mark": sim._drives_mark,
         "player_chats": [[list(k), v] for k, v in sim.player_chats.items()],
         "gathering": list(sim.gathering) if sim.gathering else None,
         "act": sim.story_act,
@@ -263,6 +268,12 @@ def from_state(state, tuning=None):
     sim.player_arrears = state.get("player_arrears", 0.0)
     sim.player_worked = set(state.get("player_worked", []))
     sim.player_jailed = state.get("player_jailed")
+    sim.player_slain = state.get("player_slain")
+    sim.drives = {int(a): {int(b): dict(v) for b, v in tgts.items()}
+                  for a, tgts in state.get("drives", {}).items()}
+    sim.desperation = {int(a): v
+                       for a, v in state.get("desperation", {}).items()}
+    sim._drives_mark = state.get("drives_mark", 0)
     sim.player_chats = {tuple(k): v
                         for k, v in state.get("player_chats", [])}
     g = state.get("gathering")

@@ -428,6 +428,62 @@ class DirectorTuning:
 
 
 @dataclass
+class DrivesTuning:
+    """Phase 1b: the psychological pressure behind emergent threat. Per
+    (actor -> target) grievance & obsession, per-actor desperation, weighed
+    against inhibition. Fed by relationship state, not ledger direction."""
+    # grievance: resentment toward someone (targets from bond + dislike)
+    grievance_enemy: float = 0.70
+    grievance_rival: float = 0.40
+    grievance_affinity: float = 0.60   # weight on max(0,-affinity)/100
+    grievance_gain: float = 0.20       # EMA rate rising
+    grievance_decay: float = 0.03      # EMA rate falling (grudges fade slowly)
+    wound_spike: float = 0.35          # a fresh betrayal/slight/humiliation jolts it
+    # obsession: fixation, romantic or possessive (rises slowest, fades slowest)
+    attraction_min: float = 25.0
+    obsession_attraction: float = 0.70 # weight when forbidden/unrequited
+    obsession_prox: float = 0.03       # per sighting of the target
+    obsession_prox_cap: float = 0.35
+    obsession_gain: float = 0.12
+    obsession_decay: float = 0.015
+    # desperation: actor-scoped pressure that DISINHIBITS
+    desperation_wealth: float = 8.0
+    desperation_broke: float = 0.5
+    desperation_debt: float = 0.25
+    desperation_shame: float = 0.35    # low standing / public disgrace
+    low_standing: float = 25.0
+    desperation_gain: float = 0.25
+    desperation_decay: float = 0.08
+    desperation_disinhibits: float = 0.6
+    # inhibition: fear of exposure & consequence that HOLDS BACK
+    inhibition_base: float = 0.45      # baseline restraint (calibrated w/ threat.tier_step)
+    inhibition_standing: float = 0.35  # more to lose = more restraint
+    inhibition_ties: float = 0.20      # a living partner/family anchors you
+    inhibition_fear: float = 0.30      # feeling watched (suspicion) → caution
+    # pressure = max(grievance, obsession) + desperation*this
+    desperation_pressure: float = 0.35
+
+
+@dataclass
+class ThreatTuning:
+    """Phase 1b: the 9-tier escalation ladder. An actor climbs when
+    pressure toward a target clears inhibition plus the rung's cost. Every
+    rung is an observable behaviour that leaves traces via the rumor net."""
+    enabled: bool = True
+    tier_step: float = 0.08            # extra pressure each rung demands
+    climb_min_pressure: float = 0.30   # nothing stirs below this
+    dwell_days: int = 2                # days at a rung before the next climb
+    satisfied_chance: float = 0.10     # a lower-tier act may sate the drive & end it
+    max_active_per_actor: int = 1      # one obsession-arc at a time
+    reonset_cooldown: int = 6          # days before a cooled arc may re-form (anti-churn)
+    min_urgency: float = 0.75          # threat behaviour competes hard for the actor's time
+    score_bonus: float = 0.4           # extra utility so rungs actually get performed
+    player_target_weight: float = 1.0  # scales drives aimed at the player (1=normal)
+    # loudness: how readily each act leaves a trace others can pick up
+    trace_juiciness: float = 0.7
+
+
+@dataclass
 class WorldTuning:
     n_working: int = 12
     n_idle: int = 4
@@ -469,6 +525,8 @@ class Tuning:
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)
     director: DirectorTuning = field(default_factory=DirectorTuning)
+    drives: DrivesTuning = field(default_factory=DrivesTuning)
+    threat: ThreatTuning = field(default_factory=ThreatTuning)
     world: WorldTuning = field(default_factory=WorldTuning)
 
 

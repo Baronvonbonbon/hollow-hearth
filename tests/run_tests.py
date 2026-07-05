@@ -271,6 +271,94 @@ class TestPlots(unittest.TestCase):
         self.fail("no rumor campaign fired in 14 seeds")
 
 
+class TestThreat(unittest.TestCase):
+    """Phase 1b: drives + the emergent 9-tier threat ladder."""
+
+    def test_drives_rise_with_enmity_and_wounds(self):
+        from engine import drives
+        sim = Sim(3, 1, Tuning())
+        a, b = sim.residents[0], sim.residents[1]
+        a.rel(b.rid).bond = "enemy"
+        a.rel(b.rid).affinity = -80
+        for _ in range(8):               # a week of settled enmity
+            drives.daily(sim)
+        self.assertGreater(drives.pressure(sim, a.rid, b.rid), 0.4)
+        # a bystander the actor likes draws no grievance
+        c = sim.residents[2]
+        a.rel(c.rid).affinity = 40
+        self.assertLess(drives.pressure(sim, a.rid, c.rid), 0.2)
+
+    def test_inhibition_holds_the_secure_back(self):
+        from engine import drives
+        sim = Sim(5, 1, Tuning())
+        timid = next((r for r in sim.residents if "timid" in r.traits), None)
+        bold = next((r for r in sim.residents if "hot_tempered" in r.traits), None)
+        if timid and bold:
+            self.assertGreater(drives.inhibition(sim, timid),
+                               drives.inhibition(sim, bold))
+
+    def test_ladder_climbs_and_leaves_traces(self):
+        """Across seeds, the town produces graded escalation — the whole
+        vocabulary, not just the top rung — observable on the event bus."""
+        from collections import Counter
+        kinds, peak = Counter(), 0
+        for seed in range(1, 11):
+            sim = Sim(seed, 30, Tuning())
+            evs = []
+            sim.events.subscribe(lambda e: evs.append(e), kinds=["threat."])
+            sim.run()
+            for e in evs:
+                kinds[e.kind.split(".")[1]] += 1
+            for r in sim.residents:
+                for g in r.goals:
+                    if g.kind == "threat":
+                        peak = max(peak, g.data.get("peak", 0))
+        # low rungs are common; the ladder reaches its heights sometimes
+        self.assertTrue(kinds["brood"] + kinds["loiter"] > 0)
+        self.assertTrue(kinds["threaten"] > 0 or kinds["stalk"] > 0)
+        self.assertGreaterEqual(peak, 6)
+
+    def test_threat_stream_isolated_from_core(self):
+        """Enabling the threat ladder must not perturb an unrelated seed's
+        town — the mystery outcome is identical with threat on and off."""
+        from engine.tuning import set_path
+        outcomes = {}
+        for enabled in (True, False):
+            t = Tuning()
+            set_path(t, "threat.enabled", "true" if enabled else "false")
+            set_path(t, "templates.force", "disappearance")
+            sim = Sim(7, 7, t, with_mystery=True)
+            sim.run()
+            outcomes[enabled] = sim.mystery.event_fired
+        self.assertEqual(outcomes[True], outcomes[False])
+
+    def test_player_can_be_targeted_and_slain(self):
+        """Full stakes: a sufficient fixation on the player climbs to the top
+        of the ladder and can end the game — but only after telegraphing."""
+        from engine.tuning import set_path
+        from engine.core import TICKS_PER_DAY
+        from clients import repl
+        t = Tuning()
+        set_path(t, "threat.player_target_weight", "2.0")
+        sim = Sim(4, 60, t)
+        p = repl.make_player(sim, job="barkeep")
+        foe = next(r for r in sim.residents if not r.is_player)
+        foe.rel(p.rid).bond = "enemy"
+        foe.rel(p.rid).affinity = -100
+        p.rel(foe.rid).affinity = -100
+        seen = set()
+        sim.events.subscribe(
+            lambda e: seen.add(e.data.get("tier")) if e.target == p.rid else None,
+            kinds=["threat."])
+        for _ in range(60 * TICKS_PER_DAY):
+            sim.step()
+            if sim.player_slain:
+                break
+        # the lower rungs must have fired before any top-rung strike
+        self.assertTrue(any(t and t <= 3 for t in seen), "no early telegraph")
+        self.assertGreaterEqual(max(t for t in seen if t), 6)
+
+
 class TestPlayer(unittest.TestCase):
     def _game(self, seed=42, days=6):
         sim = Sim(seed, days, Tuning(), with_mystery=True)
