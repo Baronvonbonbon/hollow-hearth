@@ -24,9 +24,9 @@ stays fully reconstructable. `--prevent` simply makes the town's natural
 watchers (the constable, the curious) vigilant enough to do this reliably.
 """
 
-from core import (first, drama, stamp, day_of, clampi,
+from .core import (first, drama, stamp, day_of, clampi,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
-import goals as goals_mod
+from . import goals as goals_mod
 
 MEANS = ["a coil of rope", "a vial of laudanum", "a heavy iron cudgel",
          "a length of chain", "a bottle of spirits and a locked door"]
@@ -352,7 +352,7 @@ class Mystery:
         """The event happened un-stopped: the town reacts by template, and
         life goes on — fear, grief, a gathering, an inquiry; never an
         ending."""
-        from core import clamp
+        from .core import clamp
         V = self.cast["victim"]
         heavy = self.template in ("disappearance", "departure")
         for o in sim.residents:
@@ -387,7 +387,7 @@ class Mystery:
         constable = next((r for r in sim.residents
                           if r.role == "constable" and r.alive), None)
         if constable:
-            import suspicion as susp
+            from . import suspicion as susp
             best = None
             for o in sim.residents:
                 if o is constable or not o.alive:
@@ -410,7 +410,7 @@ class Mystery:
 
     def _grant(self, sim, player, c):
         """Hand a clue to the player as a held Fact (kind='clue')."""
-        import rumor
+        from . import rumor
         self.player_found.add(c.cid)
         if c.cid not in self.clue_facts:
             f = rumor.inject(sim, "", "", "", "", "", [player],
@@ -508,7 +508,7 @@ class Mystery:
                            for f in held)
         status = "supported" if (found_clue or emergent) else "none"
         if claim == "opportunity" and status == "supported":
-            from core import contradicts
+            from .core import contradicts
             opp = [f for f in held
                    if "lurking" in f.verb or f.place == self.site]
             if any(contradicts(a, b) for a in held if a.kind == "alibi"
@@ -519,8 +519,8 @@ class Mystery:
     def accuse(self, sim, player, suspect):
         """Public accusation. Before the strike = a prediction with teeth;
         after = the resolution. Returns a verdict dict for the UI."""
-        import rumor
-        from core import clampi, clamp
+        from . import rumor
+        from .core import clampi, clamp
         pt = sim.tuning.player
         C, V = self.cast["culprit"], self.cast["victim"]
         pre_event = not self.event_fired and self.goal.state == "active"
@@ -619,7 +619,7 @@ class Mystery:
     def culprit_moves(self, sim):
         """A cornered culprit does not sit still: evidence burns, witnesses
         go quiet, the investigator gains a new friend — or a cold trail."""
-        import rumor
+        from . import rumor
         et = sim.tuning.endgame
         if self.template == "departure":
             return

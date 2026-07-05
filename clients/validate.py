@@ -14,7 +14,7 @@ weight.
 
 import sys
 
-from bots import POLICIES, run_bot
+from .bots import POLICIES, run_bot
 
 
 def main():

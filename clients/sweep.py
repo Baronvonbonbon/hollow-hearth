@@ -22,9 +22,9 @@ Metrics per run:
 
 import sys
 
-from core import TICKS_PER_DAY
-from sim import Sim
-from tuning import Tuning, set_path
+from engine.core import TICKS_PER_DAY
+from engine.sim import Sim
+from engine.tuning import Tuning, set_path
 
 
 def metrics(sim):

@@ -22,9 +22,9 @@ blackmailer with real harm. The sim writes its own multi-act stories.
 remains the one the mystery layer casts.)
 """
 
-from core import Goal, Step, first, clamp, clampi, day_of, drama, TICKS_PER_DAY, TICKS_PER_HOUR
-import goals as goals_mod
-import rumor
+from .core import Goal, Step, first, clamp, clampi, day_of, drama, TICKS_PER_DAY, TICKS_PER_HOUR
+from . import goals as goals_mod
+from . import rumor
 
 TIERS = {"rumor_campaign": 0, "blackmail": 1, "sabotage": 2, "harm": 3}
 

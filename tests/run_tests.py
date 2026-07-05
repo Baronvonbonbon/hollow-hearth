@@ -2,7 +2,7 @@
 """
 Hollow Hearth — regression & invariant tests
 ============================================
-    python3 tests/run_tests.py            (from phase0/)
+    python3 tests/run_tests.py            (from the repo root)
     python3 run_tests.py                  (from tests/)
 
 Pure stdlib (unittest). These guard the properties the design depends on:
@@ -19,12 +19,12 @@ from contextlib import redirect_stdout
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from core import TICKS_PER_DAY, drama, contradicts, Fact, first  # noqa: E402
-from sim import Sim                                            # noqa: E402
-from tuning import Tuning, set_path, describe                  # noqa: E402
-import snapshot                                                # noqa: E402
-import player as player_mod                                    # noqa: E402
-import bots                                                    # noqa: E402
+from engine.core import TICKS_PER_DAY, drama, contradicts, Fact, first  # noqa: E402
+from engine.sim import Sim                                            # noqa: E402
+from engine.tuning import Tuning, set_path, describe                  # noqa: E402
+from engine import snapshot                                                # noqa: E402
+from clients import repl as player_mod                                    # noqa: E402
+from clients import bots  #                                                    # noqa: E402
 
 
 def report_of(sim):
@@ -64,6 +64,16 @@ class TestDeterminism(unittest.TestCase):
     def test_different_seeds_differ(self):
         a, b = run_sim(1, 3), run_sim(2, 3)
         self.assertNotEqual(report_of(a), report_of(b))
+
+    def test_event_stream_hash_deterministic(self):
+        """Phase 1a invariant: same seed + code → identical typed event
+        stream (the headless engine's reproducibility contract)."""
+        a = run_sim(7, 4, with_mystery=True)
+        b = run_sim(7, 4, with_mystery=True)
+        self.assertTrue(a.events.log, "engine emitted no events")
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        c = run_sim(8, 4, with_mystery=True)
+        self.assertNotEqual(a.events.stream_hash(), c.events.stream_hash())
 
 
 class TestMystery(unittest.TestCase):
@@ -201,7 +211,7 @@ class TestContradictions(unittest.TestCase):
     def test_alibi_contradicts_scout_sighting(self):
         # the culprit's fabricated alibi must be able to clash with a true
         # night sighting — the deduction moment must be mechanically real
-        import rumor
+        from engine import rumor
         sim = Sim(2, 6, Tuning(), with_mystery=True)
         sim.run()
         C = sim.mystery.cast["culprit"]
@@ -290,8 +300,16 @@ class TestPlayer(unittest.TestCase):
         sim, p = self._game()
         player_mod.execute(sim, p, "wait 24")
         C, V = sim.mystery.cast["culprit"], sim.mystery.cast["victim"]
+        # a bare name, however right, is not enough to move the village
         v = sim.mystery.accuse(sim, p, C)
         self.assertTrue(v["pre_event"] and v["correct"])
+        self.assertEqual(v.get("outcome"), "unproven")
+        self.assertFalse(V.warned)
+        # with one supported claim in hand, the same name sets the watch
+        sim.mystery._grant(sim, p, sim.mystery.clues["means"])
+        v = sim.mystery.accuse(sim, p, C)
+        self.assertTrue(v["correct"])
+        self.assertEqual(v.get("outcome"), "prevented")
         self.assertTrue(V.warned)
 
 
@@ -344,7 +362,7 @@ class TestPhase09(unittest.TestCase):
         sim = Sim(5, 3, t, with_mystery=True)
         p = player_mod.make_player(sim)
         p.needs["energy"] = 0.05
-        import rumor as rumor_mod
+        from engine import rumor as rumor_mod
         f = rumor_mod.inject(sim, "Amos Culpepper", "was seen arguing with",
                              "Clara Thorn", "the mill", "after dark", [p],
                              juiciness=0.9, subject_rid=0)
@@ -548,7 +566,7 @@ class TestPhase095(unittest.TestCase):
         suspect = next(r for r in sim.residents
                        if r.alive and not r.is_player
                        and r.role != "constable")
-        import rumor as rumor_mod
+        from engine import rumor as rumor_mod
         rumor_mod.inject(sim, suspect.name, "was heard threatening",
                          "someone", "the mill", "after dark", [p],
                          juiciness=0.8, subject_rid=suspect.rid)
@@ -563,7 +581,7 @@ class TestPhase095(unittest.TestCase):
 
 
 def day_of_tick(t):
-    from core import day_of
+    from engine.core import day_of
     return day_of(t)
 
 
@@ -667,7 +685,7 @@ class TestW7toW13(unittest.TestCase):
                             for x in texts))
 
     def test_spawn_newcomer_joins_the_town(self):
-        from world import spawn_newcomer
+        from engine.world import spawn_newcomer
         sim = Sim(3, 4, Tuning())
         n0 = len(sim.residents)
         r = spawn_newcomer(sim, "miller", "the Mill")
@@ -685,6 +703,9 @@ class TestW7toW13(unittest.TestCase):
         if not m.event_fired:
             self.skipTest("no crime on this seed")
         C = m.cast["culprit"]
+        # conviction requires the case made: two supported claims in hand
+        m._grant(sim, p, m.clues["means"])
+        m._grant(sim, p, m.clues["motive"])
         m.accuse(sim, p, C)
         self.assertTrue(m.resolved)
         self.assertFalse(C.alive)

@@ -16,7 +16,7 @@ Everything about how knowledge moves and rots. Three layers:
 All functions take the sim as first argument; nothing here holds state.
 """
 
-from core import (Fact, RUMOR_VERBS, RUMOR_PLACES, RUMOR_WHENS, PHASES, drama,
+from .core import (Fact, RUMOR_VERBS, RUMOR_PLACES, RUMOR_WHENS, PHASES, drama,
                   contradicts, first, clamp, clampi, day_of, phase_of)
 
 

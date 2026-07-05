@@ -15,9 +15,9 @@ foreshadowing is emergent: whatever bystanders actually saw leaks into the
 rumor net and mutates.
 """
 
-from core import (Goal, Step, first, clamp, clampi, is_night, hour_of, day_of,
+from .core import (Goal, Step, first, clamp, clampi, is_night, hour_of, day_of,
                   drama, TICKS_PER_DAY, TICKS_PER_HOUR)
-import rumor
+from . import rumor
 
 DARK_KINDS = ("harm",)
 

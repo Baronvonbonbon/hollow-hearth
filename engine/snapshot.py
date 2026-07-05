@@ -22,7 +22,7 @@ grant the plot extra time — the saved town committed to its timeline.
 import json
 from dataclasses import asdict
 
-from core import (Resident, Rel, Fact, Sighting, LifeEvent, Place, Goal, Step)
+from .core import (Resident, Rel, Fact, Sighting, LifeEvent, Place, Goal, Step)
 
 
 # ------------------------------------------------------------------- helpers
@@ -141,7 +141,7 @@ def _mystery_to(m):
 def _mystery_from(d, sim):
     if d is None:
         return None
-    from mystery import Mystery, Clue
+    from .mystery import Mystery, Clue
     m = Mystery.__new__(Mystery)
     m.sim, m.rng = sim, sim.rng
     m.start = "case_opened"
@@ -225,9 +225,9 @@ def _rng_from(data):
 
 
 def from_state(state, tuning=None):
-    from sim import Sim
-    from world import TownMap
-    from tuning import Tuning
+    from .sim import Sim
+    from .world import TownMap
+    from .tuning import Tuning
     sim = Sim(state["seed"], state["days"], tuning or Tuning(),
               with_mystery=state["with_mystery"], prevent=state["prevent"],
               skip_gen=True)

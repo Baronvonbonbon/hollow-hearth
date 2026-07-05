@@ -57,10 +57,10 @@ Commands:
 
 import sys
 
-from core import (first, clamp, clampi, contradicts, drama, stamp, is_night,
+from engine.core import (first, clamp, clampi, contradicts, drama, stamp, is_night,
                   day_of, phase_of, hour_of, TICKS_PER_HOUR, TICKS_PER_DAY)
-import rumor
-import justice
+from engine import rumor
+from engine import justice
 
 JOBS = {
     "barkeep":    {"place": "the Tavern", "start": 17, "end": 22,
@@ -81,7 +81,7 @@ RANK_NAMES = {1: "", 2: "trusted", 3: "master"}
 
 # ------------------------------------------------------------------ plumbing
 def make_player(sim, name="Rue Vessel", job=""):
-    from core import Resident
+    from engine.core import Resident
     rid = max(r.rid for r in sim.residents) + 1
     p = Resident(rid, name, "?", 30, ["curious"], "newcomer", "", 0, 0,
                  home="the Tavern")
@@ -1020,7 +1020,7 @@ def cmd_home(sim, player, args):
         name = f"{player.name}'s cottage"
         if name not in sim.town.places:
             import math
-            from core import Place
+            from engine.core import Place
             ang = sim.rng.uniform(0, 2 * math.pi)
             rad = sim.rng.uniform(4.5, 7.0)
             sim.town.add(Place(name, "home", round(math.cos(ang) * rad, 1),
@@ -1249,7 +1249,7 @@ def cmd_lend(sim, player, args):
     player.wealth -= fv["amount"]
     target.wealth += fv["amount"]
     _fulfil_favor(sim, player, fv)
-    from core import Goal, Step, LifeEvent
+    from engine.core import Goal, Step, LifeEvent
     sim.ledger.append(LifeEvent(sim.tick, "debt", target.rid, player.rid,
                                 f"{first(target)} owes {first(player)} "
                                 f"£{fv['amount']:g}, lent in a hard week.",
@@ -1345,7 +1345,7 @@ def cmd_report(sim, player, args):
             new += 1
     constable.rel(player.rid).trust = clampi(
         constable.rel(player.rid).trust + 4)
-    import suspicion as susp
+    from engine import suspicion as susp
     alarming = susp._alarming_facts(sim, constable, target.rid)
     if in_person:
         lines = [f"you lay it out for {first(constable)}: {len(facts)} "
@@ -1465,7 +1465,7 @@ def cmd_accuse(sim, player, args):
 
 
 def cmd_status(sim, player, args):
-    from core import season_of
+    from engine.core import season_of
     lt, ht = sim.tuning.life, sim.tuning.homes
     n = player.needs
     d = day_of(sim.tick)

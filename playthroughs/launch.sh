@@ -13,8 +13,8 @@ mkfifo "$fifo"
 tail -f /dev/null > "$fifo" &
 echo "$!" > "$base/$name.holder"
 # the game (reader)
-cd "$base/../phase0"
-nohup python3 sim.py "$seed" "$days" --mystery --play "$@" < "$fifo" > "$log" 2>&1 &
+cd "$base/.."
+nohup python3 hollow.py "$seed" "$days" --mystery --play "$@" < "$fifo" > "$log" 2>&1 &
 echo "$!" > "$base/$name.pid"
 sleep 2
 echo "launched $name (seed $seed, $days days) pid=$(cat "$base/$name.pid") holder=$(cat "$base/$name.holder")"

@@ -14,10 +14,10 @@ Policies:
   meddler    warns apparent targets and poisons the well — never accuses
 """
 
-from core import first, drama, is_night, TICKS_PER_DAY
-from player import make_player, execute, COMMANDS
-from sim import Sim
-from tuning import Tuning
+from engine.core import first, drama, is_night, TICKS_PER_DAY
+from .repl import make_player, execute, COMMANDS
+from engine.sim import Sim
+from engine.tuning import Tuning
 
 
 def _suspect(sim, player):
@@ -146,7 +146,7 @@ def run_bot(seed, days, policy_name, tuning=None):
             break
         before_tick = sim.tick
         if cmd.startswith("accuse"):
-            from player import _find
+            from .repl import _find
             target = _find(sim, cmd.split(None, 1)[1])
             m = sim.mystery
             pre = not m.event_fired and m.goal.state == "active"

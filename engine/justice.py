@@ -20,9 +20,9 @@ the player uses on suspects.
 Imports only core + rumor; called from sim.step's daily hooks and player verbs.
 """
 
-from core import (first, clamp, clampi, day_of, phase_of, hour_of,
+from .core import (first, clamp, clampi, day_of, phase_of, hour_of,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
-import rumor
+from . import rumor
 
 CRIME_TEXT = {
     "rummage":  ("going through {v}'s midden", "someone had been through "
@@ -136,7 +136,7 @@ def _burgle_player(sim, player):
     sim.player_notices.append(
         f"Your cottage was turned over in the night — £{loss:g} gone from "
         f"the tin. The shutter hangs forced.")
-    import rumor as rumor_mod
+    from . import rumor as rumor_mod
     if sim.rng.random() < ht.burglary_trace_chance:
         rumor_mod.inject(sim, b.name, "was seen lurking near", player.home,
                          player.home, "in the night", [player],
@@ -185,7 +185,7 @@ def _campaign(sim, player):
     if len(living) < 6:
         return                           # too few left for new trouble
     sim.case_count += 1
-    from mystery import Mystery
+    from .mystery import Mystery
     new = Mystery(sim)
     new.open_act3(sim)
     sim.mystery = new

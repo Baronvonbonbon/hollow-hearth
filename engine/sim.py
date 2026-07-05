@@ -16,14 +16,15 @@ Run:  python3 sim.py [seed] [days] [--mystery] [--prevent]
 
 import sys
 
-from core import (Fact, Rel, LifeEvent, TRAITS, first, clamp, clampi, drama,
+from .core import (Fact, Rel, LifeEvent, TRAITS, first, clamp, clampi, drama,
                   day_of, weekday_of, hour_of, minute_of, is_night, stamp,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
-from tuning import Tuning, parse_overrides, describe
-from world import generate_world, SOCIAL_PLACES
-import rumor
-import goals
-import suspicion
+from .tuning import Tuning, parse_overrides, describe
+from .world import generate_world, SOCIAL_PLACES
+from . import rumor
+from . import goals
+from . import suspicion
+from . import events as events_mod
 
 
 class Sim:
@@ -51,6 +52,9 @@ class Sim:
         self.seed_fact = None
         self.seed_witness = None
         self.mystery = None
+        # the typed event stream (Phase 1a). Transient: not snapshotted;
+        # clients re-subscribe after a load.
+        self.events = events_mod.EventBus()
         # --- phase 0.9: the player's life and the town's ledger against them
         self.player_crimes = []          # ground truth of what the player did
         self.crime_lineages = {}         # fact lineage -> player_crimes index
@@ -75,10 +79,10 @@ class Sim:
             return                       # snapshot loading fills the rest in
         generate_world(self)
         goals.assign_goals(self)
-        import plots
+        from . import plots
         plots.assign_plots(self)
         if with_mystery:
-            from mystery import Mystery
+            from .mystery import Mystery
             self.mystery = Mystery(self)
         else:
             self.seed_secret()
@@ -105,6 +109,10 @@ class Sim:
         if b:
             b.events.append(idx)
         self.day_stats["events"] += 1
+        self.events.emit(events_mod.Event(
+            tick=self.tick, kind=f"life.{kind}", text=text, actor=a.rid,
+            target=b.rid if b else -1, place=a.location,
+            visibility=events_mod.LOCAL, data=dict(data)))
         if kind in ("romance", "marriage", "feud", "betrayal", "death",
                     "debt", "reconcile", "repayment", "slight",
                     "disappearance", "blackmail", "sabotage", "theft",
@@ -114,6 +122,9 @@ class Sim:
 
     def chron(self, cat, text):
         self.log.append((self.tick, cat, text))
+        self.events.emit(events_mod.Event(
+            tick=self.tick, kind=f"chron.{cat}", text=text,
+            visibility=events_mod.PUBLIC))
         # the town is legible: public happenings reach the player as talk
         if cat in self.tuning.pacing.notice_kinds.split(","):
             player = next((r for r in self.residents if r.is_player), None)
@@ -573,7 +584,7 @@ class Sim:
     # ================================================================ director
     def director(self):
         dt, ct = self.tuning.director, self.tuning.calendar
-        from core import season_of, FESTIVALS
+        from .core import season_of, FESTIVALS
         h, m, d = hour_of(self.tick), minute_of(self.tick), day_of(self.tick)
         market = (d % 7 == 3) if self.days == 0 else (d == max(3, self.days // 2))
         if market and h == 9 and m == 0:
@@ -606,7 +617,7 @@ class Sim:
             if self.mystery:
                 self.mystery.poison_tick(self)
             if self.newcomer_due and self.tick >= self.newcomer_due[0]:
-                from world import spawn_newcomer
+                from .world import spawn_newcomer
                 _, role, workplace = self.newcomer_due
                 self.newcomer_due = None
                 spawn_newcomer(self, role, workplace)
@@ -678,9 +689,9 @@ class Sim:
                 goals.daily(self)
                 suspicion.daily(self)
                 rumor.daily_reputation(self)
-                import plots
+                from . import plots
                 plots.check_escalations(self)
-                import justice
+                from . import justice
                 justice.daily(self)
                 self.advance_acts()
                 self.aborted_today.clear()
@@ -933,84 +944,3 @@ class Sim:
                 names = ", ".join(f"{first(self.byid(w))} ({c}×)"
                                   for w, c in tops if self.byid(w))
                 print(f"  crosses paths most with: {names}")
-
-
-def main():
-    args = sys.argv[1:]
-    tuning = Tuning()
-    try:
-        args = parse_overrides(tuning, args)
-    except (KeyError, ValueError) as e:
-        print(f"error: {e}")
-        return 2
-    if "--dials" in args:
-        for line in describe(tuning):
-            print(line)
-        return 0
-    bio = None
-    if "--bio" in args:
-        i = args.index("--bio")
-        bio = args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith("--") else "all"
-        del args[i:i + (2 if bio != "all" or (i + 1 < len(args) and args[i + 1] == "all") else 1)]
-    save_path = None
-    if "--save" in args:
-        i = args.index("--save")
-        save_path = args[i + 1]
-        del args[i:i + 2]
-    load_path = None
-    if "--load" in args:
-        i = args.index("--load")
-        load_path = args[i + 1]
-        del args[i:i + 2]
-    job = ""
-    if "--job" in args:
-        i = args.index("--job")
-        if i + 1 < len(args) and not args[i + 1].startswith("--"):
-            job = args[i + 1]
-            del args[i:i + 2]
-        else:
-            del args[i:i + 1]
-    flags = {a for a in args if a.startswith("--")}
-    nums = [a for a in args if not a.startswith("--")]
-    with_mystery = "--mystery" in flags or "--prevent" in flags
-    prevent = "--prevent" in flags
-    play = "--play" in flags
-    # the cozy door: played runs get the three-act arc unless --classic
-    if play and "--classic" not in flags:
-        tuning.pacing.acts_enabled = True
-
-    if load_path:
-        import snapshot
-        sim = snapshot.load(load_path, tuning)
-        extra = int(nums[0]) if nums else 2
-        sim.days += extra            # run this many MORE days
-    else:
-        seed = int(nums[0]) if nums else 42
-        # --play with no day count = ENDLESS: the town has no clock on it
-        days = int(nums[1]) if len(nums) > 1 else \
-            (0 if play else (6 if with_mystery else 5))
-        if with_mystery and days != 0:
-            days = max(days, 5)
-        if days == 0 and not play:
-            days = 5                 # headless runs need a horizon
-        sim = Sim(seed, days, tuning, with_mystery=with_mystery, prevent=prevent)
-
-    if play:
-        import player as player_mod
-        p = player_mod.make_player(sim, job=job)
-        player_mod.repl(sim, p)
-        return 0
-
-    sim.run()
-    if save_path:
-        import snapshot
-        snapshot.save(sim, save_path)
-        print(f"(state saved to {save_path})")
-    sim.print_report()
-    if bio:
-        sim.print_bio(bio)
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

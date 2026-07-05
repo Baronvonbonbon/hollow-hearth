@@ -9,7 +9,7 @@ through `sim.rng` so a seed reproduces a whole town; all quantities read from
 `sim.tuning.world`.
 """
 
-from core import Resident, Rel, Place, LifeEvent, TRAITS, clampi, first
+from .core import Resident, Rel, Place, LifeEvent, TRAITS, clampi, first
 
 # ----------------------------------------------------------------------------
 # Content pools

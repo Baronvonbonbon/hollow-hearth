@@ -18,9 +18,9 @@ Their presence produces the sightings that trip tail detection — the whole
 cat-and-mouse loop closes with no scripting.
 """
 
-from core import (first, clamp, drama, is_night, day_of, TICKS_PER_HOUR,
+from .core import (first, clamp, drama, is_night, day_of, TICKS_PER_HOUR,
                   TICKS_PER_DAY)
-import rumor
+from . import rumor
 
 
 # ============================================================= tail detection
