@@ -703,44 +703,46 @@ class Mystery:
         return ("identity" in discoverable), [self.start] + order
 
     # ------------------------------------------------------------------ report
-    def print_report(self):
+    def report_lines(self):
+        _out = []
+        _o = _out.append
         line = "-" * 74
         C, V = self.cast["culprit"], self.cast["victim"]
         R = self.cast["red_herring"]
         g = self.goal
 
         if self.sim.cold_cases:
-            print("\nPAST CASES — this town remembers\n" + line)
+            _o("\nPAST CASES — this town remembers\n" + line)
             for c in self.sim.cold_cases:
-                print(f"  #{c['case']}: the {c['template']} of "
+                _o(f"  #{c['case']}: the {c['template']} of "
                       f"{c['victim']} (culprit: {c['culprit']}) — "
                       f"{c['outcome']}")
 
-        print("\nTHE CASE — hidden ground truth\n" + line)
-        print(f"  Template : The {self.template.capitalize()}"
+        _o("\nTHE CASE — hidden ground truth\n" + line)
+        _o(f"  Template : The {self.template.capitalize()}"
               + ("  [A FALSE MYSTERY — no crime at all]"
                  if self.template == "departure" else "")
               + (f"  (case #{self.sim.case_count})"
                  if self.sim.case_count > 1 else ""))
         motive_txt = MOTIVES[self.motive].format(v=first(V))
-        print(f"  Victim   : {V.name} ({V.role})")
-        print(f"  Culprit  : {C.name} ({C.role})")
-        print(f"  Motive   : {motive_txt[0].upper() + motive_txt[1:]}")
-        print(f"  Means    : {self.means}")
-        print(f"  Site     : {self.site}")
-        print(f"  Red herring: {R.name} — a plausible but innocent suspect")
+        _o(f"  Victim   : {V.name} ({V.role})")
+        _o(f"  Culprit  : {C.name} ({C.role})")
+        _o(f"  Motive   : {motive_txt[0].upper() + motive_txt[1:]}")
+        _o(f"  Means    : {self.means}")
+        _o(f"  Site     : {self.site}")
+        _o(f"  Red herring: {R.name} — a plausible but innocent suspect")
 
-        print("\nTHE PLOT, AS IT ACTUALLY UNFOLDED — the culprit's own diary\n" + line)
+        _o("\nTHE PLOT, AS IT ACTUALLY UNFOLDED — the culprit's own diary\n" + line)
         if not g.log:
-            print("  (the plot never got moving)")
+            _o("  (the plot never got moving)")
         for tick, text in g.log:
-            print(f"    ✦ {stamp(tick)[6:]:<14} {text}")
+            _o(f"    ✦ {stamp(tick)[6:]:<14} {text}")
         steps = {s.kind: s for s in g.steps}
         chain = " → ".join(f"{k}{'✓' if s.done else '✗'}"
                            for k, s in steps.items())
-        print(f"  Plan: {chain}   [{g.state}]")
+        _o(f"  Plan: {chain}   [{g.state}]")
 
-        print("\nWHERE THE EVIDENCE LIVES — clue placements (your job is your lens)\n" + line)
+        _o("\nWHERE THE EVIDENCE LIVES — clue placements (your job is your lens)\n" + line)
         for cid, c in self.clues.items():
             if cid == self.start:
                 continue
@@ -750,26 +752,26 @@ class Mystery:
             else:
                 who = f" — via {c.source_kind}"
             tag = "  [RED HERRING]" if not c.supports else ""
-            print(f"    ·[{c.claim:^11}] {c.text}")
-            print(f"        {who}  (reliability {c.reliability:.0%}){tag}")
+            _o(f"    ·[{c.claim:^11}] {c.text}")
+            _o(f"        {who}  (reliability {c.reliability:.0%}){tag}")
 
-        print("\nSOLVABILITY PROOF — an ideal investigator's deduction path\n" + line)
+        _o("\nSOLVABILITY PROOF — an ideal investigator's deduction path\n" + line)
         for step, cid in enumerate(self.solution_path):
             c = self.clues[cid]
             via = "" if not c.prereqs else f"  (unlocked by: {', '.join(c.prereqs)})"
-            print(f"    {step}. discover “{cid}” [{c.claim}]{via}")
+            _o(f"    {step}. discover “{cid}” [{c.claim}]{via}")
         ok = "identity" in self.discoverable
-        print(f"\n  {'✔' if ok else '✗'} Case is {'SOLVABLE' if ok else 'NOT solvable'} "
+        _o(f"\n  {'✔' if ok else '✗'} Case is {'SOLVABLE' if ok else 'NOT solvable'} "
               f"from a cold start.")
-        print(f"    WHO : {C.name}")
-        print(f"    HOW : {self.means}, near {self.site}   [means + proximity]")
-        print(f"    WHY : {MOTIVES[self.motive].format(v=first(V))}   [motive]")
+        _o(f"    WHO : {C.name}")
+        _o(f"    HOW : {self.means}, near {self.site}   [means + proximity]")
+        _o(f"    WHY : {MOTIVES[self.motive].format(v=first(V))}   [motive]")
 
-        print("\nOUTCOME\n" + line)
+        _o("\nOUTCOME\n" + line)
         acted = any(s.done for s in g.steps)
         if self.event_fired:
-            print(f"  ✝ The crime happened: {V.name} vanished near {self.site}.")
-            print(f"    The causal trail persists as evidence — the case is "
+            _o(f"  ✝ The crime happened: {V.name} vanished near {self.site}.")
+            _o(f"    The causal trail persists as evidence — the case is "
                   f"solvable in the aftermath.")
         elif g.state == "failed" and acted:
             # don't claim a warning "saved" them unless you actually set the
@@ -780,17 +782,18 @@ class Mystery:
                 how = "the town grew wary, and the moment never came"
             else:
                 how = "hemmed in by watchful eyes, their nerve failed"
-            print(f"  ✔ PREVENTED. {first(V)} is safe — the plot collapsed "
+            _o(f"  ✔ PREVENTED. {first(V)} is safe — the plot collapsed "
                   f"({how}).")
-            print(f"    But motive, means, and the quarrel all still happened, "
+            _o(f"    But motive, means, and the quarrel all still happened, "
                   f"so the PLOT")
-            print(f"    remains fully reconstructable: you can prove what "
+            _o(f"    remains fully reconstructable: you can prove what "
                   f"{first(C)} intended.")
-            print(f"    (Best ending: the tragedy averted AND the truth understood.)")
+            _o(f"    (Best ending: the tragedy averted AND the truth understood.)")
         elif g.state == "failed":
-            print(f"  ✔ The plot came to nothing — {first(C)} never found "
+            _o(f"  ✔ The plot came to nothing — {first(C)} never found "
                   f"their moment.")
         else:
-            print("  (the plot did not reach its conclusion in the simulated window)")
+            _o("  (the plot did not reach its conclusion in the simulated window)")
         if V.warned:
-            print(f"    {first(V)} had been quietly warned to stay among folk.")
+            _o(f"    {first(V)} had been quietly warned to stay among folk.")
+        return _out

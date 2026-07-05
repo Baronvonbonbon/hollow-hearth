@@ -1587,11 +1587,11 @@ def repl(sim, player):
                       "matter tonight.")
             print("THE LOCK-UP — GAME OVER")
             print("=" * 74)
-            sim.print_report()
+            print("\n".join(sim.report_lines()))
             return
         if total and sim.tick >= total:
             print("\n— The days you gave yourself are spent. —")
-            sim.print_report()
+            print("\n".join(sim.report_lines()))
             return
         _drain_notices(sim)
         try:
@@ -1600,7 +1600,7 @@ def repl(sim, player):
             print()
             return
         if line.strip().lower() in ("quit", "exit"):
-            sim.print_report()
+            print("\n".join(sim.report_lines()))
             return
         out = execute(sim, player, line)
         if out:

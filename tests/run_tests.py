@@ -28,10 +28,7 @@ from clients import bots  #                                                    #
 
 
 def report_of(sim):
-    buf = io.StringIO()
-    with redirect_stdout(buf):
-        sim.print_report()
-    return buf.getvalue()
+    return "\n".join(sim.report_lines())
 
 
 def run_sim(seed, days, template="", **kw):

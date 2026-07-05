@@ -85,9 +85,9 @@ def main():
     if save_path:
         snapshot.save(sim, save_path)
         print(f"(state saved to {save_path})")
-    sim.print_report()
+    print("\n".join(sim.report_lines()))
     if bio:
-        sim.print_bio(bio)
+        print("\n".join(sim.bio_lines(bio)))
     return 0
 
 

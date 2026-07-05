@@ -729,58 +729,60 @@ class Sim:
                     notes.append(f"{rel.bond.replace('_', ' ')} of {first(o)}")
         return "; ".join(notes[:3])
 
-    def print_report(self):
+    def report_lines(self):
+        _out = []
+        _o = _out.append
         L = "=" * 74
-        print(L); print("  HOLLOW HEARTH — Phase 0.9 village simulation")
+        _o(L); _o("  HOLLOW HEARTH — Phase 0.9 village simulation")
         span = f"{self.days} days" if self.days > 0 \
             else f"endless (day {day_of(self.tick)})"
-        print(f"  {len(self.residents)} residents, {span}, seed {self.seed}")
-        print(L)
+        _o(f"  {len(self.residents)} residents, {span}, seed {self.seed}")
+        _o(L)
 
-        print("\nTHE VILLAGE\n" + "-" * 74)
+        _o("\nTHE VILLAGE\n" + "-" * 74)
         for r in sorted(self.residents, key=lambda r: r.name):
             role = r.role + (f" at {r.workplace}" if r.workplace else "")
             dead = "  †" if not r.alive else ""
-            print(f"  {r.name:<22}{r.age:>3}  {role}  "
+            _o(f"  {r.name:<22}{r.age:>3}  {role}  "
                   f"[standing {r.standing():.0f}, {r.faction}]{dead}")
-            print(f"    {', '.join(r.traits)}")
+            _o(f"    {', '.join(r.traits)}")
             bs = self._bond_summary(r)
             if bs:
-                print(f"    ties: {bs}")
+                _o(f"    ties: {bs}")
 
-        print("\nFACTIONS & INSTITUTIONS\n" + "-" * 74)
+        _o("\nFACTIONS & INSTITUTIONS\n" + "-" * 74)
         oldf = sum(1 for r in self.residents if r.faction == "old_family")
-        print(f"  Factions: {oldf} old families vs {len(self.residents) - oldf} newcomers")
+        _o(f"  Factions: {oldf} old families vs {len(self.residents) - oldf} newcomers")
         for inst, ids in self.institutions.items():
             if ids:
                 names = ", ".join(first(self.byid(i)) for i in ids if self.byid(i))
-                print(f"  {inst:<8}: {names}")
+                _o(f"  {inst:<8}: {names}")
 
-        print("\nTHE MAP — public places & neighbourhoods\n" + "-" * 74)
+        _o("\nTHE MAP — public places & neighbourhoods\n" + "-" * 74)
         for name, p in self.town.places.items():
             if p.kind != "home":
                 own = f" (kept by {first(self.byid(p.owner))})" if p.owner >= 0 else ""
                 tags = f"  {p.tags}" if p.tags else ""
-                print(f"  {name:<20} {p.privacy:<7}{own}{tags}")
+                _o(f"  {name:<20} {p.privacy:<7}{own}{tags}")
         for r in self.residents:
             nb = self.town.neighbors(r.home)
             if nb:
                 who = ", ".join(first(self.byid(self.town.places[n].owner)) for n in nb)
-                print(f"  · {first(r)}'s nearest neighbours: {who}")
+                _o(f"  · {first(r)}'s nearest neighbours: {who}")
                 break
 
         if self.mystery:
-            self.mystery.print_report()
+            _out.extend(self.mystery.report_lines())
 
         if self.seed_fact:
             label = ("THE HEADLINE RUMOR (a real clue — watch it rot)"
                      if self.mystery else "A JUICY SECRET WAS PLANTED")
-            print(f"\n{label}\n" + "-" * 74)
-            print(f"  TRUTH: “{self.seed_fact.text()}”")
+            _o(f"\n{label}\n" + "-" * 74)
+            _o(f"  TRUTH: “{self.seed_fact.text()}”")
             if self.seed_witness:
-                print(f"  First known to {first(self.seed_witness)}.")
+                _o(f"  First known to {first(self.seed_witness)}.")
 
-        print("\nTHE CHRONICLE\n" + "-" * 74)
+        _o("\nTHE CHRONICLE\n" + "-" * 74)
         last = None
         icons = {"quarrel": "⚔", "romance": "❀", "marriage": "⚭", "feud": "☒",
                  "betrayal": "🗡", "death": "†", "debt": "£", "reconcile": "☮",
@@ -792,21 +794,21 @@ class Sim:
             d = day_of(tick)
             if d != last:
                 last = d
-                print(f"\n  ── Day {d} ({weekday_of(tick)}) " + "─" * 40)
+                _o(f"\n  ── Day {d} ({weekday_of(tick)}) " + "─" * 40)
             if cat == "summary":
-                print(f"       {text}"); continue
-            print(f"    {icons.get(cat, '·')} {stamp(tick)[6:]:<14} {text}")
+                _o(f"       {text}"); continue
+            _o(f"    {icons.get(cat, '·')} {stamp(tick)[6:]:<14} {text}")
 
         # the living history ledger
         live = [e for e in self.ledger if e.tick >= 0]
-        print("\nTHE LIVING HISTORY — life-events written during the run\n" + "-" * 74)
+        _o("\nTHE LIVING HISTORY — life-events written during the run\n" + "-" * 74)
         if not live:
-            print("  (a quiet stretch — no new history was made)")
+            _o("  (a quiet stretch — no new history was made)")
         for e in live:
-            print(f"    {stamp(e.tick):<20} [{e.kind:^13}] {e.text}")
+            _o(f"    {stamp(e.tick):<20} [{e.kind:^13}] {e.text}")
 
         # goals & deeds
-        print("\nGOALS & DEEDS — what people were really up to\n" + "-" * 74)
+        _o("\nGOALS & DEEDS — what people were really up to\n" + "-" * 74)
         any_goal = False
         for r in self.residents:
             for g in r.goals:
@@ -814,16 +816,16 @@ class Sim:
                 t = self.byid(g.target)
                 tgt = f" → {first(t)}" if t else ""
                 covert = " (covert)" if g.covert else ""
-                print(f"  {first(r)}: {g.kind}{tgt}{covert}  [{g.state}]")
+                _o(f"  {first(r)}: {g.kind}{tgt}{covert}  [{g.state}]")
                 for tick, line in g.log[:6]:
-                    print(f"      {stamp(tick)[6:]:<14} {line}")
+                    _o(f"      {stamp(tick)[6:]:<14} {line}")
         if not any_goal:
-            print("  (no one had designs beyond the day-to-day)")
+            _o("  (no one had designs beyond the day-to-day)")
 
         # the lies
-        print("\nDELIBERATE DISTORTIONS — who poisoned the well\n" + "-" * 74)
+        _o("\nDELIBERATE DISTORTIONS — who poisoned the well\n" + "-" * 74)
         if not self.lies_told:
-            print("  (all the rot this run was honest error)")
+            _o("  (all the rot this run was honest error)")
         else:
             by_liar = {}
             for (t, liar, mode, v) in self.lies_told:
@@ -832,15 +834,15 @@ class Sim:
                                         key=lambda kv: -len(kv[1])):
                 lr = self.byid(liar)
                 t, mode, v = entries[0]
-                print(f"  {first(lr):<12} {len(entries)} lie(s) — e.g. "
+                _o(f"  {first(lr):<12} {len(entries)} lie(s) — e.g. "
                       f"[{mode}] “{v.text()}”")
             organic = sum(1 for r in self.residents for f in r.knows.values()
                           if not f.is_truth and not f.deliberate)
-            print(f"  ...plus {organic} garbled-in-good-faith variants "
+            _o(f"  ...plus {organic} garbled-in-good-faith variants "
                   f"held around town.")
 
         # suspicion arc
-        print("\nSUSPICION — who felt watched, and what it did to them\n" + "-" * 74)
+        _o("\nSUSPICION — who felt watched, and what it did to them\n" + "-" * 74)
         any_susp = False
         for r in self.residents:
             if r.wary_of or r.suspicion > 0.25 or r.warned:
@@ -854,12 +856,12 @@ class Sim:
                     bits.append(f"suspicion {r.suspicion:.0%}")
                 if r.warned:
                     bits.append("was warned of danger")
-                print(f"  {first(r):<12} {'; '.join(bits)}")
+                _o(f"  {first(r):<12} {'; '.join(bits)}")
         if not any_susp:
-            print("  (no one felt eyes on their back this run)")
+            _o("  (no one felt eyes on their back this run)")
 
         # relationship spotlight (full dimensions)
-        print("\nRELATIONSHIP SPOTLIGHT\n" + "-" * 74)
+        _o("\nRELATIONSHIP SPOTLIGHT\n" + "-" * 74)
         pairs = []
         for a in self.residents:
             for b in self.residents:
@@ -868,91 +870,94 @@ class Sim:
                     pairs.append((abs(r.warmth()) + r.attraction / 2, a, b, r))
         pairs.sort(key=lambda x: -x[0])
         for _, a, b, r in pairs[:4]:
-            print(f"  {first(a)} → {first(b)}: {r.bond.replace('_',' ')}")
-            print(f"    affinity {r.affinity:+.0f}  trust {r.trust:+.0f}  "
+            _o(f"  {first(a)} → {first(b)}: {r.bond.replace('_',' ')}")
+            _o(f"    affinity {r.affinity:+.0f}  trust {r.trust:+.0f}  "
                   f"respect {r.respect:+.0f}  attraction {r.attraction:.0f}")
             if r.log:
-                print(f"    history: {r.log[-1]}")
+                _o(f"    history: {r.log[-1]}")
 
         # places remember
-        print("\nPLACES REMEMBER\n" + "-" * 74)
+        _o("\nPLACES REMEMBER\n" + "-" * 74)
         any_mem = False
         for name, p in self.town.places.items():
             if p.memories:
                 any_mem = True
                 t, txt = p.memories[-1]
-                print(f"  {name}: “{txt}” ({stamp(t)[:11]})")
+                _o(f"  {name}: “{txt}” ({stamp(t)[:11]})")
         if not any_mem:
-            print("  (nothing memorable happened in public this run)")
+            _o("  (nothing memorable happened in public this run)")
 
-        print("\n" + L)
-        print("  Phase 0.5: intent, deception, reaction, and the feeling of being watched.")
-        print(L)
+        _o("\n" + L)
+        _o("  Phase 0.5: intent, deception, reaction, and the feeling of being watched.")
+        _o(L)
 
     # ================================================================== bios
-    def print_bio(self, query):
+        return _out
+    def bio_lines(self, query):
+        _out = []
+        _o = _out.append
         matches = [r for r in self.residents
                    if query.lower() in r.name.lower()
                    or query.lower() == first(r).lower()] \
             if query != "all" else list(self.residents)
         if not matches:
-            print(f"  (no resident matching {query!r})")
-            return
+            _o(f"  (no resident matching {query!r})")
+            return _out
         for r in matches:
             L = "=" * 74
             dead = " †" if not r.alive else ""
-            print(f"\n{L}\n  LIFE OF {r.name}{dead} — {r.role}, {r.age}\n{L}")
-            print(f"  traits: {', '.join(r.traits)};  faction: {r.faction};  "
+            _o(f"\n{L}\n  LIFE OF {r.name}{dead} — {r.role}, {r.age}\n{L}")
+            _o(f"  traits: {', '.join(r.traits)};  faction: {r.faction};  "
                   f"standing {r.standing():.0f}  (rumor-tarnish "
                   f"{r.rumor_rep:+.0f});  wealth £{r.wealth:.0f}")
             if r.institutions:
-                print(f"  institutions: {', '.join(r.institutions)}")
+                _o(f"  institutions: {', '.join(r.institutions)}")
             bonds = [(rel.warmth(), oid, rel) for oid, rel in r.rels.items()
                      if rel.bond != "acquaintance" or abs(rel.warmth()) > 25]
             bonds.sort(key=lambda x: -abs(x[0]))
             if bonds:
-                print("  ties:")
+                _o("  ties:")
                 for _, oid, rel in bonds[:8]:
                     o = self.byid(oid)
                     if o:
-                        print(f"    {rel.bond.replace('_',' '):<13} {first(o):<12}"
+                        _o(f"    {rel.bond.replace('_',' '):<13} {first(o):<12}"
                               f" aff {rel.affinity:+.0f} trust {rel.trust:+.0f}"
                               f" resp {rel.respect:+.0f} attr {rel.attraction:.0f}")
             evs = [self.ledger[i] for i in r.events if i < len(self.ledger)]
             if evs:
-                print("  life so far:")
+                _o("  life so far:")
                 for e in evs[:12]:
                     when = "long ago" if e.tick < 0 else stamp(e.tick)
-                    print(f"    {when:<20} [{e.kind:^13}] {e.text}")
+                    _o(f"    {when:<20} [{e.kind:^13}] {e.text}")
             if r.goals:
-                print("  designs:")
+                _o("  designs:")
                 for g in r.goals:
                     t = self.byid(g.target)
                     tgt = f" → {first(t)}" if t else ""
-                    print(f"    {g.kind}{tgt} [{g.state}]"
+                    _o(f"    {g.kind}{tgt} [{g.state}]"
                           f"{' (covert)' if g.covert else ''}")
                     for tick, line in g.log[:5]:
-                        print(f"        {stamp(tick)[6:]:<14} {line}")
+                        _o(f"        {stamp(tick)[6:]:<14} {line}")
             beliefs = sorted(r.knows.values(), key=lambda f: -f.juiciness)[:5]
             if beliefs:
-                print("  believes:")
+                _o("  believes:")
                 for f in beliefs:
                     tag = " [deliberate lie]" if f.deliberate else \
                         ("" if f.is_truth else " [garbled]")
-                    print(f"    “{f.text()}”{tag}")
+                    _o(f"    “{f.text()}”{tag}")
             about = [f for o in self.residents if o is not r
                      for f in o.knows.values() if f.subject_rid == r.rid]
             if about:
                 variants = {}
                 for f in about:
                     variants[f.text()] = variants.get(f.text(), 0) + 1
-                print("  the town says of them:")
+                _o("  the town says of them:")
                 for txt, cnt in sorted(variants.items(), key=lambda kv: -kv[1])[:4]:
-                    print(f"    ({cnt}×) “{txt}”")
+                    _o(f"    ({cnt}×) “{txt}”")
             if r.suspicion > 0.05 or r.wary_of:
                 wary = ", ".join(first(self.byid(w)) for w in sorted(r.wary_of)
                                  if self.byid(w)) or "no one in particular"
-                print(f"  disquiet: suspicion {r.suspicion:.0%}; wary of {wary}")
+                _o(f"  disquiet: suspicion {r.suspicion:.0%}; wary of {wary}")
             if r.sightings:
                 seen = {}
                 for s in r.sightings:
@@ -960,4 +965,5 @@ class Sim:
                 tops = sorted(seen.items(), key=lambda kv: -kv[1])[:3]
                 names = ", ".join(f"{first(self.byid(w))} ({c}×)"
                                   for w, c in tops if self.byid(w))
-                print(f"  crosses paths most with: {names}")
+                _o(f"  crosses paths most with: {names}")
+        return _out
