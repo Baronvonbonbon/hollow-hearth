@@ -490,6 +490,27 @@ class ThreatTuning:
 
 
 @dataclass
+class MoodTuning:
+    """Phase 1c: emotional state (cheer/gloom/fear/anger) as a readout of
+    decaying episodic memories plus current needs. Moods tint action choice
+    and speech, and feed the threat drives (anger disinhibits; fear restrains)."""
+    memory_decay: float = 0.82         # per-day intensity multiplier on a memory
+    memory_forget: float = 0.06        # below this intensity a memory fades away
+    memory_cap: int = 24               # episodic memories kept per resident
+    baseline_cheer: float = 0.45       # where a becalmed soul sits
+    need_gloom: float = 0.5            # unmet fun/social pushes gloom this hard
+    lonely_gloom: float = 0.4          # low social → gloom
+    fear_from_suspicion: float = 0.5   # feeling watched colours fear
+    storm_gloom: float = 0.15          # grey weather presses on everyone
+    # how moods bend the threat drives (in drives.inhibition)
+    anger_disinhibits: float = 0.30
+    fear_inhibits: float = 0.25
+    # how moods tint the daily utility AI
+    social_tint: float = 0.6           # cheer draws out, gloom withdraws
+    fear_home_pull: float = 0.5        # fear keeps you off the lonely lanes
+
+
+@dataclass
 class BeliefTuning:
     """Phase 1b: social conviction. Each resident forms a belief that someone
     is 'the menace' from the threatening traces they hold, weighted by
@@ -552,6 +573,7 @@ class Tuning:
     director: DirectorTuning = field(default_factory=DirectorTuning)
     drives: DrivesTuning = field(default_factory=DrivesTuning)
     threat: ThreatTuning = field(default_factory=ThreatTuning)
+    mood: MoodTuning = field(default_factory=MoodTuning)
     belief: BeliefTuning = field(default_factory=BeliefTuning)
     world: WorldTuning = field(default_factory=WorldTuning)
 

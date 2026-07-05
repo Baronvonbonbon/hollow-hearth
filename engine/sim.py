@@ -140,6 +140,8 @@ class Sim:
                     "disappearance", "blackmail", "sabotage", "theft",
                     "poisoning", "flight", "arrival"):
             self.chron(kind, text)
+        from . import moods
+        moods.on_record(self, ev)        # the event lands as memory & mood
         return ev
 
     def chron(self, cat, text):
@@ -277,10 +279,14 @@ class Sim:
             w -= max(0, 0.4 - n["energy"]) * 2 + max(0, 0.3 - n["hunger"]) * 2
             add(w, "work", r.workplace)
 
+        mood = r.mood or {}
+        mtint = (mood.get("cheer", 0.0) - mood.get("gloom", 0.0)
+                 - mood.get("fear", 0.0)) * self.tuning.mood.social_tint
         sc = (1 - n["social"]) * tn.social_weight \
             + (tn.sociable_bonus if r.has("sociable") else 0) \
             - (tn.solitary_penalty if r.has("solitary") else 0) \
-            + (tn.gossipy_bonus if r.has("gossipy") else 0)
+            + (tn.gossipy_bonus if r.has("gossipy") else 0) \
+            + mtint                       # cheer draws out; gloom/fear withdraw
         if r.has("devout") and weekday_of(t) == "Sun" and 8 <= hour_of(t) < 12:
             add(sc + tn.worship_bonus, "worship", "the Church")
         for place in SOCIAL_PLACES:
@@ -292,6 +298,8 @@ class Sim:
         add((1 - n["fun"]) * tn.relax_weight
             + (tn.lazy_relax_bonus if r.has("lazy") else 0), "relax",
             self.rng.choice(["the Tavern", r.home, "the Market Square"]))
+        if mood.get("fear", 0.0) > 0.3:   # the frightened keep to their own hearth
+            add(mood["fear"] * self.tuning.mood.fear_home_pull, "rest", r.home)
         if r.ill:
             add(tn.rest_ill_weight, "rest", r.home)
 
@@ -713,8 +721,9 @@ class Sim:
                 rumor.daily_reputation(self)
                 from . import plots
                 plots.check_escalations(self)
-                from . import drives, threat, belief, director
-                drives.daily(self)       # psychological pressure updates first
+                from . import moods, drives, threat, belief, director
+                moods.daily(self)        # emotional weather (memories decay) first
+                drives.daily(self)       # ...then psychological pressure reads it
                 threat.daily(self)       # ...then the ladder spawns/climbs
                 belief.daily(self)       # ...the town reads the traces & acts
                 director.daily(self)     # ...and the pacing hand keeps it lively
@@ -926,6 +935,9 @@ class Sim:
                   f"{r.rumor_rep:+.0f});  wealth £{r.wealth:.0f}")
             if r.institutions:
                 _o(f"  institutions: {', '.join(r.institutions)}")
+            from . import moods
+            for ln in moods.recall_lines(self, r):
+                _o(ln)
             bonds = [(rel.warmth(), oid, rel) for oid, rel in r.rels.items()
                      if rel.bond != "acquaintance" or abs(rel.warmth()) > 25]
             bonds.sort(key=lambda x: -abs(x[0]))

@@ -303,6 +303,9 @@ class Resident:
     job_rank: int = 1                             # tenure: 1..3
     job_shifts: int = 0                           # shifts worked at this trade
     fired_from: list = field(default_factory=list)  # trades that won't rehire
+    # --- phase 1c: moods & memories ---
+    mood: dict = field(default_factory=dict)      # cheer/gloom/fear/anger 0..1
+    memories: list = field(default_factory=list)  # episodic imprints (see moods.py)
 
     # --- trivial helpers (no cross-system behaviour) ---
     def has(self, trait):  return trait in self.traits

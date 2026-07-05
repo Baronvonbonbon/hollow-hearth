@@ -67,6 +67,7 @@ def _resident_to(r):
         "missed_shifts": r.missed_shifts, "homeless": r.homeless,
         "job_rank": r.job_rank, "job_shifts": r.job_shifts,
         "fired_from": r.fired_from,
+        "mood": dict(r.mood), "memories": [dict(m) for m in r.memories],
         "sightings": [asdict(s) for s in r.sightings],
         "goals": [_goal_to(g) for g in r.goals],
         "watching": r.watching, "suspicion": r.suspicion,
@@ -99,6 +100,8 @@ def _resident_from(d):
     r.job_rank = d.get("job_rank", 1)
     r.job_shifts = d.get("job_shifts", 0)
     r.fired_from = d.get("fired_from", [])
+    r.mood = dict(d.get("mood", {}))
+    r.memories = [dict(m) for m in d.get("memories", [])]
     r.sightings = [Sighting(**s) for s in d["sightings"]]
     r.goals = [_goal_from(g) for g in d["goals"]]
     r.pursuing = None                    # transient; the agent re-decides

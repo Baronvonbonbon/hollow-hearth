@@ -25,7 +25,7 @@ the player, who is warned by the lower rungs before the ladder reaches its top.
 from .core import first, clamp, clampi, is_night, day_of, TICKS_PER_DAY
 from . import drives, rumor, goals as goals_mod
 from . import events as events_mod
-from . import director
+from . import director, moods
 
 # (tier, step_kind, gerund, covert, need_dark)
 LADDER = [
@@ -300,6 +300,8 @@ def _do_malign(sim, r, g, s, target, observers):
 def _do_threaten(sim, r, g, s, target, observers):
     s.done = True
     target.needs["fun"] = clamp(target.needs.get("fun", 0.5) - 0.2)
+    moods.remember(sim, target, "fear", 0.6,
+                   f"{first(r)} threatened them", [r.rid])
     holders = _witnesses(sim, r, target)
     if target in [o for o in sim.residents if o.location == r.location]:
         holders = holders  # face to face
@@ -322,6 +324,8 @@ def _do_stalk(sim, r, g, s, target, observers):
     # concealed player). It leaves a night trace either way.
     s.done = True
     target.needs["fun"] = clamp(target.needs.get("fun", 0.5) - 0.15)
+    moods.remember(sim, target, "fear", 0.45,
+                   f"felt {first(r)} shadowing them in the dark", [r.rid])
     seers = _witnesses(sim, r, target)
     rumor.inject(sim, r.name, "was seen lurking near", _target_place(sim, target),
                  _target_place(sim, target), "after dark",
@@ -345,6 +349,8 @@ def _do_trespass(sim, r, g, s, target, observers):
                  "in the night", sim.residents, juiciness=0.85,
                  note=f"{place} was entered in the night — a shutter forced"
                       + ("; a small keepsake is gone." if took else "."))
+    moods.remember(sim, target, "fear", 0.7,
+                   "someone had been inside their home", [r.rid])
     g.log.append((sim.tick, f"got inside {first(target)}'s home"
                             + (" and took a keepsake" if took else "")))
     _note_player(sim, target, "your shutter's been forced and your things "

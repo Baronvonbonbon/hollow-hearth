@@ -55,6 +55,12 @@ def inhibition(sim, a):
         inh += TRAIT_INHIBITION.get(t, 0.0)
     inh += a.suspicion * dt.inhibition_fear
     inh -= desperation(sim, a) * dt.desperation_disinhibits
+    # mood (phase 1c): a hot temper of the moment lowers the guard; fright
+    # raises it. Anger is how an old wound, kept warm as memory, disinhibits.
+    mt = sim.tuning.mood
+    mood = a.mood or {}
+    inh -= mood.get("anger", 0.0) * mt.anger_disinhibits
+    inh += mood.get("fear", 0.0) * mt.fear_inhibits
     return clamp(inh, 0.0, 1.5)
 
 
