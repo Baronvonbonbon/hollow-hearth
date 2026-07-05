@@ -713,9 +713,10 @@ class Sim:
                 rumor.daily_reputation(self)
                 from . import plots
                 plots.check_escalations(self)
-                from . import drives, threat
+                from . import drives, threat, director
                 drives.daily(self)       # psychological pressure updates first
                 threat.daily(self)       # ...then the ladder spawns/climbs
+                director.daily(self)     # ...and the pacing hand keeps it lively
                 from . import justice
                 justice.daily(self)
                 self.advance_acts()
@@ -894,6 +895,10 @@ class Sim:
                 _o(f"  {name}: “{txt}” ({stamp(t)[:11]})")
         if not any_mem:
             _o("  (nothing memorable happened in public this run)")
+
+        from . import director
+        for ln in director.summary_lines(self):
+            _o(ln)
 
         _o("\n" + L)
         _o("  Phase 0.5: intent, deception, reaction, and the feeling of being watched.")

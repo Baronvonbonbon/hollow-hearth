@@ -201,6 +201,9 @@ def to_state(sim):
                    for a, tgts in sim.drives.items()},
         "desperation": {str(a): v for a, v in sim.desperation.items()},
         "drives_mark": sim._drives_mark,
+        "drama": sim.__dict__.get("_drama"),
+        "threat_cd": [[a, b, d] for (a, b), d
+                      in sim.__dict__.get("_threat_cd", {}).items()],
         "player_chats": [[list(k), v] for k, v in sim.player_chats.items()],
         "gathering": list(sim.gathering) if sim.gathering else None,
         "act": sim.story_act,
@@ -274,6 +277,9 @@ def from_state(state, tuning=None):
     sim.desperation = {int(a): v
                        for a, v in state.get("desperation", {}).items()}
     sim._drives_mark = state.get("drives_mark", 0)
+    if state.get("drama") is not None:
+        sim._drama = state["drama"]
+    sim._threat_cd = {(a, b): d for a, b, d in state.get("threat_cd", [])}
     sim.player_chats = {tuple(k): v
                         for k, v in state.get("player_chats", [])}
     g = state.get("gathering")

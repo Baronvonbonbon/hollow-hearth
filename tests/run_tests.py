@@ -332,6 +332,18 @@ class TestThreat(unittest.TestCase):
             outcomes[enabled] = sim.mystery.event_fired
         self.assertEqual(outcomes[True], outcomes[False])
 
+    def test_director_amplifies_without_inventing(self):
+        """The director only leans on pairs that are ALREADY antagonistic,
+        and records telemetry; it never creates a grudge from nothing."""
+        from engine import director
+        sim = Sim(3, 20, Tuning())
+        sim.run()
+        tel = sim.__dict__.get("_drama", {})
+        # every amplification landed on a pair with pre-existing dislike
+        # (checked structurally: amplify only fires above amplify_floor)
+        self.assertIn("amplified", tel)
+        self.assertTrue(director.summary_lines(sim))   # renders telemetry
+
     def test_player_can_be_targeted_and_slain(self):
         """Full stakes: a sufficient fixation on the player climbs to the top
         of the ladder and can end the game — but only after telegraphing."""

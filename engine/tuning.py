@@ -481,6 +481,12 @@ class ThreatTuning:
     player_target_weight: float = 1.0  # scales drives aimed at the player (1=normal)
     # loudness: how readily each act leaves a trace others can pick up
     trace_juiciness: float = 0.7
+    # --- the pacing director (never invents motive; amplifies live tension) ---
+    director_enabled: bool = True
+    spotlight_min_tier: int = 6        # keep >=1 arc trending at least this high
+    max_hot_arcs: int = 2              # ...but don't let the town boil over at once
+    amplify_nudge: float = 0.06        # daily grievance push on the top tension
+    amplify_floor: float = 0.30        # only amplify a pair already this tense
 
 
 @dataclass

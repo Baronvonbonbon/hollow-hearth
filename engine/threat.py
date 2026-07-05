@@ -25,6 +25,7 @@ the player, who is warned by the lower rungs before the ladder reaches its top.
 from .core import first, clamp, clampi, is_night, day_of, TICKS_PER_DAY
 from . import drives, rumor, goals as goals_mod
 from . import events as events_mod
+from . import director
 
 # (tier, step_kind, gerund, covert, need_dark)
 LADDER = [
@@ -120,6 +121,7 @@ def daily(sim):
                                          "last_climb": today, "peak": 0})
                 _set_step(sim, g, 1)
                 a.goals.append(g)
+                director.note_onset(sim, a.rid, bid)
                 _emit(sim, "onset", a, b, "", f"{first(a)}'s thoughts have "
                       f"begun to circle {first(b)}.", events_mod.COVERT, 1)
             continue
@@ -141,6 +143,7 @@ def daily(sim):
         if reach == 0:
             arc.state = "done"
             cd[(a.rid, arc.target)] = today
+            director.note_outcome(sim, arc, "cooled")
             arc.log.append((sim.tick, "the fixation cooled; they let it go"))
             _emit(sim, "abate", a, b, "", f"whatever had {first(a)} fixed on "
                   f"{first(b)} seems to have passed.", events_mod.COVERT, tier)
@@ -150,6 +153,7 @@ def daily(sim):
         if tier >= 4 and sim.stream("threat").random() < tt.satisfied_chance:
             arc.state = "done"
             cd[(a.rid, arc.target)] = today
+            director.note_outcome(sim, arc, "vented")
             arc.log.append((sim.tick, "having done that much, it eased"))
             continue
 
@@ -379,6 +383,7 @@ def _do_assault(sim, r, g, s, target, observers):
     telegraphing rungs below — never a bolt from the blue."""
     s.done = True
     g.state = "done"
+    director.note_outcome(sim, g, "struck")
     if target.is_player:
         sim.player_slain = {
             "tick": sim.tick, "by": r.rid,
