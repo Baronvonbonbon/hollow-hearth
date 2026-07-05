@@ -172,6 +172,42 @@ chances to read and act on.
   vs. the 25:40:35 target.
 - **Determinism**: same seed → identical event-stream hash.
 
+## BUILD STATUS (updated 2026-07-05)
+
+**Phase 1a — headless engine — DONE.** `engine/` (pure, zero stdout/stdin) +
+`clients/` (repl, bots, validate, sweep) + `tests/`; root `hollow.py` CLI.
+`engine/events.py` typed EventBus (visibility levels, kind-prefix subscribe,
+`stream_hash`). Named RNG streams (`sim.stream(name)`), snapshotted. Reports are
+data (`report_lines`/`bio_lines`); clients render. Commits 7c40435, 758b18c,
+3b6d4b6.
+
+**Phase 1b — emergent threat + social conviction — DONE (core).** Commits
+ea43ffe (drives+ladder), 98074c6 (director+telemetry), 12a2d08 (belief).
+- `drives.py` — grievance/obsession/desperation vs inhibition, off the live
+  relationship graph; `top_pressures()`.
+- `threat.py` — the 9-rung ladder (brood→loiter→probe→malign→threaten→stalk→
+  trespass→wreck→assault), each a real witnessable Step leaving rumor-net
+  traces; covert high rungs; tradecraft (alibi + co-conspirator w/ crackable
+  loyalty); reach+dwell paced climb, de-escalation, anti-churn. Targets the
+  PLAYER with full stakes (tier 9 → `player_slain` game-over, telegraphed).
+- `director.py` — amplifies the town's top EXISTING grudge only when quiet;
+  never invents motive; serializable drama telemetry (THREAT WEATHER report).
+- `belief.py` — per-resident belief-in-guilt from severity-weighted menace
+  traces, kin/foe bias; constable watch→warn→check; protects the player;
+  `report` feeds it. Calibrated mix ≈ 3% struck / 52% prevented / 45% fizzled.
+- 61 tests green; determinism + snapshot-resume preserved; validator baseline
+  intact for 7-day runs (threat is short-run-quiet).
+
+**Remaining before Phase 1 is complete:**
+- Life-sim pillars 1c–1f (moods/memories → venues → home/gifting → farm).
+- Refinements: `accuse` as a belief-shifting public speech act (currently only
+  the mystery accuse exists; `report` is the working belief lever); repeated
+  bind-overs of the same stalker should escalate to removal (currently they
+  re-onset after cooldown and get checked again — realistic but repetitive);
+  co-conspirator loyalty *cracking* under pressure (recruited, not yet cracked).
+- Validation: arc-reconstructability prover; victim bot policy; tune the
+  outcome mix toward the design target if a deadlier valley is wanted.
+
 ## Migration notes
 
 - `board` becomes a debug/telemetry client view; `casebook` stays (player memory).
