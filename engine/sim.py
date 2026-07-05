@@ -32,7 +32,13 @@ class Sim:
                  prevent=False, skip_gen=False):
         import random
         self.seed = seed
-        self.rng = random.Random(seed)
+        self.rng = random.Random(seed)     # the core stream: all pre-1b systems
+        # named RNG streams (Phase 1a). A subsystem that draws from its own
+        # stream cannot perturb another's sequence for a given seed — so new
+        # systems (threat, director, belief…) are reproducibility-isolated
+        # from the town's daily life. Derivation is stable across processes
+        # (str-seeded Random uses sha512, not PYTHONHASHSEED).
+        self._streams = {}
         self.days = days
         self.tuning = tuning or Tuning()
         self.with_mystery = with_mystery
@@ -101,6 +107,17 @@ class Sim:
                 and self.tick >= o.travel_until and o.action != "sleep"]
 
     # ================================================================= ledger
+    def stream(self, name):
+        """A named, isolated RNG stream, created on first use and seeded
+        deterministically from the run seed. Use for any NEW subsystem so its
+        draws never shift the core town simulation for a given seed."""
+        import random
+        s = self._streams.get(name)
+        if s is None:
+            s = random.Random(f"{self.seed}\x00{name}")
+            self._streams[name] = s
+        return s
+
     def record(self, kind, a, b=None, text="", **data):
         ev = LifeEvent(self.tick, kind, a.rid, b.rid if b else -1, text, data)
         self.ledger.append(ev)

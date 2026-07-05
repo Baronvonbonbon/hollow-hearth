@@ -174,6 +174,8 @@ def to_state(sim):
         "with_mystery": sim.with_mystery, "prevent": sim.prevent,
         "next_lineage": sim.next_lineage,
         "rng_state": _rng_to(sim.rng.getstate()),
+        "rng_streams": {name: _rng_to(s.getstate())
+                        for name, s in sim._streams.items()},
         "log": [list(x) for x in sim.log],
         "told": sorted(sim.told),
         "told_log": [list(x) for x in sim.told_log],
@@ -234,6 +236,12 @@ def from_state(state, tuning=None):
     sim.tick = state["tick"]
     sim.next_lineage = state["next_lineage"]
     sim.rng.setstate(_rng_from(state["rng_state"]))
+    import random
+    sim._streams = {}
+    for name, st in state.get("rng_streams", {}).items():
+        g = random.Random()
+        g.setstate(_rng_from(st))
+        sim._streams[name] = g
     sim.log = [tuple(x) for x in state["log"]]
     sim.told = {tuple(x) for x in state["told"]}
     sim.told_log = [tuple(x) for x in state["told_log"]]

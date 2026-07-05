@@ -65,6 +65,27 @@ class TestDeterminism(unittest.TestCase):
         a, b = run_sim(1, 3), run_sim(2, 3)
         self.assertNotEqual(report_of(a), report_of(b))
 
+    def test_named_rng_streams(self):
+        """Phase 1a: named streams are per-seed deterministic, mutually
+        independent, and don't disturb the core rng sequence."""
+        from engine.sim import Sim
+        from engine.tuning import Tuning
+        a = Sim(7, 1, Tuning())
+        b = Sim(7, 1, Tuning())
+        # same seed + name → same sequence
+        seq_a = [a.stream("threat").random() for _ in range(5)]
+        seq_b = [b.stream("threat").random() for _ in range(5)]
+        self.assertEqual(seq_a, seq_b)
+        # different names → different sequences
+        self.assertNotEqual(seq_a, [a.stream("director").random()
+                                    for _ in range(5)])
+        # drawing from a named stream must NOT advance the core rng: a fresh
+        # sim's core sequence is unchanged by having pulled a named stream
+        c = Sim(7, 1, Tuning())
+        c.stream("threat").random()
+        d = Sim(7, 1, Tuning())
+        self.assertEqual(c.rng.random(), d.rng.random())
+
     def test_event_stream_hash_deterministic(self):
         """Phase 1a invariant: same seed + code → identical typed event
         stream (the headless engine's reproducibility contract)."""
