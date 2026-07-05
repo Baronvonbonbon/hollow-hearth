@@ -83,6 +83,23 @@ class TestDeterminism(unittest.TestCase):
         d = Sim(7, 1, Tuning())
         self.assertEqual(c.rng.random(), d.rng.random())
 
+    def test_cross_process_determinism(self):
+        """The run must be identical across PROCESSES — no hash-ordered
+        collection may feed an RNG/ordering decision (regression guard for the
+        MST road-network leak). Run the same seed under two PYTHONHASHSEEDs."""
+        import subprocess
+        prog = ("from engine.sim import Sim; from engine.tuning import Tuning; "
+                "s=Sim(3,8,Tuning(),with_mystery=True); s.run(); "
+                "print(s.events.stream_hash())")
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        hashes = []
+        for hs in ("0", "1"):
+            env = dict(os.environ, PYTHONHASHSEED=hs)
+            out = subprocess.check_output([sys.executable, "-c", prog],
+                                          cwd=root, env=env)
+            hashes.append(out.strip())
+        self.assertEqual(hashes[0], hashes[1])
+
     def test_event_stream_hash_deterministic(self):
         """Phase 1a invariant: same seed + code → identical typed event
         stream (the headless engine's reproducibility contract)."""
@@ -947,18 +964,13 @@ class TestBots(unittest.TestCase):
             self.assertIn("crime", out)
 
     def test_sleuth_beats_bystander(self):
-        # NOTE: crime counts jitter across PROCESSES (a pre-existing hash-order
-        # determinism leak in the rumor-reaction path, unrelated to the player;
-        # same-process runs are deterministic — see the stream_hash test). The
-        # firm invariant is the investigator's correct accusations; the crime
-        # count is asserted with a small tolerance for that jitter.
         seeds = range(1, 11)
         sleuth = [bots.run_bot(s, 7, "sleuth", classic()) for s in seeds]
         idle = [bots.run_bot(s, 7, "bystander", classic()) for s in seeds]
         self.assertGreater(sum(r["accused_correct"] for r in sleuth),
                            sum(r["accused_correct"] for r in idle))
         self.assertLessEqual(sum(r["crime"] for r in sleuth),
-                             sum(r["crime"] for r in idle) + 2)
+                             sum(r["crime"] for r in idle))
 
 
 if __name__ == "__main__":

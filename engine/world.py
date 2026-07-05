@@ -94,13 +94,16 @@ class TownMap:
         in_tree = {start}
         while len(in_tree) < len(names):
             best = None
-            for a in in_tree:
+            # argmin over (distance, a, b): the full-tuple comparison breaks
+            # distance ties by name, so the tree is identical regardless of
+            # set-iteration order (hash randomisation must not reshape the map).
+            for a in sorted(in_tree):
                 for b in names:
                     if b in in_tree:
                         continue
-                    d = self.dist(a, b)
-                    if best is None or d < best[0]:
-                        best = (d, a, b)
+                    cand = (self.dist(a, b), a, b)
+                    if best is None or cand < best:
+                        best = cand
             _, a, b = best
             self.roads[a].add(b)
             self.roads[b].add(a)
