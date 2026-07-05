@@ -1,0 +1,517 @@
+#!/usr/bin/env python3
+"""
+Hollow Hearth — tuning dials
+============================
+Every behavioural constant in the simulation, named, grouped, documented.
+Modules read these off `sim.tuning`; behavioural literals do not belong in
+code. Override any dial from the CLI:
+
+    python3 sim.py 42 6 --set rumor.mutation_chance=0.3 --set goals.base_weight=2.0
+
+`--dials` prints every dial with its current value and exits.
+"""
+
+from dataclasses import dataclass, field, fields, is_dataclass
+
+
+@dataclass
+class NeedsTuning:
+    energy_decay: float = 0.010        # per tick
+    hunger_decay: float = 0.012
+    fun_decay: float = 0.009
+    social_decay: float = 0.008
+    sleep_recovery: float = 0.075
+    eat_recovery: float = 0.11
+    relax_recovery: float = 0.05
+    illness_energy_drain: float = 0.02
+    meet_social_boost: float = 0.16    # social need gained per interaction
+
+
+@dataclass
+class AITuning:
+    sleep_weight: float = 1.2
+    sleep_night_bonus: float = 1.5
+    sleep_day_penalty: float = 0.5
+    eat_weight: float = 1.1
+    mealtime_bonus: float = 0.5
+    tavern_meal_penalty: float = 0.2
+    work_weight: float = 1.6
+    diligent_bonus: float = 0.5
+    lazy_penalty: float = 0.6
+    social_weight: float = 1.1
+    sociable_bonus: float = 0.5
+    solitary_penalty: float = 0.7
+    gossipy_bonus: float = 0.3
+    worship_bonus: float = 1.0
+    relax_weight: float = 1.0
+    lazy_relax_bonus: float = 0.3
+    rest_ill_weight: float = 2.0
+    travel_cost: float = 0.06          # score penalty per travel tick
+    decision_noise: float = 0.2        # uniform jitter on the final pick
+
+
+@dataclass
+class InteractionTuning:
+    base_chance: float = 0.5           # co-located pair actually interacts
+    sociable_bonus: float = 0.15
+    solitary_penalty: float = 0.2
+    storm_penalty: float = 0.2
+    pair_cooldown_hours: int = 2
+    sighting_cap: int = 80             # per-resident sighting memory
+    sighting_dedupe_hours: int = 1     # re-log same person+place only after this
+
+
+@dataclass
+class VerbTuning:
+    insult_hostile: float = 1.6
+    insult_hot_tempered: float = 1.2
+    reconcile_base: float = 0.25
+    flirt_attracted: float = 1.4
+    flirt_partnered: float = 0.6
+    flirt_kindle: float = 0.8
+    kindle_affinity_min: float = 18
+    confide_base: float = 0.7
+    confide_trust_min: float = 35
+    confide_affinity_min: float = 20
+    confide_secret_chance: float = 0.5
+    gossip_base: float = 1.1
+    chat_fond_bonus: float = 0.8
+    fond_affinity_min: float = 25
+    serve_base: float = 1.3
+    treat_base: float = 5.0
+    teach_base: float = 1.5
+    help_base: float = 0.9
+    loud_insult_mult: float = 1.3
+    private_intimacy_mult: float = 1.4
+    quarrel_escalate_hot: float = 0.5
+    quarrel_escalate_base: float = 0.2
+
+
+@dataclass
+class BondTuning:
+    feud_threshold: float = -45        # affinity at which a bond hardens to enemy
+    close_friend_affinity: float = 55
+    close_friend_trust: float = 40
+    friend_affinity: float = 22
+    enemy_affinity: float = -40
+    rival_affinity: float = -15
+    courting_attraction: float = 45
+    courting_affinity: float = 30
+    marriage_affinity: float = 62
+    marriage_trust: float = 50
+    marriage_chance: float = 0.06      # per qualifying interaction
+
+
+@dataclass
+class RumorTuning:
+    mutation_chance: float = 0.5       # organic drift per retelling
+    fidelity_decay_mutated: float = 0.76
+    fidelity_decay_intact: float = 0.92
+    tellable_juiciness: float = 0.45
+    base_willingness: float = 0.14
+    juiciness_factor: float = 0.3
+    gossipy_bonus: float = 0.3
+    secretive_penalty: float = 0.4
+    friend_bonus: float = 0.15
+    friend_affinity_min: float = 30
+    foe_penalty: float = 0.25
+    foe_affinity_max: float = -20
+    secret_guard_factor: float = 0.06  # confided secrets are this hard to leak
+    secret_leak_mult: float = 4.0      # ... unless gossipy/cunning
+    adopt_drama_chance: float = 0.55   # a juicier version displaces the held one
+    adopt_fidelity_margin: float = 0.15
+    adopt_fidelity_chance: float = 0.5
+    adopt_anyway_chance: float = 0.2
+    about_self_mult: float = 0.6       # willingness to tell someone a rumor about THEM
+    time_garble_chance: float = 0.5    # a mutated 'when' also corrupts day/phase
+    reject_trust_hit: float = 3.0      # teller trust lost when caught contradicting
+    ask_willing_bonus: float = 0.25    # a direct question loosens tongues
+    ask_leak_chance: float = 0.3       # ...but word gets back to the subject
+
+
+@dataclass
+class DeceptionTuning:
+    """Motivated lying: agents distort facts on purpose at share time."""
+    truthful_base: float = 1.0
+    honest_bonus: float = 1.2          # honest trait: extra weight on the truth
+    honest_lie_mult: float = 0.25      # honest trait: lie modes crushed by this
+    cunning_lie_mult: float = 2.0
+    soften_close: float = 1.5          # subject is self / kin / friend -> downplay
+    soften_affinity_min: float = 40
+    smear_hostile: float = 1.5         # subject is enemy/rival -> escalate
+    smear_affinity_max: float = -25
+    smear_hot_bonus: float = 0.4
+    deflect_self: float = 2.5          # fact implicates me -> swap the subject
+    deflect_drama_min: int = 3
+    frame_dislike_max: float = -20     # frame-targets drawn from those disliked below
+    fabricate_alibi_chance: float = 0.25  # covert-goal holders seed a false alibi/day
+
+
+@dataclass
+class ReactionTuning:
+    """What happens when someone hears a rumor about themselves."""
+    react_drama_min: int = 2           # milder talk than this is shrugged off
+    distress: float = 0.25             # needs hit scaled by severity
+    misattribute_chance: float = 0.35  # blame the wrong spreader
+    confront_affinity_hit: float = 18
+    confront_trust_hit: float = 22
+    deny_chance: float = 0.6           # non-bold subjects publicly deny
+    rep_pressure_factor: float = 1.2   # negative-rumor penetration -> standing loss
+    rep_cap: float = 25.0
+    rep_notice_threshold: float = 10.0 # chronicle when someone's name turns this sour
+
+
+@dataclass
+class SuspicionTuning:
+    tail_places_min: int = 3           # distinct odd places = a tail detected
+    tail_window_hours: int = 30
+    tail_gain: float = 0.3
+    rumor_spike: float = 0.2           # hearing your secret is out
+    confront_spike: float = 0.25
+    daily_decay: float = 0.15
+    guarded_threshold: float = 0.3     # start clamming up
+    guard_share_mult: float = 0.6
+    perturb_threshold: float = 0.5     # start breaking routine
+    abort_chance: float = 0.65         # skip a covert step tonight when watched
+    urgency_override: float = 1.3      # act anyway when urgency > suspicion x this
+    counter_threshold: float = 0.7     # start spreading disinformation about self
+    counter_disinfo_chance: float = 0.3
+    watch_facts_min: int = 2           # dramatic facts about X before someone watches X
+    watch_drama_min: int = 3
+    alarm_juiciness: float = 0.7       # ...or facts at least this juicy
+    watch_weight: float = 1.2
+    constable_watch_bonus: float = 0.8
+    night_watch_bonus: float = 1.8     # a suspect abroad after dark is worth losing sleep over
+    vigilant_mult: float = 2.5         # --prevent: the investigator's zeal
+    warn_facts_min: int = 2            # facts linking C to V before V gets warned
+    base_vigilance: float = 0.15       # chance/day an alarmed busybody commits to a vigil
+    constable_vigilance: float = 0.5   # the constable is paid to be nosy
+
+
+@dataclass
+class GoalTuning:
+    base_weight: float = 1.4           # goal score = base_weight x urgency
+    start_urgency: float = 0.5
+    urgency_ramp: float = 0.25         # per day
+    max_goals: int = 2
+    dark_start_day: int = 2            # the plot won't begin before this day
+    covert_hour_start: int = 20        # covert steps want the dark
+    step_patience_ticks: int = 8       # loiter this long for preconditions
+    max_attempts: int = 8              # then the plan collapses
+    court_successes: int = 3
+    tryst_successes: int = 2
+    victim_wary_facts: int = 2         # rumors that make the victim refuse the lure
+    lure_attempts_notice: int = 2      # failed lures before the victim smells a rat
+    tryst_chance: float = 0.5          # worldgen odds of a secret-affair pair
+    winback_chance: float = 0.5
+    humiliate_chance: float = 0.6
+    plot_window_days: int = 6          # endless mode: a dark plan's shelf life
+
+
+@dataclass
+class PlotsTuning:
+    """The mundane-to-lethal plot ladder and its escalations."""
+    campaign_chance: float = 0.4       # worldgen odds of a tier-0 rumor campaign
+    blackmail_chance: float = 0.4      # worldgen odds of a tier-1 blackmail (needs a secret)
+    sabotage_chance: float = 0.3       # worldgen odds of a tier-2 sabotage plot
+    smear_successes: int = 3           # lies planted before a campaign feels done
+    blackmail_payment: float = 12.0    # extracted per collection
+    blackmail_collections: int = 3
+    sabotage_damage: float = 25.0      # wealth torn out of the victim's trade
+    max_dark_per_person: int = 1
+    escalate_betrayal: float = 0.5     # betrayed + fierce -> rumor campaign
+    escalate_humiliation: float = 0.5  # humiliated + cunning/fierce -> sabotage
+    escalate_blackmail: float = 0.6    # bled dry -> harm the blackmailer
+    desperation_wealth: float = 15.0   # 'bled dry' threshold
+
+
+@dataclass
+class PlayerTuning:
+    talk_ticks: int = 3
+    ask_ticks: int = 3
+    search_ticks: int = 6
+    follow_hours: int = 3
+    warn_trust_min: float = 10.0       # they must think something of you to listen
+    warn_standing_min: float = 55.0    # ...or you must be somebody (a newcomer isn't)
+    slander_rep_hit: float = 12.0      # wrong public accusation: your name suffers
+    slander_affinity_hit: float = 25.0 # ...and the accused hates you
+    alerted_suspicion: float = 0.35    # the real culprit hears an accusation flew
+    accuse_convict_min: int = 2        # supported claims to make a conviction stick
+    accuse_prevent_min: int = 1        # ...and to set a watch that prevents the deed
+
+
+@dataclass
+class SpatialTuning:
+    """The road network and what the eye can reach."""
+    sight_radius: float = 2.4          # you notice passers-by this far off
+    hail_radius: float = 1.6           # close enough to stop someone for a word
+    hail_pause_ticks: int = 2          # a hailed traveller pauses this long
+
+
+@dataclass
+class LifeTuning:
+    """The player's survival-lite pressures (needs, money, lodging, work)."""
+    energy_decay_mult: float = 0.7     # player decay vs the NPC baseline
+    hunger_decay_mult: float = 0.55    # ~two meals a day keeps you fed
+    sleep_recovery: float = 0.09       # per tick, in your own bed
+    rough_sleep_mult: float = 0.5      # recovery multiplier sleeping rough
+    meal_recovery: float = 0.5         # a sit-down meal restores this much hunger
+    meal_price: float = 1.5
+    scraps_recovery: float = 0.2       # eating on no money: scraps and charity
+    garble_energy: float = 0.25        # below this, what you witness can garble
+    garble_hunger: float = 0.2
+    garble_chance: float = 0.5
+    collapse_floor: float = 0.02       # energy at which you drop where you stand
+    collapse_hours: int = 6
+    rent: float = 8.0                  # due to the tavern keeper
+    rent_period_days: int = 7
+    wage_per_hour: float = 1.2
+    missed_shift_limit: int = 3        # consecutive missed workdays -> dismissed
+    treat_price: float = 2.0           # standing someone a drink
+    treat_affinity: float = 6.0
+    treat_trust: float = 4.0
+    chat_affinity: float = 3.0
+    chat_trust: float = 2.0
+    chat_cooldown_hours: int = 20      # same person+topic: diminishing returns
+    friend_trust: float = 25.0         # trust tier gating deeper chat topics
+    confidant_trust: float = 55.0
+    sore_topic_hit: float = 4.0        # prying past your tier costs affinity
+    barkeep_overhear: float = 0.5      # chance/working hour of a rumor pull
+    clerk_letter_chance: float = 0.4   # chance/working hour of a letter glimpse
+    clerk_case_mail_chance: float = 0.25   # chance/shift the case letter surfaces
+    farmhand_sight_radius: float = 6.0 # working the open fields, you see the lanes
+
+
+@dataclass
+class PacingTuning:
+    """The three-act arc: cozy life -> tension -> the mystery. Acts advance
+    on ATTACHMENT (friend-tier ties), with fallback days so an unengaged
+    run still progresses. Enabled for --play; --classic opts out."""
+    acts_enabled: bool = False         # set by the CLI for --play runs
+    act2_friends_min: int = 2          # friend-tier ties to open act 2...
+    act2_day_min: int = 3              # ...but never before this day
+    act2_day_max: int = 7              # ...and never later than this
+    act3_friends_min: int = 3
+    act3_day_min: int = 6
+    act3_day_max: int = 12
+    cast_player_weight: float = 30.0   # act-3 recast: pull toward known faces
+    notice_kinds: str = "event,death,marriage,feud,sabotage,betrayal,reconcile,theft,poisoning,flight,arrival"
+
+
+@dataclass
+class FavorsTuning:
+    """NPCs ask the player for help; helping is the trust ladder with content."""
+    request_chance: float = 0.35       # per day, town-wide
+    loan_min: float = 4.0
+    loan_max: float = 12.0
+    deadline_days: int = 3
+    fulfil_affinity: float = 10.0
+    fulfil_trust: float = 12.0
+    lapse_affinity: float = 8.0        # asking and being ignored stings
+    deliver_target_affinity: float = 5.0
+
+
+@dataclass
+class HomesTuning:
+    """A home of your own: the dwelling ladder, comfort, the garden — and
+    the risk of being burgled once you're worth robbing."""
+    cottage_rent: float = 12.0
+    cottage_price: float = 120.0
+    furnish_price: float = 15.0
+    furnish_max: int = 3
+    furnish_sleep_bonus: float = 0.012  # per comfort level, per sleeping tick
+    garden_plant_price: float = 2.0
+    garden_grow_days: int = 4
+    garden_tend_days: int = 2           # untended longer than this: withers
+    burglary_chance: float = 0.08       # per day, once you're worth it
+    burglary_wealth_min: float = 40.0
+    burglary_loss: float = 12.0
+    burglary_trace_chance: float = 0.5  # a neighbour glimpsed who did it
+
+
+@dataclass
+class MasteryTuning:
+    """Tenure ranks per trade; rank 3 is quietly an investigation lens."""
+    rank2_shifts: int = 5
+    rank3_shifts: int = 12
+    rank_wage_mult: float = 0.35        # wage bonus per rank above 1
+    rank_perk_mult: float = 0.5         # perk-chance bonus per rank above 1
+    deputy_trust_min: float = 20.0      # the constable must think well of you
+    deputy_standing_min: float = 55.0   # ...or the town must
+    books_fact_chance: float = 0.5      # rank-3 barkeep: the tavern's books
+
+
+@dataclass
+class CalendarTuning:
+    season_days: int = 14
+    festival_period_days: int = 10      # a feast every N days
+    festival_start_hour: int = 12
+    festival_hours: int = 6
+    festival_social_pull: float = 2.2   # the whole town heads for the square
+    winter_storm_bonus: float = 0.25
+
+
+@dataclass
+class RomanceTuning:
+    """The player may court, and marry, and make a household."""
+    court_attraction_gain: float = 7.0
+    court_min_affinity: float = 15.0    # they must at least like you
+    propose_attraction: float = 55.0
+    propose_affinity: float = 45.0
+    spouse_company: float = 0.004       # fun/social per tick together
+
+
+@dataclass
+class TemplatesTuning:
+    """Which mystery is cast. 'departure' is the false mystery: no crime
+    at all — the vanished left of their own will."""
+    w_disappearance: float = 1.0
+    w_theft: float = 0.8
+    w_poisoning: float = 0.7
+    w_departure: float = 0.5
+    force: str = ""                     # name a template (tests, scenarios)
+    poison_days: int = 4                # untreated, the poisoned fail
+    heirloom_value: float = 20.0
+
+
+@dataclass
+class EndgameTuning:
+    """A cornered culprit does not sit still."""
+    move_suspicion: float = 0.5         # countermeasures begin
+    flee_suspicion: float = 0.85
+    destroy_chance: float = 0.5         # per day, each move at most once
+    intimidate_chance: float = 0.4
+    befriend_chance: float = 0.3
+    flee_chance: float = 0.35
+
+
+@dataclass
+class CampaignTuning:
+    """One town, many cases: the story does not end with a verdict."""
+    case_cooldown_days: int = 4         # after a resolution
+    cold_case_cooldown_days: int = 7    # after an unsolved window closes
+    newcomer_delay_days: int = 2
+
+
+@dataclass
+class JusticeTuning:
+    """Snooping, evidence traces, and the town's case against the player."""
+    rummage_ticks: int = 4
+    mail_ticks: int = 4
+    mail_grace_hours: int = 2          # clerk may mind their counter this long
+                                       # after the shift ends (closing up)
+    breakin_ticks: int = 6
+    rummage_find_chance: float = 0.65
+    mail_find_chance: float = 0.7
+    breakin_wake_chance: float = 0.3   # sleeping occupants may stir
+    rummage_trace_chance: float = 0.25
+    trace_chance: float = 0.45         # an unseen act still leaves a trace...
+    trace_to_player_chance: float = 0.3    # ...that points at you by name
+    caught_juiciness: float = 0.9      # a caught-red-handed tale travels fast
+    trace_juiciness: float = 0.75
+    owner_fury_affinity: float = 35.0  # relationship hit when you're caught
+    evidence_min: int = 2              # crime-facts before the constable acts
+    alibi_sightings_min: int = 1       # honest sightings elsewhere clear a false claim
+    frame_threshold: float = 0.55      # culprit suspicion before they frame you
+    frame_chance: float = 0.25         # per day, once wary of you and pressed
+    concealed_notice_chance: float = 0.35  # covert actor spots a lurking player
+    low_spirits_garble: float = 0.1    # worn-down spirits blur memory further
+
+
+@dataclass
+class DirectorTuning:
+    storm_chance: float = 0.3
+    storm_hours: int = 4
+    illness_day: int = 2
+    frail_age: int = 70
+    frail_death_chance: float = 0.25
+
+
+@dataclass
+class WorldTuning:
+    n_working: int = 12
+    n_idle: int = 4
+    newcomer_chance: float = 0.34
+    travel_speed: float = 2.5          # map units per tick
+    neighbor_radius: float = 2.2
+    marriage_chance: float = 0.4
+    n_rivalries: int = 3
+    n_friendships: int = 4
+    n_debts: int = 2
+    n_breakups: int = 2
+    n_feuds: int = 2
+
+
+@dataclass
+class Tuning:
+    needs: NeedsTuning = field(default_factory=NeedsTuning)
+    ai: AITuning = field(default_factory=AITuning)
+    interaction: InteractionTuning = field(default_factory=InteractionTuning)
+    verbs: VerbTuning = field(default_factory=VerbTuning)
+    bonds: BondTuning = field(default_factory=BondTuning)
+    rumor: RumorTuning = field(default_factory=RumorTuning)
+    deception: DeceptionTuning = field(default_factory=DeceptionTuning)
+    reaction: ReactionTuning = field(default_factory=ReactionTuning)
+    suspicion: SuspicionTuning = field(default_factory=SuspicionTuning)
+    goals: GoalTuning = field(default_factory=GoalTuning)
+    plots: PlotsTuning = field(default_factory=PlotsTuning)
+    player: PlayerTuning = field(default_factory=PlayerTuning)
+    spatial: SpatialTuning = field(default_factory=SpatialTuning)
+    life: LifeTuning = field(default_factory=LifeTuning)
+    justice: JusticeTuning = field(default_factory=JusticeTuning)
+    pacing: PacingTuning = field(default_factory=PacingTuning)
+    favors: FavorsTuning = field(default_factory=FavorsTuning)
+    homes: HomesTuning = field(default_factory=HomesTuning)
+    mastery: MasteryTuning = field(default_factory=MasteryTuning)
+    calendar: CalendarTuning = field(default_factory=CalendarTuning)
+    romance: RomanceTuning = field(default_factory=RomanceTuning)
+    templates: TemplatesTuning = field(default_factory=TemplatesTuning)
+    endgame: EndgameTuning = field(default_factory=EndgameTuning)
+    campaign: CampaignTuning = field(default_factory=CampaignTuning)
+    director: DirectorTuning = field(default_factory=DirectorTuning)
+    world: WorldTuning = field(default_factory=WorldTuning)
+
+
+def set_path(tuning, path, raw):
+    """Set `group.name` to `raw` (string), casting to the field's type."""
+    group_name, _, dial = path.partition(".")
+    group = getattr(tuning, group_name, None)
+    if group is None or not is_dataclass(group) or not hasattr(group, dial):
+        raise KeyError(f"no such dial: {path!r} (try --dials to list them)")
+    cur = getattr(group, dial)
+    if isinstance(cur, bool):
+        val = raw.lower() in ("1", "true", "yes", "on")
+    elif isinstance(cur, int):
+        val = int(raw)
+    elif isinstance(cur, float):
+        val = float(raw)
+    else:
+        val = raw
+    setattr(group, dial, val)
+    return val
+
+
+def describe(tuning):
+    """Yield 'group.name = value' for every dial."""
+    for gf in fields(tuning):
+        group = getattr(tuning, gf.name)
+        for df in fields(group):
+            yield f"{gf.name}.{df.name} = {getattr(group, df.name)}"
+
+
+def parse_overrides(tuning, args):
+    """Consume --set k=v pairs from an argv list; return the remaining args."""
+    rest, i = [], 0
+    while i < len(args):
+        if args[i] == "--set" and i + 1 < len(args):
+            key, _, val = args[i + 1].partition("=")
+            set_path(tuning, key.strip(), val.strip())
+            i += 2
+        elif args[i].startswith("--set="):
+            key, _, val = args[i][len("--set="):].partition("=")
+            set_path(tuning, key.strip(), val.strip())
+            i += 1
+        else:
+            rest.append(args[i])
+            i += 1
+    return rest

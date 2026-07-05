@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""
+Hollow Hearth — snapshots
+=========================
+Full JSON serialization of a running sim: residents (relationships, knowledge,
+sightings, goals, suspicion), places, the ledger, the rumor bookkeeping, the
+mystery layer, and the RNG state — so a loaded town continues *exactly* as it
+would have (same seed-stream, same futures). This is the save/load groundwork
+and the enabler for regression tests.
+
+    python3 sim.py 42 4 --save town.json          # run 4 days, save
+    python3 sim.py --load town.json 2             # ...continue 2 more days
+
+Tuning is not stored; it comes from the CLI at load time (so you can change
+dials mid-life if you want to).
+
+Note on mystery runs: the culprit's plan keeps its ORIGINAL deadline (set for
+the horizon of the run that saved it). Extending a loaded town's days does not
+grant the plot extra time — the saved town committed to its timeline.
+"""
+
+import json
+from dataclasses import asdict
+
+from core import (Resident, Rel, Fact, Sighting, LifeEvent, Place, Goal, Step)
+
+
+# ------------------------------------------------------------------- helpers
+def _json_default(o):
+    if isinstance(o, (set, frozenset)):
+        return sorted(o) if all(isinstance(x, (int, str)) for x in o) else list(o)
+    raise TypeError(f"not serializable: {type(o)}")
+
+
+def _goal_to(g):
+    return {"kind": g.kind, "owner": g.owner, "target": g.target,
+            "covert": g.covert, "urgency": g.urgency, "deadline": g.deadline,
+            "steps": [asdict(s) for s in g.steps], "state": g.state,
+            "log": [list(x) for x in g.log], "data": g.data}
+
+
+def _goal_from(d):
+    return Goal(kind=d["kind"], owner=d["owner"], target=d["target"],
+                covert=d["covert"], urgency=d["urgency"],
+                deadline=d["deadline"],
+                steps=[Step(**s) for s in d["steps"]], state=d["state"],
+                log=[tuple(x) for x in d["log"]], data=d["data"])
+
+
+def _resident_to(r):
+    return {
+        "rid": r.rid, "name": r.name, "sex": r.sex, "age": r.age,
+        "traits": r.traits, "role": r.role, "workplace": r.workplace,
+        "work_start": r.work_start, "work_end": r.work_end, "home": r.home,
+        "home_owned": r.home_owned, "wealth": r.wealth,
+        "base_status": r.base_status, "reputation": r.reputation,
+        "rumor_rep": r.rumor_rep, "faction": r.faction,
+        "institutions": r.institutions,
+        "rels": {k: asdict(v) for k, v in r.rels.items()},
+        "knows": {k: asdict(v) for k, v in r.knows.items()},
+        "events": r.events, "needs": r.needs, "location": r.location,
+        "action": r.action, "busy_until": r.busy_until,
+        "travel_until": r.travel_until, "travel_from": r.travel_from,
+        "travel_started": r.travel_started, "alive": r.alive, "ill": r.ill,
+        "short": r.short,
+        "job": r.job, "job_fired": r.job_fired,
+        "missed_shifts": r.missed_shifts, "homeless": r.homeless,
+        "job_rank": r.job_rank, "job_shifts": r.job_shifts,
+        "fired_from": r.fired_from,
+        "sightings": [asdict(s) for s in r.sightings],
+        "goals": [_goal_to(g) for g in r.goals],
+        "watching": r.watching, "suspicion": r.suspicion,
+        "wary_of": sorted(r.wary_of), "warned": r.warned,
+        "vigil": list(r.vigil) if r.vigil else None,
+        "has_shame": r.has_shame, "means_held": r.means_held,
+        "reacted": sorted(r.reacted), "is_player": r.is_player,
+    }
+
+
+def _resident_from(d):
+    r = Resident(d["rid"], d["name"], d["sex"], d["age"], d["traits"],
+                 d["role"], d["workplace"], d["work_start"], d["work_end"],
+                 d["home"])
+    r.home_owned = d["home_owned"]; r.wealth = d["wealth"]
+    r.base_status = d["base_status"]; r.reputation = d["reputation"]
+    r.rumor_rep = d["rumor_rep"]; r.faction = d["faction"]
+    r.institutions = d["institutions"]
+    r.rels = {int(k): Rel(**v) for k, v in d["rels"].items()}
+    r.knows = {int(k): Fact(**v) for k, v in d["knows"].items()}
+    r.events = d["events"]; r.needs = d["needs"]; r.location = d["location"]
+    r.action = d["action"]; r.busy_until = d["busy_until"]
+    r.travel_until = d["travel_until"]; r.alive = d["alive"]; r.ill = d["ill"]
+    r.travel_from = d.get("travel_from", "")
+    r.travel_started = d.get("travel_started", 0)
+    r.short = d["short"]
+    r.job = d.get("job", ""); r.job_fired = d.get("job_fired", False)
+    r.missed_shifts = d.get("missed_shifts", 0)
+    r.homeless = d.get("homeless", False)
+    r.job_rank = d.get("job_rank", 1)
+    r.job_shifts = d.get("job_shifts", 0)
+    r.fired_from = d.get("fired_from", [])
+    r.sightings = [Sighting(**s) for s in d["sightings"]]
+    r.goals = [_goal_from(g) for g in d["goals"]]
+    r.pursuing = None                    # transient; the agent re-decides
+    r.watching = d["watching"]; r.suspicion = d["suspicion"]
+    r.wary_of = set(d["wary_of"]); r.warned = d["warned"]
+    r.vigil = tuple(d["vigil"]) if d["vigil"] else None
+    r.has_shame = d["has_shame"]; r.means_held = d["means_held"]
+    r.reacted = set(d["reacted"])
+    r.is_player = d.get("is_player", False)
+    return r
+
+
+def _fact_or_none(d):
+    return Fact(**d) if d else None
+
+
+def _mystery_to(m):
+    if m is None:
+        return None
+    return {
+        "cast": {k: v.rid for k, v in m.cast.items()},
+        "motive": m.motive, "means": m.means, "site": m.site,
+        "event_fired": m.event_fired, "event_day": m.event_day,
+        "template": m.template, "resolved": m.resolved,
+        "prevention_claimed": m.prevention_claimed,
+        "closed_tick": m.closed_tick, "cold": m.cold,
+        "moves": sorted(m.moves), "fled": m.fled,
+        "solution_path": m.solution_path,
+        "discoverable": sorted(m.discoverable),
+        "player_found": sorted(m.player_found),
+        "clue_facts": m.clue_facts,
+        "clues": [{"cid": c.cid, "claim": c.claim, "text": c.text,
+                   "prereqs": c.prereqs, "source_kind": c.source_kind,
+                   "source_rid": c.source_rid, "reliability": c.reliability,
+                   "supports": c.supports, "about_rid": c.about_rid,
+                   "unlocked_by": c.unlocked_by} for c in m.clues.values()],
+    }
+
+
+def _mystery_from(d, sim):
+    if d is None:
+        return None
+    from mystery import Mystery, Clue
+    m = Mystery.__new__(Mystery)
+    m.sim, m.rng = sim, sim.rng
+    m.start = "case_opened"
+    m.cast = {k: sim.byid(v) for k, v in d["cast"].items()}
+    m.motive, m.means, m.site = d["motive"], d["means"], d["site"]
+    m.event_fired = d["event_fired"]
+    m.event_day = d.get("event_day", -1)
+    m.template = d.get("template", "disappearance")
+    m.resolved = d.get("resolved", False)
+    m.prevention_claimed = d.get("prevention_claimed", False)
+    m.closed_tick = d.get("closed_tick")
+    m.cold = d.get("cold", False)
+    m.moves = set(d.get("moves", []))
+    m.fled = d.get("fled", False)
+    m.solution_path = d["solution_path"]
+    m.discoverable = set(d["discoverable"])
+    m.player_found = set(d.get("player_found", []))
+    m.clue_facts = {k: v for k, v in d.get("clue_facts", {}).items()}
+    m.clues = {c["cid"]: Clue(**c) for c in d["clues"]}
+    culprit = m.cast["culprit"]
+    m.goal = next(g for g in culprit.goals if g.kind == "harm")
+    return m
+
+
+# ----------------------------------------------------------------- API
+def to_state(sim):
+    return {
+        "version": 1,
+        "seed": sim.seed, "days": sim.days, "tick": sim.tick,
+        "with_mystery": sim.with_mystery, "prevent": sim.prevent,
+        "next_lineage": sim.next_lineage,
+        "rng_state": _rng_to(sim.rng.getstate()),
+        "log": [list(x) for x in sim.log],
+        "told": sorted(sim.told),
+        "told_log": [list(x) for x in sim.told_log],
+        "pair_cd": [[min(k), max(k), v] for k, v in sim.pair_cd.items()],
+        "logged_quarrels": [sorted(k) for k in sim.logged_quarrels],
+        "seed_milestones": sorted(sim.seed_milestones),
+        "secret_lineages": {str(k): v for k, v in sim.secret_lineages.items()},
+        "lies_told": [[t, rid, mode, asdict(v)]
+                      for (t, rid, mode, v) in sim.lies_told],
+        "day_stats": sim.day_stats,
+        "seed_fact": asdict(sim.seed_fact) if sim.seed_fact else None,
+        "seed_witness": sim.seed_witness.rid if sim.seed_witness else -1,
+        "storm_until": getattr(sim, "_storm_until", -1),
+        "illness_done": getattr(sim, "_illness_done", False),
+        "player_crimes": sim.player_crimes,
+        "crime_lineages": {str(k): v for k, v in sim.crime_lineages.items()},
+        "player_framed": sim.player_framed,
+        "player_arrears": sim.player_arrears,
+        "player_worked": sorted(sim.player_worked),
+        "player_jailed": sim.player_jailed,
+        "player_chats": [[list(k), v] for k, v in sim.player_chats.items()],
+        "gathering": list(sim.gathering) if sim.gathering else None,
+        "act": sim.story_act,
+        "favors": sim.favors,
+        "player_dwelling": sim.player_dwelling,
+        "player_comfort": sim.player_comfort,
+        "player_garden": sim.player_garden,
+        "case_count": sim.case_count,
+        "cold_cases": sim.cold_cases,
+        "newcomer_due": list(sim.newcomer_due) if sim.newcomer_due else None,
+        "festival_until": sim.festival_until,
+        "ledger": [asdict(e) for e in sim.ledger],
+        "institutions": sim.institutions,
+        "places": [asdict(p) for p in sim.town.places.values()],
+        "travel_speed": sim.town.travel_speed,
+        "neighbor_radius": sim.town.neighbor_radius,
+        "residents": [_resident_to(r) for r in sim.residents],
+        "mystery": _mystery_to(sim.mystery),
+    }
+
+
+def _rng_to(state):
+    version, internal, gauss = state
+    return [version, list(internal), gauss]
+
+
+def _rng_from(data):
+    return (data[0], tuple(data[1]), data[2])
+
+
+def from_state(state, tuning=None):
+    from sim import Sim
+    from world import TownMap
+    from tuning import Tuning
+    sim = Sim(state["seed"], state["days"], tuning or Tuning(),
+              with_mystery=state["with_mystery"], prevent=state["prevent"],
+              skip_gen=True)
+    sim.tick = state["tick"]
+    sim.next_lineage = state["next_lineage"]
+    sim.rng.setstate(_rng_from(state["rng_state"]))
+    sim.log = [tuple(x) for x in state["log"]]
+    sim.told = {tuple(x) for x in state["told"]}
+    sim.told_log = [tuple(x) for x in state["told_log"]]
+    sim.pair_cd = {frozenset((a, b)): v for a, b, v in state["pair_cd"]}
+    sim.logged_quarrels = {frozenset(k) for k in state["logged_quarrels"]}
+    sim.seed_milestones = set(state["seed_milestones"])
+    sim.secret_lineages = {int(k): v
+                           for k, v in state["secret_lineages"].items()}
+    sim.lies_told = [(t, rid, mode, Fact(**v))
+                     for t, rid, mode, v in state["lies_told"]]
+    sim.day_stats = state["day_stats"]
+    if state["storm_until"] >= 0:
+        sim._storm_until = state["storm_until"]
+    sim._illness_done = state["illness_done"]
+    sim.player_crimes = state.get("player_crimes", [])
+    sim.crime_lineages = {int(k): v for k, v
+                          in state.get("crime_lineages", {}).items()}
+    sim.player_framed = state.get("player_framed", False)
+    sim.player_arrears = state.get("player_arrears", 0.0)
+    sim.player_worked = set(state.get("player_worked", []))
+    sim.player_jailed = state.get("player_jailed")
+    sim.player_chats = {tuple(k): v
+                        for k, v in state.get("player_chats", [])}
+    g = state.get("gathering")
+    sim.gathering = tuple(g) if g else None
+    sim.story_act = state.get("act", 1)
+    sim.favors = state.get("favors", [])
+    sim.player_dwelling = state.get("player_dwelling", "tavern")
+    sim.player_comfort = state.get("player_comfort", 0)
+    sim.player_garden = state.get("player_garden")
+    sim.case_count = state.get("case_count", 1)
+    sim.cold_cases = state.get("cold_cases", [])
+    nd = state.get("newcomer_due")
+    sim.newcomer_due = tuple(nd) if nd else None
+    sim.festival_until = state.get("festival_until", -1)
+    sim.ledger = [LifeEvent(**e) for e in state["ledger"]]
+    sim.institutions = state["institutions"]
+    town = TownMap(state["travel_speed"], state["neighbor_radius"])
+    for p in state["places"]:
+        p = dict(p)
+        p["memories"] = [tuple(m) for m in p["memories"]]
+        town.add(Place(**p))
+    town.build_roads()               # deterministic from place coordinates
+    sim.town = town
+    sim.residents = [_resident_from(d) for d in state["residents"]]
+    sim.seed_fact = _fact_or_none(state["seed_fact"])
+    sim.seed_witness = sim.byid(state["seed_witness"]) \
+        if state["seed_witness"] >= 0 else None
+    sim.mystery = _mystery_from(state["mystery"], sim)
+    return sim
+
+
+def save(sim, path):
+    with open(path, "w") as f:
+        json.dump(to_state(sim), f, default=_json_default)
+
+
+def load(path, tuning=None):
+    with open(path) as f:
+        return from_state(json.load(f), tuning)

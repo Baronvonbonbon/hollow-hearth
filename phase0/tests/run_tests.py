@@ -1,0 +1,729 @@
+#!/usr/bin/env python3
+"""
+Hollow Hearth — regression & invariant tests
+============================================
+    python3 tests/run_tests.py            (from phase0/)
+    python3 run_tests.py                  (from tests/)
+
+Pure stdlib (unittest). These guard the properties the design depends on:
+determinism, mystery solvability, snapshot fidelity, dial plumbing, and the
+sim's basic invariants after a run.
+"""
+
+import io
+import json
+import os
+import sys
+import unittest
+from contextlib import redirect_stdout
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from core import TICKS_PER_DAY, drama, contradicts, Fact, first  # noqa: E402
+from sim import Sim                                            # noqa: E402
+from tuning import Tuning, set_path, describe                  # noqa: E402
+import snapshot                                                # noqa: E402
+import player as player_mod                                    # noqa: E402
+import bots                                                    # noqa: E402
+
+
+def report_of(sim):
+    buf = io.StringIO()
+    with redirect_stdout(buf):
+        sim.print_report()
+    return buf.getvalue()
+
+
+def run_sim(seed, days, template="", **kw):
+    t = Tuning()
+    if template:
+        set_path(t, "templates.force", template)
+    sim = Sim(seed, days, t, **kw)
+    sim.run()
+    return sim
+
+
+def classic():
+    """A Tuning pinned to the original Disappearance template, for tests
+    whose expectations are seed-and-template specific."""
+    t = Tuning()
+    set_path(t, "templates.force", "disappearance")
+    return t
+
+
+class TestDeterminism(unittest.TestCase):
+    def test_same_seed_same_town(self):
+        a, b = run_sim(7, 3), run_sim(7, 3)
+        self.assertEqual(report_of(a), report_of(b))
+
+    def test_same_seed_same_mystery(self):
+        a = run_sim(11, 6, with_mystery=True)
+        b = run_sim(11, 6, with_mystery=True)
+        self.assertEqual(report_of(a), report_of(b))
+
+    def test_different_seeds_differ(self):
+        a, b = run_sim(1, 3), run_sim(2, 3)
+        self.assertNotEqual(report_of(a), report_of(b))
+
+
+class TestMystery(unittest.TestCase):
+    def test_always_solvable(self):
+        for seed in range(1, 9):
+            sim = Sim(seed, 6, Tuning(), with_mystery=True)
+            self.assertIn("identity", sim.mystery.discoverable,
+                          f"seed {seed} produced an unsolvable case")
+
+    def test_cast_is_grounded(self):
+        for seed in (3, 5, 8):
+            sim = Sim(seed, 6, classic(), with_mystery=True)
+            c = sim.mystery.cast
+            self.assertIsNot(c["culprit"], c["victim"])
+            self.assertNotIn(c["red_herring"], (c["culprit"], c["victim"]))
+            g = sim.mystery.goal
+            self.assertEqual(g.kind, "harm")
+            self.assertEqual(g.owner, c["culprit"].rid)
+            self.assertEqual(g.target, c["victim"].rid)
+
+    def test_prevented_case_stays_reconstructable(self):
+        # whatever the outcome, the causal clue graph must reach identity
+        for seed in (4, 9, 20):
+            sim = run_sim(seed, 6, with_mystery=True, prevent=True)
+            self.assertIn("identity", sim.mystery.discoverable)
+
+
+class TestInvariants(unittest.TestCase):
+    def test_post_run_sanity(self):
+        sim = run_sim(13, 5, with_mystery=True)
+        for r in sim.residents:
+            self.assertTrue(0.0 <= r.suspicion <= 1.0)
+            if not r.alive:
+                self.assertEqual(r.location, "— gone —")
+            for lin, f in r.knows.items():
+                self.assertEqual(lin, f.lineage)
+                self.assertLess(f.lineage, sim.next_lineage)
+                self.assertTrue(0.0 < f.fidelity <= 1.0)
+                self.assertTrue(0 <= drama(f) <= 5)
+        for (t, liar, mode, v) in sim.lies_told:
+            self.assertTrue(v.deliberate)
+            self.assertEqual(v.liar_rid, liar)
+
+    def test_dead_do_not_act(self):
+        sim = run_sim(7, 6, template="disappearance",
+                      with_mystery=True)         # the crime fires on seed 7
+        dead = [r for r in sim.residents if not r.alive]
+        self.assertTrue(dead, "expected at least one death on this seed")
+        # nobody dead appears in the chronicle after their death tick
+        for r in dead:
+            death_tick = min((e.tick for e in sim.ledger
+                              if e.a == r.rid and e.tick >= 0
+                              and e.kind in ("death", "disappearance")),
+                             default=None)
+            if death_tick is None:
+                continue
+            name = r.short or r.name
+            for (t, cat, text) in sim.log:
+                if t > death_tick and cat in ("quarrel", "romance", "marriage"):
+                    self.assertNotIn(name + " and", text)
+
+
+class TestDials(unittest.TestCase):
+    def test_set_and_type_cast(self):
+        t = Tuning()
+        set_path(t, "rumor.mutation_chance", "0.25")
+        self.assertEqual(t.rumor.mutation_chance, 0.25)
+        set_path(t, "goals.max_goals", "3")
+        self.assertEqual(t.goals.max_goals, 3)
+        with self.assertRaises(KeyError):
+            set_path(t, "rumor.nope", "1")
+        with self.assertRaises(KeyError):
+            set_path(t, "nope.nope", "1")
+
+    def test_every_dial_listed(self):
+        lines = list(describe(Tuning()))
+        self.assertGreater(len(lines), 120)
+        self.assertTrue(all(" = " in ln for ln in lines))
+
+    def test_dials_change_behaviour(self):
+        base = run_sim(5, 4)
+        t = Tuning()
+        set_path(t, "rumor.base_willingness", "0.9")
+        loud = Sim(5, 4, t)
+        loud.run()
+        self.assertNotEqual(report_of(base), report_of(loud))
+
+
+class TestSnapshot(unittest.TestCase):
+    def test_state_roundtrip_exact(self):
+        for mystery in (False, True):
+            sim = run_sim(42, 4, with_mystery=mystery)
+            s1 = snapshot.to_state(sim)
+            blob = json.dumps(s1, default=snapshot._json_default)
+            sim2 = snapshot.from_state(json.loads(blob))
+            blob2 = json.dumps(snapshot.to_state(sim2),
+                               default=snapshot._json_default)
+            self.assertEqual(blob, blob2)
+
+    def test_resume_equals_uninterrupted(self):
+        full = run_sim(42, 5)
+        part = run_sim(42, 3)
+        resumed = snapshot.from_state(json.loads(json.dumps(
+            snapshot.to_state(part), default=snapshot._json_default)))
+        resumed.days = 5
+        resumed.run()
+        self.assertEqual(report_of(full), report_of(resumed))
+
+
+class TestContradictions(unittest.TestCase):
+    def _fact(self, place, day=3, phase="night", kind="sighting", subj=5):
+        return Fact(lineage=1, subject="X", verb="was seen lurking near",
+                    obj=place, place=place, when="after dark",
+                    subject_rid=subj, kind=kind, day=day, phase=phase)
+
+    def test_located_conflict(self):
+        a = self._fact("the millpond")
+        b = self._fact("the Tavern", kind="alibi")
+        b.lineage = 2
+        self.assertTrue(contradicts(a, b))
+
+    def test_no_conflict_cases(self):
+        a = self._fact("the millpond")
+        for b, why in [
+            (self._fact("the millpond"), "same place"),
+            (self._fact("the Tavern", day=4), "different day"),
+            (self._fact("the Tavern", phase="morning"), "different phase"),
+            (self._fact("the Tavern", subj=6), "different person"),
+        ]:
+            b.lineage = 2
+            self.assertFalse(contradicts(a, b), why)
+        same_lineage = self._fact("the Tavern")
+        self.assertFalse(contradicts(a, same_lineage), "same lineage")
+
+    def test_alibi_contradicts_scout_sighting(self):
+        # the culprit's fabricated alibi must be able to clash with a true
+        # night sighting — the deduction moment must be mechanically real
+        import rumor
+        sim = Sim(2, 6, Tuning(), with_mystery=True)
+        sim.run()
+        C = sim.mystery.cast["culprit"]
+        night_sightings = [f for r in sim.residents
+                           for f in r.knows.values()
+                           if f.subject_rid == C.rid and f.phase == "night"
+                           and f.kind == "sighting" and f.day >= 0]
+        if night_sightings:
+            f = night_sightings[0]
+            alibi = rumor.fabricate_alibi(sim, C, [], day=f.day)
+            if alibi.place != f.place:
+                self.assertTrue(contradicts(alibi, f))
+
+
+class TestPlots(unittest.TestCase):
+    def test_plot_beats_occur_across_seeds(self):
+        kinds = set()
+        for seed in range(1, 15):
+            sim = Sim(seed, 7, Tuning())
+            sim.run()
+            for r in sim.residents:
+                for g in r.goals:
+                    if g.kind in ("rumor_campaign", "sabotage", "blackmail"):
+                        kinds.add(g.kind)
+        self.assertIn("rumor_campaign", kinds)
+        self.assertIn("sabotage", kinds)
+
+    def test_campaign_lies_are_attributed(self):
+        for seed in range(1, 15):
+            sim = Sim(seed, 7, Tuning())
+            sim.run()
+            campaign = [(t, liar, mode, v) for (t, liar, mode, v)
+                        in sim.lies_told if mode == "campaign"]
+            for (t, liar, mode, v) in campaign:
+                self.assertEqual(v.liar_rid, liar)
+                self.assertFalse(v.is_truth)
+            if campaign:
+                return
+        self.fail("no rumor campaign fired in 14 seeds")
+
+
+class TestPlayer(unittest.TestCase):
+    def _game(self, seed=42, days=6):
+        sim = Sim(seed, days, Tuning(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    def test_commands_run_and_time_passes(self):
+        sim, p = self._game()
+        t0 = sim.tick
+        for cmd in ("look", "wait 3", "go square", "look", "go store",
+                    "search", "casebook", "board", "status"):
+            out = player_mod.execute(sim, p, cmd)
+            self.assertIsInstance(out, str)
+        self.assertGreater(sim.tick, t0)
+
+    def test_search_gated_on_plot_progress(self):
+        sim, p = self._game()
+        player_mod.execute(sim, p, "go store")
+        out = player_mod.execute(sim, p, "search")
+        self.assertNotIn("ledger", out)      # nothing bought yet on day 1
+        acquire = next(s for s in sim.mystery.goal.steps
+                       if s.kind == "acquire")
+        while not acquire.done and sim.tick < 4 * TICKS_PER_DAY:
+            sim.step()
+        if acquire.done:
+            out = player_mod.execute(sim, p, "search")
+            self.assertIn("ledger", out)
+            self.assertIn("means", sim.mystery.player_found)
+
+    def test_wrong_accusation_has_teeth(self):
+        sim, p = self._game()
+        player_mod.execute(sim, p, "wait 24")
+        innocent = next(r for r in sim.residents
+                        if r.alive and not r.is_player
+                        and r not in sim.mystery.cast.values())
+        rep0 = p.reputation
+        susp0 = sim.mystery.cast["culprit"].suspicion
+        sim.mystery.accuse(sim, p, innocent)
+        self.assertLess(p.reputation, rep0)
+        self.assertGreaterEqual(
+            sim.mystery.cast["culprit"].suspicion, susp0)
+        self.assertLess(innocent.rel(p.rid).affinity, 0)
+
+    def test_correct_prediction_triggers_prevention_path(self):
+        sim, p = self._game()
+        player_mod.execute(sim, p, "wait 24")
+        C, V = sim.mystery.cast["culprit"], sim.mystery.cast["victim"]
+        v = sim.mystery.accuse(sim, p, C)
+        self.assertTrue(v["pre_event"] and v["correct"])
+        self.assertTrue(V.warned)
+
+
+class TestPhase09(unittest.TestCase):
+    """A life in the town: roads & positions, needs, rent, chat tiers,
+    snooping traces, the constable's case, and the endless aftermath."""
+
+    def _game(self, seed=42, days=6, **kw):
+        sim = Sim(seed, days, Tuning(), with_mystery=True, **kw)
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    def test_roads_and_positions(self):
+        sim = Sim(3, 2, Tuning())
+        town = sim.town
+        self.assertTrue(town.roads and all(town.roads.values()))
+        # road distance can only be >= the crow-flies line
+        for a, b in [("the Mill", "the Church"), ("the Fields", "the Bakery")]:
+            self.assertGreaterEqual(town.road_dist(a, b) + 1e-9,
+                                    town.dist(a, b))
+            self.assertGreaterEqual(
+                town.travel_ticks(a, b),
+                max(1, round(town.dist(a, b) / town.travel_speed) - 1))
+        # a walker is somewhere along the lanes, not teleported
+        r = sim.residents[0]
+        r.travel_from, r.location = "the Mill", "the Church"
+        r.travel_started, r.travel_until = 0, 12
+        x0, y0 = town.position(r, 1)
+        x1, y1 = town.position(r, 11)
+        dest = town.places["the Church"]
+        self.assertNotEqual((round(x0, 2), round(y0, 2)),
+                            (round(dest.x, 2), round(dest.y, 2)))
+        self.assertNotEqual((round(x0, 2), round(y0, 2)),
+                            (round(x1, 2), round(y1, 2)))
+
+    def test_player_needs_decay_and_collapse(self):
+        sim, p = self._game()
+        e0 = p.needs["energy"]
+        player_mod.execute(sim, p, "wait 12")
+        self.assertLess(p.needs["energy"], e0)     # waiting recovers nothing
+        p.needs["energy"] = 0.03
+        player_mod.execute(sim, p, "wait 6")
+        self.assertGreater(p.needs["energy"], 0.1)  # collapse slept it back up
+        self.assertTrue(any("Exhaustion" in n for n in sim.player_notices))
+
+    def test_exhausted_witnessing_garbles(self):
+        t = Tuning()
+        set_path(t, "life.garble_chance", "1.0")
+        set_path(t, "rumor.mutation_chance", "1.0")
+        sim = Sim(5, 3, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        p.needs["energy"] = 0.05
+        import rumor as rumor_mod
+        f = rumor_mod.inject(sim, "Amos Culpepper", "was seen arguing with",
+                             "Clara Thorn", "the mill", "after dark", [p],
+                             juiciness=0.9, subject_rid=0)
+        held = p.knows[f.lineage]
+        self.assertFalse(held.is_truth)             # memory blurred it
+        self.assertTrue(any("dead on your feet" in n
+                            for n in sim.player_notices))
+
+    def test_rent_falls_due_and_room_returns(self):
+        t = Tuning()
+        set_path(t, "life.rent_period_days", "2")
+        sim = Sim(9, 6, t)
+        p = player_mod.make_player(sim)
+        p.wealth = 0.0
+        for _ in range(2 * TICKS_PER_DAY + 5):
+            sim.step()
+        self.assertTrue(p.homeless)
+        self.assertGreater(sim.player_arrears, 0)
+        p.wealth = 100.0
+        out = player_mod.execute(sim, p, "pay rent")
+        self.assertIn("yours again", out)
+        self.assertFalse(p.homeless)
+
+    def test_chat_topics_gate_on_trust(self):
+        sim, p = self._game()
+        o = next(r for r in sim.residents if r.alive and not r.is_player)
+        o.location, o.travel_until, o.action = p.location, sim.tick, "relax"
+        o.rel(p.rid).trust = 0.0
+        aff0 = o.rel(p.rid).affinity
+        out = player_mod.execute(sim, p, f"chat {first(o)} about enemies")
+        self.assertLess(o.rel(p.rid).affinity, aff0)   # pried too early
+        o.rel(p.rid).trust = 60.0
+        o.location, o.travel_until, o.action = p.location, sim.tick, "relax"
+        out = player_mod.execute(sim, p, f"chat {first(o)} about past")
+        self.assertNotIn("business of yours", out)
+
+    def test_breakin_trace_reaches_the_lockup(self):
+        t = Tuning()
+        set_path(t, "justice.trace_chance", "1.0")
+        set_path(t, "justice.trace_to_player_chance", "1.0")
+        set_path(t, "justice.breakin_wake_chance", "0.0")
+        sim = Sim(11, 6, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        target = next(r for r in sim.residents
+                      if r.alive and not r.is_player)
+        target.location, target.travel_until = "the Fields", sim.tick
+        for o in sim.residents:                      # an empty house, no eyes
+            if o is not p and o.location == target.home:
+                o.location, o.travel_until = "the Fields", sim.tick
+        p.location, p.travel_until = target.home, sim.tick
+        out = player_mod.execute(sim, p, f"breakin {first(target)}")
+        self.assertIn("inside", out)
+        self.assertTrue(sim.player_crimes and sim.player_crimes[0]["traced"])
+        for _ in range(TICKS_PER_DAY + 10):          # the trace surfaces...
+            sim.step()
+            if sim.player_jailed:
+                break
+        self.assertTrue(sim.player_jailed)           # ...and the case holds
+        self.assertFalse(sim.player_jailed["wrongful"])
+
+    def test_crime_aftermath_keeps_the_town_alive(self):
+        sim = run_sim(7, 7, template="disappearance",
+                      with_mystery=True)             # the crime fires on 7
+        self.assertTrue(sim.mystery.event_fired)
+        texts = [text for (_, _, text) in sim.log]
+        self.assertTrue(any("Fear settles" in x for x in texts))
+        self.assertTrue(any("gathers at the Churchyard" in x for x in texts))
+        tick0 = sim.tick
+        for _ in range(TICKS_PER_DAY):               # life goes on regardless
+            sim.step()
+        self.assertEqual(sim.tick, tick0 + TICKS_PER_DAY)
+
+    def test_endless_mystery_has_relative_deadline(self):
+        sim = Sim(4, 0, Tuning(), with_mystery=True)
+        self.assertGreater(sim.mystery.goal.deadline, 0)
+        self.assertLessEqual(
+            sim.mystery.goal.deadline,
+            (sim.tuning.goals.plot_window_days + 1) * TICKS_PER_DAY)
+
+
+class TestPhase095(unittest.TestCase):
+    """The cozy door: acts, graph casting, favors, statements, the Watch."""
+
+    def test_crime_facts_are_top_drama(self):
+        f = Fact(lineage=1, subject="Rue", verb="was caught red-handed",
+                 obj="x", place="y", when="z", kind="crime")
+        self.assertEqual(drama(f), 5)
+
+    def test_victims_report_crimes_to_the_watch(self):
+        t = Tuning()
+        set_path(t, "justice.breakin_wake_chance", "1.0")
+        sim = Sim(21, 8, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        victim = next(r for r in sim.residents
+                      if r.alive and not r.is_player
+                      and r.role != "constable")
+        victim.location, victim.travel_until = victim.home, sim.tick
+        victim.action = "sleep"
+        p.location, p.travel_until = victim.home, sim.tick
+        out = player_mod.execute(sim, p, f"breakin {first(victim)}")
+        self.assertTrue(sim.player_crimes and sim.player_crimes[0]["seen"])
+        for _ in range(2 * TICKS_PER_DAY):
+            sim.step()
+            if sim.player_jailed:
+                break
+        self.assertTrue(sim.player_jailed)   # the victim went to the Watch
+
+    def test_sleep_default_capped(self):
+        sim = Sim(3, 4, Tuning())
+        p = player_mod.make_player(sim)
+        for _ in range(10 * 6):              # walk the clock to 10:00
+            sim.step()
+        t0 = sim.tick
+        player_mod.execute(sim, p, "sleep")
+        self.assertLessEqual(sim.tick - t0, 11 * 6)
+
+    def test_acts_gate_dark_plots_and_advance(self):
+        t = Tuning()
+        set_path(t, "pacing.acts_enabled", "true")
+        set_path(t, "pacing.act2_day_max", "3")
+        set_path(t, "pacing.act3_day_max", "5")
+        sim = Sim(11, 9, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        self.assertEqual(sim.story_act, 1)
+        self.assertGreater(sim.mystery.goal.deadline, 10 ** 8)  # dormant
+        while day_of_tick(sim.tick) < 5 and sim.tick < 9 * TICKS_PER_DAY:
+            sim.step()
+            g = sim.mystery.goal
+            if sim.story_act < 3:
+                self.assertFalse(any(s.done for s in g.steps),
+                                 "dark step executed before act 3")
+        while sim.story_act < 3 and sim.tick < 9 * TICKS_PER_DAY:
+            sim.step()
+        self.assertEqual(sim.story_act, 3)
+        self.assertLess(sim.mystery.goal.deadline, 10 ** 8)  # clock started
+
+    def test_act3_recast_pulls_toward_known_faces(self):
+        t = Tuning()
+        set_path(t, "pacing.acts_enabled", "true")
+        sim = Sim(11, 9, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        # befriend everyone a little, one motive-edge pair a lot
+        for r in sim.residents:
+            if not r.is_player:
+                p.rel(r.rid).affinity = 10
+        old_cast = dict(sim.mystery.cast)
+        sim.story_act = 2
+        sim.story_act = 3
+        sim.mystery.open_act3(sim)
+        self.assertIn("identity", sim.mystery.discoverable)
+        self.assertEqual(sim.mystery.goal.owner,
+                         sim.mystery.cast["culprit"].rid)
+        self.assertLess(sim.mystery.goal.deadline, 10 ** 8)
+
+    def test_favors_generate_and_lend_repays(self):
+        t = Tuning()
+        set_path(t, "favors.request_chance", "1.0")
+        sim = Sim(5, 6, t)
+        p = player_mod.make_player(sim)
+        for r in sim.residents:                  # everyone likes the newcomer
+            if not r.is_player:
+                r.rel(p.rid).affinity = 20
+        for _ in range(TICKS_PER_DAY + 5):
+            sim.step()
+        self.assertTrue(sim.favors)
+        loan = next((fv for fv in sim.favors if fv["kind"] == "loan"), None)
+        if loan is None:                          # a delivery instead: fine
+            fv = sim.favors[0]
+            target = sim.byid(fv["target"])
+            target.location, target.travel_until = p.location, sim.tick
+            target.action = "relax"
+            out = player_mod.execute(sim, p, f"deliver {first(target)}")
+            self.assertTrue(fv["done"])
+            return
+        asker = sim.byid(loan["asker"])
+        asker.location, asker.travel_until = p.location, sim.tick
+        asker.action = "relax"
+        p.wealth = 99.0
+        player_mod.execute(sim, p, f"lend {first(asker)}")
+        self.assertTrue(loan["done"])
+        self.assertTrue(any(g.kind == "repay_debt" and g.target == p.rid
+                            for g in asker.goals))
+
+    def test_whereabouts_culprit_statement_is_a_lie(self):
+        sim = Sim(7, 8, classic(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        sim.run()
+        if not sim.mystery.event_fired:
+            self.skipTest("no crime fired on this seed")
+        C = sim.mystery.cast["culprit"]
+        C.location, C.travel_until, C.action = p.location, sim.tick, "relax"
+        before = set(p.knows)
+        player_mod.execute(sim, p, f"whereabouts {first(C)}")
+        new = [p.knows[l] for l in set(p.knows) - before]
+        self.assertTrue(new and new[0].kind == "alibi"
+                        and new[0].deliberate)
+
+    def test_report_hands_facts_to_the_constable(self):
+        sim = Sim(11, 6, Tuning(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        suspect = next(r for r in sim.residents
+                       if r.alive and not r.is_player
+                       and r.role != "constable")
+        import rumor as rumor_mod
+        rumor_mod.inject(sim, suspect.name, "was heard threatening",
+                         "someone", "the mill", "after dark", [p],
+                         juiciness=0.8, subject_rid=suspect.rid)
+        constable = next(r for r in sim.residents
+                         if r.role == "constable" and r.alive)
+        constable.location, constable.travel_until = p.location, sim.tick
+        constable.action = "work"
+        n0 = len(constable.knows)
+        out = player_mod.execute(sim, p, f"report {first(suspect)}")
+        self.assertGreater(len(constable.knows), n0)
+        self.assertIn("lay it out", out)
+
+
+def day_of_tick(t):
+    from core import day_of
+    return day_of(t)
+
+
+class TestW7toW13(unittest.TestCase):
+    """Homes, mastery, festivals, romance, templates, endgame, campaign."""
+
+    def _tmpl(self, name):
+        t = Tuning()
+        set_path(t, "templates.force", name)
+        return t
+
+    def test_all_templates_cast_solvable(self):
+        for name in ("disappearance", "theft", "poisoning", "departure"):
+            for seed in (3, 9):
+                sim = Sim(seed, 8, self._tmpl(name), with_mystery=True)
+                self.assertIn("identity", sim.mystery.discoverable,
+                              f"{name}/{seed} unsolvable")
+                self.assertEqual(sim.mystery.template, name)
+
+    def test_departure_is_a_false_mystery(self):
+        sim = Sim(9, 10, self._tmpl("departure"), with_mystery=True)
+        m = sim.mystery
+        self.assertIs(m.cast["culprit"], m.cast["victim"])
+        p = player_mod.make_player(sim)
+        sim.run()
+        innocent = next(r for r in sim.residents
+                        if r.alive and not r.is_player)
+        v = m.accuse(sim, p, innocent)
+        self.assertFalse(v["correct"])   # every name is a wrong one
+
+    def test_theft_leaves_victim_alive_and_fires(self):
+        for seed in range(1, 10):
+            sim = run_sim(seed, 9, template="theft", with_mystery=True)
+            if sim.mystery.event_fired:
+                V = sim.mystery.cast["victim"]
+                self.assertTrue(V.alive)
+                self.assertIn("the stolen heirloom",
+                              sim.mystery.cast["culprit"].means_held)
+                return
+        self.fail("no theft fired across 9 seeds")
+
+    def test_poisoning_untreated_kills_on_the_clock(self):
+        t = self._tmpl("poisoning")
+        set_path(t, "templates.poison_days", "2")
+        for seed in range(1, 12):
+            sim = Sim(seed, 10, t, with_mystery=True)
+            sim.run()
+            m = sim.mystery
+            if m.event_fired:
+                V = m.cast["victim"]
+                self.assertFalse(V.alive)    # nobody named the dosing
+                return
+        self.fail("no poisoning fired across 11 seeds")
+
+    def test_home_ladder_and_garden(self):
+        sim = Sim(3, 6, Tuning())
+        p = player_mod.make_player(sim)
+        p.wealth = 300.0
+        out = player_mod.execute(sim, p, "home rent")
+        self.assertEqual(sim.player_dwelling, "rented")
+        self.assertIn(p.home, sim.town.places)
+        player_mod.execute(sim, p, f"go {p.home}")
+        player_mod.execute(sim, p, "furnish")
+        self.assertEqual(sim.player_comfort, 1)
+        player_mod.execute(sim, p, "garden")
+        self.assertIsNotNone(sim.player_garden)
+        out = player_mod.execute(sim, p, "home buy")
+        self.assertEqual(sim.player_dwelling, "owned")
+        self.assertIn("deed", out)
+
+    def test_job_ranks_promote(self):
+        t = Tuning()
+        set_path(t, "mastery.rank2_shifts", "1")
+        sim = Sim(3, 8, t)
+        p = player_mod.make_player(sim, job="farmhand")
+        player_mod.execute(sim, p, "wait 7")
+        player_mod.execute(sim, p, "go fields")
+        player_mod.execute(sim, p, "work")
+        self.assertEqual(p.job_rank, 2)
+
+    def test_court_and_propose_make_a_household(self):
+        sim = Sim(3, 6, Tuning())
+        p = player_mod.make_player(sim)
+        o = next(r for r in sim.residents
+                 if r.alive and not r.is_player
+                 and not sim._partnered(r))
+        o.location, o.travel_until, o.action = p.location, sim.tick, "relax"
+        o.rel(p.rid).affinity = 50
+        o.rel(p.rid).attraction = 60
+        p.rel(o.rid).attraction = 60
+        out = player_mod.execute(sim, p, f"propose {first(o)}")
+        self.assertIn("yes", out)
+        self.assertEqual(o.rel(p.rid).bond, "partner")
+        self.assertEqual(sim.player_dwelling, "spouse")
+        self.assertEqual(p.home, o.home)
+
+    def test_festival_fires_and_pulls(self):
+        sim = run_sim(5, 11)
+        texts = [x for (_, _, x) in sim.log]
+        self.assertTrue(any("fills with the whole village" in x
+                            for x in texts))
+
+    def test_spawn_newcomer_joins_the_town(self):
+        from world import spawn_newcomer
+        sim = Sim(3, 4, Tuning())
+        n0 = len(sim.residents)
+        r = spawn_newcomer(sim, "miller", "the Mill")
+        self.assertEqual(len(sim.residents), n0 + 1)
+        self.assertIn(r.home, sim.town.places)
+        self.assertIn(r.home, sim.town.roads)
+        self.assertTrue(all(r.rid in o.rels for o in sim.residents
+                            if o is not r))
+
+    def test_conviction_removes_culprit_and_schedules_newcomer(self):
+        sim = Sim(7, 8, classic(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        sim.run()
+        m = sim.mystery
+        if not m.event_fired:
+            self.skipTest("no crime on this seed")
+        C = m.cast["culprit"]
+        m.accuse(sim, p, C)
+        self.assertTrue(m.resolved)
+        self.assertFalse(C.alive)
+        self.assertIsNotNone(sim.newcomer_due)
+
+    def test_campaign_casts_the_next_case(self):
+        t = classic()
+        set_path(t, "pacing.acts_enabled", "true")
+        set_path(t, "pacing.act2_day_max", "2")
+        set_path(t, "pacing.act3_day_max", "3")
+        set_path(t, "campaign.case_cooldown_days", "1")
+        set_path(t, "campaign.cold_case_cooldown_days", "2")
+        set_path(t, "goals.plot_window_days", "3")
+        sim = Sim(11, 14, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        for _ in range(14 * TICKS_PER_DAY):
+            sim.step()
+            if sim.case_count > 1:
+                break
+        self.assertGreater(sim.case_count, 1)
+        self.assertTrue(sim.cold_cases)
+        self.assertIn("identity", sim.mystery.discoverable)
+
+
+class TestBots(unittest.TestCase):
+    def test_every_policy_completes(self):
+        for name in bots.POLICIES:
+            out = bots.run_bot(3, 6, name)
+            self.assertIn("crime", out)
+
+    def test_sleuth_beats_bystander(self):
+        seeds = range(1, 7)
+        sleuth = [bots.run_bot(s, 7, "sleuth", classic()) for s in seeds]
+        idle = [bots.run_bot(s, 7, "bystander", classic()) for s in seeds]
+        self.assertGreater(sum(r["accused_correct"] for r in sleuth),
+                           sum(r["accused_correct"] for r in idle))
+        self.assertLessEqual(sum(r["crime"] for r in sleuth),
+                             sum(r["crime"] for r in idle))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

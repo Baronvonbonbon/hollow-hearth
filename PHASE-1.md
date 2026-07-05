@@ -1,0 +1,182 @@
+# PHASE 1 — The Headless Simulator: Emergent Threat & Full Life Sim
+
+*Design of record for the pivot away from the gamified mystery. Decisions locked 2026-07-05.*
+
+## Vision
+
+The town is a full life simulator (The Sims × Stardew Valley × Animal Crossing × Habbo).
+The "mystery" is no longer a cast case with a clue graph and a 3/3 verdict — it is an
+**emergent psychological-thriller arc**: threatening behavior that grows gradually out of
+ordinary life-sim interactions, escalates through observable stages, is covered up by its
+actor, and resolves through **social conviction** — the town collectively coming to believe —
+not through checkboxes. The player can be the investigator, a bystander, or **the victim**.
+
+The engine is **headless**: a pure simulation core emitting a typed event stream, consumed
+equally by the REPL client, test bots, validation harnesses, and (later) a Godot frontend.
+
+## Locked decisions
+
+| # | Question | Decision |
+|---|----------|----------|
+| 1 | Sequencing | **Headless refactor first** — extract `engine/` + event stream, port everything, keep tests green, then build new systems on the clean core |
+| 2 | Resolution loop | **Social justice sim** — no verdict screen; testimony/evidence shift what people believe; the constable and town act on collective belief (same machinery that can jail the player, generalized to all residents) |
+| 3 | Player-victim stakes | **Full stakes, telegraphed** — the player can ultimately be harmed or killed (game over), but escalation is always observable in stages and defenses exist |
+| 4 | Life-sim pillars | **All four**: Sims moods/memories, Stardew farm/craft, AC home/gifting, Habbo venues/events |
+
+## What survives from phase0 (the keepers)
+
+- **rumor.py** — the deception/distortion/garble pipeline is the star; it becomes the
+  canonical *perception filter* of the event stream.
+- **suspicion.py** — feeling-watched / counter-surveillance feeds inhibition.
+- **justice.py** — the "town's ledger against you" generalizes into the belief/conviction
+  system for *everyone*, not just the player.
+- **goals.py** utility AI — covert steps competing with needs is exactly the right chassis;
+  the threat ladder becomes new step vocabulary, not a new executor.
+- **plots.py** escalation seed (rumor_campaign → blackmail → sabotage → harm) — the germ of
+  the ladder; it gets absorbed and extended.
+- Campaign continuity, needs/economy, homes/garden, romance, festivals, seasons — all stay.
+- **mystery.py templates** survive only as *scenario seeds for tests*, never runtime scripts.
+- The **3/3 solvability prover** is demoted to a headless validation harness (see Validation).
+
+---
+
+## Phase 1a — Headless engine extraction
+
+```
+game/
+  engine/            # pure sim. NO print/input. NO I/O.
+    core.py world.py sim.py rumor.py goals.py plots.py
+    justice.py suspicion.py tuning.py snapshot.py
+    events.py        # NEW: typed EventBus
+    drives.py        # NEW (1b)
+    threat.py        # NEW (1b)
+    belief.py        # NEW (1b)
+    director.py      # NEW (1b): pacing governor
+  clients/
+    repl.py          # current player.py UX, as a consumer
+    bots.py validate.py sweep.py
+    telemetry.py     # drama curves, arc reports
+  tests/
+    run_tests.py     # ported 51 + new suites
+```
+
+- **EventBus (`events.py`)**: every observable phenomenon — action performed, sighting,
+  speech, chron entry, need change, weather — is a typed `Event` with actor, location,
+  visibility (public / semi / private / covert), and payload. Observers receive events
+  through the rumor perception filter (distance, presence, walls, garble). The REPL renders
+  events; Godot will render the same stream. *No system prints; reports are data.*
+- **RNG discipline**: named streams (`rng("weather")`, `rng("social")`, `rng("threat")`…)
+  so new features never shift unrelated outcomes for a given seed.
+- **Snapshot/replay**: daily full-state serialization (extend snapshot.py); a replay harness
+  re-runs a seed and asserts an identical event-stream hash (determinism test).
+- **Exit criteria**: all existing tests green against `engine/`; REPL plays identically;
+  `python -m clients.validate` reproduces current baselines.
+
+## Phase 1b — The threat system (the core ask)
+
+### Drives (`drives.py`)
+Per **(actor, target)** pair: `grievance`, `obsession`, `desperation` — fed continuously by
+life-sim events (betrayal, humiliation, public slight, debt, rejection, jealousy, grief,
+rivalry, inheritance dispute, romantic loss). Against them, **inhibition**: standing to
+lose, family/church ties, temperament (timid/devout raise it; hot_tempered/cunning lower
+it), and *fear of being watched* (suspicion.py). Drives decay slowly; obsession decays
+slowest and is fed by proximity and rumination (brooding at home alone).
+
+### The ladder (`threat.py`)
+Escalating, **individually observable** behaviors — each is a goal-step run through the
+existing utility AI, each leaves traces through the normal sighting/rumor channels:
+
+| Tier | Behavior | Typical trace |
+|------|----------|---------------|
+| 1 | brooding, watching from afar | seen idle where target frequents |
+| 2 | loitering near target's home/work | repeated presence, "no business there" |
+| 3 | probing others about target's routine | tellers remember being asked |
+| 4 | hurtful rumor campaign | poisoned whispers (exists today) |
+| 5 | threats — verbal, or unsigned letters | the letter itself; overheard menace |
+| 6 | night stalking / following | night sightings, target's unease |
+| 7 | trespass, break-in, token theft | disturbed yard, forced shutter, missing keepsake |
+| 8 | sabotage of livelihood | wrecked workplace (exists today) |
+| 9 | confrontation / violence | the event, witnesses, aftermath |
+
+**Climb rule**: climb when `drive > inhibition + tier_cost`; each tier has a dwell time.
+**De-escalation is real**: reconciliation events, satisfaction at a lower tier (the rumor
+campaign *worked*), or spiking fear (caught once, warned by constable) can send an actor
+back down or out. Most arcs SHOULD fizzle; some must land (see director).
+
+### Tradecraft
+After tier-4+ acts, the actor may:
+- **Perform normalcy** — over-friendliness toward the investigator (exists as "befriend").
+- **Plant alibis** — fabricate_alibi (exists), now used proactively per escalation.
+- **Destroy evidence** — burn/sink (exists).
+- **Recruit co-conspirators** — NEW: leverage (holds their secret / owed debt) or loyalty
+  (family, lover) brings an accomplice: they lie for the actor, provide alibis, run
+  errands, mislead. Conspirators have a **loyalty score that cracks** under pressure —
+  player/constable can work the weak link (new investigative surface, new tragedy surface).
+
+### Pacing governor (`director.py`)
+Emergence alone produces flat runs (10-game batch: zero completed crimes). The director
+**never invents a motive**; it selects the most dramatically loaded *existing* tension and
+amplifies pressure on it (a failed harvest, a public slight at the festival, a debt called
+in) so that per 45-day window: ≥1 arc reaches tier 6+, with outcome variety across runs
+targeting roughly **landed : prevented : fizzled ≈ 25 : 40 : 35**. Acts become emergent
+properties: Act 1/2 = drives accumulating; "Act 3" = the window where an arc crosses tier 5
+and the town *feels* it (doors close at dusk).
+
+### The player as target
+Same machinery pointed at the player: grievances the player earns (wrong public
+accusations, getting caught snooping, courtship rivalry, standing insults) feed NPC drives
+against them. Signals surface at every tier — a figure at the lane's end twice in one week,
+your midden disturbed, an unsigned letter, your garden trampled, a shutter forced.
+**Defense verbs**: stay among folk, lock up, confront early, ask for protection, expose.
+Death is possible at tier 9 — but only ever after observable escalation the player had
+chances to read and act on.
+
+## Phase 1b (same milestone) — Belief & social justice (`belief.py`)
+
+- Every resident holds **belief-in-guilt** per (suspect, deed) built from facts they hold,
+  weighted by: fact reliability, trust in the teller, their own sightings, and their
+  relationship to the suspect (kin disbelieve; enemies over-believe).
+- The **constable builds cases against any resident** — justice.py's weigh-the-case logic,
+  generalized from player-only to everyone. Wrongful convictions stay possible (a lynchy
+  town is part of the genre — and the player can cause one).
+- **Player levers** (all speech/social acts, no verdict screen):
+  - `report` — hand facts to the law (transfers evidence, exists).
+  - `accuse` — reframed as a **public speech act**: stakes your reputation to shift town
+    belief. Consequences flow from belief thresholds, not from a scoring popup.
+  - `warn` / `protect` / `expose <conspirator>` — prevention levers.
+- **Town action thresholds** on collective belief: quiet watch → open shunning → arrest.
+
+## Phases 1c–1f — Life-sim pillars (one per milestone, in this order)
+
+1. **1c — Sims: moods & memories.** Emotional state vector (cheer, gloom, fear, anger,
+   loneliness…) tinting action choice, speech, and rumor behavior; episodic memories with
+   salience/decay ("the night the smithy burned"). *First because everything else feeds on
+   it* — moods are inputs to drives (anger lowers inhibition; fear raises it).
+2. **1d — Habbo: venues & events.** Pub games (cards, darts), choir, dances, market-day
+   stalls, club meetings; shared rituals where relationships form and drama surfaces in
+   public; the player can host and participate.
+3. **1e — AC: home & gifting.** Decoration beyond comfort 1–3, gift preferences by trait,
+   keepsakes/collections (which tier-7 theft can violate — attachment made stealable),
+   letters with enclosures.
+4. **1f — Stardew: farm & craft.** Garden → crops/seasons/animals, cooking, crafting, a
+   production economy alongside jobs.
+
+## Validation (successor to the 3/3 prover)
+
+- **Arc reconstructability prover**: for every arc that reaches tier N, assert a
+  reconstructable evidence trail exists (traces + witnesses + documents sufficient for a
+  correct belief cascade) — solvability, regrown for emergence.
+- **Bot policy batteries**: bystander / sleuth / shadow / meddler + new **victim** policy
+  (plays a targeted player: does telegraphing give survivable warning?).
+- **Drama telemetry**: tension curve per run, arcs per run, tier distribution, outcome mix
+  vs. the 25:40:35 target.
+- **Determinism**: same seed → identical event-stream hash.
+
+## Migration notes
+
+- `board` becomes a debug/telemetry client view; `casebook` stays (player memory).
+- `mystery.py` clue graph deleted from runtime; templates → test scenario seeds.
+- `player.py` splits: verb parsing/rendering → `clients/repl.py`; verb *semantics* that
+  belong to the world (what a warn or report does) → engine.
+- **Do `git init` + initial commit before 1a begins** (repo is not under version control;
+  a whole-tree restructure without history is unnecessary risk).

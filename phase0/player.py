@@ -1,0 +1,1607 @@
+#!/usr/bin/env python3
+"""
+Hollow Hearth — the playable investigator (headless)
+====================================================
+You are a newcomer lodging at the Tavern — with a trade to keep, rent falling
+due, and a body that tires and hungers. Live in the town, listen, ask, follow,
+search — fill a casebook, work the board, and accuse. There is no clock on
+the town: it keeps living whether or not you solve anything. But the town
+watches you exactly as you watch it: what you do leaves sightings, traces,
+and talk — and enough evidence puts YOU in the lock-up.
+
+    python3 sim.py 42 --mystery --play            # endless
+    python3 sim.py 42 7 --mystery --play          # a bounded week
+
+Every command is a plain function `(sim, player, args) -> (text, ticks)`, so
+bot players (bots.py) drive exactly the same interface a human does.
+
+Commands:
+  look                       who and what is here — and who passes on the lanes
+  map                        the town, the lanes, and everyone you can see
+  go <place>                 travel (try: go tavern / go mill / go square)
+  wait <hours>               let time pass (recovers nothing)
+  sleep [hours]              sleep — in your room, or rough if you've lost it
+  eat                        a meal at the Tavern (costs coin; scraps if broke)
+  work                       work your shift (earn the wage; your job is a lens)
+  pay rent                   settle arrears and win your room back
+  talk <name>                pass the time; they may share what they've heard
+  chat <name> about <topic>  life, work, family, friends, enemies, the past,
+                             or another name — learn who people really are
+  treat <name>               stand them a drink at the Tavern (warms them to you)
+  ask <name> about <name>    pull what they know about someone (they can lie)
+  ask <name> about case      press them on the disappearance
+  follow <name>              shadow someone for a few hours (they may notice)
+  search [place]             look for documents/objects where you stand
+  routine <name>             what YOUR sightings say about someone's habits
+  home [rent|buy]            the dwelling ladder: room -> cottage -> your own
+  furnish                    make the cottage yours (sleep better)
+  garden                     plant and tend your patch (free meals, quiet head)
+  apply <trade>              take up different work (deputy needs trust)
+  court <name> / propose     a courtship, and maybe a household
+  favors                     what the town has asked of you
+  lend <name>                make good on a neighbour's asked-for loan
+  deliver <name>             hand over a parcel you were trusted with
+  whereabouts <name>         take a statement about the crime night (alibi)
+  report <name>              lay your evidence before the constable
+  warn <name>                tell someone you fear for them (they must trust you)
+  spread <name>              plant an ugly rumor about someone (you become a liar)
+  rummage <name>             go through their midden and yard (risky)
+  mail                       open letters at the Post Office (risky — unless
+                             it is your counter)
+  breakin <name>             enter their cottage uninvited (very risky)
+  casebook                   everything you hold, with sources & contradictions
+  board                      claims per suspect: motive / means / opportunity
+  accuse <name>              stake your name on it — before or after the crime
+  status | help | quit
+"""
+
+import sys
+
+from core import (first, clamp, clampi, contradicts, drama, stamp, is_night,
+                  day_of, phase_of, hour_of, TICKS_PER_HOUR, TICKS_PER_DAY)
+import rumor
+import justice
+
+JOBS = {
+    "barkeep":    {"place": "the Tavern", "start": 17, "end": 22,
+                   "blurb": "evenings at the taps — the whole room talks"},
+    "post clerk": {"place": "the Post Office", "start": 8, "end": 12,
+                   "blurb": "mornings at the counter — letters cross it"},
+    "farmhand":   {"place": "the Fields", "start": 7, "end": 12,
+                   "blurb": "mornings in the open — you see the lanes"},
+    "baker's help": {"place": "the Bakery", "start": 5, "end": 11,
+                     "blurb": "the dawn queue — half the town, half awake"},
+    "gravedigger's help": {"place": "the Churchyard", "start": 8, "end": 14,
+                           "blurb": "old ground — and old stories"},
+    "deputy":     {"place": "the Watch House", "start": 9, "end": 15,
+                   "blurb": "the constable's right hand (must be trusted)"},
+}
+RANK_NAMES = {1: "", 2: "trusted", 3: "master"}
+
+
+# ------------------------------------------------------------------ plumbing
+def make_player(sim, name="Rue Vessel", job=""):
+    from core import Resident
+    rid = max(r.rid for r in sim.residents) + 1
+    p = Resident(rid, name, "?", 30, ["curious"], "newcomer", "", 0, 0,
+                 home="the Tavern")
+    p.is_player = True
+    p.short = name.split()[0]
+    p.faction = "newcomer"
+    p.wealth = 20.0
+    p.needs = {"energy": 0.95, "hunger": 0.9, "social": 0.8, "fun": 0.8}
+    p.location = "the Tavern"
+    p.action = "idle"
+    p.job = job if job in JOBS else ""
+    sim.residents.append(p)
+    return p
+
+
+def advance(sim, ticks, player=None):
+    lt = sim.tuning.life
+    for _ in range(max(0, ticks)):
+        sim.step()
+        if sim.player_jailed:
+            return
+        if (player is not None and player.alive and player.action != "sleep"
+                and player.needs["energy"] <= lt.collapse_floor):
+            _collapse(sim, player)
+
+
+def _collapse(sim, player):
+    lt = sim.tuning.life
+    player.action = "sleep"
+    for _ in range(lt.collapse_hours * TICKS_PER_HOUR):
+        sim.step()
+        if sim.player_jailed:
+            break
+    player.action = "idle"
+    sim.player_notices.append(
+        f"Exhaustion took you — you dropped where you stood and lost "
+        f"{lt.collapse_hours} hours. ({stamp(sim.tick)})")
+
+
+def _find(sim, query, exclude_player=True):
+    q = query.strip().lower()
+    if not q:
+        return None
+    for r in sim.residents:
+        if exclude_player and r.is_player:
+            continue
+        names = {r.name.lower(), first(r).lower(), r.name.split()[0].lower()}
+        if q in names or any(n.startswith(q) for n in names):
+            return r
+    return None
+
+
+def _find_place(sim, query):
+    q = query.strip().lower()
+    if not q:
+        return None
+    for name in sim.town.places:
+        n = name.lower()
+        if q == n or q in n.replace("the ", "").split() or q in n:
+            return name
+    return None
+
+
+def _pos(sim, r):
+    return sim.town.position(r, sim.tick)
+
+
+def _dist(a, b):
+    if a is None or b is None:
+        return 999.0
+    return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5
+
+
+def _present(sim, player):
+    return [o for o in sim.residents
+            if o.alive and not o.is_player and o.location == player.location
+            and sim.tick >= o.travel_until and o.action != "sleep"]
+
+
+def _passersby(sim, player):
+    """People walking the lanes within sight of where you stand."""
+    st = sim.tuning.spatial
+    me = _pos(sim, player)
+    out = []
+    for o in sim.residents:
+        if not o.alive or o.is_player or sim.tick >= o.travel_until:
+            continue
+        if _dist(_pos(sim, o), me) <= st.sight_radius:
+            out.append(o)
+    return out
+
+
+def _reachable(sim, player, o):
+    """Here, or close enough on the lane to hail — kills the churn where
+    someone listed by `look` is 'not here' one command later."""
+    if o is None or not o.alive or o.action == "sleep":
+        return False
+    if o.location == player.location and sim.tick >= o.travel_until:
+        return True
+    st = sim.tuning.spatial
+    if _dist(_pos(sim, o), _pos(sim, player)) <= st.hail_radius:
+        o.travel_until += st.hail_pause_ticks     # they pause for you
+        o.busy_until = max(o.busy_until, o.travel_until)
+        return True
+    return False
+
+
+def _trust_tier(sim, player, o):
+    lt = sim.tuning.life
+    t = o.rel(player.rid).trust
+    if t >= lt.confidant_trust:
+        return "confidant"
+    if t >= lt.friend_trust:
+        return "friend"
+    return "acquaintance"
+
+
+# ------------------------------------------------------------------ commands
+def cmd_look(sim, player, args):
+    p = sim.town.places[player.location]
+    lines = [f"{p.name} ({p.privacy}{', ' + ', '.join(p.tags) if p.tags else ''})"]
+    folk = _present(sim, player)
+    if folk:
+        for o in folk:
+            lines.append(f"  {first(o)} the {o.role} — {o.action}")
+    else:
+        lines.append("  no one about")
+    for o in _passersby(sim, player):
+        player.observe(sim.tick, o.rid, "the lanes", "passing")
+        frm = f" from {o.travel_from}" if o.travel_from else ""
+        lines.append(f"  ~ {first(o)} passes on the lane{frm}, "
+                     f"bound for {o.location}")
+    if p.memories:
+        t, txt = p.memories[-1]
+        lines.append(f"  (you recall: “{txt}”)")
+    return "\n".join(lines), 1
+
+
+def cmd_map(sim, player, args):
+    town = sim.town
+    xs = [p.x for p in town.places.values()]
+    ys = [p.y for p in town.places.values()]
+    x0, x1 = min(xs) - 1, max(xs) + 1
+    y0, y1 = min(ys) - 1, max(ys) + 1
+    W, H = 64, 24
+    grid = [[" "] * W for _ in range(H)]
+
+    def cell(x, y):
+        cx = int((x - x0) / (x1 - x0) * (W - 1))
+        cy = int((y1 - y) / (y1 - y0) * (H - 1))
+        return max(0, min(W - 1, cx)), max(0, min(H - 1, cy))
+
+    for a, nbrs in town.roads.items():
+        for b in nbrs:
+            pa, pb = town.places[a], town.places[b]
+            steps = max(2, int(town.dist(a, b) * 3))
+            for i in range(steps + 1):
+                t = i / steps
+                cx, cy = cell(pa.x + (pb.x - pa.x) * t,
+                              pa.y + (pb.y - pa.y) * t)
+                if grid[cy][cx] == " ":
+                    grid[cy][cx] = "·"
+    legend = []
+    marks = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    i = 0
+    for name, p in town.places.items():
+        cx, cy = cell(p.x, p.y)
+        if p.kind == "home":
+            if grid[cy][cx] in " ·":
+                grid[cy][cx] = "+"
+        else:
+            grid[cy][cx] = marks[i % len(marks)]
+            legend.append(f"{marks[i % len(marks)]} {name}")
+            i += 1
+    seen = []
+    for o in sim.residents:
+        if o.is_player or not o.alive:
+            continue
+        po = _pos(sim, o)
+        if po is None:
+            continue
+        if (o.location == player.location and sim.tick >= o.travel_until) \
+                or _dist(po, _pos(sim, player)) <= sim.tuning.spatial.sight_radius:
+            cx, cy = cell(*po)
+            if grid[cy][cx] in " ·+":
+                grid[cy][cx] = "*"
+            seen.append(first(o))
+    me = _pos(sim, player)
+    if me:
+        cx, cy = cell(*me)
+        grid[cy][cx] = "@"
+    lines = ["".join(row).rstrip() for row in grid]
+    cols, colw = 3, 24
+    leg_lines = []
+    for j in range(0, len(legend), cols):
+        leg_lines.append("  " + "".join(f"{s:<{colw}}" for s in legend[j:j + cols]).rstrip())
+    out = ["THE TOWN  (@ you, * someone you can see, + a cottage, · a lane)"]
+    out += lines + leg_lines
+    if seen:
+        out.append("  in sight: " + ", ".join(seen))
+    return "\n".join(out), 1
+
+
+def cmd_go(sim, player, args):
+    q = args.strip().lower()
+    if q in ("home", "my home", "my cottage", "my room", "back home") \
+            and player.home:
+        dest = player.home
+    else:
+        dest = _find_place(sim, args)
+    if not dest:
+        opts = [n for n, p in sim.town.places.items() if p.kind != "home"]
+        if player.home and player.home not in opts:
+            opts = [player.home] + opts   # your own door is always a place
+        return f"nowhere called '{args}' (try: " + ", ".join(opts) + ")", 0
+    p = sim.town.places[dest]
+    outside = False
+    if not p.can_admit(player, sim.town):
+        if p.kind == "home":
+            outside = True                # you can stand in anyone's yard
+        else:
+            return f"you are not welcome in {dest}.", 1
+    ticks = sim.town.travel_ticks(player.location, dest)
+    if dest != player.location:
+        player.travel_from = player.location
+        player.travel_started = sim.tick
+    player.location = dest
+    player.travel_until = sim.tick + ticks
+    if outside:
+        return f"you make your way to {dest} and loiter by the fence — " \
+               f"you are not welcome inside.", max(1, ticks)
+    return f"you make your way to {dest}.", max(1, ticks)
+
+
+def cmd_wait(sim, player, args):
+    try:
+        hours = max(1, min(24, int(args or "1")))
+    except ValueError:
+        hours = 1
+    # time among folk lifts the spirits; time alone does not. This is the
+    # standing lever against the "worn down" slump — a drink and the room.
+    lively = player.location in ("the Tavern", "the Market Square")
+    festival = getattr(sim, "festival_active", False) or \
+        (getattr(sim, "gathering", None) is not None)
+    if lively or festival:
+        player.needs["fun"] = clamp(player.needs["fun"] + 0.05 * hours)
+        player.needs["social"] = clamp(player.needs["social"] + 0.04 * hours)
+        where = "amid the festival" if festival and not lively \
+            else "among folk — a drink, the mood of the room lifts you"
+        return f"you let {hours} hour(s) pass {where}.", hours * TICKS_PER_HOUR
+    return f"you let {hours} hour(s) pass, watching the town move.", \
+        hours * TICKS_PER_HOUR
+
+
+def cmd_sleep(sim, player, args):
+    try:
+        hours = max(1, min(14, int(args)))
+    except (ValueError, TypeError):
+        # a bare `sleep` aims for a normal night, waking near 07:00 — but a
+        # daytime lie-down is a capped rest, not a plunge into the small hours.
+        to_dawn = (7 - hour_of(sim.tick)) % 24
+        hours = to_dawn if 0 < to_dawn <= 10 else 8
+    rough = player.homeless or player.location != player.home
+    player.action = "sleep"
+    advance(sim, hours * TICKS_PER_HOUR, player)
+    player.action = "idle"
+    e = player.needs["energy"]
+    if rough:
+        where = f"rough, at {player.location}" + (" (no room to your name)"
+                                                  if player.homeless else "")
+    elif player.home == "the Tavern":
+        where = "in your room at the Tavern"
+    else:
+        where = f"in your own bed at {player.home}"
+    nudge = "\n  you wake hungry — best eat before the day runs you down." \
+        if player.needs["hunger"] < 0.2 else ""
+    return f"you sleep {hours} hour(s) {where}. " \
+           f"Energy {e:.0%}, hunger {player.needs['hunger']:.0%}.{nudge}", 0
+
+
+def cmd_eat(sim, player, args):
+    lt = sim.tuning.life
+    g = sim.player_garden
+    if (player.location == player.home and player.home != "the Tavern"
+            and g and g.get("mature") and not g.get("withered")):
+        player.needs["hunger"] = clamp(player.needs["hunger"]
+                                       + lt.meal_recovery)
+        player.needs["fun"] = clamp(player.needs["fun"] + 0.05)
+        player.action = "eat"
+        advance(sim, 3, player)
+        player.action = "idle"
+        return f"a meal from your own garden — costs nothing, tastes " \
+               f"better for it. Hunger {player.needs['hunger']:.0%}.", 0
+    if player.location != "the Tavern":
+        return "meals are had at the Tavern — or from a garden of your own.", 1
+    keeper = next((r for r in sim.residents
+                   if r.role == "tavern keeper" and r.alive), None)
+    if player.wealth >= lt.meal_price:
+        player.wealth -= lt.meal_price
+        if keeper:
+            keeper.wealth += lt.meal_price
+        player.needs["hunger"] = clamp(player.needs["hunger"]
+                                       + lt.meal_recovery)
+        player.needs["social"] = clamp(player.needs["social"] + 0.1)
+        player.action = "eat"
+        advance(sim, 3, player)
+        player.action = "idle"
+        return f"a hot meal (£{lt.meal_price:g}). Hunger " \
+               f"{player.needs['hunger']:.0%}; £{player.wealth:.1f} left.", 0
+    player.needs["hunger"] = clamp(player.needs["hunger"]
+                                   + lt.scraps_recovery)
+    player.action = "eat"
+    advance(sim, 3, player)
+    player.action = "idle"
+    return "no coin — you make do with scraps and charity. " \
+           f"Hunger {player.needs['hunger']:.0%}.", 0
+
+
+def cmd_work(sim, player, args):
+    lt = sim.tuning.life
+    if not player.job:
+        return "you have no trade. (One is chosen when you first arrive.)", 0
+    if player.job_fired:
+        return f"you were dismissed from the {player.job}'s post. That door " \
+               f"is closed.", 0
+    job = JOBS[player.job]
+    if player.location != job["place"]:
+        return f"your work is at {job['place']} " \
+               f"({job['start']:02d}:00–{job['end']:02d}:00).", 1
+    h = hour_of(sim.tick)
+    if not (job["start"] <= h < job["end"]):
+        early = (job["start"] - h) % 24
+        if 0 < early <= 2:               # close enough: wait for the bell
+            advance(sim, early * TICKS_PER_HOUR
+                    - sim.tick % TICKS_PER_HOUR, player)
+        else:
+            return f"no work now — your shift runs " \
+                   f"{job['start']:02d}:00–{job['end']:02d}:00.", 1
+    lines = []
+    hours = 0
+    while hour_of(sim.tick) < job["end"] and player.alive \
+            and not sim.player_jailed:
+        player.action = "work"
+        _job_perk(sim, player, lines)
+        advance(sim, TICKS_PER_HOUR, player)
+        hours += 1
+        if hours >= 10:
+            break
+    player.action = "idle"
+    mt = sim.tuning.mastery
+    mult = 1.0 + mt.rank_wage_mult * (player.job_rank - 1)
+    pay = round(lt.wage_per_hour * hours * mult, 1)
+    player.wealth += pay
+    sim.player_worked.add(day_of(sim.tick))
+    player.missed_shifts = 0
+    player.job_shifts += 1
+    head = f"you work the {player.job}'s shift ({hours}h) and earn £{pay:g}. " \
+           f"£{player.wealth:.1f} in your pocket."
+    if player.job_rank == 1 and player.job_shifts >= mt.rank2_shifts:
+        player.job_rank = 2
+        lines.append(f"  you are TRUSTED at the {player.job}'s work now — "
+                     f"better wages, and doors open a little wider.")
+    elif player.job_rank == 2 and player.job_shifts >= mt.rank3_shifts:
+        player.job_rank = 3
+        lines.append(f"  you have MASTERED the {player.job}'s trade — the "
+                     f"wage of it, and everything the work lets you see.")
+    return "\n".join([head] + lines), 0
+
+
+def _job_perk(sim, player, lines):
+    """Each job is a lens: an hour worked can yield intel of its own kind.
+    Rank sharpens the lens; rank 3 opens the trade's inner books."""
+    lt, mt = sim.tuning.life, sim.tuning.mastery
+    boost = 1.0 + mt.rank_perk_mult * (player.job_rank - 1)
+    if player.job in ("barkeep", "baker's help"):
+        patrons = _present(sim, player)
+        sim.rng.shuffle(patrons)
+        for o in patrons[:2]:
+            if sim.rng.random() < lt.barkeep_overhear * boost:
+                before = set(player.knows)
+                rumor.maybe_share(sim, o, player)
+                for lin in set(player.knows) - before:
+                    lines.append(f"  overheard, from {first(o)}: "
+                                 f"“{player.knows[lin].text()}”")
+        if player.job == "barkeep" and player.job_rank >= 3 \
+                and sim.rng.random() < mt.books_fact_chance:
+            debts = [(i, e) for i, e in enumerate(sim.ledger)
+                     if e.kind == "debt" and e.active and e.b >= 0
+                     and ("books", i) not in sim.player_chats
+                     and sim.byid(e.a) and sim.byid(e.b)]
+            if debts:
+                i, e = sim.rng.choice(debts)
+                sim.player_chats[("books", i)] = sim.tick
+                a = sim.byid(e.a)
+                f = rumor.inject(sim, a.name, "was seen talking with",
+                                 first(sim.byid(e.b)), "the Tavern",
+                                 "over the slate", [player], juiciness=0.55,
+                                 subject_rid=e.a, object_rid=e.b,
+                                 note=f"The tavern's books know: {e.text}")
+                lines.append(f"  the slate never lies: “{f.text()}”")
+    elif player.job == "gravedigger's help":
+        if sim.rng.random() < lt.clerk_letter_chance * boost:
+            evs = [(i, e) for i, e in enumerate(sim.ledger)
+                   if e.tick < 0 and e.text
+                   and ("graves", i) not in sim.player_chats]
+            if evs:
+                i, e = sim.rng.choice(evs)
+                sim.player_chats[("graves", i)] = sim.tick
+                lines.append(f"  old ground gives up an old story: "
+                             f"“{e.text}”")
+                who = sim.byid(e.a)
+                if who:
+                    rumor.inject(sim, who.name, "was seen talking with",
+                                 "the past", "the Churchyard", "long ago",
+                                 [player], juiciness=0.45,
+                                 subject_rid=e.a, object_rid=e.b,
+                                 note=f"Grave-talk: {e.text}")
+    elif player.job == "deputy":
+        constable = next((r for r in sim.residents
+                          if r.role == "constable" and r.alive), None)
+        if constable and sim.rng.random() < lt.clerk_letter_chance * boost:
+            unknown = [f for f in constable.knows.values()
+                       if f.lineage not in player.knows
+                       and f.juiciness >= 0.5]
+            if unknown:
+                f = sim.rng.choice(unknown).copy()
+                f.heard_from = constable.rid
+                rumor.receive(sim, player, f)
+                lines.append(f"  {first(constable)} thinks aloud over the "
+                             f"day-book: “{f.text()}”")
+    elif player.job == "post clerk":
+        if sim.rng.random() < lt.clerk_letter_chance:
+            evs = [(i, e) for i, e in enumerate(sim.ledger)
+                   if e.b >= 0 and ("letters", i) not in sim.player_chats
+                   and ("lettertext", e.text) not in sim.player_chats
+                   and sim.byid(e.a) and sim.byid(e.b)]
+            if evs:
+                i, e = sim.rng.choice(evs)
+                sim.player_chats[("letters", i)] = sim.tick
+                sim.player_chats[("lettertext", e.text)] = sim.tick
+                a = sim.byid(e.a)
+                f = rumor.inject(sim, a.name, "was seen talking with",
+                                 first(sim.byid(e.b)), "the Post Office",
+                                 "by letter", [player], juiciness=0.55,
+                                 subject_rid=e.a, object_rid=e.b,
+                                 note=f"A letter across the counter hints: "
+                                      f"{e.text}")
+                lines.append(f"  a letter crosses the counter: “{f.text()}”")
+        if sim.mystery and sim.rng.random() < lt.clerk_case_mail_chance:
+            c = sim.mystery.search(sim, player, "the Post Office")
+            if c:
+                lines.append(f"  among the post, it is THERE: “{c.text}”")
+    elif player.job == "farmhand":
+        me = _pos(sim, player)
+        named = []
+        for o in sim.residents:
+            if o.is_player or not o.alive or sim.tick >= o.travel_until:
+                continue
+            if _dist(_pos(sim, o), me) <= lt.farmhand_sight_radius:
+                player.observe(sim.tick, o.rid, "the lanes", "passing")
+                named.append(f"{first(o)} (for {o.location})")
+        if named:
+            lines.append("  from the field you mark: " + ", ".join(named[:4]))
+
+
+def cmd_pay(sim, player, args):
+    lt = sim.tuning.life
+    if "rent" not in (args or "rent"):
+        return "pay rent — that is the only bill you carry.", 0
+    if sim.player_arrears <= 0:
+        return "you owe nothing at present. Rent falls due weekly.", 0
+    if player.wealth < sim.player_arrears:
+        return f"you owe £{sim.player_arrears:g} and hold " \
+               f"£{player.wealth:.1f}. Not yet.", 0
+    keeper = next((r for r in sim.residents
+                   if r.role == "tavern keeper" and r.alive), None)
+    player.wealth -= sim.player_arrears
+    if keeper:
+        keeper.wealth += sim.player_arrears
+        keeper.rel(player.rid).affinity = clampi(
+            keeper.rel(player.rid).affinity + 6)
+    paid = sim.player_arrears
+    sim.player_arrears = 0.0
+    player.homeless = False
+    return f"you settle £{paid:g} in arrears. Your room is yours again.", 2
+
+
+def cmd_talk(sim, player, args):
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to talk to.", 1
+    before = set(player.knows)
+    rumor.maybe_share(sim, o, player)
+    rumor.maybe_share(sim, o, player)
+    sim._adj(player, o, aff=2, trust=1)
+    sim._adj(o, player, aff=2, trust=1)
+    player.needs["social"] = clamp(player.needs["social"] + 0.12)
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.05)
+    new = [player.knows[l] for l in set(player.knows) - before]
+    if new:
+        return f"{first(o)} leans in: “{new[0].text()}”", \
+            sim.tuning.player.talk_ticks
+    return f"you pass the time with {first(o)}; nothing new surfaces.", \
+        sim.tuning.player.talk_ticks
+
+
+TOPICS = ("life", "work", "family", "friends", "enemies", "past")
+
+
+def cmd_chat(sim, player, args):
+    if " about " not in args:
+        return "chat <name> about <life|work|family|friends|enemies|past|a name>", 0
+    who, _, topic = args.partition(" about ")
+    o = _find(sim, who)
+    if not _reachable(sim, player, o):
+        return "they are not here to chat with.", 1
+    lt = sim.tuning.life
+    topic = topic.strip().lower().replace("the ", "")
+    key = (o.rid, topic)
+    fresh = sim.tick - sim.player_chats.get(key, -9999) \
+        >= lt.chat_cooldown_hours * TICKS_PER_HOUR
+    tier = _trust_tier(sim, player, o)
+    text, sore = _chat_topic(sim, player, o, topic, tier)
+    if sore:
+        o.rel(player.rid).affinity = clampi(
+            o.rel(player.rid).affinity - lt.sore_topic_hit)
+        return text, sim.tuning.player.talk_ticks
+    if fresh:
+        sim.player_chats[key] = sim.tick
+        sim._adj(player, o, aff=lt.chat_affinity, trust=lt.chat_trust)
+        sim._adj(o, player, aff=lt.chat_affinity, trust=lt.chat_trust)
+    player.needs["social"] = clamp(player.needs["social"] + 0.12)
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.05)
+    return text, sim.tuning.player.talk_ticks
+
+
+def _chat_topic(sim, player, o, topic, tier):
+    """(text, sore) — what they'll say, or how they stiffen if you pry."""
+    lt = sim.tuning.life
+    name = first(o)
+    if topic == "life":
+        bits = [f"{o.name}, {o.age}, {o.faction.replace('_', ' ')}"]
+        bits.append("by nature " + ", ".join(o.traits))
+        if o.institutions:
+            bits.append("keeps with the " + " and the ".join(o.institutions))
+        return f"{name} talks easily of themselves: " + "; ".join(bits) + ".", False
+    if topic == "work":
+        if not o.workplace:
+            return f"{name} is {o.role} — the days keep themselves.", False
+        return f"{name} is {o.role} at {o.workplace}, " \
+               f"{o.work_start:02d}:00–{o.work_end:02d}:00 most days.", False
+    if topic == "family":
+        kin = [f"{rel.bond.replace('_', ' ')} — {first(sim.byid(rid))}"
+               for rid, rel in o.rels.items()
+               if rel.bond in ("family", "partner") and sim.byid(rid)]
+        if not kin:
+            return f"{name} has no kin in the valley to speak of.", False
+        return f"{name} speaks of their own: " + "; ".join(kin) + ".", False
+    if topic == "friends":
+        fr = [first(sim.byid(rid)) for rid, rel in o.rels.items()
+              if rel.bond in ("friend", "close_friend") and sim.byid(rid)]
+        if not fr:
+            return f"{name} keeps mostly to themselves.", False
+        return f"{name} counts as friends: " + ", ".join(fr) + ".", False
+    if topic == "enemies":
+        if tier == "acquaintance":
+            return f"{name}'s face closes. “And what business is that of " \
+                   f"yours?”", True
+        foes = [f"{first(sim.byid(rid))} ({(rel.log[-1] if rel.log else rel.bond)})"
+                for rid, rel in o.rels.items()
+                if rel.bond in ("rival", "enemy") and sim.byid(rid)]
+        if not foes:
+            return f"{name} claims no enemies — and seems to mean it.", False
+        return f"{name} lowers their voice about old grievances: " \
+               + "; ".join(foes) + ".", False
+    if topic == "past":
+        if tier == "acquaintance":
+            return f"{name} waves it away. “Old stories, for old friends.”", True
+        ptr = sim.player_chats.get((o.rid, "past#"), 0)
+        evs = [sim.ledger[i] for i in o.events if i < len(sim.ledger)]
+        evs = [e for e in evs if e.text]
+        if ptr < len(evs):
+            sim.player_chats[(o.rid, "past#")] = ptr + 1
+            return f"{name} tells it slowly: “{evs[ptr].text}”", False
+        if tier == "confidant" and (o.has_shame or o.covert_business()):
+            return f"there is something {name} will not speak of — the talk " \
+                   f"circles it and lands elsewhere.", False
+        return f"{name} has told you what there is to tell.", False
+    # a name: their relationship to that person
+    subject = _find(sim, topic)
+    if subject is None:
+        return f"chat about what? (life, work, family, friends, enemies, " \
+               f"past, or a name)", False
+    rel = o.rels.get(subject.rid)
+    if rel is None or (rel.bond == "acquaintance" and abs(rel.affinity) < 20):
+        return f"{name} shrugs: {first(subject)} is just another face in " \
+               f"the lanes to them.", False
+    feel = "warmly" if rel.affinity > 25 else \
+        "coldly" if rel.affinity < -25 else "evenly"
+    line = f"{name} speaks {feel} of {first(subject)} — " \
+           f"{rel.bond.replace('_', ' ')}"
+    shared = [e.text for i in o.events
+              for e in [sim.ledger[i]] if i < len(sim.ledger)
+              and subject.rid in (e.a, e.b) and e.text]
+    if shared and tier != "acquaintance":
+        line += f". “{shared[0]}”"
+    return line + ".", False
+
+
+def cmd_treat(sim, player, args):
+    lt = sim.tuning.life
+    if player.location != "the Tavern":
+        return "the standing of drinks is done at the Tavern.", 1
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to treat.", 1
+    if player.wealth < lt.treat_price:
+        return f"a round costs £{lt.treat_price:g} — you haven't got it.", 0
+    keeper = next((r for r in sim.residents
+                   if r.role == "tavern keeper" and r.alive), None)
+    player.wealth -= lt.treat_price
+    if keeper:
+        keeper.wealth += lt.treat_price
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + lt.treat_affinity)
+    o.rel(player.rid).trust = clampi(
+        o.rel(player.rid).trust + lt.treat_trust)
+    sim._adj(player, o, aff=2)
+    o.needs["fun"] = clamp(o.needs["fun"] + 0.1)
+    o.needs["social"] = clamp(o.needs["social"] + 0.1)
+    rel = o.rel(player.rid)
+    warmth = "warm to you" if rel.trust < sim.tuning.life.friend_trust \
+        else "are glad of your company"
+    player.needs["social"] = clamp(player.needs["social"] + 0.15)
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.1)
+    return f"you stand {first(o)} a drink; they {warmth}. " \
+           f"(£{player.wealth:.1f} left)", 2
+
+
+def cmd_ask(sim, player, args):
+    if " about " not in args:
+        return "ask <name> about <name|case>", 0
+    who, _, what = args.partition(" about ")
+    teller = _find(sim, who)
+    if not _reachable(sim, player, teller):
+        return "they are not here to ask.", 1
+    pt = sim.tuning.player
+    if what.strip().lower() in ("case", "the case", "it"):
+        if not sim.mystery:
+            return "there is no case that you know of.", pt.ask_ticks
+        c = sim.mystery.elicit(sim, player, teller)
+        if c:
+            return f"{first(teller)} lowers their voice: “{c.text}”", \
+                pt.ask_ticks
+        return f"{first(teller)} has nothing more for you — or knows " \
+               f"nothing yet.", pt.ask_ticks
+    subject = _find(sim, what)
+    if not subject:
+        return f"nobody called '{what}' here.", 0
+    f = rumor.ask_about(sim, player, teller, subject.rid)
+    if f:
+        return f"{first(teller)}, of {first(subject)}: “{f.text()}”", \
+            pt.ask_ticks
+    return f"{first(teller)} shrugs: nothing they care to say about " \
+           f"{first(subject)}.", pt.ask_ticks
+
+
+def cmd_follow(sim, player, args):
+    target = _find(sim, args)
+    if not target or not target.alive:
+        return "you cannot find them to follow.", 1
+    pt = sim.tuning.player
+    seen = []
+    for _ in range(pt.follow_hours):
+        if not target.alive or sim.player_jailed:
+            break
+        if player.location != target.location:
+            player.travel_from = player.location
+            player.travel_started = sim.tick
+        player.location = target.location
+        player.travel_until = sim.tick
+        place = sim.town.places.get(target.location)
+        vantage = " (from outside)" if place and place.privacy == "private" \
+            and not place.can_admit(player, sim.town) else ""
+        seen.append(f"  {stamp(sim.tick)[6:]}: {first(target)} — "
+                    f"{target.action} at {target.location}{vantage}")
+        if sim.mystery and is_night(sim.tick) \
+                and target.action in ("pursue", "watch"):
+            c = sim.mystery.observe_anomaly(sim, player, target.rid)
+            if c:
+                seen.append(f"  ...noted: “{c.text}”")
+        advance(sim, TICKS_PER_HOUR, player)
+    return f"you shadow {first(target)}:\n" + "\n".join(seen), 0
+
+
+def cmd_search(sim, player, args):
+    place = _find_place(sim, args) if args else player.location
+    if place != player.location:
+        return "you must be there to search it.", 0
+    if not sim.mystery:
+        return "you poke around and find dust.", sim.tuning.player.search_ticks
+    c = sim.mystery.search(sim, player, place)
+    if c:
+        return f"tucked away, you find it: “{c.text}”", \
+            sim.tuning.player.search_ticks
+    return "you poke around and find nothing of note.", \
+        sim.tuning.player.search_ticks
+
+
+def cmd_routine(sim, player, args):
+    target = _find(sim, args)
+    if not target:
+        return "routine <name> — whom?", 0
+    mine = [s for s in player.sightings if s.who == target.rid]
+    if len(mine) < 3:
+        return f"you haven't seen enough of {first(target)}'s comings and " \
+               f"goings to say.", 0
+    by_phase = {}
+    for s in mine:
+        by_phase.setdefault(phase_of(s.tick), {}) \
+            .setdefault(s.where, 0)
+        by_phase[phase_of(s.tick)][s.where] += 1
+    lines = [f"{first(target)}'s habits, as far as YOUR eyes go "
+             f"({len(mine)} sightings):"]
+    for ph in ("morning", "midday", "evening", "night"):
+        if ph in by_phase:
+            top = sorted(by_phase[ph].items(), key=lambda kv: -kv[1])
+            lines.append(f"  {ph:<8} " + ", ".join(
+                f"{w} ({n}×)" for w, n in top[:2]))
+    return "\n".join(lines), 1
+
+
+def cmd_warn(sim, player, args):
+    target = _find(sim, args)
+    if not _reachable(sim, player, target):
+        return "they are not here to warn.", 1
+    pt = sim.tuning.player
+    trusts = target.rel(player.rid).trust >= pt.warn_trust_min \
+        or player.standing() >= pt.warn_standing_min
+    if trusts:
+        target.warned = True
+        sim.chron("suspicion", f"{first(player)} quietly warns "
+                               f"{first(target)}: stay among folk after dark.")
+        return f"{first(target)} hears you out, pale, and nods.", 2
+    return f"{first(target)} laughs it off — who are you, again?", 2
+
+
+def cmd_spread(sim, player, args):
+    target = _find(sim, args)
+    if not target:
+        return "spread <name> — whom?", 0
+    listeners = _present(sim, player)
+    if not listeners:
+        return "no one here to whisper to.", 1
+    victim_name = first(sim.rng.choice(
+        [o for o in sim.residents if o.alive and o is not target]))
+    lie = rumor.inject(
+        sim, target.name, "was heard threatening", victim_name,
+        sim.rng.choice(["the mill", "the crossroads"]), "late one evening",
+        listeners[:2], juiciness=0.7, subject_rid=target.rid, truth=False,
+        deliberate=True, liar=player.rid)
+    sim.lies_told.append((sim.tick, player.rid, "player", lie))
+    return f"you murmur something ugly about {first(target)} to " \
+           f"{first(listeners[0])}. It will travel.", 2
+
+
+# ------------------------------------------------------- the risky verbs
+def _witnesses_here(sim, player, place, include_sleepers=False):
+    out = [o for o in sim.residents
+           if o.alive and not o.is_player and o.location == place
+           and sim.tick >= o.travel_until
+           and (include_sleepers or o.action != "sleep")]
+    out += [o for o in _passersby(sim, player) if o not in out]
+    return out
+
+
+def cmd_rummage(sim, player, args):
+    jt = sim.tuning.justice
+    target = _find(sim, args)
+    if not target:
+        return "rummage <name> — whose midden?", 0
+    if player.location != target.home:
+        return f"you'd need to be at {target.home} for that " \
+               f"(try: go {target.home}).", 0
+    watchers = _witnesses_here(sim, player, target.home)
+    crime = justice.record_crime(sim, player, "rummage", target,
+                                 target.home, watchers)
+    if crime["seen"]:
+        return f"{first(watchers[0])} catches you elbow-deep in " \
+               f"{first(target)}'s midden. There is no explaining this.", \
+            jt.rummage_ticks
+    if sim.rng.random() > jt.rummage_find_chance:
+        return "ash, bones, and peelings. Nothing worth the smell.", \
+            jt.rummage_ticks
+    if target.means_held:
+        means = target.means_held[0]
+        f = rumor.inject(sim, target.name, "was seen buying", means,
+                         "the store", "this week", [player], juiciness=0.65,
+                         subject_rid=target.rid,
+                         note=f"In {first(target)}'s midden: torn wrapping "
+                              f"that once held {means}.")
+        return f"under the peelings: “{f.text()}”", jt.rummage_ticks
+    evs = [sim.ledger[i] for i in target.events
+           if i < len(sim.ledger) and sim.ledger[i].text]
+    if evs:
+        e = sim.rng.choice(evs)
+        f = rumor.inject(sim, target.name, "was seen talking with",
+                         first(sim.byid(e.b)) if e.b >= 0 else "someone",
+                         target.home, "some while ago", [player],
+                         juiciness=0.5, subject_rid=target.rid,
+                         object_rid=e.b,
+                         note=f"A torn letter in {first(target)}'s midden "
+                              f"hints: {e.text}")
+        return f"a torn letter, pieced together: “{f.text()}”", \
+            jt.rummage_ticks
+    return "nothing but a plain life's leavings.", jt.rummage_ticks
+
+
+def cmd_mail(sim, player, args):
+    jt, lt = sim.tuning.justice, sim.tuning.life
+    if player.location != "the Post Office":
+        return "the letters are at the Post Office.", 0
+    job = JOBS.get(player.job)
+    # The assigned (non-fired) clerk minds the counter lawfully through their
+    # shift and while closing up just after it; a master minds it any hour.
+    # Reading the post at other times — or by anyone but the clerk — is
+    # rifling mail that isn't yours, and the law may come for it.
+    h = hour_of(sim.tick)
+    on_counter = (player.job == "post clerk" and not player.job_fired
+                  and (player.job_rank >= 3
+                       or job["start"] <= h <= job["end"] + jt.mail_grace_hours))
+    postman = next((r for r in sim.residents
+                    if r.role == "postman" and r.alive), None)
+    warn = ""
+    if not on_counter:
+        watchers = _witnesses_here(sim, player, "the Post Office")
+        crime = justice.record_crime(sim, player, "mail", postman,
+                                     "the Post Office", watchers)
+        if crime["seen"]:
+            return f"{first(watchers[0])} finds you with a letter open in " \
+                   f"your hands. There is no explaining this.", jt.mail_ticks
+        # unseen, but you still broke a seal that wasn't yours to break — say
+        # so plainly, so the deed is never silent before it comes back on you.
+        warn = ("you break the seal on letters that aren't yours to open now"
+                " — if it's traced back, the law will come.\n  ")
+    if sim.rng.random() > jt.mail_find_chance:
+        return warn + "bills, sermons, and seed catalogues.", jt.mail_ticks
+    if sim.mystery and sim.rng.random() < 0.5:
+        c = sim.mystery.search(sim, player, "the Post Office")
+        if c:
+            return warn + f"one letter stops you cold: “{c.text}”", jt.mail_ticks
+    evs = [(i, e) for i, e in enumerate(sim.ledger)
+           if e.b >= 0 and e.text and ("letters", i) not in sim.player_chats
+           and sim.byid(e.a) and sim.byid(e.b)]
+    if not evs:
+        return warn + "nothing today but small, dull news.", jt.mail_ticks
+    i, e = sim.rng.choice(evs)
+    sim.player_chats[("letters", i)] = sim.tick
+    a = sim.byid(e.a)
+    f = rumor.inject(sim, a.name, "was seen talking with",
+                     first(sim.byid(e.b)), "the Post Office", "by letter",
+                     [player], juiciness=0.55, subject_rid=e.a,
+                     object_rid=e.b,
+                     note=f"A letter{'' if on_counter else ', unsealed,'} "
+                          f"hints: {e.text}")
+    return warn + f"you read: “{f.text()}”", jt.mail_ticks
+
+
+def cmd_breakin(sim, player, args):
+    jt = sim.tuning.justice
+    target = _find(sim, args.replace("into ", "").replace("in ", "", 1)
+                   if args.startswith(("into ", "in ")) else args)
+    if not target:
+        return "breakin <name> — whose cottage?", 0
+    if player.location != target.home:
+        return f"you'd need to be at {target.home} for that " \
+               f"(try: go {target.home}).", 0
+    occupants = [o for o in sim.residents
+                 if o.alive and not o.is_player and o.location == target.home
+                 and sim.tick >= o.travel_until]
+    awake = [o for o in occupants if o.action != "sleep"]
+    asleep = [o for o in occupants if o.action == "sleep"]
+    watchers = list(awake) + [o for o in _passersby(sim, player)]
+    if not watchers and asleep and sim.rng.random() < jt.breakin_wake_chance:
+        watchers = [sim.rng.choice(asleep)]
+    crime = justice.record_crime(sim, player, "break_in", target,
+                                 target.home, watchers)
+    if crime["seen"]:
+        return f"a floorboard betrays you — {first(watchers[0])} is awake, " \
+               f"and screaming the house down.", jt.breakin_ticks
+    loot = []
+    if target.means_held:
+        means = target.means_held[0]
+        f = rumor.inject(sim, target.name, "was seen buying", means,
+                         "the store", "this week", [player], juiciness=0.75,
+                         subject_rid=target.rid,
+                         note=f"Hidden beneath {first(target)}'s floorboards: "
+                              f"{means}.")
+        loot.append(f"beneath the boards: “{f.text()}”")
+    dark = next((g for g in target.goals
+                 if g.state == "active" and g.covert), None)
+    if dark and dark.target >= 0:
+        gt = sim.byid(dark.target)
+        verb = "was seen walking with" if dark.kind == "tryst" \
+            else "was heard threatening"
+        f = rumor.inject(sim, target.name, verb, first(gt), target.home,
+                         "in their own hand", [player], juiciness=0.8,
+                         subject_rid=target.rid, object_rid=dark.target,
+                         note=f"{first(target)}'s diary circles "
+                              f"{first(gt)} — something is meant for them.")
+        loot.append(f"a diary, and in it: “{f.text()}”")
+    if not loot:
+        for lin, subj in sim.secret_lineages.items():
+            if subj == target.rid and lin in target.knows:
+                rumor.receive(sim, player, target.knows[lin].copy())
+                loot.append(f"letters kept where no letters should be: "
+                            f"“{target.knows[lin].text()}”")
+                break
+    if not loot:
+        loot.append("a plain life: mended clothes, a bible, small savings. "
+                    "You feel small for having looked.")
+    return "inside, quick and quiet:\n  " + "\n  ".join(loot), \
+        jt.breakin_ticks
+
+
+# ---------------------------------------------------- home, trade & heart
+def cmd_home(sim, player, args):
+    """The dwelling ladder: tavern room -> rented cottage -> owned home."""
+    ht = sim.tuning.homes
+    a = (args or "").strip().lower()
+    if a == "rent":
+        if sim.player_dwelling in ("rented", "owned"):
+            return "you already have a cottage of your own.", 0
+        if sim.player_arrears > 0:
+            return "settle your arrears first (pay rent).", 0
+        name = f"{player.name}'s cottage"
+        if name not in sim.town.places:
+            import math
+            from core import Place
+            ang = sim.rng.uniform(0, 2 * math.pi)
+            rad = sim.rng.uniform(4.5, 7.0)
+            sim.town.add(Place(name, "home", round(math.cos(ang) * rad, 1),
+                               round(math.sin(ang) * rad, 1),
+                               owner=player.rid, privacy="private",
+                               capacity=6, tags=["quiet"]))
+            sim.town.build_roads()
+        player.home = name
+        player.homeless = False
+        sim.player_dwelling = "rented"
+        sim.chron("event", f"{first(player)} has taken the little cottage "
+                           f"— a newcomer no longer, maybe.")
+        return f"the cottage is yours to rent (£{ht.cottage_rent:g}/week). " \
+               f"Four walls, a fence, and a patch for a garden.", 2
+    if a == "buy":
+        if sim.player_dwelling == "owned":
+            return "you own your home already.", 0
+        if sim.player_dwelling != "rented":
+            return "rent the cottage first (home rent) — the landlord "\
+                   "won't sell to a stranger.", 0
+        if player.wealth < ht.cottage_price:
+            return f"the cottage would cost £{ht.cottage_price:g}; you "\
+                   f"hold £{player.wealth:.1f}.", 0
+        player.wealth -= ht.cottage_price
+        player.home_owned = True
+        sim.player_dwelling = "owned"
+        sim.chron("event", f"{first(player)} has BOUGHT their cottage — "
+                           f"roots, put down in front of everyone.")
+        return f"the deed is yours. No rent again, ever. " \
+               f"(£{player.wealth:.1f} left)", 2
+    d = {"tavern": "a lodger's room at the Tavern",
+         "rented": f"a rented cottage (£{ht.cottage_rent:g}/week)",
+         "owned": "your own cottage, owned outright",
+         "spouse": "your spouse's home"}[sim.player_dwelling]
+    lines = [f"you live in {d}."
+             + (f" Comfort {sim.player_comfort}/{ht.furnish_max}."
+                if sim.player_dwelling in ("rented", "owned") else "")]
+    if sim.player_dwelling == "tavern":
+        lines.append(f"  home rent — take the empty cottage "
+                     f"(£{ht.cottage_rent:g}/week)")
+    if sim.player_dwelling == "rented":
+        lines.append(f"  home buy — buy it outright "
+                     f"(£{ht.cottage_price:g})")
+    return "\n".join(lines), 0
+
+
+def cmd_furnish(sim, player, args):
+    ht = sim.tuning.homes
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "you have no rooms of your own to furnish.", 0
+    if player.location != player.home:
+        return f"you'd want to be home for that (go {player.home}).", 0
+    if sim.player_comfort >= ht.furnish_max:
+        return "the cottage is as snug as it will get.", 0
+    if player.wealth < ht.furnish_price:
+        return f"good furnishings cost £{ht.furnish_price:g}.", 0
+    player.wealth -= ht.furnish_price
+    sim.player_comfort += 1
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.15)
+    return f"a proper bed, a rug, a chair by the window — comfort " \
+           f"{sim.player_comfort}/{ht.furnish_max}. You sleep better " \
+           f"here now. (£{player.wealth:.1f} left)", 3
+
+
+def cmd_garden(sim, player, args):
+    ht = sim.tuning.homes
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "no ground of your own to dig.", 0
+    if player.location != player.home:
+        return f"the garden is at home (go {player.home}).", 0
+    g = sim.player_garden
+    d = day_of(sim.tick)
+    if g is None or g.get("withered"):
+        if player.wealth < ht.garden_plant_price:
+            return f"seed costs £{ht.garden_plant_price:g}.", 0
+        player.wealth -= ht.garden_plant_price
+        sim.player_garden = {"planted": d, "tended": d,
+                             "mature": False, "withered": False}
+        return f"you turn the ground and set the rows. Tend it every day "\
+               f"or two; in {ht.garden_grow_days} days it feeds you.", 4
+    g["tended"] = d
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.1)
+    state = "in full bearing" if g["mature"] else "coming along"
+    return f"an hour on your knees in your own dirt — the garden is " \
+           f"{state}, and your head is quieter for it.", 6
+
+
+def cmd_apply(sim, player, args):
+    mt = sim.tuning.mastery
+    name = (args or "").strip().lower()
+    match = next((n for n in JOBS if n.startswith(name)), None) if name \
+        else None
+    if match is None:
+        return "apply <trade>: " + ", ".join(JOBS), 0
+    if match == player.job and not player.job_fired:
+        return f"you already work the {match}'s post.", 0
+    if match in player.fired_from:
+        return f"the {match}'s door is closed to you — you were dismissed "\
+               f"once already.", 0
+    if match == "deputy":
+        constable = next((r for r in sim.residents
+                          if r.role == "constable" and r.alive), None)
+        if constable is None:
+            return "there is no constable to deputise you.", 0
+        if constable.rel(player.rid).trust < mt.deputy_trust_min \
+                and player.standing() < mt.deputy_standing_min:
+            return f"{first(constable)} looks you over: “Earn some trust "\
+                   f"first.” (the constable must think well of you)", 1
+    if player.job and player.job_fired:
+        player.fired_from.append(player.job)
+    player.job = match
+    player.job_fired = False
+    player.job_rank = 1
+    player.job_shifts = 0
+    player.missed_shifts = 0
+    j = JOBS[match]
+    return f"taken on: {match}, {j['start']:02d}:00–{j['end']:02d}:00 at " \
+           f"{j['place']}. {j['blurb']}.", 2
+
+
+def cmd_court(sim, player, args):
+    rt = sim.tuning.romance
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to court.", 1
+    rel_o = o.rel(player.rid)
+    if rel_o.bond in ("family",):
+        return "that would not do, and you know it.", 0
+    if sim._partnered(o):
+        return f"{first(o)} is spoken for.", 1
+    if rel_o.affinity < rt.court_min_affinity:
+        return f"{first(o)} deflects it kindly — they hardly know you. "\
+               f"(warm them up first)", 2
+    key = (o.rid, "court")
+    fresh = sim.tick - sim.player_chats.get(key, -9999) \
+        >= sim.tuning.life.chat_cooldown_hours * TICKS_PER_HOUR
+    if fresh:
+        sim.player_chats[key] = sim.tick
+        sim._adj(player, o, attr=rt.court_attraction_gain, aff=3)
+        sim._adj(o, player, attr=rt.court_attraction_gain - 1, aff=3)
+    ro = o.rel(player.rid)
+    if ro.attraction >= rt.propose_attraction \
+            and ro.affinity >= rt.propose_affinity:
+        return f"{first(o)}'s eyes stay on you a moment too long. " \
+               f"(they would say yes — propose {first(o).lower()})", 3
+    return f"a walk, a word, a look held — {first(o)} smiles despite " \
+           f"themselves.", 3
+
+
+def cmd_propose(sim, player, args):
+    rt = sim.tuning.romance
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to ask.", 1
+    if sim._partnered(player):
+        return "you are married already.", 0
+    if sim._partnered(o):
+        return f"{first(o)} is spoken for.", 1
+    ro = o.rel(player.rid)
+    if ro.attraction < rt.propose_attraction \
+            or ro.affinity < rt.propose_affinity:
+        return f"{first(o)} goes still, and gently says not yet. "\
+               f"(court them further)", 3
+    ra = player.rel(o.rid)
+    ra.bond = ro.bond = "partner"
+    ra.locked = ro.locked = True
+    if sim.player_dwelling in ("rented", "owned"):
+        o.home = player.home
+    else:
+        player.home = o.home
+        player.homeless = False
+        sim.player_dwelling = "spouse"
+    sim.record("marriage", player, o,
+               f"{first(player)} and {first(o)} are to be married! The "
+               f"whole valley will drink to it.")
+    return f"{first(o)} says yes. The banns will be read; the town has "\
+           f"its happy scandal — and you have a home with " \
+           f"{first(o)} in it.", 4
+
+
+# ------------------------------------------------------------ favors & law
+def cmd_favors(sim, player, args):
+    open_fv = [fv for fv in sim.favors
+               if not fv["done"] and not fv.get("lapsed")]
+    if not open_fv:
+        return "no one is waiting on your kindness just now.", 0
+    lines = ["ASKED OF YOU"]
+    for fv in open_fv:
+        asker = sim.byid(fv["asker"])
+        if fv["kind"] == "loan":
+            lines.append(f"  lend {first(asker)} £{fv['amount']:g} "
+                         f"(by day {fv['deadline']})")
+        else:
+            target = sim.byid(fv["target"])
+            lines.append(f"  carry {first(asker)}'s parcel to "
+                         f"{first(target)} (by day {fv['deadline']})")
+    return "\n".join(lines), 0
+
+
+def _fulfil_favor(sim, player, fv):
+    ft = sim.tuning.favors
+    asker = sim.byid(fv["asker"])
+    fv["done"] = True
+    asker.rel(player.rid).affinity = clampi(
+        asker.rel(player.rid).affinity + ft.fulfil_affinity)
+    asker.rel(player.rid).trust = clampi(
+        asker.rel(player.rid).trust + ft.fulfil_trust)
+    sim._adj(player, asker, aff=4)
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.1)
+
+
+def cmd_lend(sim, player, args):
+    target = _find(sim, args)
+    if not target:
+        return "lend <name> — to whom?", 0
+    fv = next((fv for fv in sim.favors
+               if fv["kind"] == "loan" and fv["asker"] == target.rid
+               and not fv["done"] and not fv.get("lapsed")), None)
+    if fv is None:
+        return f"{first(target)} hasn't asked you for money.", 0
+    if not _reachable(sim, player, target):
+        return "they are not here — hand it over in person.", 1
+    if player.wealth < fv["amount"]:
+        return f"you'd need £{fv['amount']:g} and hold " \
+               f"£{player.wealth:.1f}.", 0
+    player.wealth -= fv["amount"]
+    target.wealth += fv["amount"]
+    _fulfil_favor(sim, player, fv)
+    from core import Goal, Step, LifeEvent
+    sim.ledger.append(LifeEvent(sim.tick, "debt", target.rid, player.rid,
+                                f"{first(target)} owes {first(player)} "
+                                f"£{fv['amount']:g}, lent in a hard week.",
+                                {"amount": fv["amount"]}))
+    target.events.append(len(sim.ledger) - 1)
+    target.goals.append(Goal(
+        "repay_debt", target.rid, player.rid,
+        urgency=sim.tuning.goals.start_urgency,
+        steps=[Step("repay", target=player.rid, wealth_min=fv["amount"])],
+        data={"amount": fv["amount"], "ledger": len(sim.ledger) - 1}))
+    sim.record("debt", player, target,
+               f"{first(player)} lent {first(target)} £{fv['amount']:g} "
+               f"in a hard week.", amount=fv["amount"])
+    return f"you count out £{fv['amount']:g} into {first(target)}'s hands. " \
+           f"They will not forget it. (£{player.wealth:.1f} left)", 2
+
+
+def cmd_deliver(sim, player, args):
+    target = _find(sim, args)
+    if not target:
+        return "deliver <name> — to whom?", 0
+    fv = next((fv for fv in sim.favors
+               if fv["kind"] == "delivery" and fv["target"] == target.rid
+               and not fv["done"] and not fv.get("lapsed")), None)
+    if fv is None:
+        return f"you carry nothing for {first(target)}.", 0
+    ft = sim.tuning.favors
+    asker = sim.byid(fv["asker"])
+    if _reachable(sim, player, target):
+        _fulfil_favor(sim, player, fv)
+        target.rel(player.rid).affinity = clampi(
+            target.rel(player.rid).affinity + ft.deliver_target_affinity)
+        return f"{first(target)} takes the parcel, pleased — and thinks a " \
+               f"little better of you and of {first(asker)} both.", 2
+    # they roam — but a parcel can always be left at their own door.
+    if player.location == target.home:
+        _fulfil_favor(sim, player, fv)
+        return f"{first(target)} is out, so you leave the parcel at their " \
+               f"door. The kindness to {first(asker)} still counts.", 2
+    return f"{first(target)} isn't here to take it — hand it over in " \
+           f"person, or leave it at their home ({target.home}).", 1
+
+
+def cmd_whereabouts(sim, player, args):
+    """Take a statement about the crime night — it becomes an alibi fact
+    that can mechanically contradict what witnesses actually saw."""
+    if not sim.mystery or not sim.mystery.event_fired:
+        return "whereabouts on what night? Nothing has happened — yet.", 0
+    target = _find(sim, args)
+    if not _reachable(sim, player, target):
+        return "they are not here to ask.", 1
+    day = sim.mystery.event_day
+    C = sim.mystery.cast.get("culprit")
+    if target is C:
+        f = rumor.fabricate_alibi(sim, target, [player], day=day)
+        return f"{first(target)} is very sure: “{f.text()}”", 3
+    f = rumor.inject(sim, target.name, "was seen talking with",
+                     "their own hearth", target.home, "all that night",
+                     [player], juiciness=0.4, subject_rid=target.rid,
+                     kind="alibi", day=day, phase="night")
+    return f"{first(target)} thinks back: “{f.text()}”", 3
+
+
+def cmd_report(sim, player, args):
+    """Hand what you hold to the Watch — the honest lever between doing
+    nothing and a public accusation."""
+    target = _find(sim, args)
+    if not target:
+        return "report <name> — whom?", 0
+    constable = next((r for r in sim.residents
+                      if r.role == "constable" and r.alive), None)
+    if constable is None:
+        return "the town has no constable to hear you.", 0
+    if constable is target:
+        return "reporting the constable to the constable would be a short "\
+               "conversation.", 0
+    in_person = _reachable(sim, player, constable)
+    at_watch = player.location == "the Watch House"
+    if not in_person and not at_watch:
+        return f"the constable is not here — find {first(constable)}, or " \
+               f"leave your account at the Watch House.", 1
+    facts = [f for f in player.knows.values()
+             if f.subject_rid == target.rid
+             and (f.kind in ("clue", "crime") or f.juiciness >= 0.55
+                  or drama(f) >= 3)]
+    if not facts:
+        return f"you have nothing on {first(target)} worth the "\
+               f"constable's time.", 1
+    new = 0
+    for f in facts:
+        if f.lineage not in constable.knows:
+            constable.knows[f.lineage] = f.copy()
+            new += 1
+    constable.rel(player.rid).trust = clampi(
+        constable.rel(player.rid).trust + 4)
+    import suspicion as susp
+    alarming = susp._alarming_facts(sim, constable, target.rid)
+    if in_person:
+        lines = [f"you lay it out for {first(constable)}: {len(facts)} "
+                 f"thing(s), {new} of them news to the law."]
+    else:
+        lines = [f"{first(constable)} is out, so you set down a written "
+                 f"account at the Watch House: {len(facts)} thing(s), "
+                 f"{new} of them news to the law."]
+    if len(alarming) >= sim.tuning.suspicion.watch_facts_min:
+        constable.vigil = (target.rid, sim.tick + 2 * TICKS_PER_DAY)
+        sim.chron("suspicion",
+                  f"{first(player)} lays their case before "
+                  f"{first(constable)}, who starts watching "
+                  f"{first(target)}.")
+        lines.append(f"{first(constable)} " + ("hears you out"
+                     if in_person else "will find it")
+                     + f" — and will be keeping an eye on {first(target)}.")
+    else:
+        lines.append(f"{first(constable)} " + ("notes it down"
+                     if in_person else "will read it") +
+                     ". “Bring me more than talk.”")
+    return "\n".join(lines), 3
+
+
+# ------------------------------------------------------- casebook & justice
+def cmd_casebook(sim, player, args):
+    if not player.knows:
+        return "your casebook is empty.", 0
+    lines = ["CASEBOOK"]
+    by_subject = {}
+    for f in player.knows.values():
+        by_subject.setdefault(f.subject_rid, []).append(f)
+    for rid, facts in by_subject.items():
+        o = sim.byid(rid)
+        lines.append(f"— {o.name if o else '(unclear)'}:")
+        for f in facts:
+            src = "witnessed" if f.heard_from < 0 else \
+                f"per {first(sim.byid(f.heard_from))}" \
+                if sim.byid(f.heard_from) else "heard"
+            when = f" [{f.phase} of day {f.day}]" if f.day >= 0 else ""
+            lines.append(f"    “{f.text()}” ({src}){when}")
+        for i, a in enumerate(facts):
+            for b in facts[i + 1:]:
+                if contradicts(a, b):
+                    lines.append(f"    ✗ CONTRADICTION: “{a.text()}” "
+                                 f"vs “{b.text()}”")
+    return "\n".join(lines), 0
+
+
+def cmd_board(sim, player, args):
+    if not sim.mystery:
+        return "no case on the board.", 0
+    m = sim.mystery
+    suspects = {f.subject_rid for f in player.knows.values()
+                if f.subject_rid >= 0}
+    lines = ["THE BOARD"]
+    any_row = False
+    for rid in suspects:
+        o = sim.byid(rid)
+        if not o or o.is_player:
+            continue
+        marks = {cl: m.claim_support(sim, player, cl, rid)
+                 for cl in ("motive", "means", "opportunity")}
+        if all(v == "none" for v in marks.values()):
+            continue
+        any_row = True
+        mark = {"supported": "✔", "disputed": "≠", "none": "·"}
+        lines.append(f"  {first(o):<14} motive {mark[marks['motive']]}   "
+                     f"means {mark[marks['means']]}   "
+                     f"opportunity {mark[marks['opportunity']]}")
+    if not any_row:
+        lines.append("  (nothing points anywhere yet)")
+    if "identity" in m.player_found:
+        lines.append("  → motive, means and opportunity converge. "
+                     "You could name them.")
+    return "\n".join(lines), 0
+
+
+def cmd_accuse(sim, player, args):
+    target = _find(sim, args)
+    if not target:
+        return "accuse <name> — whom?", 0
+    if not sim.mystery:
+        return "accuse them of what, exactly?", 0
+    v = sim.mystery.accuse(sim, player, target)
+    outcome = v.get("outcome")
+    lines = []
+    if outcome == "prevented":
+        lines.append(f"You name {first(target)} before it happens. "
+                     f"The watch is set; the intended victim is warned.")
+    elif outcome == "convicted":
+        lines.append(f"VERDICT: you named {first(target)} — RIGHT.")
+    elif outcome == "wrong":
+        if v["pre_event"]:
+            lines.append(f"You accuse {first(target)} — wrongly. They will "
+                         f"not forget it, the village doubts you now, and "
+                         f"whoever is really moving in the dark just got "
+                         f"more careful.")
+        else:
+            lines.append(f"VERDICT: you named {first(target)} — WRONG.")
+    else:   # unproven — right name, not enough behind it
+        lines.append(f"You point at {first(target)}. You may even be right — "
+                     f"but a bare name is not proof, and the village will not "
+                     f"move on it.")
+    lines.append(f"Evidential support: {v['n_supported']}/3 "
+                 f"({', '.join(k + ':' + s for k, s in v['support'].items())})")
+    if outcome == "convicted" and v["n_supported"] >= 3:
+        lines.append("Airtight: the truth, proven. The town will sleep again.")
+    elif outcome == "convicted":
+        lines.append("Enough to convict — the case holds.")
+    elif outcome == "unproven":
+        lines.append("Gather more — motive, means, or opportunity — before "
+                     "you stake your name again.")
+    elif outcome == "wrong" and v["n_supported"] >= 2:
+        lines.append("Wrong — but honestly argued. The evidence misled you.")
+    return "\n".join(lines), 2
+
+
+def cmd_status(sim, player, args):
+    from core import season_of
+    lt, ht = sim.tuning.life, sim.tuning.homes
+    n = player.needs
+    d = day_of(sim.tick)
+    until_rent = (lt.rent_period_days - ((d - 1) % lt.rent_period_days)) \
+        % lt.rent_period_days or lt.rent_period_days
+    rank = RANK_NAMES.get(player.job_rank, "")
+    job = f"{rank + ' ' if rank else ''}{player.job} " \
+          f"({JOBS[player.job]['start']:02d}–" \
+          f"{JOBS[player.job]['end']:02d} at {JOBS[player.job]['place']})" \
+        if player.job else "none"
+    if player.job_fired:
+        job += " — DISMISSED"
+    worn = "  (worn down — your memory for detail suffers)" \
+        if n["fun"] < 0.15 else ""
+    dwelling = {"tavern": "a room at the Tavern",
+                "rented": f"your rented cottage",
+                "owned": "your own cottage",
+                "spouse": f"home, with your spouse"}[sim.player_dwelling]
+    rent_amt = lt.rent if sim.player_dwelling == "tavern" \
+        else ht.cottage_rent
+    rent_line = "  no rent — the roof is yours" \
+        if sim.player_dwelling in ("owned", "spouse") else \
+        f"  rent £{rent_amt:g} due in {until_rent} day(s)" \
+        + (f"; ARREARS £{sim.player_arrears:g} — you sleep rough"
+           if player.homeless else "")
+    spouse = next((first(sim.byid(oid)) for oid, rel in player.rels.items()
+                   if rel.bond == "partner" and sim.byid(oid)), None)
+    lines = [
+        f"{stamp(sim.tick)} ({season_of(sim.tick, sim.tuning.calendar.season_days)}) "
+        f"— {player.location}",
+        f"  energy {n['energy']:.0%}  hunger {n['hunger']:.0%}  "
+        f"spirits {n['fun']:.0%}{worn}",
+        f"  £{player.wealth:.1f}; standing {player.standing():.0f}; "
+        f"trade: {job}",
+        f"  living in {dwelling}"
+        + (f"; married to {spouse}" if spouse else ""),
+        rent_line,
+    ]
+    return "\n".join(lines), 0
+
+
+COMMANDS = {
+    "look": cmd_look, "map": cmd_map, "go": cmd_go, "wait": cmd_wait,
+    "sleep": cmd_sleep, "eat": cmd_eat, "work": cmd_work, "pay": cmd_pay,
+    "talk": cmd_talk, "chat": cmd_chat, "treat": cmd_treat, "ask": cmd_ask,
+    "follow": cmd_follow, "search": cmd_search, "routine": cmd_routine,
+    "warn": cmd_warn, "spread": cmd_spread, "rummage": cmd_rummage,
+    "mail": cmd_mail, "breakin": cmd_breakin, "break": cmd_breakin,
+    "favors": cmd_favors, "lend": cmd_lend, "deliver": cmd_deliver,
+    "whereabouts": cmd_whereabouts, "report": cmd_report,
+    "home": cmd_home, "furnish": cmd_furnish, "garden": cmd_garden,
+    "apply": cmd_apply, "court": cmd_court, "propose": cmd_propose,
+    "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
+    "status": cmd_status,
+}
+
+
+def execute(sim, player, line):
+    """Run one command line; advance time by its cost. Returns output text."""
+    line = line.strip()
+    if not line:
+        return ""
+    verb, _, args = line.partition(" ")
+    verb = verb.lower()
+    if verb == "help":
+        return __doc__.split("Commands:")[1]
+    fn = COMMANDS.get(verb)
+    if fn is None:
+        return f"unknown command '{verb}' (try: help)"
+    text, ticks = fn(sim, player, args.strip())
+    advance(sim, ticks, player)
+    return text
+
+
+def choose_job(sim, player):
+    print("A newcomer needs a trade — the rent will not pay itself.")
+    for name, j in JOBS.items():
+        print(f"  {name:<11} {j['start']:02d}:00–{j['end']:02d}:00 at "
+              f"{j['place']} — {j['blurb']}")
+    print("  none        live on your savings, and your wits")
+    while True:
+        try:
+            line = input("your trade> ").strip().lower()
+        except EOFError:
+            line = ""
+        if line in ("", "none"):
+            player.job = ""
+            print("No trade, then. Your purse had better be deep.\n")
+            return
+        match = next((n for n in JOBS if n.startswith(line)), None)
+        if match:
+            player.job = match
+            j = JOBS[match]
+            print(f"You are the new {match}: {j['start']:02d}:00–"
+                  f"{j['end']:02d}:00 at {j['place']}.\n")
+            return
+        print("(barkeep, post clerk, farmhand, or none)")
+
+
+def _drain_notices(sim):
+    for note in sim.player_notices:
+        print(f"  ! {note}")
+    sim.player_notices.clear()
+
+
+def repl(sim, player):
+    print(f"\nYou are {player.name}, newly lodged at the Tavern.")
+    print("Something in this town is wrong. Type 'help' for commands.\n")
+    if not player.job:
+        choose_job(sim, player)
+    total = sim.days * TICKS_PER_DAY if sim.days > 0 else None
+    while True:
+        if sim.player_jailed:
+            v = sim.player_jailed
+            print("\n" + "=" * 74)
+            print(v["text"])
+            if v["wrongful"]:
+                print("You are innocent of what they say. It does not "
+                      "matter tonight.")
+            print("THE LOCK-UP — GAME OVER")
+            print("=" * 74)
+            sim.print_report()
+            return
+        if total and sim.tick >= total:
+            print("\n— The days you gave yourself are spent. —")
+            sim.print_report()
+            return
+        _drain_notices(sim)
+        try:
+            line = input(f"[{stamp(sim.tick)} | {player.location}] > ")
+        except EOFError:
+            print()
+            return
+        if line.strip().lower() in ("quit", "exit"):
+            sim.print_report()
+            return
+        out = execute(sim, player, line)
+        if out:
+            print(out)

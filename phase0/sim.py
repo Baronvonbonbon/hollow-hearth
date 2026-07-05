@@ -1,0 +1,1016 @@
+#!/usr/bin/env python3
+"""
+Hollow Hearth — Phase 0.5 simulation engine
+===========================================
+The living village. Residents pursue needs AND long-horizon goals on a spatial
+map; when they meet, the INTERACTION MATRIX picks what happens from their
+relationship, traits, the PLACE, and their ROLES. Information moves through
+the rumor net and rots — organically, and now *on purpose* (motivated lying).
+People hear what's said about them and react; people with something to hide
+notice being watched and break their routines, but their goals keep pressing.
+
+Run:  python3 sim.py [seed] [days] [--mystery] [--prevent]
+                     [--set group.dial=value ...] [--dials]
+                     [--bio NAME | --bio all] [--save FILE] [--load FILE]
+"""
+
+import sys
+
+from core import (Fact, Rel, LifeEvent, TRAITS, first, clamp, clampi, drama,
+                  day_of, weekday_of, hour_of, minute_of, is_night, stamp,
+                  TICKS_PER_DAY, TICKS_PER_HOUR)
+from tuning import Tuning, parse_overrides, describe
+from world import generate_world, SOCIAL_PLACES
+import rumor
+import goals
+import suspicion
+
+
+class Sim:
+    def __init__(self, seed, days, tuning=None, with_mystery=False,
+                 prevent=False, skip_gen=False):
+        import random
+        self.seed = seed
+        self.rng = random.Random(seed)
+        self.days = days
+        self.tuning = tuning or Tuning()
+        self.with_mystery = with_mystery
+        self.prevent = prevent
+        self.tick = 0
+        self.log = []
+        self.next_lineage = 1
+        self.told = set()                # (speaker, listener, lineage) fast lookup
+        self.told_log = []               # same triples, ordered (for attribution)
+        self.pair_cd = {}
+        self.logged_quarrels = set()
+        self.seed_milestones = set()
+        self.secret_lineages = {}        # lineage -> subject rid (confided secrets)
+        self.lies_told = []              # (tick, liar_rid, mode, variant)
+        self.aborted_today = set()       # (goal kind, day) — one spooked log per day
+        self.day_stats = {"chats": 0, "quarrels": 0, "events": 0}
+        self.seed_fact = None
+        self.seed_witness = None
+        self.mystery = None
+        # --- phase 0.9: the player's life and the town's ledger against them
+        self.player_crimes = []          # ground truth of what the player did
+        self.crime_lineages = {}         # fact lineage -> player_crimes index
+        self.player_framed = False
+        self.player_arrears = 0.0
+        self.player_worked = set()       # days on which the player worked
+        self.player_jailed = None        # verdict dict once the town convicts
+        self.player_notices = []         # queued messages for the REPL
+        self.player_chats = {}           # (rid, topic) bookkeeping for chat
+        self.gathering = None            # (tick, place, text): funeral etc.
+        self.story_act = 1                   # the cozy door: 1 life, 2 tension, 3 mystery
+        self.favors = []                 # open requests for the player's help
+        # --- phase 0.95 W7-W13 ---
+        self.player_dwelling = "tavern"  # tavern | rented | owned | spouse
+        self.player_comfort = 0          # furnishings in your own place
+        self.player_garden = None        # {"planted","tended","mature","withered"}
+        self.case_count = 1              # which case this town is on
+        self.cold_cases = []             # unsolved windows, kept for the report
+        self.newcomer_due = None         # (tick, role, workplace) after a removal
+        self.festival_until = -1
+        if skip_gen:
+            return                       # snapshot loading fills the rest in
+        generate_world(self)
+        goals.assign_goals(self)
+        import plots
+        plots.assign_plots(self)
+        if with_mystery:
+            from mystery import Mystery
+            self.mystery = Mystery(self)
+        else:
+            self.seed_secret()
+
+    # ================================================================ helpers
+    def byid(self, rid):
+        for r in self.residents:
+            if r.rid == rid:
+                return r
+        return None
+
+    def present_at(self, place, exclude=None):
+        """Everyone awake and arrived at a place (watchers and lurkers count)."""
+        return [o for o in self.residents
+                if o.alive and o is not exclude and o.location == place
+                and self.tick >= o.travel_until and o.action != "sleep"]
+
+    # ================================================================= ledger
+    def record(self, kind, a, b=None, text="", **data):
+        ev = LifeEvent(self.tick, kind, a.rid, b.rid if b else -1, text, data)
+        self.ledger.append(ev)
+        idx = len(self.ledger) - 1
+        a.events.append(idx)
+        if b:
+            b.events.append(idx)
+        self.day_stats["events"] += 1
+        if kind in ("romance", "marriage", "feud", "betrayal", "death",
+                    "debt", "reconcile", "repayment", "slight",
+                    "disappearance", "blackmail", "sabotage", "theft",
+                    "poisoning", "flight", "arrival"):
+            self.chron(kind, text)
+        return ev
+
+    def chron(self, cat, text):
+        self.log.append((self.tick, cat, text))
+        # the town is legible: public happenings reach the player as talk
+        if cat in self.tuning.pacing.notice_kinds.split(","):
+            player = next((r for r in self.residents if r.is_player), None)
+            if player is not None and player.alive and not self.player_jailed \
+                    and len(self.player_notices) < 12:
+                self.player_notices.append(f"word about town: {text}")
+
+    # =============================================================== the acts
+    def player_friend_count(self):
+        player = next((r for r in self.residents if r.is_player), None)
+        if player is None:
+            return 0
+        thr = self.tuning.life.friend_trust
+        return sum(1 for r in self.residents
+                   if r.alive and not r.is_player
+                   and (r.rel(player.rid).trust >= thr
+                        or r.rel(player.rid).bond in ("friend", "close_friend")))
+
+    def advance_acts(self):
+        """The cozy door: acts open on attachment, with fallback days."""
+        pt = self.tuning.pacing
+        if not pt.acts_enabled or self.story_act >= 3:
+            return
+        d, friends = day_of(self.tick), self.player_friend_count()
+        if self.story_act == 1 and ((d >= pt.act2_day_min
+                               and friends >= pt.act2_friends_min)
+                              or d >= pt.act2_day_max):
+            self.story_act = 2
+            self.chron("event", "Talk in the tavern has an edge to it "
+                                "lately; old grudges are finding their "
+                                "voices again.")
+        elif self.story_act == 2 and ((d >= pt.act3_day_min
+                                 and friends >= pt.act3_friends_min)
+                                or d >= pt.act3_day_max):
+            self.story_act = 3
+            self.chron("event", "Something has curdled in the valley — you "
+                                "can feel it in how doors close at dusk.")
+            if self.mystery:
+                self.mystery.open_act3(self)
+
+    # ============================================================ non-mystery
+    def seed_secret(self):
+        pool = [r for r in self.residents if r.alive]
+        a, b = self.rng.sample(pool, 2)
+        f = rumor.inject(self, a.name, "was seen arguing with", b.name,
+                         "the mill", "Sunday night", [], juiciness=0.95,
+                         subject_rid=a.rid, object_rid=b.rid)
+        w = self.rng.choice([r for r in pool if r not in (a, b)])
+        w.knows[f.lineage] = f
+        self.seed_fact, self.seed_witness = f, w
+
+    def seed_holders(self):
+        if not self.seed_fact:
+            return 0
+        return sum(1 for r in self.residents if self.seed_fact.lineage in r.knows)
+
+    # ============================================================ needs & act
+    def update_needs(self, r):
+        n, tn = r.needs, self.tuning.needs
+        n["energy"] = clamp(n["energy"] - tn.energy_decay
+                            + (tn.sleep_recovery if r.action == "sleep" else 0))
+        n["hunger"] = clamp(n["hunger"] - tn.hunger_decay
+                            + (tn.eat_recovery if r.action == "eat" else 0))
+        n["fun"] = clamp(n["fun"] - tn.fun_decay
+                         + (tn.relax_recovery if r.action == "relax" else 0))
+        n["social"] = clamp(n["social"] - tn.social_decay)
+        if r.ill:
+            n["energy"] = clamp(n["energy"] - tn.illness_energy_drain)
+
+    def update_player_needs(self, r):
+        """The player's survival-lite pressure: decay always; recovery only
+        through the explicit sleep/eat verbs (player.py sets the action).
+        A furnished home sleeps better; a spouse's company sustains."""
+        n, tn, lt = r.needs, self.tuning.needs, self.tuning.life
+        rec = 0.0
+        if r.action == "sleep":
+            rec = lt.sleep_recovery
+            if r.homeless or r.location != r.home:
+                rec *= lt.rough_sleep_mult
+            elif self.player_dwelling in ("rented", "owned"):
+                rec += self.player_comfort \
+                    * self.tuning.homes.furnish_sleep_bonus
+        n["energy"] = clamp(n["energy"]
+                            - tn.energy_decay * lt.energy_decay_mult + rec)
+        n["hunger"] = clamp(n["hunger"]
+                            - tn.hunger_decay * lt.hunger_decay_mult)
+        company = 0.0
+        for oid, rel in r.rels.items():
+            if rel.bond == "partner":
+                o = self.byid(oid)
+                if o and o.alive and o.location == r.location:
+                    company = self.tuning.romance.spouse_company
+                break
+        n["fun"] = clamp(n["fun"] - tn.fun_decay * 0.5 + company)
+        n["social"] = clamp(n["social"] - tn.social_decay * 0.5 + company)
+
+    def choose_action(self, r):
+        n, t, tn = r.needs, self.tick, self.tuning.ai
+        cands = []
+        cur = r.location
+        r.pursuing = None
+        r.watching = -1
+
+        def add(score, action, place):
+            if place not in self.town.places:
+                return
+            p = self.town.places[place]
+            if not p.can_admit(r, self.town):
+                return
+            # the warned and the wary shun lonely spots after dark
+            if (r.warned and is_night(t) and "isolated" in p.tags
+                    and action in ("socialize", "relax")):
+                return
+            score -= tn.travel_cost * self.town.travel_ticks(cur, place)
+            cands.append((score, action, place))
+
+        add((1 - n["energy"]) * tn.sleep_weight
+            + (tn.sleep_night_bonus if is_night(t) else -tn.sleep_day_penalty),
+            "sleep", r.home)
+        meal = tn.mealtime_bonus if hour_of(t) in (7, 8, 12, 13, 18, 19) else 0
+        add((1 - n["hunger"]) * tn.eat_weight + meal, "eat", r.home)
+        add((1 - n["hunger"]) * tn.eat_weight + meal - tn.tavern_meal_penalty,
+            "eat", "the Tavern")
+
+        if r.works_now(t) and not r.ill:
+            w = tn.work_weight + (tn.diligent_bonus if r.has("diligent") else 0) \
+                - (tn.lazy_penalty if r.has("lazy") else 0)
+            w -= max(0, 0.4 - n["energy"]) * 2 + max(0, 0.3 - n["hunger"]) * 2
+            add(w, "work", r.workplace)
+
+        sc = (1 - n["social"]) * tn.social_weight \
+            + (tn.sociable_bonus if r.has("sociable") else 0) \
+            - (tn.solitary_penalty if r.has("solitary") else 0) \
+            + (tn.gossipy_bonus if r.has("gossipy") else 0)
+        if r.has("devout") and weekday_of(t) == "Sun" and 8 <= hour_of(t) < 12:
+            add(sc + tn.worship_bonus, "worship", "the Church")
+        for place in SOCIAL_PLACES:
+            add(sc + self.rng.uniform(-0.3, 0.3), "socialize", place)
+        if self.tick < self.festival_until:      # the whole town turns out
+            add(sc + self.tuning.calendar.festival_social_pull,
+                "socialize", "the Market Square")
+
+        add((1 - n["fun"]) * tn.relax_weight
+            + (tn.lazy_relax_bonus if r.has("lazy") else 0), "relax",
+            self.rng.choice(["the Tavern", r.home, "the Market Square"]))
+        if r.ill:
+            add(tn.rest_ill_weight, "rest", r.home)
+
+        # --- long-horizon intent competes with the needs ---
+        gc = goals.candidate(self, r)
+        if gc:
+            score, place, g, s = gc
+            score -= tn.travel_cost * self.town.travel_ticks(cur, place)
+            cands.append((score, ("pursue", g, s), place))
+
+        wc = suspicion.watch_candidate(self, r)
+        if wc:
+            score, place, target_rid = wc
+            score -= tn.travel_cost * self.town.travel_ticks(cur, place)
+            cands.append((score, ("watch", target_rid), place))
+
+        if not cands:
+            return "relax", r.home
+        best = max(cands, key=lambda c: c[0] + self.rng.uniform(
+            -tn.decision_noise, tn.decision_noise))
+        return best[1], best[2]
+
+    def act(self, r):
+        if self.tick < r.busy_until:
+            return
+        action, place = self.choose_action(r)
+        travel = self.town.travel_ticks(r.location, place)
+        if place != r.location:
+            r.travel_from = r.location
+            r.travel_started = self.tick
+        r.location = place
+        r.travel_until = self.tick + travel
+        if isinstance(action, tuple):
+            if action[0] == "pursue":
+                r.action = "pursue"
+                r.pursuing = (action[1], action[2])
+                dur = self.tuning.goals.step_patience_ticks
+            else:
+                r.action = "watch"
+                r.watching = action[1]
+                dur = 4
+        else:
+            r.action = action
+            dur = 6 if action == "sleep" else self.rng.choice([3, 4, 4, 5])
+        r.busy_until = r.travel_until + dur
+
+    # ============================================================= perception
+    def record_sightings(self):
+        it = self.tuning.interaction
+        by_place = {}
+        for r in self.residents:
+            if r.alive and self.tick >= r.travel_until and r.action != "sleep":
+                by_place.setdefault(r.location, []).append(r)
+        for place, people in by_place.items():
+            if len(people) < 2:
+                continue
+            for r in people:
+                for o in people:
+                    if o is not r:
+                        r.observe(self.tick, o.rid, place, o.action,
+                                  cap=it.sighting_cap,
+                                  dedupe_ticks=it.sighting_dedupe_hours
+                                  * TICKS_PER_HOUR)
+
+    # ===================================================== interaction matrix
+    def available(self, r):
+        return (r.alive and not r.is_player and self.tick >= r.travel_until
+                and r.action in ("work", "socialize", "relax", "eat", "worship"))
+
+    def resolve_interactions(self, storm):
+        it = self.tuning.interaction
+        by_place = {}
+        for r in self.residents:
+            if self.available(r):
+                by_place.setdefault(r.location, []).append(r)
+        for place, people in by_place.items():
+            if len(people) < 2:
+                continue
+            self.rng.shuffle(people)
+            for i in range(0, len(people) - 1, 2):
+                a, b = people[i], people[i + 1]
+                key = frozenset((a.rid, b.rid))
+                if self.tick - self.pair_cd.get(key, -99) \
+                        < TICKS_PER_HOUR * it.pair_cooldown_hours:
+                    continue
+                chance = it.base_chance \
+                    + (it.sociable_bonus if a.has("sociable") or b.has("sociable") else 0) \
+                    - (it.solitary_penalty if a.has("solitary") or b.has("solitary") else 0) \
+                    - (it.storm_penalty if storm else 0)
+                if self.rng.random() < chance:
+                    self.pair_cd[key] = self.tick
+                    self.interact(a, b, place)
+
+    def interact(self, a, b, place):
+        boost = self.tuning.needs.meet_social_boost
+        a.needs["social"] = clamp(a.needs["social"] + boost)
+        b.needs["social"] = clamp(b.needs["social"] + boost)
+        p = self.town.places[place]
+        verb = self.pick_verb(a, b, p)
+        getattr(self, "v_" + verb)(a, b, p)
+        self.bond_update(a, b)
+        self.bond_update(b, a)
+        # rumor still flows on most meetings
+        rumor.maybe_share(self, a, b)
+        rumor.maybe_share(self, b, a)
+
+    def pick_verb(self, a, b, p):
+        vt = self.tuning.verbs
+        ra = a.rel(b.rid)
+        w = {"chat": 1.0}
+        # --- relationship-driven ---
+        if ra.bond in ("rival", "enemy") or ra.affinity < -25:
+            w["insult"] = vt.insult_hostile \
+                + (vt.insult_hot_tempered if a.has("hot_tempered") else 0)
+            if ra.affinity < -10:
+                w["reconcile"] = vt.reconcile_base
+        if ra.attraction > 40 and ra.bond not in ("family", "colleague"):
+            w["flirt"] = vt.flirt_attracted if ra.bond != "partner" \
+                else vt.flirt_partnered
+        # bootstrap: fondness between two unattached people can kindle attraction
+        if (ra.affinity > vt.kindle_affinity_min
+                and ra.bond in ("acquaintance", "friend", "close_friend")
+                and not self._partnered(a) and not self._partnered(b)):
+            w["flirt"] = w.get("flirt", 0) + vt.flirt_kindle
+        if ra.trust > vt.confide_trust_min and ra.affinity > vt.confide_affinity_min:
+            w["confide"] = vt.confide_base
+        if a.has("gossipy") and any(f.juiciness > 0.5 for f in a.knows.values()):
+            w["gossip"] = vt.gossip_base
+        if ra.affinity > vt.fond_affinity_min:
+            w["chat"] += vt.chat_fond_bonus
+        # --- role / place driven ---
+        if p.owner == a.rid and p.kind == "work" and ra.bond not in ("partner", "family"):
+            w["serve"] = vt.serve_base            # a is working their own trade
+        if a.role == "doctor" and b.ill:
+            w["treat"] = vt.treat_base
+        if ra.bond == "mentor":
+            w["teach"] = vt.teach_base
+        if a.wealth > 55 and b.wealth < 30 and ra.affinity > 10:
+            w["help"] = vt.help_base
+        # public places amplify conflict; private/quiet ones enable intimacy
+        if "loud" in p.tags or "busy" in p.tags:
+            w["insult"] = w.get("insult", 0) * vt.loud_insult_mult
+        if p.privacy != "public" or "quiet" in p.tags:
+            for k in ("confide", "flirt"):
+                if k in w:
+                    w[k] *= vt.private_intimacy_mult
+        verbs, weights = zip(*w.items())
+        return self.rng.choices(verbs, weights=weights)[0]
+
+    # ---- verbs: each moves specific dials and may write living history ----
+    def _adj(self, a, b, aff=0, trust=0, resp=0, attr=0):
+        r = a.rel(b.rid)
+        r.affinity = clampi(r.affinity + aff)
+        r.trust = clampi(r.trust + trust)
+        r.respect = clampi(r.respect + resp)
+        r.attraction = clampi(r.attraction + attr, 0, 100)
+
+    def _defer(self, a, b):
+        """Standing gap: the lower-status party tends to gain/lose respect faster."""
+        return (b.standing() - a.standing()) / 40.0
+
+    def _partnered(self, r):
+        return any(rel.bond == "partner" for rel in r.rels.values())
+
+    def _courting(self, r):
+        return any(rel.bond == "courting" for rel in r.rels.values())
+
+    def v_chat(self, a, b, p):
+        d = self.rng.randint(2, 5)
+        self._adj(a, b, aff=d, trust=1); self._adj(b, a, aff=d, trust=1)
+        self.day_stats["chats"] += 1
+
+    def v_gossip(self, a, b, p):
+        self._adj(a, b, aff=2); self._adj(b, a, aff=2)
+        self.day_stats["chats"] += 1
+        # (actual fact transfer handled in rumor.maybe_share after the verb)
+
+    def v_serve(self, a, b, p):
+        self._adj(a, b, aff=2, resp=1); self._adj(b, a, aff=2, resp=2 + int(self._defer(b, a)))
+        if b.wealth > 5:
+            b.wealth -= self.rng.uniform(1, 4); a.wealth += self.rng.uniform(1, 4)
+        self.day_stats["chats"] += 1
+
+    def v_teach(self, a, b, p):
+        self._adj(a, b, aff=3, resp=2); self._adj(b, a, aff=3, trust=3, resp=5)
+        self.day_stats["chats"] += 1
+
+    def v_treat(self, a, b, p):
+        b.ill = False
+        self._adj(b, a, aff=8, trust=10, resp=6); self._adj(a, b, aff=4)
+        a.reputation = clampi(a.reputation + 2, -50, 50)
+        self.record("care", a, b, f"{first(a)} the doctor tended {first(b)} back to health.")
+
+    def v_flirt(self, a, b, p):
+        mutual = min(a.rel(b.rid).attraction, b.rel(a.rid).attraction)
+        d = 6 + mutual // 15
+        self._adj(a, b, attr=d, aff=3); self._adj(b, a, attr=d - 1, aff=2)
+        self.day_stats["chats"] += 1
+
+    def v_confide(self, a, b, p):
+        self._adj(a, b, trust=8, aff=4); self._adj(b, a, trust=6, aff=3)
+        # occasionally a entrusts b with a real secret about themselves — now b holds it
+        if self.rng.random() < self.tuning.verbs.confide_secret_chance:
+            f = rumor.inject(self, a.name, "has a secret:", "a private shame",
+                             p.name, "once", [b], juiciness=0.99,
+                             subject_rid=a.rid)
+            self.secret_lineages[f.lineage] = a.rid
+            a.has_shame = True
+        self.day_stats["chats"] += 1
+
+    def v_help(self, a, b, p):
+        self._adj(b, a, aff=6, trust=8, resp=4); self._adj(a, b, aff=3)
+        a.reputation = clampi(a.reputation + 1, -50, 50)
+        amt = round(self.rng.uniform(8, 25), 1)
+        a.wealth -= amt; b.wealth += amt
+        self.record("debt", b, a, f"{first(a)} lent {first(b)} £{amt:g} in a hard week.",
+                    amount=amt)
+
+    def v_insult(self, a, b, p):
+        vt = self.tuning.verbs
+        d = self.rng.randint(3, 7)
+        self._adj(a, b, aff=-d, resp=-d); self._adj(b, a, aff=-d - 1, resp=-d, trust=-3)
+        self.day_stats["quarrels"] += 1
+        self._maybe_feud(a, b, p)
+        if self.rng.random() < (vt.quarrel_escalate_hot
+                                if a.has("hot_tempered") or b.has("hot_tempered")
+                                else vt.quarrel_escalate_base):
+            self.v_quarrel(a, b, p)
+
+    def v_quarrel(self, a, b, p):
+        d = self.rng.randint(4, 9)
+        self._adj(a, b, aff=-d, trust=-d); self._adj(b, a, aff=-d, trust=-d)
+        self.day_stats["quarrels"] += 1
+        key = frozenset((a.rid, b.rid))
+        if key not in self.logged_quarrels or a.rel(b.rid).affinity <= -55:
+            self.logged_quarrels.add(key)
+            self.chron("quarrel", f"{first(a)} and {first(b)} quarrelled at {p.name}.")
+        self.town.remember(p.name, self.tick, f"{first(a)} and {first(b)} quarrelled here")
+        self._witness_fact(a, b, p)
+        self._maybe_feud(a, b, p)
+
+    def v_reconcile(self, a, b, p):
+        if self.rng.random() < 0.5:
+            d = self.rng.randint(6, 12)
+            self._adj(a, b, aff=d, trust=d // 2); self._adj(b, a, aff=d, trust=d // 2)
+            ra = a.rel(b.rid)
+            if ra.bond in ("rival", "enemy") and ra.affinity > -10:
+                self.record("reconcile", a, b,
+                            f"{first(a)} and {first(b)} have made their peace at last.")
+
+    # ---- living-history helpers ----
+    def _maybe_feud(self, a, b, p):
+        ra = a.rel(b.rid)
+        if ra.affinity <= self.tuning.bonds.feud_threshold \
+                and ra.bond not in ("enemy",) and not ra.locked:
+            ra.bond = "enemy"; b.rel(a.rid).bond = "enemy"
+            self.record("feud", a, b,
+                        f"Bad blood hardens: {first(a)} and {first(b)} are enemies now.")
+
+    def _romance_progress(self, a, b):
+        bt = self.tuning.bonds
+        ra, rb = a.rel(b.rid), b.rel(a.rid)
+        both = min(ra.attraction, rb.attraction), min(ra.affinity, rb.affinity)
+        if ra.bond not in ("partner", "family", "colleague") \
+                and both[0] > bt.courting_attraction and both[1] > bt.courting_affinity:
+            if ra.bond != "courting":
+                if self._courting(a) or self._courting(b) or self._partnered(a) or self._partnered(b):
+                    return                       # already spoken for — no love triangles
+                ra.bond = rb.bond = "courting"
+                self.record("romance", a, b,
+                            f"{first(a)} and {first(b)} have started courting.")
+            elif both[1] > bt.marriage_affinity \
+                    and min(ra.trust, rb.trust) > bt.marriage_trust \
+                    and self.rng.random() < bt.marriage_chance:
+                ra.bond = rb.bond = "partner"; ra.locked = rb.locked = True
+                b.home = a.home
+                self.record("marriage", a, b,
+                            f"{first(a)} and {first(b)} are to be married!")
+
+    def bond_update(self, a, b):
+        bt = self.tuning.bonds
+        r = a.rel(b.rid)
+        self._romance_progress(a, b)
+        if r.locked or r.bond in ("family", "partner", "colleague", "mentor",
+                                  "apprentice", "courting", "enemy"):
+            return
+        aff, tr = r.affinity, r.trust
+        if aff > bt.close_friend_affinity and tr > bt.close_friend_trust:
+            r.bond = "close_friend"
+        elif aff > bt.friend_affinity:
+            r.bond = "friend"
+        elif aff < bt.enemy_affinity:
+            r.bond = "enemy"
+        elif aff < bt.rival_affinity:
+            r.bond = "rival"
+        else:
+            r.bond = "acquaintance"
+
+    def _witness_fact(self, a, b, p):
+        witnesses = [w for w in self.residents
+                     if (self.available(w)
+                         or (w.is_player and w.alive
+                             and self.tick >= w.travel_until))
+                     and w.location == p.name]
+        rumor.inject(self, a.name, "quarrelled with", b.name,
+                     p.name.replace("the ", ""),
+                     weekday_of(self.tick)
+                     + (" evening" if hour_of(self.tick) >= 17 else " day"),
+                     witnesses, juiciness=0.7,
+                     subject_rid=a.rid, object_rid=b.rid)
+
+    # ================================================================ director
+    def director(self):
+        dt, ct = self.tuning.director, self.tuning.calendar
+        from core import season_of, FESTIVALS
+        h, m, d = hour_of(self.tick), minute_of(self.tick), day_of(self.tick)
+        market = (d % 7 == 3) if self.days == 0 else (d == max(3, self.days // 2))
+        if market and h == 9 and m == 0:
+            self.chron("event", "Market day! The square fills with stalls and gossip.")
+        # feast days: every so often the whole village turns out together
+        if (d % ct.festival_period_days == 0
+                and h == ct.festival_start_hour and m == 0):
+            name = FESTIVALS[season_of(self.tick, ct.season_days)]
+            self.festival_until = self.tick \
+                + ct.festival_hours * TICKS_PER_HOUR
+            self.chron("event", f"{name[0].upper()}{name[1:]}! The square "
+                                f"fills with the whole village — music, "
+                                f"drink, and every tongue wagging.")
+            self.town.remember("the Market Square", self.tick,
+                               f"{name} was held here")
+        if self.gathering and self.tick >= self.gathering[0]:
+            _, place, text = self.gathering
+            self.gathering = None
+            self.chron("event", text)
+            self.town.remember(place, self.tick, text)
+        storm_chance = dt.storm_chance \
+            + (ct.winter_storm_bonus
+               if season_of(self.tick, ct.season_days) == "winter" else 0)
+        if h == 10 and m == 0 and self.rng.random() < storm_chance:
+            self.chron("event", "A grey storm rolls off the fells; folk keep indoors.")
+            self._storm_until = self.tick + TICKS_PER_HOUR * dt.storm_hours
+        storm = self.tick < getattr(self, "_storm_until", -1)
+        # the poisoned fail without help; a settled newcomer arrives
+        if h == 7 and m == 0:
+            if self.mystery:
+                self.mystery.poison_tick(self)
+            if self.newcomer_due and self.tick >= self.newcomer_due[0]:
+                from world import spawn_newcomer
+                _, role, workplace = self.newcomer_due
+                self.newcomer_due = None
+                spawn_newcomer(self, role, workplace)
+        if not getattr(self, "_illness_done", False) \
+                and d == dt.illness_day and h == 8 and m == 0:
+            self._illness_done = True
+            v = max((r for r in self.residents if r.alive), key=lambda r: r.age)
+            v.ill = True
+            self.chron("event", f"{v.name} has taken ill and keeps to bed.")
+        # rare death of the frail — reshapes inheritances and opens a role
+        if h == 4 and m == 0:
+            for r in list(self.residents):
+                if r.alive and r.ill and r.age >= dt.frail_age \
+                        and self.rng.random() < dt.frail_death_chance:
+                    self._die(r)
+        return storm
+
+    def _die(self, r):
+        r.alive = False
+        r.location = "— gone —"
+        self.record("death", r, None, f"{r.name} has died in the night.")
+        heirs = [o for o in self.residents if o.alive
+                 and o.rel(r.rid).bond in ("partner", "family")]
+        if heirs and r.wealth > 0:
+            share = r.wealth / len(heirs)
+            for h in heirs:
+                h.wealth += share
+            self.chron("death", f"  {r.name}'s estate (£{r.wealth:g}) passes to "
+                                f"{', '.join(first(h) for h in heirs)}.")
+        for o in self.residents:
+            if o.alive and o.rel(r.rid).affinity > 30:
+                o.needs["fun"] = clamp(o.needs["fun"] - 0.2)
+
+    # ==================================================================== run
+    def step(self):
+        """Advance the whole town by one tick."""
+        storm = self.director()
+        for r in self.residents:
+            if not r.alive:
+                continue
+            if r.is_player:
+                self.update_player_needs(r)
+            else:
+                self.update_needs(r)
+                self.act(r)
+        for r in self.residents:
+            if r.alive and r.action == "pursue" \
+                    and self.tick >= r.travel_until:
+                goals.try_execute(self, r)
+        self.record_sightings()
+        self.resolve_interactions(storm)
+        # a vigilant investigator (--prevent) checks in hourly, not daily
+        if self.prevent and self.tick % TICKS_PER_HOUR == 0:
+            suspicion.maybe_warn(self)
+        self.tick += 1
+        if self.tick % TICKS_PER_DAY == 0:
+                # close out the day's summary BEFORE the midnight hooks, so
+                # their chronicle entries land under the new day's header
+                s = self.day_stats
+                lies = sum(1 for (t, *_x) in self.lies_told
+                           if t >= self.tick - TICKS_PER_DAY)
+                rumor_line = (f"the rumor reaches {self.seed_holders()}"
+                              if self.seed_fact else "no rumor yet stirs")
+                self.log.append((self.tick - 1, "summary",
+                                 f"— {s['chats']} chats, {s['quarrels']} quarrels, "
+                                 f"{s['events']} life-events, {lies} deliberate "
+                                 f"distortions; {rumor_line}. —"))
+                self.day_stats = {"chats": 0, "quarrels": 0, "events": 0}
+                goals.daily(self)
+                suspicion.daily(self)
+                rumor.daily_reputation(self)
+                import plots
+                plots.check_escalations(self)
+                import justice
+                justice.daily(self)
+                self.advance_acts()
+                self.aborted_today.clear()
+
+    def run(self):
+        total = self.days * TICKS_PER_DAY
+        while self.tick < total:
+            self.step()
+
+    # ================================================================= report
+    def _bond_summary(self, r):
+        notes = []
+        for oid, rel in r.rels.items():
+            if rel.bond in ("partner", "family", "enemy", "close_friend",
+                            "courting", "mentor", "apprentice", "rival"):
+                o = self.byid(oid)
+                if o:
+                    notes.append(f"{rel.bond.replace('_', ' ')} of {first(o)}")
+        return "; ".join(notes[:3])
+
+    def print_report(self):
+        L = "=" * 74
+        print(L); print("  HOLLOW HEARTH — Phase 0.9 village simulation")
+        span = f"{self.days} days" if self.days > 0 \
+            else f"endless (day {day_of(self.tick)})"
+        print(f"  {len(self.residents)} residents, {span}, seed {self.seed}")
+        print(L)
+
+        print("\nTHE VILLAGE\n" + "-" * 74)
+        for r in sorted(self.residents, key=lambda r: r.name):
+            role = r.role + (f" at {r.workplace}" if r.workplace else "")
+            dead = "  †" if not r.alive else ""
+            print(f"  {r.name:<22}{r.age:>3}  {role}  "
+                  f"[standing {r.standing():.0f}, {r.faction}]{dead}")
+            print(f"    {', '.join(r.traits)}")
+            bs = self._bond_summary(r)
+            if bs:
+                print(f"    ties: {bs}")
+
+        print("\nFACTIONS & INSTITUTIONS\n" + "-" * 74)
+        oldf = sum(1 for r in self.residents if r.faction == "old_family")
+        print(f"  Factions: {oldf} old families vs {len(self.residents) - oldf} newcomers")
+        for inst, ids in self.institutions.items():
+            if ids:
+                names = ", ".join(first(self.byid(i)) for i in ids if self.byid(i))
+                print(f"  {inst:<8}: {names}")
+
+        print("\nTHE MAP — public places & neighbourhoods\n" + "-" * 74)
+        for name, p in self.town.places.items():
+            if p.kind != "home":
+                own = f" (kept by {first(self.byid(p.owner))})" if p.owner >= 0 else ""
+                tags = f"  {p.tags}" if p.tags else ""
+                print(f"  {name:<20} {p.privacy:<7}{own}{tags}")
+        for r in self.residents:
+            nb = self.town.neighbors(r.home)
+            if nb:
+                who = ", ".join(first(self.byid(self.town.places[n].owner)) for n in nb)
+                print(f"  · {first(r)}'s nearest neighbours: {who}")
+                break
+
+        if self.mystery:
+            self.mystery.print_report()
+
+        if self.seed_fact:
+            label = ("THE HEADLINE RUMOR (a real clue — watch it rot)"
+                     if self.mystery else "A JUICY SECRET WAS PLANTED")
+            print(f"\n{label}\n" + "-" * 74)
+            print(f"  TRUTH: “{self.seed_fact.text()}”")
+            if self.seed_witness:
+                print(f"  First known to {first(self.seed_witness)}.")
+
+        print("\nTHE CHRONICLE\n" + "-" * 74)
+        last = None
+        icons = {"quarrel": "⚔", "romance": "❀", "marriage": "⚭", "feud": "☒",
+                 "betrayal": "🗡", "death": "†", "debt": "£", "reconcile": "☮",
+                 "rumor": "🗣", "event": "✦", "care": "✚", "slight": "☍",
+                 "suspicion": "👁", "repayment": "£", "disappearance": "†",
+                 "blackmail": "✉", "sabotage": "⚒", "theft": "☠",
+                 "poisoning": "☠", "flight": "🏃", "arrival": "✦"}
+        for tick, cat, text in self.log:
+            d = day_of(tick)
+            if d != last:
+                last = d
+                print(f"\n  ── Day {d} ({weekday_of(tick)}) " + "─" * 40)
+            if cat == "summary":
+                print(f"       {text}"); continue
+            print(f"    {icons.get(cat, '·')} {stamp(tick)[6:]:<14} {text}")
+
+        # the living history ledger
+        live = [e for e in self.ledger if e.tick >= 0]
+        print("\nTHE LIVING HISTORY — life-events written during the run\n" + "-" * 74)
+        if not live:
+            print("  (a quiet stretch — no new history was made)")
+        for e in live:
+            print(f"    {stamp(e.tick):<20} [{e.kind:^13}] {e.text}")
+
+        # goals & deeds
+        print("\nGOALS & DEEDS — what people were really up to\n" + "-" * 74)
+        any_goal = False
+        for r in self.residents:
+            for g in r.goals:
+                any_goal = True
+                t = self.byid(g.target)
+                tgt = f" → {first(t)}" if t else ""
+                covert = " (covert)" if g.covert else ""
+                print(f"  {first(r)}: {g.kind}{tgt}{covert}  [{g.state}]")
+                for tick, line in g.log[:6]:
+                    print(f"      {stamp(tick)[6:]:<14} {line}")
+        if not any_goal:
+            print("  (no one had designs beyond the day-to-day)")
+
+        # the lies
+        print("\nDELIBERATE DISTORTIONS — who poisoned the well\n" + "-" * 74)
+        if not self.lies_told:
+            print("  (all the rot this run was honest error)")
+        else:
+            by_liar = {}
+            for (t, liar, mode, v) in self.lies_told:
+                by_liar.setdefault(liar, []).append((t, mode, v))
+            for liar, entries in sorted(by_liar.items(),
+                                        key=lambda kv: -len(kv[1])):
+                lr = self.byid(liar)
+                t, mode, v = entries[0]
+                print(f"  {first(lr):<12} {len(entries)} lie(s) — e.g. "
+                      f"[{mode}] “{v.text()}”")
+            organic = sum(1 for r in self.residents for f in r.knows.values()
+                          if not f.is_truth and not f.deliberate)
+            print(f"  ...plus {organic} garbled-in-good-faith variants "
+                  f"held around town.")
+
+        # suspicion arc
+        print("\nSUSPICION — who felt watched, and what it did to them\n" + "-" * 74)
+        any_susp = False
+        for r in self.residents:
+            if r.wary_of or r.suspicion > 0.25 or r.warned:
+                any_susp = True
+                bits = []
+                if r.wary_of:
+                    bits.append("wary of " + ", ".join(
+                        first(self.byid(w)) for w in sorted(r.wary_of)
+                        if self.byid(w)))
+                if r.suspicion > 0.25:
+                    bits.append(f"suspicion {r.suspicion:.0%}")
+                if r.warned:
+                    bits.append("was warned of danger")
+                print(f"  {first(r):<12} {'; '.join(bits)}")
+        if not any_susp:
+            print("  (no one felt eyes on their back this run)")
+
+        # relationship spotlight (full dimensions)
+        print("\nRELATIONSHIP SPOTLIGHT\n" + "-" * 74)
+        pairs = []
+        for a in self.residents:
+            for b in self.residents:
+                if a.rid < b.rid:
+                    r = a.rel(b.rid)
+                    pairs.append((abs(r.warmth()) + r.attraction / 2, a, b, r))
+        pairs.sort(key=lambda x: -x[0])
+        for _, a, b, r in pairs[:4]:
+            print(f"  {first(a)} → {first(b)}: {r.bond.replace('_',' ')}")
+            print(f"    affinity {r.affinity:+.0f}  trust {r.trust:+.0f}  "
+                  f"respect {r.respect:+.0f}  attraction {r.attraction:.0f}")
+            if r.log:
+                print(f"    history: {r.log[-1]}")
+
+        # places remember
+        print("\nPLACES REMEMBER\n" + "-" * 74)
+        any_mem = False
+        for name, p in self.town.places.items():
+            if p.memories:
+                any_mem = True
+                t, txt = p.memories[-1]
+                print(f"  {name}: “{txt}” ({stamp(t)[:11]})")
+        if not any_mem:
+            print("  (nothing memorable happened in public this run)")
+
+        print("\n" + L)
+        print("  Phase 0.5: intent, deception, reaction, and the feeling of being watched.")
+        print(L)
+
+    # ================================================================== bios
+    def print_bio(self, query):
+        matches = [r for r in self.residents
+                   if query.lower() in r.name.lower()
+                   or query.lower() == first(r).lower()] \
+            if query != "all" else list(self.residents)
+        if not matches:
+            print(f"  (no resident matching {query!r})")
+            return
+        for r in matches:
+            L = "=" * 74
+            dead = " †" if not r.alive else ""
+            print(f"\n{L}\n  LIFE OF {r.name}{dead} — {r.role}, {r.age}\n{L}")
+            print(f"  traits: {', '.join(r.traits)};  faction: {r.faction};  "
+                  f"standing {r.standing():.0f}  (rumor-tarnish "
+                  f"{r.rumor_rep:+.0f});  wealth £{r.wealth:.0f}")
+            if r.institutions:
+                print(f"  institutions: {', '.join(r.institutions)}")
+            bonds = [(rel.warmth(), oid, rel) for oid, rel in r.rels.items()
+                     if rel.bond != "acquaintance" or abs(rel.warmth()) > 25]
+            bonds.sort(key=lambda x: -abs(x[0]))
+            if bonds:
+                print("  ties:")
+                for _, oid, rel in bonds[:8]:
+                    o = self.byid(oid)
+                    if o:
+                        print(f"    {rel.bond.replace('_',' '):<13} {first(o):<12}"
+                              f" aff {rel.affinity:+.0f} trust {rel.trust:+.0f}"
+                              f" resp {rel.respect:+.0f} attr {rel.attraction:.0f}")
+            evs = [self.ledger[i] for i in r.events if i < len(self.ledger)]
+            if evs:
+                print("  life so far:")
+                for e in evs[:12]:
+                    when = "long ago" if e.tick < 0 else stamp(e.tick)
+                    print(f"    {when:<20} [{e.kind:^13}] {e.text}")
+            if r.goals:
+                print("  designs:")
+                for g in r.goals:
+                    t = self.byid(g.target)
+                    tgt = f" → {first(t)}" if t else ""
+                    print(f"    {g.kind}{tgt} [{g.state}]"
+                          f"{' (covert)' if g.covert else ''}")
+                    for tick, line in g.log[:5]:
+                        print(f"        {stamp(tick)[6:]:<14} {line}")
+            beliefs = sorted(r.knows.values(), key=lambda f: -f.juiciness)[:5]
+            if beliefs:
+                print("  believes:")
+                for f in beliefs:
+                    tag = " [deliberate lie]" if f.deliberate else \
+                        ("" if f.is_truth else " [garbled]")
+                    print(f"    “{f.text()}”{tag}")
+            about = [f for o in self.residents if o is not r
+                     for f in o.knows.values() if f.subject_rid == r.rid]
+            if about:
+                variants = {}
+                for f in about:
+                    variants[f.text()] = variants.get(f.text(), 0) + 1
+                print("  the town says of them:")
+                for txt, cnt in sorted(variants.items(), key=lambda kv: -kv[1])[:4]:
+                    print(f"    ({cnt}×) “{txt}”")
+            if r.suspicion > 0.05 or r.wary_of:
+                wary = ", ".join(first(self.byid(w)) for w in sorted(r.wary_of)
+                                 if self.byid(w)) or "no one in particular"
+                print(f"  disquiet: suspicion {r.suspicion:.0%}; wary of {wary}")
+            if r.sightings:
+                seen = {}
+                for s in r.sightings:
+                    seen[s.who] = seen.get(s.who, 0) + 1
+                tops = sorted(seen.items(), key=lambda kv: -kv[1])[:3]
+                names = ", ".join(f"{first(self.byid(w))} ({c}×)"
+                                  for w, c in tops if self.byid(w))
+                print(f"  crosses paths most with: {names}")
+
+
+def main():
+    args = sys.argv[1:]
+    tuning = Tuning()
+    try:
+        args = parse_overrides(tuning, args)
+    except (KeyError, ValueError) as e:
+        print(f"error: {e}")
+        return 2
+    if "--dials" in args:
+        for line in describe(tuning):
+            print(line)
+        return 0
+    bio = None
+    if "--bio" in args:
+        i = args.index("--bio")
+        bio = args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith("--") else "all"
+        del args[i:i + (2 if bio != "all" or (i + 1 < len(args) and args[i + 1] == "all") else 1)]
+    save_path = None
+    if "--save" in args:
+        i = args.index("--save")
+        save_path = args[i + 1]
+        del args[i:i + 2]
+    load_path = None
+    if "--load" in args:
+        i = args.index("--load")
+        load_path = args[i + 1]
+        del args[i:i + 2]
+    job = ""
+    if "--job" in args:
+        i = args.index("--job")
+        if i + 1 < len(args) and not args[i + 1].startswith("--"):
+            job = args[i + 1]
+            del args[i:i + 2]
+        else:
+            del args[i:i + 1]
+    flags = {a for a in args if a.startswith("--")}
+    nums = [a for a in args if not a.startswith("--")]
+    with_mystery = "--mystery" in flags or "--prevent" in flags
+    prevent = "--prevent" in flags
+    play = "--play" in flags
+    # the cozy door: played runs get the three-act arc unless --classic
+    if play and "--classic" not in flags:
+        tuning.pacing.acts_enabled = True
+
+    if load_path:
+        import snapshot
+        sim = snapshot.load(load_path, tuning)
+        extra = int(nums[0]) if nums else 2
+        sim.days += extra            # run this many MORE days
+    else:
+        seed = int(nums[0]) if nums else 42
+        # --play with no day count = ENDLESS: the town has no clock on it
+        days = int(nums[1]) if len(nums) > 1 else \
+            (0 if play else (6 if with_mystery else 5))
+        if with_mystery and days != 0:
+            days = max(days, 5)
+        if days == 0 and not play:
+            days = 5                 # headless runs need a horizon
+        sim = Sim(seed, days, tuning, with_mystery=with_mystery, prevent=prevent)
+
+    if play:
+        import player as player_mod
+        p = player_mod.make_player(sim, job=job)
+        player_mod.repl(sim, p)
+        return 0
+
+    sim.run()
+    if save_path:
+        import snapshot
+        snapshot.save(sim, save_path)
+        print(f"(state saved to {save_path})")
+    sim.print_report()
+    if bio:
+        sim.print_bio(bio)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
