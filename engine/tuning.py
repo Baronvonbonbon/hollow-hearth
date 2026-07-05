@@ -490,6 +490,25 @@ class ThreatTuning:
 
 
 @dataclass
+class BeliefTuning:
+    """Phase 1b: social conviction. Each resident forms a belief that someone
+    is 'the menace' from the threatening traces they hold, weighted by
+    reliability and coloured by relationship. The constable acts on it —
+    watch, warn the quarry, then step in — so an escalating threat can be
+    STOPPED by the town coming to believe, not by any verdict screen."""
+    enabled: bool = True
+    half_evidence: float = 3.0         # weighted-severity total at which belief = 0.5
+    kin_discount: float = 0.4          # family/partner disbelieve
+    foe_credulity: float = 1.4         # enemies over-believe
+    watch_threshold: float = 0.35      # constable starts keeping an eye
+    warn_threshold: float = 0.5        # ...and quietly warns the quarry
+    act_threshold: float = 0.65        # ...and steps in, checking the menace
+    believer_min: float = 0.45         # a resident this sure counts as "convinced"
+    town_min: int = 3                  # this many convinced also forces action
+    act_min_tier: int = 5              # ...but only once real menace has shown
+
+
+@dataclass
 class WorldTuning:
     n_working: int = 12
     n_idle: int = 4
@@ -533,6 +552,7 @@ class Tuning:
     director: DirectorTuning = field(default_factory=DirectorTuning)
     drives: DrivesTuning = field(default_factory=DrivesTuning)
     threat: ThreatTuning = field(default_factory=ThreatTuning)
+    belief: BeliefTuning = field(default_factory=BeliefTuning)
     world: WorldTuning = field(default_factory=WorldTuning)
 
 

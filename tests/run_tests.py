@@ -332,6 +332,43 @@ class TestThreat(unittest.TestCase):
             outcomes[enabled] = sim.mystery.event_fired
         self.assertEqual(outcomes[True], outcomes[False])
 
+    def test_belief_rises_with_menace_and_is_kin_discounted(self):
+        from engine import belief
+        sim = Sim(3, 1, Tuning())
+        con = belief.constable(sim)
+        suspect = next(r for r in sim.residents
+                       if r is not con and not r.is_player)
+        # plant threatening testimony about the suspect in the constable's book
+        from engine import rumor
+        for _ in range(3):
+            rumor.inject(sim, suspect.name, "was heard threatening",
+                         "someone", "the mill", "after dark", [con],
+                         juiciness=0.8, subject_rid=suspect.rid)
+        b_neutral = belief.belief_of(sim, con, suspect.rid)
+        self.assertGreater(b_neutral, 0.3)
+        # a kinsman discounts the very same testimony
+        kin = next((r for r in sim.residents if r is not con
+                    and r is not suspect and not r.is_player), None)
+        for f in list(con.knows.values()):
+            if f.subject_rid == suspect.rid:
+                kin.knows[f.lineage] = f.copy()
+        kin.rel(suspect.rid).bond = "family"
+        self.assertLess(belief.belief_of(sim, kin, suspect.rid), b_neutral)
+
+    def test_town_prevents_some_threats(self):
+        """The social loop closes: across seeds, the constable checks at least
+        some escalating threats before they peak (outcome 'prevented')."""
+        prevented = struck = 0
+        for seed in range(1, 21):
+            sim = Sim(seed, 40, Tuning())
+            sim.run()
+            oc = sim.__dict__.get("_drama", {}).get("outcomes", {})
+            prevented += oc.get("prevented", 0)
+            struck += oc.get("struck", 0)
+        self.assertGreater(prevented, 0)     # the town works
+        # (strikes may be rare, but prevention must be a real force)
+        self.assertGreater(prevented, struck)
+
     def test_director_amplifies_without_inventing(self):
         """The director only leans on pairs that are ALREADY antagonistic,
         and records telemetry; it never creates a grudge from nothing."""

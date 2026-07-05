@@ -713,9 +713,10 @@ class Sim:
                 rumor.daily_reputation(self)
                 from . import plots
                 plots.check_escalations(self)
-                from . import drives, threat, director
+                from . import drives, threat, belief, director
                 drives.daily(self)       # psychological pressure updates first
                 threat.daily(self)       # ...then the ladder spawns/climbs
+                belief.daily(self)       # ...the town reads the traces & acts
                 director.daily(self)     # ...and the pacing hand keeps it lively
                 from . import justice
                 justice.daily(self)
