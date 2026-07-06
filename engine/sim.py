@@ -226,7 +226,9 @@ class Sim:
     def update_player_needs(self, r):
         """The player's survival-lite pressure: decay always; recovery only
         through the explicit sleep/eat verbs (player.py sets the action).
-        A furnished home sleeps better; a spouse's company sustains."""
+        A furnished home sleeps better; a spouse's company sustains — and
+        so, more modestly, does anyone else's ("time among folk lifts the
+        spirits" — the same idea behind the `wait` command's venue bonus)."""
         n, tn, lt = r.needs, self.tuning.needs, self.tuning.life
         rec = 0.0
         if r.action == "sleep":
@@ -247,6 +249,10 @@ class Sim:
                 if o and o.alive and o.location == r.location:
                     company = self.tuning.romance.spouse_company
                 break
+        if company == 0.0 and r.action != "sleep" and any(
+                o.alive and o.location == r.location for o in self.residents
+                if o is not r):
+            company = lt.crowd_company
         n["fun"] = clamp(n["fun"] - tn.fun_decay * 0.5 + company)
         n["social"] = clamp(n["social"] - tn.social_decay * 0.5 + company)
 

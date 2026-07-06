@@ -280,6 +280,8 @@ class LifeTuning:
     clerk_letter_chance: float = 0.4   # chance/working hour of a letter glimpse
     clerk_case_mail_chance: float = 0.25   # chance/shift the case letter surfaces
     farmhand_sight_radius: float = 6.0 # working the open fields, you see the lanes
+    crowd_company: float = 0.002       # fun/social eased by anyone else nearby
+                                        # (not just a spouse) — "among folk"
 
 
 @dataclass

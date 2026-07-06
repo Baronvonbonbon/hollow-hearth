@@ -136,10 +136,16 @@ def maybe_gift(sim, a, b):
     give(sim, a, b, kind)
 
 
+def best_gift_kind(r):
+    """The kind r would most treasure, by their own nature — used both for NPC
+    gift-picking and to hint the player after a gift that missed the mark."""
+    return max(KINDS, key=lambda k: (round(delight(r, k), 3), k))
+
+
 def _suits(sim, r):
     """Pick the kind r would most treasure (a well-judged gift), breaking ties by
     a named stream so it stays deterministic."""
-    best = max(KINDS, key=lambda k: (round(delight(r, k), 3), k))
+    best = best_gift_kind(r)
     # small chance of a merely-thoughtful choice, for variety
     if sim.stream("keepsakes").random() < 0.25:
         opts = sorted(KINDS)

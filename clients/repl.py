@@ -338,7 +338,7 @@ def cmd_wait(sim, player, args):
     # time among folk lifts the spirits; time alone does not. This is the
     # standing lever against the "worn down" slump — a drink and the room.
     lively = player.location in ("the Tavern", "the Market Square")
-    festival = getattr(sim, "festival_active", False) or \
+    festival = sim.tick < getattr(sim, "festival_until", -1) or \
         (getattr(sim, "gathering", None) is not None)
     if lively or festival:
         player.needs["fun"] = clamp(player.needs["fun"] + 0.05 * hours)
@@ -358,6 +358,14 @@ def cmd_sleep(sim, player, args):
         # daytime lie-down is a capped rest, not a plunge into the small hours.
         to_dawn = (7 - hour_of(sim.tick)) % 24
         hours = to_dawn if 0 < to_dawn <= 10 else 8
+        # and it shouldn't run hunger to nothing while you're unconscious —
+        # wake early enough to still have a sliver left to go eat.
+        lt = sim.tuning.life
+        hunger_decay_hr = sim.tuning.needs.hunger_decay \
+            * lt.hunger_decay_mult * TICKS_PER_HOUR
+        if hunger_decay_hr > 0:
+            floor_hours = int(player.needs["hunger"] / hunger_decay_hr)
+            hours = max(1, min(hours, floor_hours))
     rough = player.homeless or player.location != player.home
     player.action = "sleep"
     advance(sim, hours * TICKS_PER_HOUR, player)
@@ -401,6 +409,16 @@ def cmd_eat(sim, player, args):
         player.action = "idle"
         return f"a meal from your own garden — costs nothing, tastes " \
                f"better for it. Hunger {player.needs['hunger']:.0%}.", 0
+    if player.location == "the Market Square" \
+            and sim.tick < getattr(sim, "festival_until", -1):
+        player.needs["hunger"] = clamp(player.needs["hunger"]
+                                       + lt.meal_recovery)
+        player.needs["fun"] = clamp(player.needs["fun"] + 0.08)
+        player.action = "eat"
+        advance(sim, 2, player)
+        player.action = "idle"
+        return f"festival fare — sweet cakes and cider, free for the " \
+               f"asking. Hunger {player.needs['hunger']:.0%}.", 0
     if player.location != "the Tavern":
         return "meals are had at the Tavern — or from a garden of your own.", 1
     keeper = next((r for r in sim.residents
@@ -1168,7 +1186,11 @@ def cmd_give(sim, player, args):
     elif d >= 0.4:
         warmth = f"{first(o)} is touched, and thanks you kindly."
     else:
-        warmth = f"{first(o)} thanks you politely; it is not quite to their taste."
+        hint_kind = keepsakes.best_gift_kind(o)
+        hint = f" You sense {keepsakes.blurb(hint_kind)} would sit better " \
+               f"with them." if hint_kind != kind else ""
+        warmth = f"{first(o)} thanks you politely; it is not quite to " \
+                 f"their taste.{hint}"
     made = " — made by your own hand" if handmade else ""
     return f"you give {first(o)} {k['name']}{made}. {warmth} ({cost_line})", 2
 
@@ -1457,8 +1479,10 @@ def cmd_court(sim, player, args):
             and ro.affinity >= rt.propose_affinity:
         return f"{first(o)}'s eyes stay on you a moment too long. " \
                f"(they would say yes — propose {first(o).lower()})", 3
+    suffix = "" if fresh else " (you've said your piece for now — " \
+             "give it a little time before courting them again)"
     return f"a walk, a word, a look held — {first(o)} smiles despite " \
-           f"themselves.", 3
+           f"themselves.{suffix}", 3
 
 
 def cmd_propose(sim, player, args):
@@ -1523,20 +1547,7 @@ def _fulfil_favor(sim, player, fv):
     player.needs["fun"] = clamp(player.needs["fun"] + 0.1)
 
 
-def cmd_lend(sim, player, args):
-    target = _find(sim, args)
-    if not target:
-        return "lend <name> — to whom?", 0
-    fv = next((fv for fv in sim.favors
-               if fv["kind"] == "loan" and fv["asker"] == target.rid
-               and not fv["done"] and not fv.get("lapsed")), None)
-    if fv is None:
-        return f"{first(target)} hasn't asked you for money.", 0
-    if not _reachable(sim, player, target):
-        return "they are not here — hand it over in person.", 1
-    if player.wealth < fv["amount"]:
-        return f"you'd need £{fv['amount']:g} and hold " \
-               f"£{player.wealth:.1f}.", 0
+def _complete_loan(sim, player, target, fv):
     player.wealth -= fv["amount"]
     target.wealth += fv["amount"]
     _fulfil_favor(sim, player, fv)
@@ -1554,8 +1565,33 @@ def cmd_lend(sim, player, args):
     sim.record("debt", player, target,
                f"{first(player)} lent {first(target)} £{fv['amount']:g} "
                f"in a hard week.", amount=fv["amount"])
-    return f"you count out £{fv['amount']:g} into {first(target)}'s hands. " \
-           f"They will not forget it. (£{player.wealth:.1f} left)", 2
+
+
+def cmd_lend(sim, player, args):
+    target = _find(sim, args)
+    if not target:
+        return "lend <name> — to whom?", 0
+    fv = next((fv for fv in sim.favors
+               if fv["kind"] == "loan" and fv["asker"] == target.rid
+               and not fv["done"] and not fv.get("lapsed")), None)
+    if fv is None:
+        return f"{first(target)} hasn't asked you for money.", 0
+    if player.wealth < fv["amount"]:
+        return f"you'd need £{fv['amount']:g} and hold " \
+               f"£{player.wealth:.1f}.", 0
+    if _reachable(sim, player, target):
+        _complete_loan(sim, player, target, fv)
+        return f"you count out £{fv['amount']:g} into {first(target)}'s " \
+               f"hands. They will not forget it. " \
+               f"(£{player.wealth:.1f} left)", 2
+    # they roam — but coin can always be left safe at their own door.
+    if player.location == target.home:
+        _complete_loan(sim, player, target, fv)
+        return f"{first(target)} is out, so you leave £{fv['amount']:g} " \
+               f"wrapped safe at their door. They will not forget it. " \
+               f"(£{player.wealth:.1f} left)", 2
+    return f"they are not here — hand it over in person, or leave it at " \
+           f"their home ({target.home}).", 1
 
 
 def cmd_deliver(sim, player, args):

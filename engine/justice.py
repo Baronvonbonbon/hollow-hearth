@@ -103,11 +103,15 @@ def _garden_daily(sim, player):
     if not g or g.get("withered"):
         return
     d = day_of(sim.tick)
-    if d - g["tended"] > ht.garden_tend_days:
+    since_tend = d - g["tended"]
+    if since_tend > ht.garden_tend_days:
         g["withered"] = True
         g["mature"] = False
         sim.player_notices.append(
             "Your garden has gone over to weeds — untended too long.")
+    elif since_tend == ht.garden_tend_days:
+        sim.player_notices.append(
+            "Weeds are creeping into the garden — tend it soon, or lose it.")
     elif not g["mature"] and d - g["planted"] >= ht.garden_grow_days:
         g["mature"] = True
         sim.player_notices.append(
@@ -316,8 +320,9 @@ def _collect_rent(sim, player):
         return
     if sim.player_dwelling in ("owned", "spouse"):
         return                           # no landlord over your own hearth
-    base = lt.rent if sim.player_dwelling == "tavern" \
-        else sim.tuning.homes.cottage_rent
+    on_tavern = sim.player_dwelling == "tavern"
+    base = lt.rent if on_tavern else sim.tuning.homes.cottage_rent
+    dwelling_noun = "room at the Tavern" if on_tavern else "cottage"
     keeper = next((r for r in sim.residents
                    if r.role == "tavern keeper" and r.alive), None)
     due = base + sim.player_arrears
@@ -329,7 +334,7 @@ def _collect_rent(sim, player):
         if player.homeless:
             player.homeless = False
             sim.player_notices.append(
-                "Arrears settled — your old room at the Tavern is yours again.")
+                f"Arrears settled — your old {dwelling_noun} is yours again.")
         else:
             sim.player_notices.append(f"Rent day: £{due:g} to the tavern "
                                       f"keeper. £{player.wealth:.1f} left.")
@@ -341,7 +346,7 @@ def _collect_rent(sim, player):
                 keeper.rel(player.rid).affinity = clampi(
                     keeper.rel(player.rid).affinity - 10)
             sim.chron("event", f"{first(player)} cannot make the rent; the "
-                               f"tavern room is let to another.")
+                               f"{dwelling_noun} is let to another.")
             sim.player_notices.append(
                 f"You cannot make the rent (£{due:g} owed). No room tonight — "
                 f"you sleep where you can, and folk notice who walks late.")
