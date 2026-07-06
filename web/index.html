@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hollow Hearth</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🏚️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- boot / loading -->
+<div id="boot" class="overlay">
+  <div class="boot-box">
+    <pre class="sigil">╔═╗ HOLLOW HEARTH
+║ ╬ a town that watches back
+╚═╝</pre>
+    <div id="boot-msg">waking the town…</div>
+    <div class="boot-bar"><div id="boot-fill"></div></div>
+    <div class="boot-note">the whole village runs in your browser (Python via WebAssembly);
+      the first wake takes a few seconds.</div>
+  </div>
+</div>
+
+<!-- start screen -->
+<div id="start" class="overlay hidden">
+  <div class="boot-box">
+    <pre class="sigil">HOLLOW HEARTH</pre>
+    <p class="lede">You arrive a stranger. Something in this town is wrong —
+      but first, a life must be lived. Take a trade, mind your needs, and watch
+      the lanes after dark.</p>
+    <div class="field">
+      <label>seed <input id="f-seed" type="number" value="2" min="1"></label>
+      <label>days <input id="f-days" type="number" value="45" min="0"></label>
+    </div>
+    <div class="field"><span>trade</span><div id="job-list" class="jobs"></div></div>
+    <button id="begin" class="btn-major">begin your days →</button>
+  </div>
+</div>
+
+<!-- game over -->
+<div id="over" class="overlay hidden">
+  <div class="boot-box">
+    <pre id="over-title" class="sigil"></pre>
+    <p id="over-text" class="lede"></p>
+    <button onclick="location.reload()" class="btn-major">begin again</button>
+  </div>
+</div>
+
+<!-- the game -->
+<main id="game" class="hidden">
+  <header id="hdr">
+    <span id="h-clock">—</span>
+    <span id="h-season" class="tag"></span>
+    <span id="h-weather" class="tag"></span>
+    <span class="spacer"></span>
+    <span id="h-where" class="tag strong"></span>
+    <span id="h-standing" class="tag"></span>
+  </header>
+
+  <section id="p-map" class="panel">
+    <div class="p-title">the town <small>(fog of war — you see only what's near)</small></div>
+    <pre id="map" class="map"></pre>
+    <div id="legend" class="legend"></div>
+  </section>
+
+  <section id="p-console" class="panel">
+    <div class="p-title">the day</div>
+    <div id="out" class="out"></div>
+    <div id="quick" class="quick"></div>
+    <div class="cmd">
+      <span id="prompt">›</span>
+      <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="type a command — or click the town. 'help' for all verbs.">
+    </div>
+  </section>
+
+  <section id="p-here" class="panel">
+    <div class="p-title">here &amp; about</div>
+    <div id="here" class="here"></div>
+  </section>
+
+  <section id="p-status" class="panel">
+    <div class="p-title">your condition</div>
+    <div id="status" class="status"></div>
+  </section>
+
+  <section id="p-hold" class="panel">
+    <div class="p-title">what you hold</div>
+    <div id="hold" class="hold"></div>
+  </section>
+
+  <section id="p-signs" class="panel">
+    <div class="p-title">signs &amp; the chronicle</div>
+    <div id="signs" class="signs"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""
+Hollow Hearth — web state bridge (Pyodide)
+==========================================
+The browser client runs the REAL engine under Pyodide. This module is the thin
+seam between them: it holds the running game and turns its state into one plain
+JSON-able dict the panels render — including a Dwarf-Fortress-style ASCII map
+grid projected here in Python (the browser just paints characters).
+
+No I/O, no printing: like every client it consumes the headless engine's data.
+The whole surface JS needs is three calls — new_game, do, view.
+"""
+import json
+
+from engine.sim import Sim
+from engine.tuning import Tuning
+from engine.core import (first, stamp, season_of, day_of, hour_of, phase_of,
+                         FESTIVALS)
+from .repl import (make_player, execute, _present, _passersby, _pos, _dist,
+                   JOBS)
+
+# one running game, held here so JS stays stateless
+GAME = {"sim": None, "player": None}
+
+MAP_W, MAP_H = 56, 22          # character grid the map panel paints
+MARKS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+
+
+# ----------------------------------------------------------------- lifecycle
+def jobs():
+    """The trades a newcomer may take, for the start screen."""
+    return [{"name": n, "place": j["place"], "start": j["start"],
+             "end": j["end"], "blurb": j["blurb"]} for n, j in JOBS.items()]
+
+
+def new_game(seed, days, job=""):
+    seed, days = int(seed), int(days)
+    sim = Sim(seed, days, Tuning())
+    player = make_player(sim, job=job or "")
+    GAME["sim"], GAME["player"] = sim, player
+    return view(intro=True)
+
+
+def do(cmd):
+    """Run one command; return its narration plus the fresh state view."""
+    sim, player = GAME["sim"], GAME["player"]
+    if sim is None:
+        return {"out": "no game in progress", "view": {}}
+    out = execute(sim, player, cmd)
+    return {"out": out or "", "view": view()}
+
+
+# ------ JSON api the browser calls (strings in, JSON strings out — no proxies)
+def api_jobs():
+    return json.dumps(jobs())
+
+
+def api_new_game(seed, days, job=""):
+    # wrap like api_do so the browser always reads result.view
+    return json.dumps({"out": "", "view": new_game(seed, days, job)})
+
+
+def api_do(cmd):
+    return json.dumps(do(cmd))
+
+
+def api_help():
+    from .repl import __doc__ as repl_doc
+    return json.dumps(repl_doc.split("Commands:")[1] if repl_doc else "")
+
+
+# --------------------------------------------------------------- the ASCII map
+def _map(sim, player):
+    town = sim.town
+    xs = [p.x for p in town.places.values()]
+    ys = [p.y for p in town.places.values()]
+    x0, x1 = min(xs) - 1, max(xs) + 1
+    y0, y1 = min(ys) - 1, max(ys) + 1
+    ch = [[" "] * MAP_W for _ in range(MAP_H)]
+    cc = [["."] * MAP_W for _ in range(MAP_H)]        # colour-class codes
+
+    def cell(x, y):
+        cx = int((x - x0) / (x1 - x0) * (MAP_W - 1)) if x1 > x0 else 0
+        cy = int((y1 - y) / (y1 - y0) * (MAP_H - 1)) if y1 > y0 else 0
+        return max(0, min(MAP_W - 1, cx)), max(0, min(MAP_H - 1, cy))
+
+    def put(cx, cy, c, code):
+        ch[cy][cx] = c
+        cc[cy][cx] = code
+
+    # lanes first, so places and folk overprint them
+    for a, nbrs in town.roads.items():
+        for b in nbrs:
+            pa, pb = town.places[a], town.places[b]
+            steps = max(2, int(town.dist(a, b) * 3))
+            for i in range(steps + 1):
+                t = i / steps
+                cx, cy = cell(pa.x + (pb.x - pa.x) * t, pa.y + (pb.y - pa.y) * t)
+                if ch[cy][cx] == " ":
+                    put(cx, cy, "·", "r")        # ·
+
+    legend, i = [], 0
+    for name, p in town.places.items():
+        cx, cy = cell(p.x, p.y)
+        if p.kind == "home":
+            if ch[cy][cx] in (" ", "·"):
+                put(cx, cy, "+", "h")
+        else:
+            m = MARKS[i % len(MARKS)]
+            put(cx, cy, m, _kind_code(p.kind))
+            legend.append({"mark": m, "name": name, "kind": p.kind,
+                           "here": name == player.location})
+            i += 1
+
+    # folk you can actually see — fog of war by sight radius (as the text map)
+    ppos = _pos(sim, player)
+    sight = sim.tuning.spatial.sight_radius
+    nearby = []
+    for o in sim.residents:
+        if o.is_player or not o.alive:
+            continue
+        po = _pos(sim, o)
+        if po is None:
+            continue
+        seen = (o.location == player.location and sim.tick >= o.travel_until) \
+            or (ppos and _dist(po, ppos) <= sight)
+        if not seen:
+            continue
+        cx, cy = cell(*po)
+        put(cx, cy, first(o)[0].lower(), "m")
+        nearby.append({"rid": o.rid, "name": first(o), "role": o.role})
+    if ppos:
+        cx, cy = cell(*ppos)
+        put(cx, cy, "@", "@")
+
+    rows = ["".join(r) for r in ch]
+    codes = ["".join(r) for r in cc]
+    return {"rows": rows, "codes": codes, "legend": legend, "nearby": nearby}
+
+
+def _kind_code(kind):
+    return {"home": "h", "social": "s", "civic": "c",
+            "work": "w", "outdoor": "o"}.get(kind, "p")
+
+
+# ------------------------------------------------------------------- the view
+def view(intro=False):
+    sim, player = GAME["sim"], GAME["player"]
+    if sim is None:
+        return {}
+    sd = sim.tuning.calendar.season_days
+    season = season_of(sim.tick, sd)
+    storm = sim.tick < getattr(sim, "_storm_until", -1)
+
+    over = None
+    if getattr(sim, "player_slain", None):
+        over = {"kind": "slain", "text": sim.player_slain["text"]}
+    elif getattr(sim, "player_jailed", None):
+        v = sim.player_jailed
+        over = {"kind": "jailed", "text": v["text"], "wrongful": v.get("wrongful")}
+    elif sim.days > 0 and sim.tick >= sim.days * 96:
+        over = {"kind": "time", "text": "The days you gave yourself are spent."}
+
+    present = [{"rid": o.rid, "name": first(o), "role": o.role,
+                "action": o.action} for o in _present(sim, player)]
+    passers = [{"rid": o.rid, "name": first(o), "role": o.role,
+                "from": o.travel_from, "to": o.location}
+               for o in _passersby(sim, player)]
+
+    notices = list(sim.player_notices)
+    sim.player_notices.clear()
+
+    place = sim.town.places.get(player.location)
+    return {
+        "intro": intro,
+        "over": over,
+        "clock": {
+            "stamp": stamp(sim.tick), "day": day_of(sim.tick),
+            "hour": hour_of(sim.tick), "phase": phase_of(sim.tick),
+            "season": season, "festival": FESTIVALS.get(season, ""),
+            "storm": storm, "days_total": sim.days,
+        },
+        "player": {
+            "name": player.name, "alive": player.alive,
+            "location": player.location,
+            "place_privacy": place.privacy if place else "",
+            "place_tags": list(place.tags) if place else [],
+            "needs": {k: round(player.needs.get(k, 0.0), 3)
+                      for k in ("energy", "hunger", "social", "fun")},
+            "wealth": round(player.wealth, 1),
+            "job": player.job, "job_rank": player.job_rank,
+            "standing": round(player.standing(), 1),
+            "dwelling": sim.player_dwelling,
+            "comfort": sim.player_comfort,
+            "decor": len(getattr(sim, "player_decor", []) or []),
+        },
+        "here": {
+            "place": player.location,
+            "present": present, "passersby": passers,
+        },
+        "map": _map(sim, player),
+        "holdings": _holdings(sim, player),
+        "notices": notices,
+        "log": [{"tick": t, "cat": c, "text": x}
+                for (t, c, x) in sim.log[-40:]],
+    }
+
+
+def _holdings(sim, player):
+    d = day_of(sim.tick)
+    plots = []
+    for p in getattr(sim, "player_plots", []) or []:
+        if p.get("dead"):
+            st = "spoiled"
+        elif d >= p["ready_day"]:
+            st = "RIPE"
+        else:
+            st = f"{p['ready_day'] - d}d"
+        plots.append({"crop": p["crop"], "state": st})
+    animals = {}
+    for a in getattr(sim, "player_animals", []) or []:
+        animals[a["kind"]] = animals.get(a["kind"], 0) + 1
+    keeps = sorted(getattr(player, "keepsakes", []),
+                   key=lambda k: -k["attachment"])
+    dearest = keeps[0]["name"] if keeps else None
+    return {
+        "larder": dict(getattr(sim, "player_larder", {}) or {}),
+        "keepsakes": [{"name": k["name"], "dearest": k["name"] == dearest}
+                      for k in keeps],
+        "plots": plots,
+        "animals": [{"kind": k, "n": n} for k, n in animals.items()],
+    }
