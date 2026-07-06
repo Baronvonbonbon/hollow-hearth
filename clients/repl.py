@@ -299,7 +299,9 @@ def cmd_map(sim, player, args):
 
 def cmd_go(sim, player, args):
     q = args.strip().lower()
-    if q in ("home", "my home", "my cottage", "my room", "back home") \
+    if q in ("home", "my home", "my cottage", "my room", "back home",
+             "cottage", "the cottage", "room", "the room",
+             "house", "the house", "my house") \
             and player.home:
         dest = player.home
     else:
