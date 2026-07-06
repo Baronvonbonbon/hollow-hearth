@@ -34,9 +34,21 @@
       <label>days <input id="f-days" type="number" value="45" min="0"></label>
     </div>
     <div class="field"><span>trade</span><div id="job-list" class="jobs"></div></div>
+    <button id="continue" class="btn-major hidden">↺ continue your last game</button>
     <button id="begin" class="btn-major">begin your days →</button>
   </div>
 </div>
+
+<!-- saves browser -->
+<div id="saves" class="overlay hidden">
+  <div class="boot-box">
+    <pre class="sigil">YOUR SAVES</pre>
+    <div id="saves-list" class="saves-list"></div>
+    <button id="saves-close" class="btn-major">back to the town</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
 
 <!-- game over -->
 <div id="over" class="overlay hidden">
@@ -56,6 +68,8 @@
     <span class="spacer"></span>
     <span id="h-where" class="tag strong"></span>
     <span id="h-standing" class="tag"></span>
+    <button id="b-save" class="hbtn" title="save to this browser">save</button>
+    <button id="b-load" class="hbtn" title="load a saved game">load</button>
   </header>
 
   <section id="p-map" class="panel">

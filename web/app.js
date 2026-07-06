@@ -57,6 +57,16 @@ function showStart() {
   $("boot").classList.add("hidden");
   $("start").classList.remove("hidden");
   $("begin").onclick = begin;
+
+  // offer to resume the last autosaved game
+  const auto = localStorage.getItem(AUTO);
+  const cont = $("continue");
+  if (auto) {
+    let m = null; try { m = JSON.parse(auto).meta; } catch (e) { /* ignore */ }
+    cont.textContent = m ? `↺ continue — ${m.name}, ${m.stamp}` : "↺ continue last game";
+    cont.classList.remove("hidden");
+    cont.onclick = () => loadKey(AUTO);
+  }
 }
 
 function begin() {
@@ -100,6 +110,8 @@ const QUICK = ["look", "wait 1", "sleep 7", "eat", "work", "status",
                "larder", "treasures", "casebook", "map"];
 function buildQuick() {
   const q = $("quick");
+  if (q.dataset.built) return;
+  q.dataset.built = "1";
   QUICK.forEach((v) => {
     const b = document.createElement("button");
     b.className = "qv"; b.textContent = v;
@@ -109,8 +121,11 @@ function buildQuick() {
 }
 
 /* ----------------------------------------------------------- rendering */
+let V = null;              // the latest view, for the menus to read
+const readSigns = [];
 function render(v) {
   if (!v || !v.clock) return;
+  V = v;
   renderHeader(v);
   renderMap(v.map);
   renderHere(v.here);
@@ -119,9 +134,9 @@ function render(v) {
   v.notices.forEach((n) => { addLine(n, "note"); readSigns.push(n); });
   if (readSigns.length > 24) readSigns.splice(0, readSigns.length - 24);
   renderSigns(v);
+  autosave();
   if (v.over) gameOver(v.over);
 }
-const readSigns = [];
 
 function renderHeader(v) {
   $("h-clock").textContent = v.clock.stamp;
@@ -161,8 +176,10 @@ function renderMap(m) {
     const s = document.createElement("span");
     s.className = "leg c-" + kindCode(L.kind) + (L.here ? " here" : "");
     s.innerHTML = `<span class="m c-${kindCode(L.kind)}">${L.mark}</span>${esc(L.name)}`;
-    s.title = "go " + L.name;
-    s.onclick = () => send("go " + L.name.replace(/^the /, ""));
+    s.title = L.here ? "act here" : "go " + L.name;
+    s.onclick = (e) => L.here
+      ? popover(e.currentTarget, placeSections())
+      : send("go " + L.name.replace(/^the /, ""));
     leg.appendChild(s);
   });
 }
@@ -172,7 +189,8 @@ function kindCode(k) {
 
 function renderHere(h) {
   const el = $("here");
-  let html = `<div class="sub">at ${esc(h.place)}</div>`;
+  let html = `<div class="sub place-act" title="what you can do here">`
+    + `▸ at ${esc(h.place)}</div>`;
   if (h.present.length) {
     h.present.forEach((o) => {
       html += `<div class="who" data-n="${esc(o.name)}">${esc(o.name)} `
@@ -187,34 +205,166 @@ function renderHere(h) {
     });
   }
   el.innerHTML = html;
+  el.querySelector(".place-act").onclick = (e) => popover(e.currentTarget, placeSections());
   el.querySelectorAll(".who").forEach((w) => {
-    w.onclick = () => personMenu(w.dataset.n, w);
+    w.onclick = () => popover(w, personSections(w.dataset.n));
   });
 }
 
-const PERSON_VERBS = ["talk", "chat", "ask * about case", "treat", "follow",
-                      "give * a posy", "warn", "report", "accuse"];
-function personMenu(name, anchor) {
-  // build a tiny inline verb row under the clicked person
-  document.querySelectorAll(".pmenu").forEach((m) => m.remove());
+/* ---- generic popover action menu (sections → items → optional submenus) ---- */
+let popEl = null;
+function closePop() { if (popEl) { popEl.remove(); popEl = null; } }
+function popover(anchor, sections) {
+  closePop();
   const box = document.createElement("div");
-  box.className = "pmenu quick";
-  PERSON_VERBS.forEach((tmpl) => {
-    const b = document.createElement("button");
-    b.className = "qv";
-    const label = tmpl.replace(" *", "").replace(" about case", "…");
-    b.textContent = label;
-    b.onclick = (e) => {
-      e.stopPropagation();
-      const cmd = tmpl.includes("*")
-        ? tmpl.replace("*", name)
-        : `${tmpl.split(" ")[0]} ${name}`;
-      box.remove();
-      send(cmd.includes(name) ? cmd : `${tmpl} ${name}`);
-    };
-    box.appendChild(b);
+  box.className = "popmenu"; box._anchor = anchor;
+  document.body.appendChild(box); popEl = box;
+  fillPop(box, sections);
+}
+function fillPop(box, sections) {
+  box.innerHTML = "";
+  sections.forEach((sec) => {
+    if (sec.back) {
+      const b = mkItem("‹ back", null, () => fillPop(box, sec.back()));
+      b.classList.add("pm-back"); box.appendChild(b);
+    }
+    if (sec.title) {
+      const t = document.createElement("div");
+      t.className = "pm-title"; t.textContent = sec.title; box.appendChild(t);
+    }
+    (sec.items || []).forEach((it) => {
+      box.appendChild(mkItem(it.label, it.hint, () => {
+        if (it.sub) { fillPop(box, it.sub()); placePop(box); }
+        else { closePop(); send(it.cmd); }
+      }));
+    });
+    if (sec.empty && (!sec.items || !sec.items.length)) {
+      const d = document.createElement("div");
+      d.className = "pm-none"; d.textContent = sec.empty; box.appendChild(d);
+    }
   });
-  anchor.after(box);
+  placePop(box);
+}
+function mkItem(label, hint, onclick) {
+  const b = document.createElement("button");
+  b.className = "pm-item";
+  b.innerHTML = `<span>${esc(label)}</span>`
+    + (hint ? `<span class="pm-hint">${esc(hint)}</span>` : "");
+  b.onclick = (e) => { e.stopPropagation(); onclick(); };
+  return b;
+}
+function placePop(box) {
+  const a = box._anchor; if (!a) return;
+  const r = a.getBoundingClientRect();
+  const bw = box.offsetWidth, bh = box.offsetHeight;
+  let x = Math.min(r.left, window.innerWidth - bw - 8);
+  let y = r.bottom + 4;
+  if (y + bh > window.innerHeight - 8) y = Math.max(8, r.top - bh - 4);
+  box.style.left = Math.max(8, x) + "px";
+  box.style.top = Math.max(8, y) + "px";
+}
+
+function atTavern() { return V && V.player && V.player.location === "the Tavern"; }
+
+/* ---- the rich menus: context comes from the latest view V ---- */
+function personSections(name) {
+  const here = ((V.here && V.here.present) || []).map((p) => p.name);
+  const m = V.menus || {};
+  const askSub = () => [{
+    back: () => personSections(name), title: `ask ${name} about…`,
+    items: (m.has_case ? [{ label: "the case", cmd: `ask ${name} about case` }] : [])
+      .concat(here.filter((n) => n !== name).map((n) =>
+        ({ label: n, cmd: `ask ${name} about ${n}` }))),
+    empty: "no one here to ask about",
+  }];
+  const giveSub = () => [{
+    back: () => personSections(name), title: `give ${name}…`,
+    items: (m.give_kinds || []).map((g) =>
+      ({ label: g.kind, hint: g.made ? "made — free" : "£4", cmd: `give ${name} a ${g.kind}` })),
+  }];
+  return [
+    { title: name, items: [
+      { label: "talk", hint: "pass the time", cmd: `talk ${name}` },
+      { label: "gossip", hint: "trade rumor", cmd: `chat ${name}` },
+      { label: "ask about…", sub: askSub },
+      { label: "their routine", hint: "habits", cmd: `routine ${name}` },
+    ]},
+    { title: "warmth", items: [
+      ...(atTavern() ? [{ label: "stand a drink", hint: "treat", cmd: `treat ${name}` }] : []),
+      { label: "give a gift…", sub: giveSub },
+      { label: "court", hint: "romance", cmd: `court ${name}` },
+      { label: "propose", cmd: `propose ${name}` },
+    ]},
+    { title: "watch", items: [
+      { label: "follow after dark", cmd: `follow ${name}` },
+      { label: "take a statement", hint: "whereabouts", cmd: `whereabouts ${name}` },
+      { label: "rummage their yard", hint: "risky", cmd: `rummage ${name}` },
+      { label: "break in", hint: "very risky", cmd: `breakin ${name}` },
+    ]},
+    { title: "the law & the town", items: [
+      { label: "warn them", cmd: `warn ${name}` },
+      { label: "report to the law", cmd: `report ${name}` },
+      { label: "spread a rumor", hint: "you become a liar", cmd: `spread ${name}` },
+      { label: "accuse publicly", hint: "stake your name", cmd: `accuse ${name}` },
+      { label: "make good a loan", hint: "lend", cmd: `lend ${name}` },
+      { label: "deliver a parcel", cmd: `deliver ${name}` },
+    ]},
+  ];
+}
+
+function placeSections() {
+  const m = V.menus || {}; const loc = m.location || "here";
+  const waitSub = () => [{
+    back: placeSections, title: "let time pass", items: [
+      { label: "an hour", cmd: "wait 1" }, { label: "three hours", cmd: "wait 3" },
+      { label: "till evening", cmd: "wait 6" }, { label: "sleep the night", cmd: "sleep 7" },
+    ],
+  }];
+  const acts = [
+    { label: "look around", cmd: "look" },
+    { label: "search here", hint: "documents/objects", cmd: "search" },
+    { label: "wait / rest…", sub: waitSub },
+  ];
+  if (m.venue_here) acts.splice(1, 0, { label: `join ${m.venue_name}`, hint: "take part", cmd: "join" });
+  if (m.at_work) acts.push({ label: "work your shift", cmd: "work" });
+  if (m.at_post) acts.push({ label: "read the post", hint: "mail", cmd: "mail" });
+  const sections = [{ title: loc, items: acts }];
+
+  if (m.at_home) {
+    const sub = (title, list, verb, empty) => () => [{
+      back: placeSections, title, empty,
+      items: (list || []).map((x) => ({ label: x, cmd: `${verb} ${x}` })),
+    }];
+    sections.push({ title: "your home", items: [
+      { label: "plant a crop…", sub: sub("sow a row", m.plant, "plant", "nothing is in season now") },
+      ...(m.harvest_ready ? [{ label: "harvest", hint: "ripe", cmd: "harvest" }] : []),
+      { label: "cook…", sub: sub("cook a dish", m.cook, "cook", "you lack the makings") },
+      { label: "craft…", sub: sub("craft a good", m.craft, "craft", "you lack the materials") },
+      ...(m.has_animals ? [{ label: "feed the coop", cmd: "feed" }] : []),
+      { label: "tend the garden", cmd: "garden" },
+      { label: "furnish", hint: "comfort", cmd: "furnish" },
+      { label: "decorate", hint: "charm", cmd: "decorate" },
+    ]});
+  }
+  if (m.at_market) {
+    const sellSub = () => [{
+      back: placeSections, title: "sell at market", empty: "your larder is bare",
+      items: (m.sell || []).map((i) => ({ label: i, cmd: `sell ${i}` })),
+    }];
+    const coopSub = () => [{
+      back: placeSections, title: "buy a beast",
+      items: (m.animals || []).map((a) => ({ label: a, cmd: `coop ${a}` })),
+    }];
+    sections.push({ title: "the market", items: [
+      { label: "sell wares…", sub: sellSub },
+      { label: "buy livestock…", sub: coopSub },
+    ]});
+  }
+  if (m.dwelling === "tavern")
+    sections.push({ title: "lodging", items: [{ label: "rent a cottage", cmd: "home rent" }] });
+  else if (m.dwelling === "rented")
+    sections.push({ title: "lodging", items: [{ label: "buy your home", hint: "the deed", cmd: "home buy" }] });
+  return sections;
 }
 
 function renderStatus(p) {
@@ -276,6 +426,65 @@ function renderSigns(v) {
   $("signs").innerHTML = `<div>${left}</div><div>${right}</div>`;
 }
 
+/* ------------------------------------------------------- save / load ---- */
+const SP = "hh:save:", AUTO = "hh:autosave";
+function autosave() {
+  try { if (api && V) localStorage.setItem(AUTO, api.api_save()); } catch (e) { /* full/blocked */ }
+}
+function saveNamed() {
+  if (!V) return;
+  const def = "Day " + V.clock.day;
+  const name = (window.prompt("name this save:", def) || "").trim();
+  if (!name) return;
+  try { localStorage.setItem(SP + name, api.api_save()); toast(`saved “${name}”`); }
+  catch (e) { toast("couldn't save — storage full?"); }
+}
+function listSaves() {
+  const out = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k !== AUTO && !k.startsWith(SP)) continue;
+    let meta = null;
+    try { meta = JSON.parse(localStorage.getItem(k)).meta; } catch (e) { /* skip */ }
+    out.push({ key: k, name: k === AUTO ? "↺ autosave" : k.slice(SP.length), meta });
+  }
+  out.sort((a, b) => (a.key === AUTO ? -1 : b.key === AUTO ? 1 : a.name.localeCompare(b.name)));
+  return out;
+}
+function openSaves() {
+  const list = $("saves-list"); list.innerHTML = "";
+  const saves = listSaves();
+  if (!saves.length)
+    list.innerHTML = `<div class="saves-empty">no saved games in this browser yet</div>`;
+  saves.forEach((s) => {
+    const row = document.createElement("div"); row.className = "save-row";
+    const nm = document.createElement("span"); nm.className = "nm";
+    nm.textContent = s.name; nm.onclick = () => loadKey(s.key);
+    const when = document.createElement("span"); when.className = "when";
+    when.textContent = s.meta ? `${s.meta.name} · ${s.meta.stamp}` : "";
+    const del = document.createElement("button");
+    del.className = "del"; del.textContent = "×"; del.title = "delete";
+    del.onclick = (e) => { e.stopPropagation(); localStorage.removeItem(s.key); openSaves(); };
+    row.append(nm, when, del); list.appendChild(row);
+  });
+  $("saves").classList.remove("hidden");
+}
+function loadKey(k) {
+  const blob = localStorage.getItem(k); if (!blob) return;
+  let res;
+  try { res = JSON.parse(api.api_load(blob)); }
+  catch (e) { toast("this save could not be read"); return; }
+  ["saves", "start", "boot", "over"].forEach((id) => $(id).classList.add("hidden"));
+  $("game").classList.remove("hidden");
+  buildQuick();
+  echoSystem(res.out); render(res.view); $("cmd").focus();
+}
+let toastT;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hidden"), 1900);
+}
+
 /* ------------------------------------------------------------- game over */
 function gameOver(over) {
   const titles = {
@@ -294,11 +503,17 @@ function esc(s) {
 
 document.addEventListener("DOMContentLoaded", () => {
   $("cmd").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { const c = e.target.value; e.target.value = ""; send(c); }
+    if (e.key === "Enter") { const c = e.target.value; e.target.value = ""; closePop(); send(c); }
   });
+  // click outside an open popover (and not on the thing that opened it) closes it
   document.addEventListener("click", (e) => {
-    if (!e.target.closest(".who") && !e.target.closest(".pmenu"))
-      document.querySelectorAll(".pmenu").forEach((m) => m.remove());
+    if (popEl && !e.target.closest(".popmenu")
+        && !e.target.closest(".who") && !e.target.closest(".place-act")
+        && !e.target.closest(".leg")) closePop();
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
+  $("b-save").onclick = saveNamed;
+  $("b-load").onclick = openSaves;
+  $("saves-close").onclick = () => $("saves").classList.add("hidden");
   boot();
 });

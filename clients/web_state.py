@@ -16,6 +16,7 @@ from engine.sim import Sim
 from engine.tuning import Tuning
 from engine.core import (first, stamp, season_of, day_of, hour_of, phase_of,
                          FESTIVALS)
+from engine import snapshot, keepsakes, farm, venues
 from .repl import (make_player, execute, _present, _passersby, _pos, _dist,
                    JOBS)
 
@@ -24,6 +25,10 @@ GAME = {"sim": None, "player": None}
 
 MAP_W, MAP_H = 56, 22          # character grid the map panel paints
 MARKS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+
+
+def season_now(sim):
+    return season_of(sim.tick, sim.tuning.calendar.season_days)
 
 
 # ----------------------------------------------------------------- lifecycle
@@ -67,6 +72,28 @@ def api_do(cmd):
 def api_help():
     from .repl import __doc__ as repl_doc
     return json.dumps(repl_doc.split("Commands:")[1] if repl_doc else "")
+
+
+def api_save():
+    """The full game state as a JSON string (the same snapshot the CLI writes),
+    for the browser to stash in localStorage."""
+    sim = GAME["sim"]
+    if sim is None:
+        return "null"
+    meta = {"day": day_of(sim.tick), "stamp": stamp(sim.tick),
+            "name": sim.residents and next(
+                (r.name for r in sim.residents if r.is_player), "—")}
+    return json.dumps({"state": snapshot.to_state(sim), "meta": meta})
+
+
+def api_load(blob):
+    """Restore a game from a saved JSON string; returns the fresh view."""
+    data = json.loads(blob)
+    sim = snapshot.from_state(data["state"])
+    player = next((r for r in sim.residents if r.is_player), None)
+    GAME["sim"], GAME["player"] = sim, player
+    return json.dumps({"out": "— the town resumes where you left it —",
+                       "view": view()})
 
 
 # --------------------------------------------------------------- the ASCII map
@@ -199,10 +226,48 @@ def view(intro=False):
             "present": present, "passersby": passers,
         },
         "map": _map(sim, player),
+        "menus": _menus(sim, player),
         "holdings": _holdings(sim, player),
         "notices": notices,
         "log": [{"tick": t, "cat": c, "text": x}
                 for (t, c, x) in sim.log[-40:]],
+    }
+
+
+def _menus(sim, player):
+    """Everything the click-menus need to be *rich AND honest*: the lists reflect
+    what you can actually do where you stand and with what you hold right now."""
+    season = season_now(sim)
+    home = player.location == player.home \
+        and sim.player_dwelling in ("rented", "owned")
+    jobplace = JOBS.get(player.job, {}).get("place")
+    av = venues.active(sim)
+    can_cook = [d for d in farm.COOK
+                if all(farm.have(sim, i, q) for i, q in farm.COOK[d][0].items())]
+    can_craft = [g for g in farm.CRAFT
+                 if all(farm.have(sim, i, q) for i, q in farm.CRAFT[g][0].items())]
+    larder = sorted((getattr(sim, "player_larder", {}) or {}).keys())
+    # a gift is free if you hold one you made; else it costs coin
+    made = set(getattr(sim, "player_larder", {}) or {})
+    give_kinds = [{"kind": k, "made": k in made} for k in keepsakes.GIFTABLE]
+    return {
+        "location": player.location,
+        "at_home": home,
+        "at_market": player.location == "the Market Square",
+        "at_post": player.location == "the Post Office",
+        "at_work": bool(jobplace) and player.location == jobplace,
+        "venue_here": bool(av and av["place"] == player.location),
+        "venue_name": av["name"] if av else "",
+        "dwelling": sim.player_dwelling,
+        "give_kinds": give_kinds,
+        "plant": [c for c in farm.CROPS if farm.CROPS[c][0] == season],
+        "cook": can_cook,
+        "craft": can_craft,
+        "sell": larder,
+        "animals": list(farm.ANIMALS),
+        "harvest_ready": bool(farm.ripe_plots(sim)),
+        "has_animals": bool(getattr(sim, "player_animals", []) or []),
+        "has_case": sim.mystery is not None,
     }
 
 

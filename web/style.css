@@ -110,6 +110,52 @@ input[type=number] {
 .tag { color: var(--dim); font-size: .85rem; }
 .tag.strong { color: var(--cyan); }
 .tag.warn { color: var(--red); }
+.hbtn {
+  background: #0006; border: 1px solid var(--edge2); color: var(--dim);
+  font: inherit; font-size: .8rem; padding: .12rem .55rem; cursor: pointer;
+}
+.hbtn:hover { border-color: var(--amber); color: var(--gold); }
+
+/* ---------- popover action menus ---------- */
+.popmenu {
+  position: fixed; z-index: 30; min-width: 12rem; max-width: 20rem;
+  background: #0d110f; border: 1px solid var(--edge2);
+  box-shadow: 0 12px 34px #000a; padding: .25rem; max-height: 70vh; overflow: auto;
+}
+.pm-title {
+  color: var(--amber); font-size: .72rem; letter-spacing: .07em;
+  padding: .35rem .5rem .15rem; text-transform: lowercase;
+}
+.pm-title:not(:first-child) { border-top: 1px solid var(--edge); margin-top: .2rem; }
+.pm-item {
+  display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
+  width: 100%; text-align: left; background: none; border: none; color: var(--ink);
+  font: inherit; font-size: .86rem; padding: .28rem .55rem; cursor: pointer;
+}
+.pm-item:hover { background: #f2c94c14; color: var(--gold); }
+.pm-hint { color: var(--dim); font-size: .76rem; }
+.pm-item:hover .pm-hint { color: var(--amber); }
+.pm-back { color: var(--cyan); }
+.pm-none { color: var(--faint); font-size: .8rem; padding: .3rem .55rem; font-style: italic; }
+
+/* ---------- saves browser ---------- */
+.saves-list { display: flex; flex-direction: column; gap: .35rem; margin: 1rem 0; max-height: 46vh; overflow: auto; }
+.save-row { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--edge2); background: #0006; padding: .45rem .6rem; }
+.save-row .nm { color: var(--ink); flex: 1; cursor: pointer; }
+.save-row .nm:hover { color: var(--gold); }
+.save-row .when { color: var(--dim); font-size: .8rem; }
+.save-row .del { background: none; border: 1px solid var(--edge); color: var(--dim); cursor: pointer; font: inherit; padding: 0 .45rem; }
+.save-row .del:hover { border-color: var(--red); color: var(--red); }
+.saves-empty { color: var(--faint); font-style: italic; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%);
+  z-index: 40; background: #0d110f; border: 1px solid var(--gold); color: var(--gold);
+  padding: .5rem 1rem; font-size: .86rem; box-shadow: 0 8px 24px #000a;
+  transition: opacity .3s; opacity: 1;
+}
+.toast.hidden { opacity: 0; pointer-events: none; }
 
 /* ---------- map ---------- */
 .map {
