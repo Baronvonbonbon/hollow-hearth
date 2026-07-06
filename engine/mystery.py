@@ -27,6 +27,7 @@ watchers (the constable, the curious) vigilant enough to do this reliably.
 from .core import (first, drama, stamp, day_of, phase_of, clampi,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from . import goals as goals_mod
+from . import moods
 
 MEANS = ["a coil of rope", "a vial of laudanum", "a heavy iron cudgel",
          "a length of chain", "a bottle of spirits and a locked door"]
@@ -142,7 +143,10 @@ class Mystery:
             * TICKS_PER_DAY
         knows_anyone = player is not None and any(
             rel.warmth() > 5 for rel in player.rels.values())
-        if not knows_anyone or weight <= 0:
+        # --classic-casting reproduces the pre-1.1b warmth-blind cast for
+        # regression: keep whatever was cast at worldgen, never recast.
+        if (sim.tuning.pacing.classic_casting
+                or not knows_anyone or weight <= 0):
             self.goal.deadline = deadline
             return
         old_goal, old_culprit = self.goal, self.cast.get("culprit")
@@ -164,6 +168,56 @@ class Mystery:
         self.goal = goals_mod.make_dark_goal(
             sim, self.cast["culprit"], self.cast["victim"],
             self.means, self.site, deadline, template=self.template)
+        self._telegraph_personal(sim, player)
+
+    def _telegraph_personal(self, sim, player):
+        """Phase 1.1b: when the recast lands the crime on someone the player
+        holds dear — or a face they trust as the culprit — the town's dark
+        arc stops being a puzzle and becomes personal. The player feels it
+        (a mood memory, a plain notice) so attachment reads as dread."""
+        V, C = self.cast["victim"], self.cast["culprit"]
+
+        def tie(o):
+            rel = player.rel(o.rid)
+            if rel.bond == "partner":
+                return "partner"
+            if rel.bond in ("family", "close_friend"):
+                return rel.bond
+            if rel.attraction >= sim.tuning.romance.propose_attraction * 0.6:
+                return "sweetheart"        # a courtship in progress
+            if rel.trust >= sim.tuning.life.friend_trust:
+                return "friend"
+            return ""
+
+        vt, ct = tie(V), tie(C)
+        if not vt and not ct:
+            return
+        if vt in ("partner", "sweetheart"):
+            moods.remember(sim, player, "fear", 0.85,
+                           f"a shadow has fallen over {first(V)}", [V.rid])
+            sim.player_notices.append(
+                f"A cold certainty: whatever is moving in the valley has "
+                f"turned toward {first(V)} — the one you love. This is not a "
+                f"case now. It is theirs.")
+        elif vt:
+            moods.remember(sim, player, "fear", 0.7,
+                           f"{first(V)} is in someone's sights", [V.rid])
+            sim.player_notices.append(
+                f"It is {first(V)} — {vt.replace('_', ' ')} of yours — that "
+                f"the danger has settled on. You cannot sit this one out.")
+        elif ct == "partner":
+            moods.remember(sim, player, "fear", 0.8,
+                           f"something is wrong with {first(C)}", [C.rid])
+            sim.player_notices.append(
+                f"Something in {first(C)} has curdled — the person nearest "
+                f"you in all the world. You would be the last to want to see "
+                f"it, and the first who could.")
+        elif ct:
+            moods.remember(sim, player, "gloom", 0.6,
+                           f"you trusted {first(C)}", [C.rid])
+            sim.player_notices.append(
+                f"The trail, if you follow it, leads somewhere you will hate: "
+                f"toward {first(C)}, whom you counted a {ct.replace('_', ' ')}.")
 
     def _aff(self, a, b):
         r = a.rels.get(b.rid)

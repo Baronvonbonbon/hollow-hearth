@@ -305,6 +305,8 @@ class PacingTuning:
     act3_day_min: int = 6
     act3_day_max: int = 12
     cast_player_weight: float = 30.0   # act-3 recast: pull toward known faces
+    classic_casting: bool = False      # --classic-casting: warmth-blind cast
+                                       # (reproduces pre-1.1b for regression)
     notice_kinds: str = "event,death,marriage,feud,sabotage,betrayal,reconcile,theft,poisoning,flight,arrival"
 
 

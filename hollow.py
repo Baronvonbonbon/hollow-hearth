@@ -59,6 +59,9 @@ def main():
     # the cozy door: played runs get the three-act arc unless --classic
     if play and "--classic" not in flags:
         tuning.pacing.acts_enabled = True
+    # --classic-casting: reproduce the pre-1.1b warmth-blind mystery cast
+    if "--classic-casting" in flags:
+        tuning.pacing.classic_casting = True
 
     if load_path:
         sim = snapshot.load(load_path, tuning)

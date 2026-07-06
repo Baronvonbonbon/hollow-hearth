@@ -405,6 +405,45 @@ def _do_stalk(sim, r, g, s, target, observers):
           events_mod.COVERT, _tier(g))
 
 
+def _ravage_household(sim, player, tier):
+    """Phase 1.1b: a player who is the quarry has a household to lose, and the
+    dark arc reaches into it — telegraphed, tier by tier, so every loss is a
+    warning as well as a blow. Deterministic (no threat-stream draws) so the
+    NPC-facing sim and the victim battery are undisturbed; each strand fires
+    only for an asset the player actually holds.
+      tier 7 (trespass, inside the home): the larder is ransacked.
+      tier 8 (wreck, the livelihood): the garden is trampled, a coop beast
+      killed, the home's comfort marred.
+    """
+    lost = []
+    if tier >= 7 and sim.player_larder:
+        sim.player_larder = {}
+        lost.append("your larder is ransacked — the winter stores strewn "
+                    "and spoiled")
+    if tier >= 8:
+        g = sim.player_garden
+        if g and g.get("mature") and not g.get("withered"):
+            g["withered"] = True
+            g["mature"] = False
+            lost.append("your garden is trampled to ruin")
+        live_rows = [p for p in sim.player_plots if not p.get("dead")]
+        if live_rows:
+            for p in live_rows:
+                p["dead"] = True
+            lost.append("your crop rows are torn up by the root")
+        if sim.player_animals:
+            beast = sim.player_animals.pop(0)
+            lost.append(f"your {beast.get('kind', 'hen')} is found dead in "
+                        f"the coop")
+        if sim.player_dwelling in ("rented", "owned") and sim.player_comfort:
+            sim.player_comfort = max(0, sim.player_comfort - 1)
+            lost.append("your home is fouled — comfort you had built, undone")
+    for line in lost:
+        moods.remember(sim, player, "fear", 0.6,
+                       "their home and living were violated", [])
+        _note_player(sim, player, line + ".")
+
+
 def _do_trespass(sim, r, g, s, target, observers):
     s.done = True
     place = target.home
@@ -423,6 +462,8 @@ def _do_trespass(sim, r, g, s, target, observers):
                             + (f" and took {took}" if took else "")))
     _note_player(sim, target, "your shutter's been forced and your things "
                  "disturbed — someone was inside while you slept out.")
+    if target.is_player:
+        _ravage_household(sim, target, _tier(g))
     _emit(sim, "trespass", r, target, place,
           f"{first(target)}'s home was entered in the night.",
           events_mod.COVERT, _tier(g))
@@ -447,6 +488,8 @@ def _do_wreck(sim, r, g, s, target, observers):
     g.log.append((sim.tick, f"wrecked {first(target)}'s livelihood"))
     _note_player(sim, target, f"your livelihood's been wrecked in the night — "
                  f"ruinous, deliberate.")
+    if target.is_player:
+        _ravage_household(sim, target, _tier(g))
     _emit(sim, "wreck", r, target, place,
           f"{first(target)}'s trade was wrecked in the night.",
           events_mod.PUBLIC, _tier(g))

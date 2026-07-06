@@ -258,6 +258,39 @@ determinism holds (headless + mystery stream hashes unchanged). Live payoff over
 the connected player got 6. Dials added: `friend_tip_chance` (0.34),
 `friend_levels_min` (25), `vouch_standing_min` (45).
 
-**Phase 1.1b–d — not started** — awaiting ratification of the four open questions
-(esp. #1 spouse-as-culprit and #3 the `--classic-casting` determinism dial, both
-of which shape 1.1b's NPC-casting changes).
+**Phase 1.1b — the mystery casts the people you love — DONE.** Open questions
+ratified: spouse/partner allowed as culprit or victim but rare & motive-gated
+(the casting is ledger-grievance-driven, so an intimate is only cast when a real
+edge supports it); newcomer gate kept with the Watch House always working
+(unchanged — `report` already files there regardless of standing); the
+`--classic-casting` dial added; household-as-hostage covers **all** assets.
+
+- **Personal casting telegraph** (`mystery._telegraph_personal`, fired after
+  `open_act3`'s recast): when the recast lands the victim or culprit on someone
+  the player holds dear — partner, family, close friend, an in-progress courtship
+  (`attraction ≥ 0.6·propose`), or a trusted friend — the player gets a felt
+  notice and a `fear`/`gloom` mood memory (1c), so attachment reads as dread
+  rather than a puzzle. Strangers get nothing (the mystery stays impersonal when
+  the player hasn't woven in).
+- **`--classic-casting` dial** (`pacing.classic_casting`, flag in `hollow.py`):
+  reproduces the pre-1.1b warmth-blind cast — `open_act3` keeps the worldgen cast
+  and never recasts. Regression insurance for old baselines.
+- **Household as hostage** (`threat._ravage_household`, wired into the player
+  branches of `_do_trespass`/`_do_wreck`): a player who is the quarry loses real
+  domestic assets as the arc climbs — tier 7 (inside the home) ransacks the
+  larder; tier 8 (livelihood wrecked) tramples the garden, kills a coop beast,
+  tears up crop rows, and mars home comfort. Each strand fires only for an asset
+  actually held, each is telegraphed and lays a fear memory. **Deterministic (no
+  threat-stream draws)** so the NPC sim and the victim battery are undisturbed.
+
+Verified: 6 new tests (115 total green). Headless mystery + 45-day threat stream
+hashes **byte-identical** to pre-1.1b (all changes player-gated). Validator
+unchanged: sleuth 5/5, mix 17:47:35, 0 reconstructability violations, victim
+battery 10/10 telegraphed (household losses add warnings, never deaths). Live:
+personal telegraph fires 10/10 in richly-woven played runs. Dial added:
+`pacing.classic_casting` (False).
+
+**Phase 1.1c–d — not started.** 1.1c (venues as investigation surface) is light
+and independent; 1.1d (campaign residue — a solved friend/kin culprit's family
+grudge → new arc via drives; persistent grief via moods) depends on 1.1a/1.1b
+personal stakes, now in place.

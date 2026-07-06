@@ -1621,6 +1621,99 @@ class TestLifeAsLeverage(unittest.TestCase):
         self.assertNotIn("carries weight", out)
 
 
+class TestCastingYourCircle(unittest.TestCase):
+    """Phase 1.1b: the mystery casts the people you love, tells you when it
+    has, and the dark arc can reach into your household — with a
+    --classic-casting dial to reproduce the old warmth-blind cast."""
+
+    def _play_game(self, seed=103, **kw):
+        t = Tuning()
+        t.pacing.acts_enabled = True
+        sim = Sim(seed, 0, t, with_mystery=True, **kw)
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    def test_classic_casting_keeps_the_cast(self):
+        sim, p = self._play_game()
+        sim.tuning.pacing.classic_casting = True
+        for r in sim.residents:
+            if not r.is_player:
+                p.rel(r.rid).affinity = 40      # warmth that WOULD trigger recast
+                p.rel(r.rid).trust = 40
+        before = (sim.mystery.cast["culprit"].rid,
+                  sim.mystery.cast["victim"].rid)
+        sim.mystery.open_act3(sim)
+        after = (sim.mystery.cast["culprit"].rid,
+                 sim.mystery.cast["victim"].rid)
+        self.assertEqual(before, after)         # warmth-blind: no recast
+
+    def test_personal_cast_telegraphs_a_loved_victim(self):
+        sim, p = self._play_game()
+        V = sim.mystery.cast["victim"]
+        p.rel(V.rid).bond = "partner"
+        p.rel(V.rid).attraction = 100
+        n = len(sim.player_notices)
+        sim.mystery._telegraph_personal(sim, p)
+        new = sim.player_notices[n:]
+        self.assertTrue(any("the one you love" in x for x in new))
+        self.assertTrue(any(m["val"] == "fear" for m in p.memories))
+
+    def test_personal_cast_telegraphs_a_trusted_culprit(self):
+        sim, p = self._play_game()
+        C = sim.mystery.cast["culprit"]
+        p.rel(C.rid).trust = 60                  # a friend you'll hate to suspect
+        n = len(sim.player_notices)
+        sim.mystery._telegraph_personal(sim, p)
+        new = sim.player_notices[n:]
+        self.assertTrue(any("counted a friend" in x for x in new))
+
+    def test_no_telegraph_for_strangers(self):
+        sim, p = self._play_game()
+        # player knows neither victim nor culprit
+        for o in (sim.mystery.cast["victim"], sim.mystery.cast["culprit"]):
+            p.rel(o.rid).trust = 0
+            p.rel(o.rid).affinity = 0
+            p.rel(o.rid).attraction = 0
+            p.rel(o.rid).bond = "acquaintance"
+        n = len(sim.player_notices)
+        sim.mystery._telegraph_personal(sim, p)
+        self.assertEqual(len(sim.player_notices), n)
+
+    def test_household_ravage_is_tiered_and_player_only(self):
+        from engine import threat
+        sim, p = self._play_game(seed=7)
+        sim.player_dwelling = "owned"
+        sim.player_comfort = 2
+        sim.player_larder = {"bread": 2}
+        sim.player_garden = {"mature": True, "withered": False,
+                             "planted": 1, "tended": 1}
+        sim.player_animals = [{"kind": "hen"}]
+        sim.player_plots = [{"crop": "turnip", "dead": False}]
+        # tier 7: only the larder goes
+        threat._ravage_household(sim, p, 7)
+        self.assertEqual(sim.player_larder, {})
+        self.assertFalse(sim.player_garden["withered"])
+        self.assertEqual(len(sim.player_animals), 1)
+        # tier 8: the living assets fall
+        threat._ravage_household(sim, p, 8)
+        self.assertTrue(sim.player_garden["withered"])
+        self.assertEqual(sim.player_animals, [])
+        self.assertTrue(sim.player_plots[0]["dead"])
+        self.assertEqual(sim.player_comfort, 1)
+        self.assertTrue(any(m["val"] == "fear" for m in p.memories))
+
+    def test_ravage_skips_absent_assets(self):
+        from engine import threat
+        sim, p = self._play_game(seed=7)
+        sim.player_larder = {}
+        sim.player_garden = None
+        sim.player_animals = []
+        sim.player_plots = []
+        n = len(sim.player_notices)
+        threat._ravage_household(sim, p, 8)      # nothing to lose
+        self.assertEqual(len(sim.player_notices), n)
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:
