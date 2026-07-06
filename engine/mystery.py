@@ -571,13 +571,12 @@ class Mystery:
                                f"village, and the pieces hold together.")
             # W13: a conviction removes the culprit and opens a vacancy
             self.resolved = True
-            ct = sim.tuning.campaign
             C.alive = False
             C.location = "— taken —"
             sim.chron("event", f"{first(C)} is taken to the assizes; the "
                                f"valley breathes again.")
-            sim.newcomer_due = (sim.tick + ct.newcomer_delay_days
-                                * TICKS_PER_DAY, C.role, C.workplace)
+            from .world import open_vacancy
+            open_vacancy(sim, C)
             outcome = "convicted"
         else:
             # the right name, but too little to make it stick

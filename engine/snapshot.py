@@ -226,7 +226,7 @@ def to_state(sim):
         "player_larder": dict(sim.player_larder),
         "case_count": sim.case_count,
         "cold_cases": sim.cold_cases,
-        "newcomer_due": list(sim.newcomer_due) if sim.newcomer_due else None,
+        "newcomer_queue": [list(v) for v in sim.newcomer_queue],
         "festival_until": sim.festival_until,
         "active_venue": sim.active_venue,
         "ledger": [asdict(e) for e in sim.ledger],
@@ -313,8 +313,7 @@ def from_state(state, tuning=None):
     sim.player_larder = dict(state.get("player_larder", {}) or {})
     sim.case_count = state.get("case_count", 1)
     sim.cold_cases = state.get("cold_cases", [])
-    nd = state.get("newcomer_due")
-    sim.newcomer_due = tuple(nd) if nd else None
+    sim.newcomer_queue = [tuple(v) for v in state.get("newcomer_queue", []) or []]
     sim.festival_until = state.get("festival_until", -1)
     sim.active_venue = state.get("active_venue")
     sim.ledger = [LifeEvent(**e) for e in state["ledger"]]

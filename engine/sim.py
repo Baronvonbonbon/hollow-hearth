@@ -20,7 +20,7 @@ from .core import (Fact, Rel, LifeEvent, TRAITS, first, clamp, clampi, drama,
                   day_of, weekday_of, hour_of, minute_of, is_night, stamp,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from .tuning import Tuning, parse_overrides, describe
-from .world import generate_world, SOCIAL_PLACES
+from .world import generate_world, SOCIAL_PLACES, open_vacancy
 from . import rumor
 from . import goals
 from . import suspicion
@@ -89,7 +89,7 @@ class Sim:
         self.player_larder = {}          # phase 1f: item -> qty put by
         self.case_count = 1              # which case this town is on
         self.cold_cases = []             # unsolved windows, kept for the report
-        self.newcomer_due = None         # (tick, role, workplace) after a removal
+        self.newcomer_queue = []         # [(tick, role, workplace), ...] after vacancies
         self.festival_until = -1
         if skip_gen:
             return                       # snapshot loading fills the rest in
@@ -143,7 +143,7 @@ class Sim:
         if kind in ("romance", "marriage", "feud", "betrayal", "death",
                     "debt", "reconcile", "repayment", "slight",
                     "disappearance", "blackmail", "sabotage", "theft",
-                    "poisoning", "flight", "arrival"):
+                    "poisoning", "flight", "arrival", "succession"):
             self.chron(kind, text)
         from . import moods
         moods.on_record(self, ev)        # the event lands as memory & mood
@@ -666,10 +666,9 @@ class Sim:
         if h == 7 and m == 0:
             if self.mystery:
                 self.mystery.poison_tick(self)
-            if self.newcomer_due and self.tick >= self.newcomer_due[0]:
+            while self.newcomer_queue and self.tick >= self.newcomer_queue[0][0]:
                 from .world import spawn_newcomer
-                _, role, workplace = self.newcomer_due
-                self.newcomer_due = None
+                _, role, workplace = self.newcomer_queue.pop(0)
                 spawn_newcomer(self, role, workplace)
         if not getattr(self, "_illness_done", False) \
                 and d == dt.illness_day and h == 8 and m == 0:
@@ -700,6 +699,7 @@ class Sim:
         for o in self.residents:
             if o.alive and o.rel(r.rid).affinity > 30:
                 o.needs["fun"] = clamp(o.needs["fun"] - 0.2)
+        open_vacancy(self, r)                # a working role, if any, wants filling
 
     # ==================================================================== run
     def step(self):
@@ -834,7 +834,8 @@ class Sim:
                  "rumor": "🗣", "event": "✦", "care": "✚", "slight": "☍",
                  "suspicion": "👁", "repayment": "£", "disappearance": "†",
                  "blackmail": "✉", "sabotage": "⚒", "theft": "☠",
-                 "poisoning": "☠", "flight": "🏃", "arrival": "✦"}
+                 "poisoning": "☠", "flight": "🏃", "arrival": "✦",
+                 "succession": "⚙"}
         for tick, cat, text in self.log:
             d = day_of(tick)
             if d != last:

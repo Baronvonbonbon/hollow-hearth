@@ -538,7 +538,12 @@ class TestRefinements(unittest.TestCase):
         self._arc(sim, a, b, tier=7)
         belief.daily(sim)                            # second time: removed
         self.assertFalse(a.alive)
-        self.assertIsNotNone(sim.newcomer_due)
+        # the vacancy is either filled at once (a successor promoted) or
+        # queued for a newcomer to take up later — either way, not dropped
+        filled = any(o.alive and o.rid != a.rid and o.role == a.role
+                     for o in sim.residents)
+        queued = any(role == a.role for _, role, _ in sim.newcomer_queue)
+        self.assertTrue(filled or queued)
 
     def test_conspirator_loyalty_cracks(self):
         from engine import threat
@@ -1214,6 +1219,64 @@ class TestW7toW13(unittest.TestCase):
         self.assertTrue(all(r.rid in o.rels for o in sim.residents
                             if o is not r))
 
+    def test_apprentice_succeeds_dead_mentor(self):
+        from engine.world import open_vacancy, ROLES
+        sim = Sim(3, 4, Tuning())
+        a, b = [r for r in sim.residents if r.alive][:2]
+        wp, ws, we, _, _, _ = ROLES["baker"]
+        a.role, a.workplace, a.work_start, a.work_end = "baker", wp, ws, we
+        b.rel(a.rid).bond = "apprentice"
+        a.alive = False
+        open_vacancy(sim, a)
+        self.assertTrue(b.alive)
+        self.assertEqual(b.role, "baker")
+        self.assertEqual(b.workplace, wp)
+        self.assertIn(b.rid, sim.institutions.get("Market", []))
+
+    def test_idle_resident_fills_vacancy_when_no_apprentice(self):
+        from engine.world import open_vacancy, IDLE
+        sim = Sim(3, 4, Tuning())
+        a = next(r for r in sim.residents if r.alive and r.role not in IDLE)
+        for o in sim.residents:                  # rule out an apprentice path
+            if o.rel(a.rid).bond == "apprentice":
+                o.rel(a.rid).bond = "acquaintance"
+        old_role, old_wp = a.role, a.workplace
+        a.alive = False
+        open_vacancy(sim, a)
+        successor = next((r for r in sim.residents if r.alive
+                          and r.rid != a.rid and r.role == old_role), None)
+        self.assertIsNotNone(successor)
+        self.assertEqual(successor.workplace, old_wp)
+        self.assertEqual(sim.newcomer_queue, [])  # filled at once, no wait
+
+    def test_no_successor_available_queues_a_newcomer(self):
+        from engine.world import open_vacancy, IDLE
+        sim = Sim(3, 4, Tuning())
+        for o in sim.residents:                  # no idle townsfolk left to step up
+            if o.role in IDLE:
+                o.alive = False
+        a = next(r for r in sim.residents if r.alive and r.role not in IDLE)
+        for o in sim.residents:
+            if o.rel(a.rid).bond == "apprentice":
+                o.rel(a.rid).bond = "acquaintance"
+        old_role = a.role
+        a.alive = False
+        open_vacancy(sim, a)
+        self.assertTrue(any(role == old_role
+                            for _, role, _ in sim.newcomer_queue))
+
+    def test_natural_death_opens_vacancy_for_working_role(self):
+        from engine.world import IDLE
+        sim = Sim(3, 4, Tuning())
+        a = next(r for r in sim.residents if r.alive and r.role not in IDLE)
+        old_role = a.role
+        sim._die(a)
+        self.assertFalse(a.alive)
+        filled = any(o.alive and o.rid != a.rid and o.role == old_role
+                     for o in sim.residents)
+        queued = any(role == old_role for _, role, _ in sim.newcomer_queue)
+        self.assertTrue(filled or queued)
+
     def test_conviction_removes_culprit_and_schedules_newcomer(self):
         sim = Sim(7, 8, classic(), with_mystery=True)
         p = player_mod.make_player(sim)
@@ -1228,7 +1291,12 @@ class TestW7toW13(unittest.TestCase):
         m.accuse(sim, p, C)
         self.assertTrue(m.resolved)
         self.assertFalse(C.alive)
-        self.assertIsNotNone(sim.newcomer_due)
+        # the vacancy is either filled at once (a successor promoted) or
+        # queued for a newcomer to take up later — either way, not dropped
+        filled = any(o.alive and o.rid != C.rid and o.role == C.role
+                     for o in sim.residents)
+        queued = any(role == C.role for _, role, _ in sim.newcomer_queue)
+        self.assertTrue(filled or queued)
 
     def test_campaign_casts_the_next_case(self):
         t = classic()

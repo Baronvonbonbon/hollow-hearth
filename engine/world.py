@@ -9,7 +9,8 @@ through `sim.rng` so a seed reproduces a whole town; all quantities read from
 `sim.tuning.world`.
 """
 
-from .core import Resident, Rel, Place, LifeEvent, TRAITS, clampi, first
+from .core import (Resident, Rel, Place, LifeEvent, TRAITS, clampi, first,
+                    TICKS_PER_DAY)
 
 # ----------------------------------------------------------------------------
 # Content pools
@@ -431,6 +432,66 @@ def _byid(res, rid):
 
 
 # ---------------------------------------------------------------- campaign
+def open_vacancy(sim, r):
+    """r has died or been removed while holding a working role. Someone
+    already in the valley — their apprentice, or else whichever idle
+    townsperson knew them best — may step into the trade at once; failing
+    that, a stranger will arrive in a couple of days (spawn_newcomer)."""
+    if r.role not in ROLES:
+        return                            # idle folk leave no trade to fill
+    successor = _find_successor(sim, r)
+    if successor is not None:
+        was_apprentice = successor.rel(r.rid).bond == "apprentice"
+        old_role = successor.role
+        _promote(sim, successor, r)
+        who = "apprentice" if was_apprentice else "neighbour"
+        _o = f"{first(successor)}, {r.short}'s {who}, takes up the trade " \
+             f"of {r.role} in their stead" \
+             + (f" — the {old_role} the valley managed without." if old_role
+                and old_role not in IDLE else "") + "."
+        sim.record("succession", successor, r, _o)
+    else:
+        ct = sim.tuning.campaign
+        sim.newcomer_queue.append((sim.tick + ct.newcomer_delay_days
+                                    * TICKS_PER_DAY, r.role, r.workplace))
+
+
+def _find_successor(sim, r):
+    """A living resident fit to take over r's trade: their apprentice
+    first (they already know the craft), else whichever idle townsperson
+    (retired/homemaker/convalescent) held them dearest."""
+    apprentice = next((o for o in sim.residents if o.alive and o.rid != r.rid
+                       and o.rel(r.rid).bond == "apprentice"), None)
+    if apprentice:
+        return apprentice
+    idle = [o for o in sim.residents
+            if o.alive and o.rid != r.rid and o.role in IDLE]
+    if not idle:
+        return None
+    idle.sort(key=lambda o: o.rel(r.rid).affinity, reverse=True)
+    return idle[0]
+
+
+def _promote(sim, successor, r):
+    """Move successor into r's vacated role, workplace, and institution."""
+    wp, ws, we, base, inst, owned = ROLES[r.role]
+    for old_inst in list(successor.institutions):
+        ids = sim.institutions.get(old_inst)
+        if ids and successor.rid in ids:
+            ids.remove(successor.rid)
+    successor.institutions = []
+    successor.role = r.role
+    successor.workplace = wp
+    successor.work_start = ws
+    successor.work_end = we
+    successor.base_status = round((successor.base_status + base) / 2, 1)
+    if inst:
+        successor.institutions.append(inst)
+        sim.institutions.setdefault(inst, []).append(successor.rid)
+    if wp and owned and wp in sim.town.places:
+        sim.town.places[wp].owner = successor.rid
+
+
 def spawn_newcomer(sim, role="", workplace=""):
     """A removal leaves a vacancy; a stranger takes it up. The campaign's
     engine: new faces keep the town alive across cases."""

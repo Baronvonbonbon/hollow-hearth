@@ -179,9 +179,8 @@ def daily(sim):
                 director.note_outcome(sim, arc, "removed")
                 a.alive = False
                 a.location = "— taken —"
-                ct = sim.tuning.campaign
-                sim.newcomer_due = (sim.tick + ct.newcomer_delay_days
-                                    * TICKS_PER_DAY, a.role, a.workplace)
+                from .world import open_vacancy
+                open_vacancy(sim, a)
                 sim.record("disappearance", a, con,
                            f"{first(a)} — bound over once already and found "
                            f"circling {who} again — is taken to the assizes. "
