@@ -1797,6 +1797,20 @@ def cmd_casebook(sim, player, args):
     return "\n".join(lines), 0
 
 
+_PROFILE_HINT = {
+    "textbook": "Build motive, means and opportunity against one name.",
+    "hidden_opportunity": "Motive and means may come easy — it is "
+                          "OPPORTUNITY (where they were that night) that will "
+                          "be the wall here.",
+    "frame": "Careful: someone may have been SET UP. A name that looks guilty "
+             "at a glance can be cleared by a letter or a witness — find it "
+             "before you accuse.",
+    "unreliable_witness": "One witness will not be enough. OPPORTUNITY needs "
+                          "CORROBORATION — a second, independent sighting — "
+                          "before it will hold.",
+}
+
+
 def cmd_board(sim, player, args):
     if not sim.mystery:
         return "no case on the board.", 0
@@ -1804,25 +1818,30 @@ def cmd_board(sim, player, args):
     suspects = {f.subject_rid for f in player.knows.values()
                 if f.subject_rid >= 0}
     lines = ["THE BOARD"]
+    # phase 1.2b: the board names what THIS case turns on, so the player knows
+    # the shape of the win before gathering the evidence for it.
+    claims = list(getattr(m.profile, "claims", ("motive", "means",
+                                                "opportunity")))
+    hint = _PROFILE_HINT.get(getattr(m.profile, "name", ""), "")
+    lines.append("  This case turns on: " + ", ".join(claims) + ".")
+    if hint:
+        lines.append(f"  {hint}")
     any_row = False
     for rid in suspects:
         o = sim.byid(rid)
         if not o or o.is_player:
             continue
-        marks = {cl: m.claim_support(sim, player, cl, rid)
-                 for cl in ("motive", "means", "opportunity")}
+        marks = {cl: m.claim_support(sim, player, cl, rid) for cl in claims}
         if all(v == "none" for v in marks.values()):
             continue
         any_row = True
         mark = {"supported": "✔", "disputed": "≠", "none": "·"}
-        lines.append(f"  {first(o):<14} motive {mark[marks['motive']]}   "
-                     f"means {mark[marks['means']]}   "
-                     f"opportunity {mark[marks['opportunity']]}")
+        row = "   ".join(f"{cl} {mark[marks[cl]]}" for cl in claims)
+        lines.append(f"  {first(o):<14} {row}")
     if not any_row:
         lines.append("  (nothing points anywhere yet)")
     if "identity" in m.player_found:
-        lines.append("  → motive, means and opportunity converge. "
-                     "You could name them.")
+        lines.append("  → the case converges. You could name them.")
     return "\n".join(lines), 0
 
 

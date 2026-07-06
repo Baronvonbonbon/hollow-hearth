@@ -244,6 +244,10 @@ class PlayerTuning:
     friend_levels_min: float = 25.0    # trust at which a friend tells you straight
     vouch_standing_min: float = 45.0   # standing (or a friend's word) that lowers
                                        # the bar for the law to act on your report
+    # --- phase 1.2b: corroboration ---
+    high_reliability: float = 0.85     # a single clue this solid stands alone,
+                                       # even for a claim that needs corroboration
+    corroboration_min: int = 2         # independent clues a soft claim needs
 
 
 @dataclass
@@ -386,6 +390,13 @@ class TemplatesTuning:
     heirloom_value: float = 20.0
     classic_clues: bool = False         # --classic-clues: pin the textbook
                                         # clue graph (phase 1.2 regression)
+    # phase 1.2b — profile weights (the case's SHAPE; harm templates only,
+    # departure keeps its bespoke trail). Textbook stays the plurality.
+    w_textbook: float = 1.0
+    w_hidden: float = 0.7               # motive/means easy, opportunity gated
+    w_frame: float = 0.6               # an innocent is set up; disprove it
+    w_unreliable: float = 0.6          # one witness isn't enough; corroborate
+    force_profile: str = ""             # name a profile (tests, scenarios)
 
 
 @dataclass

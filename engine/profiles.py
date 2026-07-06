@@ -36,35 +36,75 @@ class CaseProfile:
 
 
 # --------------------------------------------------------------- the menu
-def _build_textbook(m):
-    """Reproduce the pre-1.2 clue graph exactly (mystery._build_textbook_clues
-    is the verbatim original body of build_clues)."""
-    m._build_textbook_clues()
-
-
-# P1 — the pre-1.2 graph: motive + means + opportunity -> identity, a passive
-# red herring, single-source clues. The plurality profile and the one
-# --classic-clues pins. (For the FALSE mystery the same builder produces the
-# departure trail; template and profile are orthogonal — see PHASE-1.2.md.)
+# Each builder is a thin wrapper over a Mystery method (the clue-minting is
+# deeply coupled to the Mystery's cast/role-holders, so it lives there; the
+# profile here declares the SHAPE the readers consume).
 TEXTBOOK = CaseProfile(
     name="textbook",
     claims=("motive", "means", "opportunity"),
     convergence=frozenset({"motive", "means", "proximity"}),
-    build=_build_textbook,
+    build=lambda m: m._build_textbook_clues(),
     depth={"motive": 2, "means": 1, "opportunity": 2},
     corroborate=(),
     false_trail="passive",
 )
 
-REGISTRY = {p.name: p for p in (TEXTBOOK,)}
+# P2 — the obvious motive & means; opportunity is the wall (2-hop, gated).
+HIDDEN_OPPORTUNITY = CaseProfile(
+    name="hidden_opportunity",
+    claims=("motive", "means", "opportunity"),
+    convergence=frozenset({"motive", "means", "proximity"}),
+    build=lambda m: m._build_hidden_opportunity_clues(),
+    depth={"motive": 1, "means": 1, "opportunity": 3},
+    corroborate=(),
+    false_trail="passive",
+)
+
+# P3 — an innocent is framed; the board points at them until you disprove it.
+FRAME = CaseProfile(
+    name="frame",
+    claims=("motive", "means", "opportunity"),
+    convergence=frozenset({"motive", "means", "proximity"}),
+    build=lambda m: m._build_frame_clues(),
+    depth={"motive": 2, "means": 1, "opportunity": 2},
+    corroborate=(),
+    false_trail="active",
+)
+
+# P4 — one shaky witness; opportunity must be corroborated by a second tell.
+UNRELIABLE_WITNESS = CaseProfile(
+    name="unreliable_witness",
+    claims=("motive", "means", "opportunity"),
+    convergence=frozenset({"motive", "means", "proximity", "anomaly"}),
+    build=lambda m: m._build_unreliable_clues(),
+    depth={"motive": 2, "means": 1, "opportunity": 2},
+    corroborate=("opportunity",),
+    false_trail="passive",
+)
+
+REGISTRY = {p.name: p for p in
+            (TEXTBOOK, HIDDEN_OPPORTUNITY, FRAME, UNRELIABLE_WITNESS)}
+
+# the harm-template menu (departure keeps its bespoke trail → textbook only)
+_HARM_MENU = ("textbook", "hidden_opportunity", "frame", "unreliable_witness")
 
 
 def choose(sim, template):
-    """Pick the profile for a case. 1.2a: always TEXTBOOK. 1.2b: weighted by
-    tuning + campaign progression, with --classic-clues pinning TEXTBOOK."""
-    if getattr(sim.tuning.templates, "classic_clues", False):
+    """Pick the profile for a case, from a DEDICATED rng stream so the choice
+    never shifts the town simulation. --classic-clues (or a forced profile)
+    overrides; the false mystery (departure) always keeps textbook."""
+    tt = sim.tuning.templates
+    if getattr(tt, "force_profile", "") in REGISTRY:
+        return REGISTRY[tt.force_profile]
+    if getattr(tt, "classic_clues", False) or template == "departure":
         return TEXTBOOK
-    return TEXTBOOK
+    weights = {"textbook": tt.w_textbook, "hidden_opportunity": tt.w_hidden,
+               "frame": tt.w_frame, "unreliable_witness": tt.w_unreliable}
+    names = list(_HARM_MENU)
+    w = [max(0.0, weights[n]) for n in names]
+    if sum(w) <= 0:
+        return TEXTBOOK
+    return REGISTRY[sim.stream("casegen").choices(names, weights=w)[0]]
 
 
 def by_name(name):

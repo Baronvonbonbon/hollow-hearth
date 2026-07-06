@@ -36,12 +36,17 @@ def _suspect(sim, player):
 
 def _board_counts(sim, player):
     m = sim.mystery
+    # phase 1.2b: read the case profile's claim set (still motive/means/
+    # opportunity for the v1 profiles, but sourced from the profile, and
+    # `claim_support` now respects corroboration and a broken frame).
+    claims = m.profile.claims if m and getattr(m, "profile", None) \
+        else ("motive", "means", "opportunity")
     out = {}
     for rid in {f.subject_rid for f in player.knows.values() if f.subject_rid >= 0}:
         o = sim.byid(rid)
         if not o or o.is_player:
             continue
-        out[rid] = sum(1 for cl in ("motive", "means", "opportunity")
+        out[rid] = sum(1 for cl in claims
                        if m.claim_support(sim, player, cl, rid) == "supported")
     return out
 
@@ -61,10 +66,20 @@ class Sleuth:
     def next(self, sim, player):
         counts = _board_counts(sim, player)
         best = max(counts, key=counts.get) if counts else None
-        last_day = sim.tick >= (sim.days - 1) * TICKS_PER_DAY
-        if best is not None and (counts[best] >= 3
-                                 or (last_day and counts[best] >= 2)):
-            return f"accuse {first(sim.byid(best))}"
+        # the full profile convergence is <n_claims> supported claims; a frame
+        # (P3) leaves the innocent looking 2/3 until the counter is found, so
+        # on the last day only commit to a STRICT lead — never a tie with a
+        # framed suspect.
+        n_claims = len(sim.mystery.profile.claims) \
+            if sim.mystery and getattr(sim.mystery, "profile", None) else 3
+        if best is not None:
+            runner = max((v for k, v in counts.items() if k != best),
+                         default=0)
+            last_day = sim.tick >= (sim.days - 1) * TICKS_PER_DAY
+            if counts[best] >= n_claims or \
+                    (last_day and counts[best] >= n_claims - 1
+                     and counts[best] > runner):
+                return f"accuse {first(sim.byid(best))}"
         if self.queue:
             return self.queue.pop(0)
         here = [o for o in sim.residents

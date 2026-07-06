@@ -415,6 +415,156 @@ class Mystery:
             supports=False, about_rid=C.rid, unlocked_by="scout",
             text=f"{first(C)} swears they never left home that night.")
 
+    # ------------------------------------------------ phase 1.2b builders
+    def _case_actors(self):
+        """The job-holders a case's clues live on (the player's lenses)."""
+        C, V = self.cast["culprit"], self.cast["victim"]
+        R = self.cast["red_herring"]
+        ex = {C, V}
+        postman = self._role_holder("postman", ex) or self._neutral(ex)
+        shopman = self._role_holder("shopkeeper", ex) or self._neutral(ex)
+        miller = self._role_holder("miller", ex) or self._neutral(ex, ("curious",))
+        gossip = self._neutral(ex, ("gossipy", "sociable"))
+        store_worker = next((r for r in self.sim.residents
+                             if r.workplace == "the General Store"
+                             and not r.is_player), None)
+        ledger_keeper = store_worker or shopman
+        near = f"{first(V)}'s cottage" \
+            if self.template in ("theft", "poisoning") else self.site
+        return C, V, R, postman, shopman, miller, gossip, ledger_keeper, near
+
+    def _spine(self, add, C, V, R, gossip, postman, ledger_keeper, near):
+        """The clues common to every harm-template profile: the public lead,
+        the feud/motive thread, the store means. Opportunity and the false
+        trail are what the profiles vary, so they are minted by each builder."""
+        add(cid="case_opened", claim="lead", prereqs=[], source_kind="public",
+            reliability=1.0, about_rid=V.rid, unlocked_by=EVENT_STEP[self.template],
+            text=CASE_OPENED[self.template].format(v=first(V)))
+        add(cid="bad_blood", claim="lead", prereqs=[],
+            source_kind="testimony", source_rid=gossip.rid, reliability=0.7,
+            about_rid=C.rid, unlocked_by="confront",
+            text=f"Gossip at the tavern: {first(C)} and {first(V)} had bad blood between them.")
+        add(cid="motive", claim="motive", prereqs=["bad_blood"],
+            source_kind="document", source_rid=postman.rid, reliability=0.9,
+            about_rid=C.rid, unlocked_by="confront",
+            text=f"A letter in the post reveals {first(C)}'s reason to act "
+                 f"{MOTIVES[self.motive].format(v=first(V))}.")
+        add(cid="means", claim="means", prereqs=["case_opened"],
+            source_kind="object", source_rid=ledger_keeper.rid, reliability=0.9,
+            about_rid=C.rid, unlocked_by="acquire",
+            text=f"The store ledger shows {first(C)} bought {self.means} shortly before.")
+
+    def _build_hidden_opportunity_clues(self):
+        """P2: motive and means are shallow and public; OPPORTUNITY is the
+        bottleneck — gated two hops deep behind the night scout. Everyone can
+        see why and how; you must prove when and where."""
+        actors = self._case_actors()
+        C, V, R, postman, shopman, miller, gossip, ledger_keeper, near = actors
+        self.clues = {}
+        add = lambda **k: self.clues.__setitem__(k["cid"], Clue(**k))
+        self._spine(add, C, V, R, gossip, postman, ledger_keeper, near)
+        # the extra hop: you must first learn C keeps odd hours at all
+        add(cid="whereabouts", claim="lead", prereqs=["bad_blood"],
+            source_kind="testimony", source_rid=miller.rid, reliability=0.6,
+            about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(miller)} has noticed {first(C)} abroad at odd hours "
+                 f"of late — going where, they couldn't say.")
+        add(cid="proximity", claim="opportunity", prereqs=["whereabouts"],
+            source_kind="testimony", source_rid=miller.rid, reliability=0.75,
+            about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(miller)} saw {first(C)} near {near} that last "
+                 f"night, where they had no business.")
+        add(cid="anomaly", claim="opportunity", prereqs=["whereabouts"],
+            source_kind="observation", reliability=0.8,
+            about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(C)}, normally home by dark, kept no such routine that night.")
+        add(cid="identity", claim="identity",
+            prereqs=["motive", "means", "proximity"],
+            source_kind="observation", reliability=1.0, about_rid=C.rid,
+            text=f"Motive, means, and opportunity all converge on {first(C)}.")
+        self._herrings(add, C, R, V)
+
+    def _build_frame_clues(self):
+        """P3: an ACTIVE false trail. The red herring has been set up — planted
+        means and a planted sighting make them look guilty on the board — until
+        you find the letter that proves they were elsewhere. The real culprit's
+        motive is the subtler thread. Clear the innocent; find who framed them."""
+        actors = self._case_actors()
+        C, V, R, postman, shopman, miller, gossip, ledger_keeper, near = actors
+        self.clues = {}
+        add = lambda **k: self.clues.__setitem__(k["cid"], Clue(**k))
+        self._spine(add, C, V, R, gossip, postman, ledger_keeper, near)
+        add(cid="proximity", claim="opportunity", prereqs=["bad_blood"],
+            source_kind="testimony", source_rid=miller.rid, reliability=0.75,
+            about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(miller)} saw {first(C)} near {near} that last "
+                 f"night, where they had no business.")
+        add(cid="anomaly", claim="opportunity", prereqs=["bad_blood"],
+            source_kind="observation", reliability=0.8,
+            about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(C)}, normally home by dark, kept no such routine that night.")
+        add(cid="identity", claim="identity",
+            prereqs=["motive", "means", "proximity"],
+            source_kind="observation", reliability=1.0, about_rid=C.rid,
+            text=f"Motive, means, and opportunity all converge on {first(C)}.")
+        # the frame: planted evidence that makes R look guilty
+        add(cid="frame_means", claim="means", prereqs=["case_opened"],
+            source_kind="object", source_rid=ledger_keeper.rid, reliability=0.7,
+            supports=False, about_rid=R.rid, unlocked_by="acquire",
+            text=f"The store ledger seems to show {first(R)}, too, bought "
+                 f"{self.means} — damning, at a glance.")
+        add(cid="frame_proximity", claim="opportunity", prereqs=[],
+            source_kind="testimony", source_rid=gossip.rid, reliability=0.6,
+            supports=False, about_rid=R.rid, unlocked_by="confront",
+            text=f"Someone puts it about that {first(R)} was seen near {near} "
+                 f"that night. It is on everyone's lips.")
+        # the counter: the letter that breaks the frame
+        add(cid="frame_broken", claim="lead", prereqs=[],
+            source_kind="document", source_rid=postman.rid, reliability=0.95,
+            about_rid=R.rid, unlocked_by="confront", counter_to="frame_proximity",
+            text=f"A letter proves {first(R)} was far from {near} that night — "
+                 f"they could not have done it. Someone wanted them blamed.")
+        add(cid="rh_grudge", claim="motive", prereqs=[],
+            source_kind="testimony", source_rid=R.rid, reliability=0.5,
+            supports=False, about_rid=R.rid, unlocked_by="confront",
+            text=f"{first(R)} also bore {first(V)} a grudge — an easy suspect.")
+
+    def _build_unreliable_clues(self):
+        """P4: opportunity rests on a single shaky witness. One sighting is
+        not enough — you must CORROBORATE it with a second, independent tell
+        before the town (or you) can stand on it."""
+        actors = self._case_actors()
+        C, V, R, postman, shopman, miller, gossip, ledger_keeper, near = actors
+        self.clues = {}
+        add = lambda **k: self.clues.__setitem__(k["cid"], Clue(**k))
+        self._spine(add, C, V, R, gossip, postman, ledger_keeper, near)
+        add(cid="proximity", claim="opportunity", prereqs=["bad_blood"],
+            source_kind="testimony", source_rid=miller.rid, reliability=0.4,
+            about_rid=C.rid, unlocked_by="scout", corroborates="opportunity",
+            text=f"{first(miller)} thinks they saw {first(C)} near {near} "
+                 f"that night — but the light was poor, and they won't swear to it.")
+        add(cid="anomaly", claim="opportunity", prereqs=["bad_blood"],
+            source_kind="observation", reliability=0.5,
+            about_rid=C.rid, unlocked_by="scout", corroborates="opportunity",
+            text=f"{first(C)}, normally home by dark, kept no such routine that night.")
+        add(cid="identity", claim="identity",
+            prereqs=["motive", "means", "proximity", "anomaly"],
+            source_kind="observation", reliability=1.0, about_rid=C.rid,
+            text=f"Motive, means, and two independent sightings converge on "
+                 f"{first(C)}.")
+        self._herrings(add, C, R, V)
+
+    def _herrings(self, add, C, R, V):
+        """The passive red herrings shared by textbook/hidden/unreliable."""
+        add(cid="rh_grudge", claim="motive", prereqs=[],
+            source_kind="testimony", source_rid=R.rid, reliability=0.5,
+            supports=False, about_rid=R.rid, unlocked_by="confront",
+            text=f"{first(R)} also bore {first(V)} a grudge — an easy suspect.")
+        add(cid="alibi", claim="lead", prereqs=["bad_blood"],
+            source_kind="testimony", source_rid=C.rid, reliability=0.3,
+            supports=False, about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(C)} swears they never left home that night.")
+
     # --------------------------------------------- pre-crime worry beats
     def note_step(self, sim, kind):
         """A dark step just completed: the town FEELS it, even before it
@@ -590,8 +740,8 @@ class Mystery:
             self.clue_facts[c.cid] = f.lineage
         else:
             pass                        # already minted (shouldn't recur)
-        # convergence is automatic once the true chain is in hand
-        if {"motive", "means", "proximity"} <= self.player_found:
+        # convergence is automatic once the profile's true chain is in hand
+        if self.profile.convergence <= self.player_found:
             self.player_found.add("identity")
         # the false mystery resolves the moment the letter is read
         if self.template == "departure" and c.cid == "identity":
@@ -659,10 +809,28 @@ class Mystery:
 
     # ------------------------------------------------------- board & verdicts
     def claim_support(self, sim, player, claim, suspect_rid):
-        """supported / disputed / none — strictly from what the player holds."""
-        found_clue = any(c.cid in self.player_found and c.claim == claim
-                         and c.about_rid == suspect_rid
-                         for c in self.clues.values())
+        """supported / disputed / none — strictly from what the player holds.
+
+        Phase 1.2b generalizes this over the case profile: a claim a clue
+        `corroborates` counts toward it; a claim in the profile's
+        `corroborate` set needs TWO independent clues (or one of high
+        reliability); and a found clue that is `counter_to` a supporting one
+        disputes it (the frame, broken)."""
+        pt = sim.tuning.player
+        supporting = [c for c in self.clues.values()
+                      if c.cid in self.player_found
+                      and c.about_rid == suspect_rid
+                      and (c.claim == claim or c.corroborates == claim)]
+        # active disproof: a found counter-clue kills the clue it targets
+        countered = {c.counter_to for c in self.clues.values()
+                     if c.cid in self.player_found and c.counter_to}
+        live = [c for c in supporting if c.cid not in countered]
+        need = pt.corroboration_min if claim in self.profile.corroborate else 1
+        strong = any(c.reliability >= pt.high_reliability for c in live)
+        found_clue = len(live) >= need or (bool(live) and strong)
+        # the frame stands until you break it: some support, but none of it live
+        broken_frame = bool(supporting) and not live
+
         held = [f for f in player.knows.values()
                 if f.subject_rid == suspect_rid]
         emergent = False
@@ -676,7 +844,12 @@ class Mystery:
             emergent = any("lurking" in f.verb or
                            (f.place == self.site and f.phase == "night")
                            for f in held)
-        status = "supported" if (found_clue or emergent) else "none"
+        if found_clue or emergent:
+            status = "supported"
+        elif broken_frame:
+            status = "disputed"
+        else:
+            status = "none"
         if claim == "opportunity" and status == "supported":
             from .core import contradicts
             opp = [f for f in held
@@ -906,8 +1079,24 @@ class Mystery:
                     order.append(cid)
                     changed = True
         self.discoverable = discoverable
-        # the case is solvable iff the true convergence node is reachable
-        return ("identity" in discoverable), [self.start] + order
+        # the case is solvable iff the convergence node is reachable AND the
+        # profile's demands are met from a cold start (phase 1.2b): every
+        # corroborated claim has two independent supporting clues in reach,
+        # and an active frame's counter-clue is reachable so the innocent can
+        # be cleared.
+        ok = "identity" in discoverable
+        need = self.sim.tuning.player.corroboration_min
+        for claim in self.profile.corroborate:
+            n = sum(1 for c in self.clues.values()
+                    if c.cid in discoverable and c.supports
+                    and (c.claim == claim or c.corroborates == claim))
+            if n < need:
+                ok = False
+        if self.profile.false_trail == "active":
+            counters = [c for c in self.clues.values() if c.counter_to]
+            if counters and not any(c.cid in discoverable for c in counters):
+                ok = False
+        return ok, [self.start] + order
 
     # ------------------------------------------------------------------ report
     def report_lines(self):

@@ -1827,71 +1827,137 @@ class TestVenuesAsInvestigation(unittest.TestCase):
 
 
 class TestCaseProfiles(unittest.TestCase):
-    """Phase 1.2a: the clue graph is generated from a declarative CaseProfile.
-    Only the textbook profile ships yet — it must reproduce the pre-1.2 graph
-    byte-for-byte, with the seam (fields, dial, snapshot) in place for 1.2b."""
+    """Phase 1.2: the clue graph is generated from a declarative CaseProfile.
+    1.2a stood up the seam (textbook byte-identical); 1.2b honors the profile
+    — corroboration, active false trails, deeper opportunity — over a weighted
+    menu, with --classic-clues as the regression pin."""
 
-    def test_textbook_profile_is_the_default(self):
-        from engine import profiles
-        sim = Sim(42, 6, Tuning(), with_mystery=True)
-        self.assertEqual(sim.mystery.profile.name, "textbook")
-        self.assertIs(sim.mystery.profile, profiles.TEXTBOOK)
-        self.assertEqual(sim.mystery.profile.convergence,
-                         frozenset({"motive", "means", "proximity"}))
+    def _forced(self, profile, seed=42, template="disappearance", days=6):
+        t = Tuning()
+        set_path(t, "templates.force", template)
+        set_path(t, "templates.force_profile", profile)
+        sim = Sim(seed, days, t, with_mystery=True)
+        return sim, player_mod.make_player(sim)
 
-    def test_textbook_graph_is_the_pre_1_2_clue_set(self):
-        sim = Sim(42, 6, Tuning(), with_mystery=True)
-        # the exact clue ids the hand-written graph produced (harm template)
-        self.assertLessEqual(
-            {"case_opened", "bad_blood", "motive", "means", "proximity",
-             "anomaly", "identity", "rh_grudge", "alibi"},
-            set(sim.mystery.clues))
-
-    def test_new_clue_fields_default_empty(self):
-        sim = Sim(42, 6, Tuning(), with_mystery=True)
-        for c in sim.mystery.clues.values():
-            self.assertEqual(c.corroborates, "")
-            self.assertEqual(c.counter_to, "")
-
-    def test_baseline_byte_identical(self):
-        # the 1.2a exit criterion: the event stream is unchanged by the refactor
-        a = Sim(11, 6, Tuning(), with_mystery=True)
+    # ------------------------------------------------------- the seam (1.2a)
+    def test_classic_clues_reproduces_pre_1_2_baseline(self):
+        t = Tuning()
+        set_path(t, "templates.classic_clues", "true")
+        a = Sim(11, 6, t, with_mystery=True)
         a.run()
         self.assertTrue(a.events.stream_hash().startswith("b52f0fe9e03dbd34"))
-        # and it is deterministic run-to-run
+
+    def test_default_is_deterministic_run_to_run(self):
+        a = Sim(11, 6, Tuning(), with_mystery=True)
+        a.run()
         b = Sim(11, 6, Tuning(), with_mystery=True)
         b.run()
         self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
 
-    def test_classic_clues_dial_pins_textbook(self):
+    def test_classic_clues_pins_textbook_graph(self):
         t = Tuning()
         set_path(t, "templates.classic_clues", "true")
+        set_path(t, "templates.force", "disappearance")
         sim = Sim(42, 6, t, with_mystery=True)
         self.assertEqual(sim.mystery.profile.name, "textbook")
-        base = Sim(42, 6, Tuning(), with_mystery=True)
-        self.assertEqual(set(sim.mystery.clues), set(base.mystery.clues))
+        forced, _ = self._forced("textbook")
+        self.assertEqual(set(sim.mystery.clues), set(forced.mystery.clues))
+
+    def test_textbook_new_fields_default_empty(self):
+        sim, _ = self._forced("textbook")
+        for c in sim.mystery.clues.values():
+            self.assertEqual(c.corroborates, "")
+            self.assertEqual(c.counter_to, "")
 
     def test_profile_and_fields_snapshot_round_trip(self):
-        sim = Sim(42, 6, Tuning(), with_mystery=True)
+        sim, _ = self._forced("frame")           # a profile with the new fields
         st = snapshot.to_state(sim)
         back = snapshot.from_state(st, Tuning())
-        self.assertEqual(back.mystery.profile.name, "textbook")
+        self.assertEqual(back.mystery.profile.name, "frame")
         for cid, c in sim.mystery.clues.items():
             self.assertEqual(back.mystery.clues[cid].corroborates,
                              c.corroborates)
             self.assertEqual(back.mystery.clues[cid].counter_to, c.counter_to)
 
-    def test_case_still_solvable_and_recasts(self):
-        # the profile seam must not break the solver or the act-3 recast
-        sim = Sim(103, 0, Tuning(), with_mystery=True)
+    # ------------------------------------------------- the menu & mechanics
+    def test_menu_is_live_and_varied(self):
+        # over many seeds the harm-template profile actually varies
+        seen = set()
+        for seed in range(1, 40):
+            t = Tuning()
+            set_path(t, "templates.force", "disappearance")
+            seen.add(Sim(seed, 6, t, with_mystery=True).mystery.profile.name)
+        self.assertGreater(len(seen), 1)
+        self.assertLessEqual(seen, {"textbook", "hidden_opportunity",
+                                    "frame", "unreliable_witness"})
+
+    def test_departure_keeps_textbook(self):
+        t = Tuning()
+        set_path(t, "templates.force", "departure")
+        for seed in range(1, 12):
+            sim = Sim(seed, 6, t, with_mystery=True)
+            self.assertEqual(sim.mystery.profile.name, "textbook")
+
+    def test_every_profile_is_solvable(self):
+        from engine import profiles
+        for name in profiles._HARM_MENU:
+            for seed in range(1, 16):
+                sim, _ = self._forced(name, seed=seed)
+                self.assertIn("identity", sim.mystery.discoverable,
+                              f"{name} seed {seed} not solvable")
+
+    def test_corroboration_needs_two_independent_clues(self):
+        sim, p = self._forced("unreliable_witness")
+        m = sim.mystery
+        C = m.cast["culprit"]
+        m._grant(sim, p, m.clues["proximity"])       # one shaky sighting
+        self.assertEqual(m.claim_support(sim, p, "opportunity", C.rid), "none")
+        m._grant(sim, p, m.clues["anomaly"])         # corroborated
+        self.assertEqual(m.claim_support(sim, p, "opportunity", C.rid),
+                         "supported")
+
+    def test_active_frame_is_disputed_by_its_counter(self):
+        sim, p = self._forced("frame")
+        m = sim.mystery
+        R = m.cast["red_herring"]
+        m._grant(sim, p, m.clues["frame_proximity"])  # the plant
+        self.assertEqual(m.claim_support(sim, p, "opportunity", R.rid),
+                         "supported")
+        m._grant(sim, p, m.clues["frame_broken"])     # the letter that clears R
+        self.assertEqual(m.claim_support(sim, p, "opportunity", R.rid),
+                         "disputed")
+
+    def test_hidden_opportunity_is_two_hops_deep(self):
+        sim, _ = self._forced("hidden_opportunity")
+        m = sim.mystery
+        # proximity is gated behind the intermediate whereabouts clue
+        self.assertIn("whereabouts", m.clues["proximity"].prereqs)
+        self.assertIn("whereabouts", m.clues)
+
+    def test_textbook_opportunity_needs_only_one(self):
+        sim, p = self._forced("textbook")
+        m = sim.mystery
+        C = m.cast["culprit"]
+        m._grant(sim, p, m.clues["proximity"])
+        self.assertEqual(m.claim_support(sim, p, "opportunity", C.rid),
+                         "supported")
+
+    def test_board_reveals_the_convergence(self):
+        sim, p = self._forced("unreliable_witness")
+        out = player_mod.cmd_board(sim, p, "")[0]
+        self.assertIn("This case turns on", out)
+        self.assertIn("CORROBORATION", out)
+
+    def test_recast_keeps_the_profile(self):
+        sim, _ = self._forced("frame", seed=103, days=0)
         self.assertIn("identity", sim.mystery.discoverable)
-        p = player_mod.make_player(sim)
+        p = next(r for r in sim.residents if r.is_player)
         for r in sim.residents:
             if not r.is_player:
                 p.rel(r.rid).affinity = 40
                 p.rel(r.rid).trust = 40
         sim.mystery.open_act3(sim)
-        self.assertEqual(sim.mystery.profile.name, "textbook")
+        self.assertEqual(sim.mystery.profile.name, "frame")
         self.assertIn("identity", sim.mystery.discoverable)
 
 
