@@ -290,7 +290,24 @@ battery 10/10 telegraphed (household losses add warnings, never deaths). Live:
 personal telegraph fires 10/10 in richly-woven played runs. Dial added:
 `pacing.classic_casting` (False).
 
-**Phase 1.1c–d — not started.** 1.1c (venues as investigation surface) is light
-and independent; 1.1d (campaign residue — a solved friend/kin culprit's family
-grudge → new arc via drives; persistent grief via moods) depends on 1.1a/1.1b
-personal stakes, now in place.
+**Phase 1.1c — venues as an investigation surface — DONE.** `join`ing a
+gathering (`repl._read_the_room`, folded into `cmd_join`) is now an act of
+reading the town, not just a spirits lever:
+- **First-hand sightings**: everyone present is recorded to the player's own
+  sighting buffer (feeds `routine`/`whereabouts`/alibi) — worth more than
+  second-hand gossip.
+- **Conspicuous absence**: a face already in the player's casebook who is
+  markedly *not* at a well-attended gathering is flagged ("half the valley is
+  here — but not X").
+- **Visible rifts**: two attendees who are enemies/rivals (or deeply hostile)
+  are read off the room ("X keeps to the far side from Y").
+
+Player-only (a REPL command; no engine change), so nothing in the NPC sim or
+determinism moved. 3 new tests (118 total green).
+
+**Phase 1.1d — not started.** Campaign residue — a solved friend/kin culprit's
+family grudge seeded into `drives` as a new arc against the player; grief from a
+lost loved one persisting via `moods` into the next case; the town remembering
+your last accusation's grounding. Depends on 1.1a/1.1b personal stakes (in
+place). This is the one remaining milestone and the most involved (it wires
+across campaign boundaries in `justice._campaign` and the drives/moods systems).

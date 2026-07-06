@@ -1926,7 +1926,8 @@ def cmd_status(sim, player, args):
 
 
 def cmd_join(sim, player, args):
-    """Take part in whatever gathering is on — a good night out."""
+    """Take part in whatever gathering is on — a good night out, and a good
+    place to read the town."""
     from engine import venues, moods
     av = venues.active(sim)
     if not av:
@@ -1945,7 +1946,42 @@ def cmd_join(sim, player, args):
         o = here[0]
         venues.flavour(sim, player, o, av["place"])
         line += f" You fall in with {first(o)}."
-    return line, 3 * TICKS_PER_HOUR
+    return "\n".join([line] + _read_the_room(sim, player, here)), \
+        3 * TICKS_PER_HOUR
+
+
+def _read_the_room(sim, player, here):
+    """Phase 1.1c: a gathering is an investigative surface. Being among folk,
+    the player marks who came (fresh first-hand sightings), who is
+    conspicuously absent among the faces they're already watching, and who in
+    the room cannot stand near whom — the town's tensions, read in one glance."""
+    lines = []
+    # first-hand sightings — worth more than any second-hand tale
+    for o in here:
+        player.observe(sim.tick, o.rid, player.location, "at the gathering")
+    # the faces already in your casebook: who is here, who is markedly not
+    watched = {f.subject_rid for f in player.knows.values()
+               if f.subject_rid >= 0}
+    if watched:
+        present_ids = {o.rid for o in here}
+        absent = [sim.byid(rid) for rid in watched
+                  if sim.byid(rid) and sim.byid(rid).alive
+                  and rid not in present_ids and rid != player.rid]
+        absent = [o for o in absent if o.location != player.location]
+        if absent and len(here) >= 4:
+            names = ", ".join(first(o) for o in absent[:2])
+            lines.append(f"  half the valley is here — but not {names}. "
+                         f"You note the absence.")
+    # tension you can see: two in the room who are enemies or rivals
+    for i, a in enumerate(here):
+        for b in here[i + 1:]:
+            rel = a.rel(b.rid)
+            if rel.bond in ("enemy", "rival") or rel.affinity < -25:
+                lines.append(f"  {first(a)} keeps to the far side of the "
+                             f"room from {first(b)} — old bad blood, plain "
+                             f"to see.")
+                return lines                 # one telling rift is enough
+    return lines
 
 
 COMMANDS = {

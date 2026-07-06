@@ -1714,6 +1714,54 @@ class TestCastingYourCircle(unittest.TestCase):
         self.assertEqual(len(sim.player_notices), n)
 
 
+class TestVenuesAsInvestigation(unittest.TestCase):
+    """Phase 1.1c: a gathering is a surface to read the town — first-hand
+    sightings, conspicuous absences among watched faces, visible rifts."""
+
+    def _at_a_gathering(self, seed=6, n_here=6):
+        sim = Sim(seed, 0, Tuning(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        sim.active_venue = {"name": "cards night", "place": "the Tavern",
+                            "activity": "cards", "draw": 1.0,
+                            "until": sim.tick + 50}
+        p.location = "the Tavern"
+        p.travel_until = 0
+        folk = [r for r in sim.residents if not r.is_player][:n_here]
+        for r in folk:
+            r.location = "the Tavern"
+            r.travel_until = 0
+            r.action = "idle"
+            r.busy_until = 0
+        return sim, p, folk
+
+    def test_joining_records_first_hand_sightings(self):
+        sim, p, folk = self._at_a_gathering()
+        before = len(p.sightings)
+        player_mod.cmd_join(sim, p, "")
+        self.assertGreater(len(p.sightings), before)
+        seen = {s.who for s in p.sightings}
+        self.assertTrue({o.rid for o in folk} & seen)
+
+    def test_absence_of_a_watched_face_is_noted(self):
+        from engine import rumor as rumor_mod
+        sim, p, folk = self._at_a_gathering()
+        absent = next(r for r in sim.residents
+                      if not r.is_player and r.location != "the Tavern")
+        rumor_mod.inject(sim, absent.name, "was seen lurking near", "the mill",
+                         "the mill", "after dark", [p], juiciness=0.9,
+                         subject_rid=absent.rid)
+        out, _ = player_mod.cmd_join(sim, p, "")
+        self.assertIn("note the absence", out)
+        self.assertIn(first(absent), out)
+
+    def test_visible_rift_is_read(self):
+        sim, p, folk = self._at_a_gathering()
+        folk[0].rel(folk[1].rid).bond = "enemy"
+        folk[0].rel(folk[1].rid).affinity = -40
+        out, _ = player_mod.cmd_join(sim, p, "")
+        self.assertIn("far side of the room", out)
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:
