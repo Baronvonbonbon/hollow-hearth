@@ -246,7 +246,39 @@ byte-identical to pre-1.2 (`b52f0fe9…`, `02c3b436…`, `874b8abf…`). 7 new t
 (129 total green); validator unchanged (sleuth 5/5, mix 17:47:35, 0
 reconstructability violations, victim battery 10/10). Dial: `templates.classic_clues`.
 
-**Phase 1.2b–d — not started.** 1.2b (corroboration + active disproof + P3/P4)
-is the first milestone that honors the inert profile fields and generalizes
-`claim_support`/`solve`/`board`; it needs the four open questions above resolved
-(esp. #1 profile count and #2 teach-the-bot).
+**Phase 1.2b — corroboration, active false trails, P2–P4 — DONE.** Built with
+the recommended answers (P1–P4 first; teach the bot; board reveals convergence;
+campaign ramp deferred to 1.2d). The clue graph now varies its *shape* per case.
+
+- **Profiles** (`engine/profiles.py` metadata + `mystery.py` builders): **P2
+  hidden_opportunity** (motive/means shallow, opportunity gated two hops deep
+  behind a new `whereabouts` clue), **P3 frame** (an *active* false trail:
+  planted means + a planted sighting make the herring look guilty until a
+  `counter_to` letter disputes it), **P4 unreliable_witness** (opportunity rests
+  on a low-reliability sighting that must be corroborated by a second tell).
+  Weighted selection from a dedicated `stream("casegen")` so the choice never
+  shifts the town sim; departure keeps its textbook trail; a `force_profile`
+  dial for tests.
+- **Mechanics** (all profile-driven, textbook byte-preserved): `claim_support`
+  counts `corroborates` clues, requires `corroboration_min` for a `corroborate`
+  claim (or one clue ≥ `high_reliability`), and disputes a supporting clue when
+  its `counter_to` is held; `solve()` generalized to the profile convergence
+  target + asserts corroborated claims and the frame's counter are reachable;
+  the `_grant` auto-converge reads `profile.convergence`.
+- **Board** reveals "This case turns on: …" plus a per-profile hint (open Q3).
+- **Bot** (open Q2): `_board_counts` reads `profile.claims`; `Sleuth` accuses on
+  full convergence, and on the last day only on a strict lead — never a tie with
+  a framed suspect. Result: **0 wrong accusations across all four profiles**,
+  sleuth still beats bystander.
+
+New dials: `templates.w_textbook/w_hidden/w_frame/w_unreliable` + `force_profile`;
+`player.high_reliability` (0.85), `corroboration_min` (2). 14 profile tests (136
+total green). Validator: sleuth 5/10 correct & 0 wrong vs bystander 0/10 across
+the mix, 0 reconstructability violations, mix 17:47:35, victim battery 10/10.
+`--classic-clues` still reproduces the pre-1.2 baseline.
+
+**Phase 1.2c–d — not started.** 1.2c (light: profile-coverage battery + difficulty
+telemetry in `clients/validate` — the coverage is already unit-tested, so this is
+mostly surfacing metrics); 1.2d (P5 confession via the co-conspirator crack, P6
+contested motive, and the optional campaign difficulty ramp). Neither is blocked
+on a decision now.
