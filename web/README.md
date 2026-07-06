@@ -38,22 +38,42 @@ seconds; it's cached afterwards.
 
 ## Deploy to Cloudflare Pages
 
-`web/` is a self-contained static site — point Cloudflare Pages at it.
+`web/` is a self-contained static site — no build step runs on Cloudflare, no
+functions, no Workers. The repo-root `wrangler.toml` already points Pages at
+`web/`, and `web/_headers` keeps the engine bundle from going stale.
 
-**With Wrangler (direct upload):**
+### 1. Authenticate (one time)
 ```bash
-web/build.sh
-npx wrangler pages deploy web --project-name hollow-hearth
+npx wrangler login              # opens a browser for Cloudflare OAuth
+# — or, non-interactive, export a scoped token instead of logging in:
+#   export CLOUDFLARE_API_TOKEN=…   (Pages:Edit) and CLOUDFLARE_ACCOUNT_ID=…
 ```
 
-**Or connect the GitHub repo in the Cloudflare dashboard:**
-- Build command: `bash web/build.sh`  (needs `zip` + `python3`, both in the
-  default build image) — or leave empty and rely on the committed `game.zip`
-- Build output directory: `web`
+### 2. Deploy (direct upload — works even though the repo is private)
+```bash
+web/build.sh                    # refresh game.zip if the engine changed
+npx wrangler pages deploy       # reads wrangler.toml → publishes web/
+```
+First run creates the `hollow-hearth` project and prints a `…pages.dev` URL.
+Re-run the same command to ship updates.
 
-That's it — no environment variables, no functions, no Workers. The Python runs
-in each visitor's browser, so it scales for free and stays perfectly
-deterministic per seed.
+> Direct upload doesn't need Cloudflare to see the private GitHub repo. If you'd
+> rather have **git-connected auto-deploys**, connect the repo in the dashboard
+> (Workers & Pages → Create → Pages → Connect to Git), set **output dir** `web`
+> and an empty build command (or `bash web/build.sh`), and grant Cloudflare
+> access to the private repo.
+
+### 3. Point a subdomain at it
+Since your apex domain is already on Cloudflare, attach the subdomain to the
+Pages project and the DNS record is created for you:
+
+- Dashboard: **Workers & Pages → hollow-hearth → Custom domains → Set up a
+  custom domain →** enter e.g. `hollow.yourdomain.com`.
+
+Cloudflare adds the `CNAME hollow → hollow-hearth.pages.dev` (proxied) itself and
+provisions the certificate. Within a minute or two the game is live on your
+subdomain — HTTPS, on Cloudflare's edge, at no running cost (the Python executes
+in each visitor's browser).
 
 ### Note on Pyodide hosting
 `index.html` loads Pyodide from the jsDelivr CDN. If you'd rather self-host it

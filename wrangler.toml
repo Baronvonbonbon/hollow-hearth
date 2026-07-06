@@ -1,0 +1,10 @@
+# Cloudflare Pages config for the Hollow Hearth web client.
+# The site is fully static (Pyodide runs the Python engine in the browser),
+# so there is no build step to run on Cloudflare — just publish web/.
+#
+#   npx wrangler pages deploy        # uses pages_build_output_dir below
+#
+# (game.zip is committed; rebuild it with web/build.sh after any engine change.)
+name = "hollow-hearth"
+pages_build_output_dir = "web"
+compatibility_date = "2025-01-01"
