@@ -470,10 +470,11 @@ class ThreatTuning:
     pressure toward a target clears inhibition plus the rung's cost. Every
     rung is an observable behaviour that leaves traces via the rumor net."""
     enabled: bool = True
-    tier_step: float = 0.08            # extra pressure each rung demands
+    tier_step: float = 0.045           # extra pressure each rung demands (lower =
+    #                                    arcs climb higher; tuned for a deadlier valley)
     climb_min_pressure: float = 0.30   # nothing stirs below this
     dwell_days: int = 2                # days at a rung before the next climb
-    satisfied_chance: float = 0.10     # a lower-tier act may sate the drive & end it
+    satisfied_chance: float = 0.05     # a lower-tier act may sate the drive & end it
     max_active_per_actor: int = 1      # one obsession-arc at a time
     reonset_cooldown: int = 6          # days before a cooled arc may re-form (anti-churn)
     min_urgency: float = 0.75          # threat behaviour competes hard for the actor's time
@@ -584,7 +585,9 @@ class BeliefTuning:
     act_threshold: float = 0.65        # ...and steps in, checking the menace
     believer_min: float = 0.45         # a resident this sure counts as "convinced"
     town_min: int = 3                  # this many convinced also forces action
-    act_min_tier: int = 5              # ...but only once real menace has shown
+    act_min_tier: int = 6              # ...but only once real menace has shown
+    #                                    (6, not 5: the constable steps in a rung
+    #                                    later, leaving room for some arcs to land)
     # repeat offenders: bind over only so many times before removal
     bindover_limit: int = 2            # bound over this many times, then taken away
     # accuse as a public speech act (phase 1 refinement)

@@ -282,12 +282,20 @@ the emergent threat + social-conviction core (1b). Phase 1 is content-complete.
   now prints the victim battery and threat-weather (outcome mix + prover).
 - 88 tests; determinism preserved; 7-day mystery validator baseline unchanged.
 
-**Outcome-mix tuning (deferred, tonal):** the emergent mix runs
-≈ landed 0% : prevented ~60% : fizzled ~38% vs. the design's 25:40:35 — the
-social-conviction machinery prevents almost everything. Now measured and
-instrumented (validate's threat-weather block); making the valley deadlier
-(fewer preventions, some NPC arcs allowed to land) is a deliberate tonal dial
-left for a conscious balance pass, not baked in.
+**Outcome-mix tuning — DONE (moderate).** The emergent mix had run
+≈ landed 0% : prevented ~60% : fizzled ~38% — the social-conviction machinery
+prevented almost everything. Retuned toward a deadlier-but-still-protected
+valley: `threat.tier_step` 0.08→0.045 (arcs climb higher for the same
+pressure), `belief.act_min_tier` 5→6 (the constable steps in a rung later), and
+`threat.satisfied_chance` 0.10→0.05 (less venting) — dwell unchanged, so pacing
+holds. Result ≈ **landed 16% : prevented 46% : fizzled 36%** (measured, 12
+seeds × 45 days): a few arcs now complete per batch, the town still usually
+intervenes, and every player death stays telegraphed (victim battery 12/12).
+The 7-day mystery validator baseline is byte-for-byte unchanged (short runs
+give arcs no time to climb), so nothing else moved.
+
+**Phase 1 is complete** — headless engine, emergent threat + social conviction,
+all four life-sim pillars, the refinements, and the validation harness.
 
 ## Migration notes
 
