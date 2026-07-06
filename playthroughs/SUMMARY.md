@@ -1,97 +1,153 @@
-# Hollow Hearth — 10-Game Playthrough Batch (seeds 1–10, 45-day runs)
-*Live `--play` sessions driven via the fifo harness. Per-game detail in `g1.notes.md … g10.notes.md` (+ `g10a`, aborted). Phase 0.9/0.95 build.*
+# Hollow Hearth — Casual Life-Sim Playthrough (seed 777, 29 days)
+*A single `--play` session driven live via the fifo harness (`casual.fifo`/`casual.log`), Phase 1 build.
+No `--mystery` flag — this run leans entirely on the always-on emergent life-sim/threat systems
+(`drives.py`/`threat.py`/`belief.py`/`director.py`) rather than a scripted `mystery.py` case.
+Full transcript: `casual.log`.*
 
-## Scoreboard
+## The brief
+Play as an ordinary resident — not an investigator — and see how far the slice-of-life
+systems (home, farm, craft, romance, venues, job) carry a purely domestic playthrough,
+while the town's own emergent drama plays out in the background, observed only as a
+bystander would observe it.
 
-| # | Seed | Job | Case template | Culprit → Victim | Outcome |
-|---|------|-----|---------------|------------------|---------|
-| 1 | 1 | barkeep | Theft | Alden Harrow → Reuben Harrow | **PREVENTED** (2/3), stayed prevented; campaign re-cast 4× all collapsed |
-| 2 | 2 | post clerk | Poisoning | Prudence Sedge → Ambrose Coombe | **PREVENTED** (warn + 1/3); culprit later **fled town** |
-| 3 | 3 | farmhand | Departure *(false)* | Agnes Harrow (self) | **JAILED** — wrong accusation of a red herring + rummage-caught |
-| 4 | 4 | none (drifter) | Departure *(false)* → theft | Silas Coombe → Mabel Wick | **BYSTANDER** — survived, solved nothing; town self-rescued |
-| 5 | 5 | barkeep | Theft | Elias Bram → Elias Pike | **NOT SOLVED** — board never populated; victim saved by gossip |
-| 6 | 6 | post clerk | Poisoning | Wren Bram → Ezra Pike | **PREVENTED** (1/3 means) |
-| 7 | 7 | farmhand | Theft | Agnes Fenwick → Mabel Pike | **PREVENTED** (2/3); stakeout paradox confirmed |
-| 8 | 8 | deputy | Disappearance | Lottie Harrow → Josiah Sedge | **PREVENTED** (2/3); report-verb friction |
-| 9 | 9 | barkeep | Departure *(false)* | Mabel Dell (self) | **JAILED** — rummage-caught → arrested (no crime existed) |
-| 10 | 10 | post clerk | Poisoning | Prudence Coombe → Verity Harrow | **WON** — prevented (collapsed) + correctly named (1/3 means) |
+## Who we played
+**Rue Vessel**, newcomer, started as a farmhand lodging at the Tavern, seed 777.
 
-**Tally:** 6 prevention wins · 2 jailings (self-inflicted) · 2 no-solve bystander (town saved the victim). Plus 2 instant losses aborted & re-run (`g2a`, `g10a`) from the mail bug below.
+## The arc, day by day (abridged)
+- **D1** — arrive, take the farmhand shift, rent the empty cottage (£12/wk), plant a garden.
+- **D2–D7** — daily rhythm forms: sleep, eat, work, tend garden, socialize at the Tavern.
+  Garden neglected once, **goes over to weeds and is lost** — replanted, learned to tend it
+  every day. First **cards night** (venue event) played, first two **favor** parcels
+  delivered (Winifred S. → Edith, Winifred S. → Nan).
+- **D8** — **rent missed** for the first time (spent down to £1.5 after eating scraps);
+  the arrears are paid off next shift without lasting damage.
+- **D9–D14** — garden matures (free meals from D9), first **turnip row** planted and sold
+  at market (£5/turnip), cottage **furnished to 2/3 comfort**, first **Sowing Fair**
+  festival, first **dance** (joined, big spirits boost), started **courting Hattie Rooke**
+  (postman, met at the Tavern). Missed rent a second time (arrears cleared same day).
+  **Decorated** the cottage (charm 1/5).
+- **D15–D20** — seasons turn **spring → summer**; barley/herbs replace turnips as the
+  plantable row; job promotion to **trusted**, then **master farmhand**; bought a **hen**
+  for the coop, cooked **bread** and **omelette**; crafted and gave a **posy** to Hattie R.
+  (politely declined — "not quite to their taste"); **Midsummer revels**, a second dance,
+  more courting and treating.
+- **D21–D26** — lent Edith £10.2 on request (favor), kept courting/treating Hattie R.
+  whenever their paths crossed; two more festival/venue nights (choir, cards).
+- **D27** — **Hattie R. accepts the proposal.** "Rue and Hattie R. are to be married! The
+  whole valley will drink to it."
+- **D28–D29** — a quiet married Sunday/Monday: garden tended, hen fed, rent paid, season
+  turns **summer → autumn**. Ended here — job mastered, household established, married —
+  a clean "happily ever after" stopping point. Final: £26.7, standing 34, master
+  farmhand, cottage (comfort 2/3, charm 1/5), 1 hen, a barley row 3 days from ripening.
 
-## THE headline finding
-**Zero crimes completed in 10 games.** Every plot either collapsed on its own ("the chance slipped away"), was prevented, or was a **false mystery** (no crime at all — 3–4 of the runs). The showcased **post-event "airtight 3/3 solve" is effectively unreachable in live play**, because:
-- the crime rarely fires (the town's own constable auto-warns victims and defuses plots faster than the culprit acts);
-- the **opportunity** clue needs an *unwatched* scout (see stakeout paradox), and
-- **motive/opportunity/identity are gated behind `case_opened`, which only fires when the crime fires.** On a collapsed plot the player is hard-capped at **means-only (1/3)** — the one clue reachable pre-crime (public store ledger).
+## What was going on behind the scenes (never investigated, only witnessed)
+The emergent threat/social-justice system ran the whole time, generating real,
+independently-resolving drama with no scripted mystery driving it:
+- **Lottie Coombe** died of illness (D4).
+- **Mabel** (the tavern keeper) developed a stalking fixation on **Hattie W.** — climbed
+  to loitering/asking-after-routine, was **bound over and watched** by the constable
+  (D18: "the menace is checked before it could come to its worst"), relapsed, and was
+  **taken to the assizes** the morning of D27 — hours before Rue's own proposal to
+  Hattie R. that afternoon.
+- Unbeknownst to the player, **Mabel was simultaneously courting Hattie R.** (an
+  NPC-initiated romance, D20) — a real love triangle running in parallel with the
+  player's own courtship, resolved only because Mabel was arrested first.
+- **Hattie R. herself** was carrying a low-grade grudge/threat arc against **Alden Pike**
+  (public quarrels, denials) that never escalated past tier ~4 and fizzled when Alden
+  died of old age (D19) — a reminder every resident runs the same drive/threat model,
+  not just designated "culprits."
+- **Alden Pike** died (D19); his **£105.9 estate passed to Florence**. Florence's own
+  **Surgery was wrecked in the night** by an unseen hand shortly after (D19), and
+  **Florence herself died** two days later (D21) — that thread went cold and was never
+  solved ("the trail has gone cold; the town speaks of it only in low voices now").
+- **Cornelius** was seen buying "an odd" iron cudgel at the store (D13) — a threat-ladder
+  tell that never escalated further in the window played.
+- A **Winifred S./Cornelius** fixation was still **active** at game's end.
+- The three-act pacing director advanced the town from cozy (Act 1) to "old grudges
+  finding their voices" (Act 2, ~D7) to "something has curdled in the valley" (Act 3, ~D11).
+- Final threat-weather tally (`quit` report): **19 fixations formed**, director amplified
+  **11**, **10** reached tier ≥4, **6** reached tier ≥6, **4** reached tier ≥8, **2 struck**;
+  outcomes — 1 prevented, 1 removed (Mabel), 2 struck, 1 vented.
 
-Prevention on **1–2/3** is the only reliably reachable win. That's a fine game — but a huge amount of built content (whereabouts, post-event reporting, opportunity/proximity clues, the 3/3 fantasy) is dead on arrival.
+This is good evidence the Phase 1 pivot (emergent psychological arcs replacing the scripted
+mystery) delivers real, varied, self-resolving drama even when the player never engages
+with it directly — a genuine improvement over the old 10-game batch's "zero crimes
+completed" finding.
 
----
+## Life-sim systems exercised
+- **Home ladder**: lodger's room → rented cottage → furnish (reached 2/3) → decorate
+  (reached 1/5). Missed rent twice; both times recovered via `pay rent` without lasting
+  penalty beyond a rough night.
+- **Farm/garden**: free-food garden patch (lost once to neglect, replanted, tended
+  correctly thereafter), rotating seasonal crop rows (turnips in spring; barley in
+  summer), a hen coop (fed daily, eggs collected), cooking (bread, omelette) and
+  crafting (posy), selling surplus at market.
+- **Favors**: 4 parcel deliveries (all completed — 3 via "leave at their door" when the
+  target was out, 1 in person) and 1 loan-on-request; none were missed or penalized.
+- **Venues/festivals**: 2 Sowing/Midsummer fairs, 2 dances (joined both — the single
+  best spirits recovery found), 2 cards nights (joined both — modest coin swings, solid
+  spirits), 1 choir gathering (joined).
+- **Romance**: courting from first meeting to proposal took roughly 19 days and ~9
+  successful court actions plus 3 treats and 1 (rejected) gift — resolved in marriage.
+- **Job**: farmhand progressed novice → trusted → master, each tier lifting wages.
 
-## STATUS: all findings below FIXED (2026-07-05)
-Every item in this section has been addressed in code and verified (all modules import; the bot-policy validator shows the sleuth still lands 4/4 correct accusations, so solvability is intact; 32/32 non-departure mysteries have a searchable means keeper). Fixes, by finding number:
-1. **mail self-arrest** — fixed earlier (grace window + boundary + non-silent off-hours warning).
-2. **snooping jail framing** — `justice._weigh_the_case` conviction text now says it's for the player's *own prowling*, not "the case" (coherent even in a false mystery).
-3. **means-only ceiling** — `bad_blood`/`rh_grudge` no longer gated behind `case_opened`; motive+means (2/3) is now reachable **pre-crime** once the culprit's public quarrel happens.
-4. **stakeout paradox** — `mystery.observe_anomaly` now grants BOTH opportunity clues (anomaly + proximity) when you personally shadow the scout; a landed stakeout is real evidence.
-5. **store-means when culprit is shopkeeper** — means keeper is now whoever actually *works at the store* (incl. a culprit-shopkeeper or a victim-shopkeeper); neutral fallback only when the town has no store worker. Verified 32 seeds.
-6. **1/3 = win** — `mystery.accuse` now needs ≥2 supported claims to convict and ≥1 to prevent; a correct-but-thin name returns **"unproven"** ("gather more"), not a conviction. Tuning dials `accuse_convict_min`/`accuse_prevent_min`. Behaviorally verified.
-7. **favor→warn coupling** — `deliver` now completes by leaving the parcel at the target's home when they're out (roaming no longer blocks the favor).
-8. **report needs constable present** — `report` can now be filed at the Watch House (a written account) when the constable is out.
-9. **spirits has no lever** — `wait` at the Tavern/Market Square (or during a festival) now recovers fun/social; verified 49%→61% over a 5h wait.
-10. **sleep overshoot** — bare `sleep` targets ~07:00 and caps daytime naps at 8h (no more 4am wakeups); low-hunger nudge added.
-11. **self-referential "X vs X" fact** — `rumor._frame_target` now bars the fact's object (and subject/speaker) as a reframe target.
-12. **`ask X about Y` relevance** — same `_frame_target` fix removes the corrupt/self-referential answers that made replies look unrelated.
-13. **`go home` unwired** — `go home`/`go cottage` now resolve to the player's dwelling, which is also listed in the `go` hint.
-14. **sleep-location text** — now names the actual home ("in your own bed at <cottage>") instead of always "the Tavern".
-15. **town-broadcast crime clue not in casebook** — left as working-as-intended: the means is discoverable by searching the store at any time after the purchase (the broadcast is a prompt, not the evidence); documented rather than auto-recorded to preserve the search loop.
-16. **"warned in time" causality slip** — the prevention outcome no longer claims a warning saved the victim unless a watch was actually set; otherwise it reads "the town grew wary, and the moment never came."
+## Rough edges / findings worth fixing
+1. **`go cottage` resolves to the wrong home.** Typing "go cottage" sent the player to
+   *Josiah Fenwick's* cottage ("not welcome inside") instead of their own; `go home`
+   works correctly. The generic noun apparently matches the first cottage in a list
+   rather than resolving to the player's own dwelling.
+2. **Spirits/fun has no slack for a working player.** Unlike energy and hunger (which get
+   a friendlier player-only decay multiplier, `energy_decay_mult`/`hunger_decay_mult`),
+   fun/social decay at the full NPC rate — and passive `wait` at a lively venue
+   (+0.05/hr) barely outpaces that decay (~0.054/hr). The "worn down — memory for detail
+   suffers" flag was active more often than not across the 29 days, despite deliberate,
+   frequent socializing. Only venue *events* (dance/cards/choir `join`) and `treat`
+   reliably moved the needle. A farmhand who works alone in the fields all morning has
+   no way to offset that time's fun decay at all.
+3. **Garden neglect is all-or-nothing.** Missing a day or two of `garden` after the
+   first planting reverted the whole 4-day investment to weeds with no intermediate
+   warning beyond the original planting-time hint ("tend it every day or two") — easy to
+   lose track of during a busy in-game week.
+4. **Hunger crashes to 0% routinely after normal sleep.** Multiple mornings woke at
+   0–16% hunger after an ordinary 7–10h sleep, and once forced a "scraps and charity"
+   meal (worse recovery, at 0% money). The eat-before-bed / eat-on-waking margin feels
+   tight for anyone not deliberately over-eating.
+5. **Stale copy on missed rent.** The eviction message ("the tavern room is let to
+   another") still names the *lodger's room* even after the player had upgraded to the
+   rented cottage — cosmetic, but breaks immersion for anyone who's moved up the home
+   ladder.
+6. **`court` gives no signal when it's a no-op.** Repeated `court` attempts on the same
+   person within the 20h cooldown return the identical flavor line whether or not any
+   attraction/affinity was actually granted — it's easy to think courting is progressing
+   every time you talk, when many attempts (chasing someone who leaves quickly) are
+   silently wasted.
+7. **`lend <name>` has no "leave it" fallback**, unlike `deliver`. Cash favors require
+   physically catching the person, with no door-side option if they're out.
+8. **Festivals have no food.** Even during a square-wide fair (Sowing Fair, Midsummer),
+   `eat` still redirects to "the Tavern — or a garden of your own"; had to leave the
+   festival to eat at home.
+9. **Gift taste-matching has no in-game hint.** Giving a posy of wildflowers to a
+   greedy/lazy character was declined as "not quite to their taste" — a nice depth
+   mechanic, but there's no way to learn a person's preferences short of trial and error.
 
-## Bugs & broken features (ranked) — original batch report
+## What worked well
+- The **attachment/courtship arc** (chat → treat → court → propose → marriage) is a
+  satisfying, legible progression with real stakes (a rival NPC courting the same
+  person, resolved by an unrelated justice-system event) — genuinely emergent romance,
+  not scripted.
+- **Job mastery** (novice → trusted → master) gives a clean, visible sense of progress
+  tied to ordinary repeated play.
+- **Venue events** (dance, cards, choir) are the standout spirits/fun lever and worth
+  actively seeking out — far more effective than passively waiting.
+- The **emergent threat/belief system** produced a full, varied, self-resolving arc
+  (loitering → bound-over → relapse → arrest) entirely offscreen from a non-investigating
+  player, plus two natural deaths and an inheritance — proof the Phase 1 pivot delivers
+  a living town even when nobody plays detective.
+- **Favors** (delivery/loan) integrate cleanly into a normal daily routine and reliably
+  build goodwill without needing special handling.
 
-### Critical
-1. **Post-clerk `mail` self-arrest** (`player.py:882`, seen g2a & g10a). Reading mail off-shift *or at the exact shift-end tick* by the assigned clerk is treated as illicit tampering: `on_counter` is true only if `rank≥3 OR start≤hour<end`. Because working the shift consumes the whole 08–12 window, natural play (work → then read mail) is **always a crime** until rank 3. It's **silent** (returns "bills, sermons, seed catalogues", identical to a safe read, `crime["seen"]` false → no warning) and then triggers an **instant next-day arrest with no suspicion buildup** ("the evidence holds, the village agrees"). Two whole games ended on Day 2 before the mystery began.
-2. **Rummage/break-in → fast, reliable jailing** (g3, g9). Getting caught snooping (target home) → the victim reports → constable convicts within a day. In g9 this jailed the player in a **false mystery where no crime existed** — "Cordelia lays it all out… it holds. The lock-up." Reputation-shame is framed as a criminal conviction.
-
-### High
-3. **Means-only ceiling on collapsed plots** (g5, g6, g10). motive/opportunity locked behind the crime firing → can't legitimately reach 2/3 to *prevent*, only guess.
-4. **Stakeout paradox** (g7 confirmed, g9). The opportunity/proximity clue comes only from a witness's testimony after an **unwatched** scout; the player's own overnight watch *blocks* the covert step it's trying to observe. The follow/stakeout playstyle is self-defeating for 3/3.
-5. **Store-ledger means unreachable when the culprit IS the shopkeeper** (g2, g5). The means clue gets reassigned to a workplace-less resident → `search store` finds nothing → that job has no means route.
-6. **1/3 correct accusation = full win** (g10, "a guess that landed"). Naming the right person on one axis convicts them. Undercuts the whole evidence loop; rewards guessing over investigation.
-7. **Favor → warn coupling punishes the player** (g10). Delivery favors whose targets always roam are unfulfillable → "You never helped X. It is remembered" tanks trust → `warn` fails ("who are you, again?"). The life-sim's scheduling locks the player out of the mystery's prevention verb.
-8. **`report <name>` needs the constable present** (g6, g8) but constables roam/patrol — often unfileable even for a deputy on his own shift.
-
-### Medium / polish
-9. **Spirits decays 80→0 with no player lever** → permanent "worn down — memory suffers" garble flag on every fact by mid/late game (all barkeep/clerk games). Garden says "your head is quieter" but spirits stays 0.
-10. **`sleep` default overshoots** — bare `sleep`/`sleep N` from afternoon repeatedly woke the player at 04:00–05:00; hunger routinely hits 0% across one sleep.
-11. **Self-referential fact bug** (g9): "Jasper Coombe came to blows with **Jasper Coombe**" — a stored fact *and* in a liar's list; the quarrel/distortion generator can pick the same actor for both sides.
-12. **`ask X about Y` relevance bug** (g9): returns an arbitrary known fact, not one about the queried subject.
-13. **`go home` not wired + own cottage missing from the `go` hint list** (g9) → typing `go home` fails and the player sleeps **rough at the Tavern**, losing paid-for comfort.
-14. **Sleep-location text bug** (g9): "you sleep N hours in your room at the Tavern" prints while standing in the player's own cottage.
-15. **Town-broadcast crime clues don't enter the casebook** while the player is absent/asleep (g10: "Prudence bought laudanum" broadcast, but had to physically search the store to record it).
-16. **Narrative-causality slip** (g10): the win text credits "Verity was warned in time," but the plot collapsed D19 while the warning came D21.
-
----
-
-## What's working well (keep / showcase)
-- **Rumor decay** is the star (g10 exemplary): a true clue mutated across 12 villagers into 6 versions ("arguing" → "walking with" → "talking with" → "it was nothing"), alongside deliberate `soften/smear/deflect/deny` distortions and good-faith garbles. The core deception fantasy delivers.
-- **The false-mystery trap** (Departure) is genuinely clever design — it punishes over-eager accusers (g3) and rewards restraint.
-- **Emergent life-sim**: romances, marriages, courtships, covert rumor_campaigns, sabotage, blackmail escalation, debts/repayments, an elderly convalescent who dies ~D3–8 with an **inheritance** event, festivals (Sowing Fair, Midsummer, Harvest), season turns.
-- **Campaign continuity**: fixates one victim and rotates culprits/templates across cases; the **culprit-flee endgame** fires when a prevented culprit is cornered (g2, g7).
-- **Job-as-lens is real & differentiated**: post-clerk = richest intel (letters), deputy = constable's day-book (motive/leads), barkeep = overheard quarrels, farmhand = weak passive lens/best wage, drifter = bleak hard-mode. Choice matters.
-- **Systemic warn/prevention loop** works when trust is high (g1, g2, g6, g7, g8), and **contradiction detection** on the board flags conflicting facts.
-
----
-
-## Recommendations
-1. **Let some crimes actually fire.** Tune so a fraction of plots reach the act (dose/theft/vanish) — reduce constable auto-defusal, add a "determined culprit" that proceeds despite warnings, or shorten scout→act latency. Otherwise post-event content is unreachable.
-2. **Unlock motive/opportunity leads pre-crime** (from the Act-3 omens, not `case_opened`) so prevention can reach a legitimate 2/3 without the crime having to happen.
-3. **Make the player's own stakeout count** — witnessing the culprit's scout personally should yield the opportunity clue, rewarding the follow playstyle instead of nullifying it.
-4. **Rebalance accusation:** require ≥2/3 for a clean conviction; a 1/3 accusation should be a gamble that can backfire (as g3's wrong one did), not a reliable win.
-5. **Fix `mail`:** during-shift and a short grace window are lawful for the assigned clerk; off-shift reads must warn *before* committing; never instant-arrest a first, unseen offense with no suspicion ladder.
-6. **Separate reputation-jail from case-conviction copy**, and never "convict" the player of a crime in a false mystery.
-7. **Favors:** don't offer favors with unreachable targets; add a "leave it at their door" fallback; don't penalize trust for the sim's own scheduling.
-8. **`report`:** allow filing at the Watch House when the constable is out (leave evidence), or guarantee the constable is present on-shift.
-9. **Give spirits a lever** (drink/relax/festival/garden) or cap the garble; it shouldn't be a permanent debuff.
-10. **Sleep quality-of-life:** cap default duration, don't wake at 4am, warn/auto-eat at low hunger.
-11. **Data hygiene:** forbid self-referential "X vs X" facts; make `ask X about Y` return facts about Y; wire `go home` + list the player's dwelling; fix the sleep-location string; ingest town-broadcast crime clues into the casebook.
+## Cleanup note
+All prior playthrough logs/notes (`g1`–`g10a`, their `.log`/`.notes.md`/`.fifo`/`.pid`/
+`.holder`/`.off` files) and the previous `SUMMARY.md` were deleted at the start of this
+session per request. `drive.py` and `launch.sh` (the harness tooling) were kept. This
+session's raw transcript is `casual.log`.
