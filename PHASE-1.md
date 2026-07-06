@@ -240,8 +240,25 @@ spirits at home), `treasures` (what you hold dear, and what a night-thief could
 take). Snapshotted (`r.keepsakes`, `sim.player_decor`); cross-process
 determinism and the crime/prevention baseline intact; 75 tests.
 
-**Remaining before Phase 1 is complete:**
-- Life-sim pillar 1f (Stardew: farm & craft — the last pillar).
+**Phase 1f — farm & craft — DONE.** `engine/farm.py`: the Stardew pillar — a
+production economy of your own alongside the wage jobs. The full chain: seed
+→ (days + the right SEASON) → crop → (cook / craft) → dish or good → sold at
+market for coin, eaten for a better meal, or GIVEN away. Seasons finally bite
+on daily life (nothing takes root in winter; the larder carries you through).
+Six seasonal crops, a coop (hen/goat that lay if fed daily), five recipes and
+three crafts — and crafting closes the loop with 1e: grow flowers → tie a posy
+→ give it, and a *handmade* gift is treasured over a bought one (`give` pulls it
+free from the larder). Player verbs: `plant`/`harvest`, `coop`/`feed`,
+`cook`/`craft`, `sell`, `larder`; `eat` now prefers your own cooking.
+Player-only, so the NPC sim loop is untouched — the event-stream hash is
+byte-identical to pre-1f and the crime/prevention baseline is unchanged.
+Snapshotted (`player_plots`/`player_animals`/`player_larder`); 82 tests.
+
+**All four life-sim pillars are now built** (1c Sims moods · 1d Habbo venues ·
+1e AC home/gifting · 1f Stardew farm/craft), atop the headless engine (1a) and
+the emergent threat + social-conviction core (1b). Phase 1 is content-complete.
+
+**Remaining before Phase 1 is fully closed (validation & refinements):**
 - Refinements: `accuse` as a belief-shifting public speech act (currently only
   the mystery accuse exists; `report` is the working belief lever); repeated
   bind-overs of the same stalker should escalate to removal (currently they

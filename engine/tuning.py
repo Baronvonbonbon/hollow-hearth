@@ -528,6 +528,18 @@ class KeepsakesTuning:
     give_price: float = 4.0            # what bringing a token costs the player
     decor_price: float = 18.0          # a decorative piece for the home
     decor_max: int = 5                 # charm beyond the 1–3 comfort ladder
+    handmade_bonus: float = 0.12       # a made gift is treasured over a bought one
+
+
+@dataclass
+class FarmTuning:
+    """Phase 1f (Stardew): a production economy of your own — crops gated by
+    season, a coop, cooking & crafting, sold at market or given away."""
+    enabled: bool = True
+    plot_cap: int = 6                  # how many rows you can keep going at once
+    spoil_grace: int = 2               # days past ripe, out of season, before rot
+    feed_grace: int = 1               # a beast fed within this many days still lays
+    default_value: float = 1.0         # market fallback for the odd item
 
 
 @dataclass
@@ -617,6 +629,7 @@ class Tuning:
     mood: MoodTuning = field(default_factory=MoodTuning)
     venues: VenuesTuning = field(default_factory=VenuesTuning)
     keepsakes: KeepsakesTuning = field(default_factory=KeepsakesTuning)
+    farm: FarmTuning = field(default_factory=FarmTuning)
     belief: BeliefTuning = field(default_factory=BeliefTuning)
     world: WorldTuning = field(default_factory=WorldTuning)
 

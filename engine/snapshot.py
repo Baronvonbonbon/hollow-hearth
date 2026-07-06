@@ -217,6 +217,9 @@ def to_state(sim):
         "player_comfort": sim.player_comfort,
         "player_decor": list(sim.player_decor),
         "player_garden": sim.player_garden,
+        "player_plots": [dict(p) for p in sim.player_plots],
+        "player_animals": [dict(a) for a in sim.player_animals],
+        "player_larder": dict(sim.player_larder),
         "case_count": sim.case_count,
         "cold_cases": sim.cold_cases,
         "newcomer_due": list(sim.newcomer_due) if sim.newcomer_due else None,
@@ -297,6 +300,9 @@ def from_state(state, tuning=None):
     sim.player_comfort = state.get("player_comfort", 0)
     sim.player_decor = state.get("player_decor", []) or []
     sim.player_garden = state.get("player_garden")
+    sim.player_plots = [dict(p) for p in state.get("player_plots", []) or []]
+    sim.player_animals = [dict(a) for a in state.get("player_animals", []) or []]
+    sim.player_larder = dict(state.get("player_larder", {}) or {})
     sim.case_count = state.get("case_count", 1)
     sim.cold_cases = state.get("cold_cases", [])
     nd = state.get("newcomer_due")

@@ -84,6 +84,9 @@ class Sim:
         self.player_comfort = 0          # furnishings in your own place
         self.player_decor = []           # phase 1e: decorative pieces (home charm)
         self.player_garden = None        # {"planted","tended","mature","withered"}
+        self.player_plots = []           # phase 1f: growing crop rows
+        self.player_animals = []         # phase 1f: the coop
+        self.player_larder = {}          # phase 1f: item -> qty put by
         self.case_count = 1              # which case this town is on
         self.cold_cases = []             # unsolved windows, kept for the report
         self.newcomer_due = None         # (tick, role, workplace) after a removal
@@ -742,6 +745,8 @@ class Sim:
                 director.daily(self)     # ...and the pacing hand keeps it lively
                 from . import keepsakes   # ...a home of your own lifts the spirits
                 keepsakes.daily(self)
+                from . import farm        # ...crops ripen, the coop lays
+                farm.daily(self)
                 from . import justice
                 justice.daily(self)
                 self.advance_acts()

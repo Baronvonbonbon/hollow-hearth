@@ -39,6 +39,11 @@ Commands:
   garden                     plant and tend your patch (free meals, quiet head)
   give <name> a <thing>      press a token on someone dear (suit it to their nature)
   treasures                  what you hold dear (and what a night-thief could take)
+  plant <crop> / harvest     work seasonal rows (turnips, herbs, flax, pumpkins…)
+  coop <hen|goat> / feed     keep beasts that give if fed daily
+  cook <dish> / craft <good> the larder into meals & goods (some giftable)
+  sell <item> [n]            sell produce & wares at market (a living of your own)
+  larder                     your holding: larder, rows, coop
   apply <trade>              take up different work (deputy needs trust)
   court <name> / propose     a courtship, and maybe a household
   favors                     what the town has asked of you
@@ -371,6 +376,18 @@ def cmd_sleep(sim, player, args):
 
 def cmd_eat(sim, player, args):
     lt = sim.tuning.life
+    from engine import farm
+    # your own cooking, if you have any put by — the best meal there is
+    dish = next((d for d in sorted(farm.COOK, key=lambda x: -farm.COOK[x][1])
+                 if farm.have(sim, d)), None)
+    if dish and (not args or args.strip().lower() in ("larder", dish, "cooking")):
+        farm.take_item(sim, dish)
+        player.needs["hunger"] = clamp(player.needs["hunger"]
+                                       + farm.dish_recovery(dish))
+        player.needs["fun"] = clamp(player.needs["fun"] + 0.08)
+        player.action = "eat"; advance(sim, 3, player); player.action = "idle"
+        return f"you sit to your own {dish} — nothing store-bought tastes so " \
+               f"good. Hunger {player.needs['hunger']:.0%}.", 0
     g = sim.player_garden
     if (player.location == player.home and player.home != "the Tavern"
             and g and g.get("mature") and not g.get("withered")):
@@ -1130,11 +1147,19 @@ def cmd_give(sim, player, args):
     o = _find(sim, who)
     if not _reachable(sim, player, o):
         return "they are not here to give it to.", 1
-    if player.wealth < kt.give_price:
-        return f"a decent {keepsakes.blurb(kind)} would cost you " \
-               f"£{kt.give_price:g} — you haven't got it.", 0
-    player.wealth -= kt.give_price
-    k, d = keepsakes.give(sim, player, o, kind)
+    from engine import farm
+    handmade = farm.have(sim, kind)         # made it yourself? give that, for free
+    if handmade:
+        farm.take_item(sim, kind)
+        cost_line = "of your own making"
+    else:
+        if player.wealth < kt.give_price:
+            return f"a decent {keepsakes.blurb(kind)} would cost you " \
+                   f"£{kt.give_price:g} — you haven't got it. (or make one: " \
+                   f"craft/cook)", 0
+        player.wealth -= kt.give_price
+        cost_line = f"£{player.wealth:.1f} left"
+    k, d = keepsakes.give(sim, player, o, kind, handmade=handmade)
     if d >= 0.6:
         warmth = f"{first(o)}'s face lights up — it is just the thing. " \
                  f"They will keep it."
@@ -1142,8 +1167,8 @@ def cmd_give(sim, player, args):
         warmth = f"{first(o)} is touched, and thanks you kindly."
     else:
         warmth = f"{first(o)} thanks you politely; it is not quite to their taste."
-    return f"you give {first(o)} {k['name']}. {warmth} " \
-           f"(£{player.wealth:.1f} left)", 2
+    made = " — made by your own hand" if handmade else ""
+    return f"you give {first(o)} {k['name']}{made}. {warmth} ({cost_line})", 2
 
 
 def cmd_decorate(sim, player, args):
@@ -1184,6 +1209,191 @@ def cmd_treasures(sim, player, args):
     if nd:
         lines.append(f"  ({nd} decorative piece{'s' if nd != 1 else ''} "
                      f"about the home)")
+    return "\n".join(lines), 0
+
+
+# ------------------------------------------------------- farm & craft (1f)
+def _has_ground(sim, player):
+    """True if the player has ground of their own to work; else a refusal string."""
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "you've no ground of your own to work — a home first (home rent)."
+    if player.location != player.home:
+        return f"your rows and hearth are at home (go {player.home})."
+    return True
+
+
+def cmd_plant(sim, player, args):
+    """Sow a seasonal crop in a fresh row. Wrong season won't take; winter,
+    nothing. Usage: plant <turnips|flowers|herbs|barley|flax|pumpkins>."""
+    from engine import farm
+    ground = _has_ground(sim, player)
+    if ground is not True:
+        return ground, 0
+    crop = (args or "").strip().lower().rstrip("s")
+    match = next((c for c in farm.CROPS if c.startswith(crop)), None) if crop \
+        else None
+    if match is None:
+        insea = [c for c in farm.CROPS
+                 if farm.CROPS[c][0] == farm.season_now(sim)]
+        return (f"plant what? in season now ({farm.season_now(sim)}): "
+                + (", ".join(insea) if insea else "nothing — it is winter"), 0)
+    season, grow, seed, _v, _y = farm.CROPS[match]
+    if player.wealth < seed:
+        return f"seed for {match} costs £{seed:g}.", 0
+    ok, why = farm.plant(sim, match)
+    if not ok and why == "full":
+        return "every row is already worked — harvest before you sow more.", 0
+    if not ok:
+        return f"{match} won't take now — that's a {season} crop, and it is " \
+               f"{farm.season_now(sim)}.", 0
+    player.wealth -= seed
+    return f"you turn a row and sow {match} — {grow} days to ripen if the " \
+           f"season holds. (£{player.wealth:.1f} left)", 4
+
+
+def cmd_harvest(sim, player, args):
+    """Gather every ripe row into the larder."""
+    from engine import farm
+    ground = _has_ground(sim, player)
+    if ground is not True:
+        return ground, 0
+    got = farm.harvest(sim)
+    if not got:
+        rows = len(farm._plots(sim))
+        if rows:
+            return "nothing is ripe yet — give the rows time.", 1
+        return "no rows are planted. (plant <crop>)", 0
+    yield_str = ", ".join(f"{q} {c}" for c, q in got.items())
+    return f"you bring in the harvest: {yield_str}. It goes to the larder.", 5
+
+
+def cmd_coop(sim, player, args):
+    """Buy a beast for the coop — a hen or a goat — that gives daily if fed.
+    Done at the market. Usage: coop <hen|goat>."""
+    from engine import farm
+    if player.location != "the Market Square":
+        return "livestock is bought at the market (go the Market Square).", 1
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "you'd need a home to keep a beast at first.", 0
+    kind = (args or "").strip().lower()
+    match = next((a for a in farm.ANIMALS if a.startswith(kind)), None) if kind \
+        else None
+    if match is None:
+        opts = ", ".join(f"{a} (£{farm.ANIMALS[a][1]:g}, gives {farm.ANIMALS[a][0]})"
+                         for a in farm.ANIMALS)
+        return f"coop <beast>: {opts}", 0
+    price = farm.ANIMALS[match][1]
+    if player.wealth < price:
+        return f"a {match} costs £{price:g}.", 0
+    player.wealth -= price
+    farm.buy_animal(sim, match)
+    return f"you buy a {match} for the coop — feed it daily and it will give " \
+           f"you {farm.ANIMALS[match][0]}. (£{player.wealth:.1f} left)", 3
+
+
+def cmd_feed(sim, player, args):
+    """Feed the coop — a day's feed keeps it laying."""
+    from engine import farm
+    ground = _has_ground(sim, player)
+    if ground is not True:
+        return ground, 0
+    if not farm._animals(sim):
+        return "you keep no beasts. (buy one: coop <hen|goat>)", 0
+    n = farm.feed_animals(sim)
+    return f"you feed the coop — {n} beast{'s' if n != 1 else ''} see to. " \
+           f"They'll give tomorrow.", 2
+
+
+def cmd_cook(sim, player, args):
+    """Turn larder ingredients into a dish — a better meal, some giftable.
+    Usage: cook <bread|omelette|cheese|preserve|pie>."""
+    from engine import farm
+    ground = _has_ground(sim, player)
+    if ground is not True:
+        return ground, 0
+    dish = (args or "").strip().lower()
+    match = next((c for c in farm.COOK if c.startswith(dish)), None) if dish \
+        else None
+    if match is None:
+        opts = ", ".join(f"{c} ({'+'.join(farm.COOK[c][0])})" for c in farm.COOK)
+        return f"cook what? {opts}", 0
+    ok, why = farm.cook(sim, match)
+    if not ok:
+        need = ", ".join(f"{q} {i}" for i, q in farm.COOK[match][0].items())
+        return f"you haven't the makings for {match} (needs {need}).", 0
+    extra = " — a jar to keep or to give" if farm.keepsake_kind(match) else ""
+    return f"you cook up {match}{extra}. It's in the larder.", 4
+
+
+def cmd_craft(sim, player, args):
+    """Turn materials into a good — cloth, a ribbon, a posy. Usage: craft <good>."""
+    from engine import farm
+    ground = _has_ground(sim, player)
+    if ground is not True:
+        return ground, 0
+    good = (args or "").strip().lower()
+    match = next((c for c in farm.CRAFT if c.startswith(good)), None) if good \
+        else None
+    if match is None:
+        opts = ", ".join(f"{c} ({'+'.join(farm.CRAFT[c][0])})" for c in farm.CRAFT)
+        return f"craft what? {opts}", 0
+    ok, why = farm.craft(sim, match)
+    if not ok:
+        need = ", ".join(f"{q} {i}" for i, q in farm.CRAFT[match][0].items())
+        return f"you haven't the makings for {match} (needs {need}).", 0
+    extra = " — something to give" if farm.keepsake_kind(match) else ""
+    return f"you make {match}{extra}. It's in the larder.", 4
+
+
+def cmd_sell(sim, player, args):
+    """Sell produce or goods at the market for coin. Usage: sell <item> [n]."""
+    from engine import farm
+    if player.location != "the Market Square":
+        return "wares are sold at the market (go the Market Square).", 1
+    words = (args or "").split()
+    qty = 1
+    if words and words[-1].isdigit():
+        qty = int(words[-1]); words = words[:-1]
+    item = " ".join(words).strip().lower()
+    match = next((s for s in farm.SELLABLE if s.startswith(item)), None) if item \
+        else None
+    if match is None:
+        return "sell what? (see your larder)", 0
+    ok, coin = farm.sell(sim, match, qty)
+    if not ok:
+        return f"you haven't {qty} {match} to sell.", 0
+    player.wealth += coin
+    return f"you sell {qty} {match} at market for £{coin:g}. " \
+           f"(£{player.wealth:.1f} in hand)", 3
+
+
+def cmd_larder(sim, player, args):
+    """What you've put by — crops, produce, dishes, goods — and the rows and coop."""
+    from engine import farm
+    lines = [f"Your holding ({farm.season_now(sim)}):"]
+    ld = farm.larder(sim)
+    if ld:
+        lines.append("  larder: " + ", ".join(f"{q}× {i}"
+                                               for i, q in sorted(ld.items())))
+    else:
+        lines.append("  larder: bare")
+    plots = farm._plots(sim)
+    if plots:
+        d = day_of(sim.tick)
+        for p in plots:
+            if p["dead"]:
+                st = "spoiled in the ground"
+            elif d >= p["ready_day"]:
+                st = "RIPE — harvest it"
+            else:
+                st = f"{p['ready_day'] - d}d to ripen"
+            lines.append(f"  row: {p['crop']} ({st})")
+    animals = farm._animals(sim)
+    if animals:
+        kinds = {}
+        for a in animals:
+            kinds[a["kind"]] = kinds.get(a["kind"], 0) + 1
+        lines.append("  coop: " + ", ".join(f"{n} {k}" for k, n in kinds.items()))
     return "\n".join(lines), 0
 
 
@@ -1621,6 +1831,9 @@ COMMANDS = {
     "whereabouts": cmd_whereabouts, "report": cmd_report,
     "home": cmd_home, "furnish": cmd_furnish, "garden": cmd_garden,
     "give": cmd_give, "decorate": cmd_decorate, "treasures": cmd_treasures,
+    "plant": cmd_plant, "harvest": cmd_harvest, "coop": cmd_coop,
+    "feed": cmd_feed, "cook": cmd_cook, "craft": cmd_craft, "sell": cmd_sell,
+    "larder": cmd_larder,
     "apply": cmd_apply, "court": cmd_court, "propose": cmd_propose,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "status": cmd_status,

@@ -62,9 +62,10 @@ def treasured(r):
     return max(ks, key=lambda k: (k["attachment"], k["kind"], k["name"]))
 
 
-def bestow(sim, r, kind, from_rid=-1, name=None):
+def bestow(sim, r, kind, from_rid=-1, name=None, handmade=False):
     """Give r a keepsake of `kind`. Attachment = delight, deepened when it comes
-    from someone dear. Lays a cheer memory scaled by both. Returns (keepsake, d)."""
+    from someone dear (and a touch more when it was made by hand, not bought).
+    Lays a cheer memory scaled by both. Returns (keepsake, d)."""
     from . import moods
     kt = sim.tuning.keepsakes
     d = delight(r, kind)
@@ -73,7 +74,8 @@ def bestow(sim, r, kind, from_rid=-1, name=None):
     if giver is not None:
         rel = r.rel(from_rid)
         dear = clamp((rel.affinity + rel.trust) / 200.0)      # -1..1 -> ~0..1
-    attach = clamp(d + dear * kt.from_dear_bonus)
+    attach = clamp(d + dear * kt.from_dear_bonus
+                   + (kt.handmade_bonus if handmade else 0.0))
     k = {"name": name or blurb(kind), "kind": kind,
          "attachment": round(attach, 3), "from": from_rid, "tick": sim.tick}
     r.keepsakes = getattr(r, "keepsakes", []) + [k]
@@ -87,11 +89,11 @@ def bestow(sim, r, kind, from_rid=-1, name=None):
     return k, d
 
 
-def give(sim, giver, recv, kind):
+def give(sim, giver, recv, kind, handmade=False):
     """A player/NPC gift changes hands: bond warms by delight, and the token
     becomes something the receiver keeps. Returns (keepsake, delight)."""
     kt = sim.tuning.keepsakes
-    k, d = bestow(sim, recv, kind, from_rid=giver.rid)
+    k, d = bestow(sim, recv, kind, from_rid=giver.rid, handmade=handmade)
     rel = recv.rel(giver.rid)
     rel.affinity = clampi(rel.affinity + kt.gift_affinity * (0.5 + d))
     rel.trust = clampi(rel.trust + kt.gift_trust * d)

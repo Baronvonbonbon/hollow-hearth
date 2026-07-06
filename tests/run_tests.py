@@ -390,6 +390,91 @@ class TestKeepsakes(unittest.TestCase):
         self.assertEqual(len(sim2.player_decor), 2)
 
 
+class TestFarm(unittest.TestCase):
+    """Phase 1f: a seasonal production economy — crops, coop, cook, craft, sell."""
+
+    def test_crop_is_season_gated(self):
+        from engine import farm
+        sim = Sim(2, 30, Tuning())               # day 1 = spring
+        self.assertEqual(farm.season_now(sim), "spring")
+        ok, why = farm.plant(sim, "barley")      # a summer crop
+        self.assertFalse(ok)
+        self.assertEqual(why, "summer")
+        ok, _ = farm.plant(sim, "turnips")       # a spring crop
+        self.assertTrue(ok)
+
+    def test_grow_and_harvest_fills_larder(self):
+        from engine.core import TICKS_PER_DAY
+        from engine import farm
+        sim = Sim(2, 30, Tuning())
+        farm.plant(sim, "turnips")
+        for _ in range(farm.CROPS["turnips"][1] * TICKS_PER_DAY):
+            sim.step()
+        self.assertTrue(farm.ripe_plots(sim))
+        got = farm.harvest(sim)
+        self.assertEqual(got.get("turnips"), farm.CROPS["turnips"][4])
+        self.assertTrue(farm.have(sim, "turnips"))
+        self.assertEqual(farm._plots(sim), [])   # the row is cleared
+
+    def test_cook_and_craft_consume_and_produce(self):
+        from engine import farm
+        sim = Sim(2, 30, Tuning())
+        farm.add_item(sim, "flowers", 1)
+        ok, _ = farm.craft(sim, "posy")
+        self.assertTrue(ok)
+        self.assertTrue(farm.have(sim, "posy"))
+        self.assertFalse(farm.have(sim, "flowers"))   # material consumed
+        self.assertEqual(farm.keepsake_kind("posy"), "posy")   # giftable
+        farm.add_item(sim, "herbs", 2)
+        self.assertTrue(farm.cook(sim, "preserve")[0])
+
+    def test_fed_coop_lays_unfed_does_not(self):
+        from engine import farm
+        sim = Sim(2, 30, Tuning())
+        farm.buy_animal(sim, "hen")
+        farm.feed_animals(sim)
+        farm.daily(sim)                           # same day: within feed grace
+        self.assertTrue(farm.have(sim, "egg"))
+        # let feeding lapse well past the grace, then a daily tick yields nothing
+        eggs = farm.larder(sim)["egg"]
+        sim.player_animals[0]["fed_day"] -= 10
+        farm.daily(sim)
+        self.assertEqual(farm.larder(sim)["egg"], eggs)
+
+    def test_out_of_season_row_spoils(self):
+        from engine.core import TICKS_PER_DAY
+        from engine import farm
+        ft = Tuning()
+        sim = Sim(2, 60, ft)
+        farm.plant(sim, "flowers")                # spring
+        # jump past the whole spring season so the row is out of season & unharvested
+        for _ in range((ft.calendar.season_days + 2) * TICKS_PER_DAY):
+            sim.step()
+        self.assertNotEqual(farm.season_now(sim), "spring")
+        self.assertTrue(all(p["dead"] for p in farm._plots(sim)))
+
+    def test_sell_pays_and_empties(self):
+        from engine import farm
+        sim = Sim(2, 30, Tuning())
+        farm.add_item(sim, "pumpkins", 3)
+        ok, coin = farm.sell(sim, "pumpkins", 2)
+        self.assertTrue(ok)
+        self.assertEqual(coin, farm.CROPS["pumpkins"][3] * 2)
+        self.assertEqual(farm.larder(sim)["pumpkins"], 1)
+
+    def test_farm_survives_snapshot(self):
+        from engine import snapshot
+        from engine import farm
+        sim = Sim(2, 30, Tuning())
+        farm.plant(sim, "turnips")
+        farm.buy_animal(sim, "goat")
+        farm.add_item(sim, "cheese", 2)
+        sim2 = snapshot.from_state(snapshot.to_state(sim))
+        self.assertEqual(sim2.player_plots[0]["crop"], "turnips")
+        self.assertEqual(sim2.player_animals[0]["kind"], "goat")
+        self.assertEqual(sim2.player_larder.get("cheese"), 2)
+
+
 class TestMoods(unittest.TestCase):
     """Phase 1c: episodic memories decaying into moods that bend behaviour."""
 
