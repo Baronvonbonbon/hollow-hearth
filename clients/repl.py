@@ -201,8 +201,12 @@ def _trust_tier(sim, player, o):
 
 # ------------------------------------------------------------------ commands
 def cmd_look(sim, player, args):
+    from engine import venues
     p = sim.town.places[player.location]
     lines = [f"{p.name} ({p.privacy}{', ' + ', '.join(p.tags) if p.tags else ''})"]
+    av = venues.active(sim)
+    if av and av["place"] == player.location:
+        lines.append(f"  ✦ {av['name']} is in full swing here — 'join' to take part")
     folk = _present(sim, player)
     if folk:
         for o in folk:
@@ -1507,7 +1511,31 @@ def cmd_status(sim, player, args):
     return "\n".join(lines), 0
 
 
+def cmd_join(sim, player, args):
+    """Take part in whatever gathering is on — a good night out."""
+    from engine import venues, moods
+    av = venues.active(sim)
+    if not av:
+        return "nothing is gathering just now. (cards, choir, a dance, the " \
+               "grange supper — each keeps its own night)", 0
+    if player.location != av["place"]:
+        return f"{av['name']} is at {av['place']} — go there to join in.", 1
+    vt = sim.tuning.venues
+    player.needs["fun"] = clamp(player.needs["fun"] + vt.player_join_fun)
+    player.needs["social"] = clamp(player.needs["social"] + vt.player_join_fun)
+    moods.remember(sim, player, "cheer", vt.cheer_memory,
+                   f"a good evening at {av['name']}")
+    here = _present(sim, player)
+    line = f"you throw yourself into {av['name']}."
+    if here:
+        o = here[0]
+        venues.flavour(sim, player, o, av["place"])
+        line += f" You fall in with {first(o)}."
+    return line, 3 * TICKS_PER_HOUR
+
+
 COMMANDS = {
+    "join": cmd_join,
     "look": cmd_look, "map": cmd_map, "go": cmd_go, "wait": cmd_wait,
     "sleep": cmd_sleep, "eat": cmd_eat, "work": cmd_work, "pay": cmd_pay,
     "talk": cmd_talk, "chat": cmd_chat, "treat": cmd_treat, "ask": cmd_ask,

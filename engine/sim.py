@@ -76,6 +76,7 @@ class Sim:
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
         self.gathering = None            # (tick, place, text): funeral etc.
+        self.active_venue = None         # phase 1d: the gathering that's on now
         self.story_act = 1                   # the cozy door: 1 life, 2 tension, 3 mystery
         self.favors = []                 # open requests for the player's help
         # --- phase 0.95 W7-W13 ---
@@ -294,6 +295,10 @@ class Sim:
         if self.tick < self.festival_until:      # the whole town turns out
             add(sc + self.tuning.calendar.festival_social_pull,
                 "socialize", "the Market Square")
+        from . import venues                      # a gathering pulls its folk
+        vp = venues.attendance_pull(self, r)
+        if vp:
+            add(sc + vp[0], "socialize", vp[1])
 
         add((1 - n["fun"]) * tn.relax_weight
             + (tn.lazy_relax_bonus if r.has("lazy") else 0), "relax",
@@ -405,6 +410,8 @@ class Sim:
         # rumor still flows on most meetings
         rumor.maybe_share(self, a, b)
         rumor.maybe_share(self, b, a)
+        from . import venues                  # ...and a gathering colours it
+        venues.flavour(self, a, b, place)
 
     def pick_verb(self, a, b, p):
         vt = self.tuning.verbs
@@ -685,6 +692,8 @@ class Sim:
     def step(self):
         """Advance the whole town by one tick."""
         storm = self.director()
+        from . import venues
+        venues.tick(self)                # open/close the day's gatherings
         for r in self.residents:
             if not r.alive:
                 continue

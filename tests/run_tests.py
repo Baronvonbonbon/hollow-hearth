@@ -288,6 +288,44 @@ class TestPlots(unittest.TestCase):
         self.fail("no rumor campaign fired in 14 seeds")
 
 
+class TestVenues(unittest.TestCase):
+    """Phase 1d: recurring gatherings that pull folk and flavour their meetings."""
+
+    def test_gatherings_open_on_schedule(self):
+        from engine import venues
+        opened = set()
+        sim = Sim(2, 21, Tuning())
+        sim.events.subscribe(lambda e: opened.add(e.data.get("name")),
+                             kinds=["venue.open"])
+        sim.run()
+        # every gathering on the weekly rota should have fired over three weeks
+        for g in venues.SCHEDULE:
+            self.assertIn(g["name"], opened)
+
+    def test_choir_warms_attendees(self):
+        from engine import venues
+        sim = Sim(2, 1, Tuning())
+        a, b = sim.residents[0], sim.residents[1]
+        sim.active_venue = {"name": "the choir", "place": "the Church",
+                            "activity": "choir", "draw": "devout",
+                            "until": sim.tick + 999}
+        aff0 = a.rel(b.rid).affinity
+        venues.flavour(sim, a, b, "the Church")
+        self.assertGreater(a.rel(b.rid).affinity, aff0)   # a shared evening warms
+        self.assertTrue(a.memories)                        # ...and is remembered
+
+    def test_flavour_only_at_the_venue(self):
+        from engine import venues
+        sim = Sim(2, 1, Tuning())
+        a, b = sim.residents[0], sim.residents[1]
+        sim.active_venue = {"name": "the dance", "place": "the Market Square",
+                            "activity": "dance", "draw": "sociable",
+                            "until": sim.tick + 999}
+        attr0 = a.rel(b.rid).attraction
+        venues.flavour(sim, a, b, "the Tavern")           # elsewhere: no effect
+        self.assertEqual(a.rel(b.rid).attraction, attr0)
+
+
 class TestMoods(unittest.TestCase):
     """Phase 1c: episodic memories decaying into moods that bend behaviour."""
 

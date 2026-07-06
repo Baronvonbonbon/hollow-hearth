@@ -490,6 +490,27 @@ class ThreatTuning:
 
 
 @dataclass
+class VenuesTuning:
+    """Phase 1d: recurring public gatherings (cards, choir, dance, grange
+    supper) — shared rituals that pull townsfolk to a venue, flavour their
+    meetings, and let relationships form and drama surface in the open."""
+    enabled: bool = True
+    base_pull: float = 0.4             # baseline draw of an active gathering
+    draw_bonus: float = 1.3            # ...plus this for the folk it's meant for
+    sociable_bonus: float = 0.3
+    solitary_penalty: float = 0.5
+    mood_damp: float = 0.4             # gloom/fear keep you away
+    bond_affinity: float = 6.0         # choir/club: a shared evening warms people
+    bond_trust: float = 4.0
+    dance_attraction: float = 8.0      # a dance kindles
+    cards_stake: float = 2.0           # coin swung at the card table
+    cards_sour: float = 0.30           # chance a bad game sours into rivalry
+    cheer_memory: float = 0.35         # a good night out, remembered
+    drama_chance: float = 0.15         # chance a gathering throws a public moment
+    player_join_fun: float = 0.25      # what participating gives the player
+
+
+@dataclass
 class MoodTuning:
     """Phase 1c: emotional state (cheer/gloom/fear/anger) as a readout of
     decaying episodic memories plus current needs. Moods tint action choice
@@ -574,6 +595,7 @@ class Tuning:
     drives: DrivesTuning = field(default_factory=DrivesTuning)
     threat: ThreatTuning = field(default_factory=ThreatTuning)
     mood: MoodTuning = field(default_factory=MoodTuning)
+    venues: VenuesTuning = field(default_factory=VenuesTuning)
     belief: BeliefTuning = field(default_factory=BeliefTuning)
     world: WorldTuning = field(default_factory=WorldTuning)
 

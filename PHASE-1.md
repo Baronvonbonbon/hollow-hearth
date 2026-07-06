@@ -205,16 +205,27 @@ with threat — anger disinhibits, fear restrains the drives; cheer/gloom/fear
 tint action choice; threat rungs lay fear memories on the quarry. Bio shows
 what a resident "carries with them." Snapshotted; 65 tests.
 
-**Known issue (pre-dates 1c, tracked):** a cross-PROCESS hash-order determinism
-leak in the rumor-reaction path — same seed can diverge between process
-invocations under different PYTHONHASHSEED (localized to ~the reaction pipeline;
-worldgen is stable; SAME-process runs are deterministic, so snapshot/replay and
-the stream-hash test hold). Fix: find the str/tuple-keyed collection iterated
-into an RNG/order decision and sort it. `test_sleuth_beats_bystander` was made
-tolerant of the jitter meanwhile.
+**Cross-process determinism leak — FIXED** (commit 7d43179). Root cause was NOT
+the rumor path: `build_roads()` iterated `in_tree` (a set of place-name strings)
+and broke MST distance ties by first-found, so PYTHONHASHSEED reshaped the
+spanning tree → different travel distances → different goal-candidate travel
+penalties → divergent runs. Fixed with an order-independent argmin over
+`(distance, a, b)`. Guarded by `test_cross_process_determinism` (two subprocesses,
+different hash seeds, compared).
+
+**Phase 1d — venues & events — DONE.** `engine/venues.py`: a weekly social
+rota (cards night, Sunday choir, a dance, the grange supper). A gathering is a
+timed pull on the utility AI (a `socialize` candidate weighted by trait draw,
+sociable/solitary temperament, and mood — gloom/fear keep you home); while it's
+on, meetings AT the place are flavoured by the activity — choir/club warm
+affinity+trust (colleagues most), a dance kindles attraction, cards swing coin
+and can sour a friendship into rivalry — each laying cheer/anger memories (1c)
+and occasionally throwing a public moment. Player `join`s from the REPL; `look`
+flags a gathering in swing. Snapshotted (`active_venue`); determinism +
+validator baseline intact; 69 tests.
 
 **Remaining before Phase 1 is complete:**
-- Life-sim pillars 1d–1f (venues → home/gifting → farm).
+- Life-sim pillars 1e–1f (home/gifting → farm).
 - Refinements: `accuse` as a belief-shifting public speech act (currently only
   the mystery accuse exists; `report` is the working belief lever); repeated
   bind-overs of the same stalker should escalate to removal (currently they

@@ -218,6 +218,7 @@ def to_state(sim):
         "cold_cases": sim.cold_cases,
         "newcomer_due": list(sim.newcomer_due) if sim.newcomer_due else None,
         "festival_until": sim.festival_until,
+        "active_venue": sim.active_venue,
         "ledger": [asdict(e) for e in sim.ledger],
         "institutions": sim.institutions,
         "places": [asdict(p) for p in sim.town.places.values()],
@@ -297,6 +298,7 @@ def from_state(state, tuning=None):
     nd = state.get("newcomer_due")
     sim.newcomer_due = tuple(nd) if nd else None
     sim.festival_until = state.get("festival_until", -1)
+    sim.active_venue = state.get("active_venue")
     sim.ledger = [LifeEvent(**e) for e in state["ledger"]]
     sim.institutions = state["institutions"]
     town = TownMap(state["travel_speed"], state["neighbor_radius"])
