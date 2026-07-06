@@ -35,7 +35,10 @@ Commands:
   routine <name>             what YOUR sightings say about someone's habits
   home [rent|buy]            the dwelling ladder: room -> cottage -> your own
   furnish                    make the cottage yours (sleep better)
+  decorate                   charm beyond comfort — a homely place lifts the heart
   garden                     plant and tend your patch (free meals, quiet head)
+  give <name> a <thing>      press a token on someone dear (suit it to their nature)
+  treasures                  what you hold dear (and what a night-thief could take)
   apply <trade>              take up different work (deputy needs trust)
   court <name> / propose     a courtship, and maybe a household
   favors                     what the town has asked of you
@@ -1112,6 +1115,78 @@ def cmd_garden(sim, player, args):
            f"{state}, and your head is quieter for it.", 6
 
 
+def cmd_give(sim, player, args):
+    """Press a small token on someone dear. A well-judged gift — one that suits
+    their nature — warms them hard and is treasured; a thoughtless one is merely
+    polite. Usage: give <name> [a] <posy|preserve|ribbon|carving|book|icon|trinket>."""
+    from engine import keepsakes
+    kt = sim.tuning.keepsakes
+    words = (args or "").split()
+    kind = next((w for w in reversed(words) if w.lower() in keepsakes.KINDS), None)
+    if kind is None:
+        return "give <name> a <" + "|".join(keepsakes.GIFTABLE) + ">", 0
+    who = " ".join(w for w in words if w.lower() != kind
+                   and w.lower() not in ("a", "an", "the")).strip()
+    o = _find(sim, who)
+    if not _reachable(sim, player, o):
+        return "they are not here to give it to.", 1
+    if player.wealth < kt.give_price:
+        return f"a decent {keepsakes.blurb(kind)} would cost you " \
+               f"£{kt.give_price:g} — you haven't got it.", 0
+    player.wealth -= kt.give_price
+    k, d = keepsakes.give(sim, player, o, kind)
+    if d >= 0.6:
+        warmth = f"{first(o)}'s face lights up — it is just the thing. " \
+                 f"They will keep it."
+    elif d >= 0.4:
+        warmth = f"{first(o)} is touched, and thanks you kindly."
+    else:
+        warmth = f"{first(o)} thanks you politely; it is not quite to their taste."
+    return f"you give {first(o)} {k['name']}. {warmth} " \
+           f"(£{player.wealth:.1f} left)", 2
+
+
+def cmd_decorate(sim, player, args):
+    """Make a home yours beyond bare comfort — a picture, a good chair, a shelf of
+    small things. Charm, not just comfort: a decorated home lifts the spirits."""
+    from engine import keepsakes
+    kt = sim.tuning.keepsakes
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "you've no place of your own to make homely.", 0
+    if player.location != player.home:
+        return f"you'd want to be home for that (go {player.home}).", 0
+    if keepsakes.home_charm(sim) >= kt.decor_max:
+        return "your home is as homely as it will get — every corner has its thing.", 0
+    if player.wealth < kt.decor_price:
+        return f"a fine piece for the home costs £{kt.decor_price:g}.", 0
+    player.wealth -= kt.decor_price
+    sim.player_decor.append({"tick": sim.tick})
+    n = keepsakes.home_charm(sim)
+    return f"you set it just so — charm {n}/{kt.decor_max}. The place feels " \
+           f"more like yours every day. (£{player.wealth:.1f} left)", 3
+
+
+def cmd_treasures(sim, player, args):
+    """What you hold dear — and, once you're targeted, what a night-thief could take."""
+    from engine import keepsakes
+    ks = getattr(player, "keepsakes", [])
+    if not ks:
+        return "you keep nothing you'd call a treasure — yet. (folk give tokens " \
+               "to those they're fond of; try 'give' in turn)", 0
+    dear = keepsakes.treasured(player)
+    lines = ["What you treasure:"]
+    for k in sorted(ks, key=lambda x: -x["attachment"]):
+        giver = sim.byid(k["from"]) if k["from"] >= 0 else None
+        src = f" from {first(giver)}" if giver else ""
+        mark = "  ♥" if k is dear else "   "
+        lines.append(f"{mark} {k['name']}{src}")
+    nd = keepsakes.home_charm(sim)
+    if nd:
+        lines.append(f"  ({nd} decorative piece{'s' if nd != 1 else ''} "
+                     f"about the home)")
+    return "\n".join(lines), 0
+
+
 def cmd_apply(sim, player, args):
     mt = sim.tuning.mastery
     name = (args or "").strip().lower()
@@ -1545,6 +1620,7 @@ COMMANDS = {
     "favors": cmd_favors, "lend": cmd_lend, "deliver": cmd_deliver,
     "whereabouts": cmd_whereabouts, "report": cmd_report,
     "home": cmd_home, "furnish": cmd_furnish, "garden": cmd_garden,
+    "give": cmd_give, "decorate": cmd_decorate, "treasures": cmd_treasures,
     "apply": cmd_apply, "court": cmd_court, "propose": cmd_propose,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "status": cmd_status,

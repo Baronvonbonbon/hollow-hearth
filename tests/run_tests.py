@@ -326,6 +326,70 @@ class TestVenues(unittest.TestCase):
         self.assertEqual(a.rel(b.rid).attraction, attr0)
 
 
+class TestKeepsakes(unittest.TestCase):
+    """Phase 1e: keepsakes, gifting, and attachment made stealable."""
+
+    def test_gift_suits_the_receiver(self):
+        from engine import keepsakes
+        sim = Sim(2, 1, Tuning())
+        a, b = sim.residents[0], sim.residents[1]
+        b.traits = ["devout"]                       # an icon is just their thing
+        self.assertGreater(keepsakes.delight(b, "icon"),
+                           keepsakes.delight(b, "trinket"))
+        aff0, trust0 = b.rel(a.rid).affinity, b.rel(a.rid).trust
+        k, d = keepsakes.give(sim, a, b, "icon")
+        self.assertGreater(b.rel(a.rid).affinity, aff0)   # a good gift warms hard
+        self.assertGreater(b.rel(a.rid).trust, trust0)
+        self.assertIs(keepsakes.treasured(b), k)          # ...and is treasured
+        self.assertTrue(any(m["val"] == "cheer" for m in b.memories))
+
+    def test_treasured_is_the_dearest(self):
+        from engine import keepsakes
+        sim = Sim(2, 1, Tuning())
+        r = sim.residents[0]
+        r.traits = ["devout"]
+        keepsakes.bestow(sim, r, "preserve")              # low delight
+        dear, _ = keepsakes.bestow(sim, r, "icon")        # high delight
+        self.assertIs(keepsakes.treasured(r), dear)
+
+    def test_trespass_plunders_the_treasure(self):
+        from engine import keepsakes
+        sim = Sim(2, 1, Tuning())
+        thief, victim = sim.residents[0], sim.residents[1]
+        dear, _ = keepsakes.bestow(sim, victim, "icon")
+        name = keepsakes.plunder(sim, thief, victim)
+        self.assertEqual(name, dear["name"])
+        self.assertEqual(victim.keepsakes, [])            # the dearest is gone
+        self.assertTrue(any(m["val"] == "gloom" for m in victim.memories))
+
+    def test_nothing_to_plunder_is_safe(self):
+        from engine import keepsakes
+        sim = Sim(2, 1, Tuning())
+        self.assertIsNone(keepsakes.plunder(sim, sim.residents[0],
+                                            sim.residents[1]))
+
+    def test_collection_keeps_only_the_dearest(self):
+        from engine import keepsakes
+        sim = Sim(2, 1, Tuning())
+        r = sim.residents[0]
+        r.traits = ["devout"]
+        cap = sim.tuning.keepsakes.collection_cap
+        keepsakes.bestow(sim, r, "icon")                  # the dear one
+        for _ in range(cap + 3):
+            keepsakes.bestow(sim, r, "preserve")          # a flood of lesser things
+        self.assertLessEqual(len(r.keepsakes), cap)
+        self.assertTrue(any(k["kind"] == "icon" for k in r.keepsakes))
+
+    def test_keepsakes_survive_snapshot(self):
+        from engine import keepsakes, snapshot
+        sim = Sim(2, 21, Tuning())
+        keepsakes.bestow(sim, sim.residents[1], "icon")
+        sim.player_decor = [{"tick": 3}, {"tick": 9}]
+        sim2 = snapshot.from_state(snapshot.to_state(sim))
+        self.assertEqual(sim2.residents[1].keepsakes[0]["kind"], "icon")
+        self.assertEqual(len(sim2.player_decor), 2)
+
+
 class TestMoods(unittest.TestCase):
     """Phase 1c: episodic memories decaying into moods that bend behaviour."""
 

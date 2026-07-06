@@ -224,8 +224,24 @@ and occasionally throwing a public moment. Player `join`s from the REPL; `look`
 flags a gathering in swing. Snapshotted (`active_venue`); determinism +
 validator baseline intact; 69 tests.
 
+**Phase 1e — keepsakes, gifting & home — DONE.** `engine/keepsakes.py`: the
+Animal Crossing pillar — attachment made a thing you can hold, and a thing that
+can be taken. A keepsake is a small treasured object (posy, carving, icon,
+trinket…); how much a gift lands is its *delight* = base worth + the receiver's
+temperament (a devout soul treasures an icon, a greedy one a trinket). A
+well-judged gift warms the bond hard and is kept close. Fond folk press tokens
+on each other emergently through `interact` (courtship most of all), so the town
+grows things worth keeping with no scripting (~70–95 keepsakes/run). The payoff:
+tier-7 trespass now PLUNDERS the token the victim treasures most, and the grief
+scales with its attachment — the abstract "a keepsake is gone" became "the thing
+they loved best is gone." Player verbs: `give` (suit it to their nature),
+`decorate` (home charm beyond the 1–3 comfort ladder — a daily lift to the
+spirits at home), `treasures` (what you hold dear, and what a night-thief could
+take). Snapshotted (`r.keepsakes`, `sim.player_decor`); cross-process
+determinism and the crime/prevention baseline intact; 75 tests.
+
 **Remaining before Phase 1 is complete:**
-- Life-sim pillars 1e–1f (home/gifting → farm).
+- Life-sim pillar 1f (Stardew: farm & craft — the last pillar).
 - Refinements: `accuse` as a belief-shifting public speech act (currently only
   the mystery accuse exists; `report` is the working belief lever); repeated
   bind-overs of the same stalker should escalate to removal (currently they

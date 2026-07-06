@@ -306,6 +306,8 @@ class Resident:
     # --- phase 1c: moods & memories ---
     mood: dict = field(default_factory=dict)      # cheer/gloom/fear/anger 0..1
     memories: list = field(default_factory=list)  # episodic imprints (see moods.py)
+    # --- phase 1e: keepsakes (attachment made holdable, and stealable) ---
+    keepsakes: list = field(default_factory=list) # treasured objects (see keepsakes.py)
 
     # --- trivial helpers (no cross-system behaviour) ---
     def has(self, trait):  return trait in self.traits

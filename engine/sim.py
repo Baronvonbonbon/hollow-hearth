@@ -82,6 +82,7 @@ class Sim:
         # --- phase 0.95 W7-W13 ---
         self.player_dwelling = "tavern"  # tavern | rented | owned | spouse
         self.player_comfort = 0          # furnishings in your own place
+        self.player_decor = []           # phase 1e: decorative pieces (home charm)
         self.player_garden = None        # {"planted","tended","mature","withered"}
         self.case_count = 1              # which case this town is on
         self.cold_cases = []             # unsolved windows, kept for the report
@@ -412,6 +413,9 @@ class Sim:
         rumor.maybe_share(self, b, a)
         from . import venues                  # ...and a gathering colours it
         venues.flavour(self, a, b, place)
+        from . import keepsakes               # ...and fond folk press tokens
+        keepsakes.maybe_gift(self, a, b)
+        keepsakes.maybe_gift(self, b, a)
 
     def pick_verb(self, a, b, p):
         vt = self.tuning.verbs
@@ -736,6 +740,8 @@ class Sim:
                 threat.daily(self)       # ...then the ladder spawns/climbs
                 belief.daily(self)       # ...the town reads the traces & acts
                 director.daily(self)     # ...and the pacing hand keeps it lively
+                from . import keepsakes   # ...a home of your own lifts the spirits
+                keepsakes.daily(self)
                 from . import justice
                 justice.daily(self)
                 self.advance_acts()

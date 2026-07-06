@@ -511,6 +511,26 @@ class VenuesTuning:
 
 
 @dataclass
+class KeepsakesTuning:
+    """Phase 1e (Animal Crossing): keepsakes, gifting & a home of your own.
+    Attachment you can hold — and, at tier 7, a thing that can be taken."""
+    enabled: bool = True
+    collection_cap: int = 8            # a resident keeps only their dearest few
+    from_dear_bonus: float = 0.30      # a gift from someone loved is treasured more
+    gift_cheer: float = 0.40           # the warm memory a received gift lays
+    gift_affinity: float = 8.0         # a well-judged gift warms the bond...
+    gift_trust: float = 5.0            # ...and, scaled by delight, earns trust
+    loss_grief: float = 0.95           # grief at losing a treasure = this × attachment
+    npc_gift_chance: float = 0.06      # per fond meeting, folk press a token
+    npc_gift_min_affinity: float = 35.0
+    courtship_mult: float = 2.5        # lovers give far more
+    home_cheer: float = 0.06           # daily lift per decorative piece at home
+    give_price: float = 4.0            # what bringing a token costs the player
+    decor_price: float = 18.0          # a decorative piece for the home
+    decor_max: int = 5                 # charm beyond the 1–3 comfort ladder
+
+
+@dataclass
 class MoodTuning:
     """Phase 1c: emotional state (cheer/gloom/fear/anger) as a readout of
     decaying episodic memories plus current needs. Moods tint action choice
@@ -596,6 +616,7 @@ class Tuning:
     threat: ThreatTuning = field(default_factory=ThreatTuning)
     mood: MoodTuning = field(default_factory=MoodTuning)
     venues: VenuesTuning = field(default_factory=VenuesTuning)
+    keepsakes: KeepsakesTuning = field(default_factory=KeepsakesTuning)
     belief: BeliefTuning = field(default_factory=BeliefTuning)
     world: WorldTuning = field(default_factory=WorldTuning)
 

@@ -343,16 +343,18 @@ def _do_trespass(sim, r, g, s, target, observers):
     s.done = True
     place = target.home
     sim.town.remember(place, sim.tick, "someone had been inside, uninvited")
-    # a token taken — attachment violated (AC keepsakes will deepen this later)
-    took = sim.stream("threat").random() < 0.5
+    # the thief takes the token the target treasures MOST — attachment violated;
+    # the grief scales with how loved it was (phase 1e keepsakes).
+    from . import keepsakes
+    took = keepsakes.plunder(sim, r, target)
     rumor.inject(sim, "someone", "was seen lurking near", place, place,
                  "in the night", sim.residents, juiciness=0.85,
                  note=f"{place} was entered in the night — a shutter forced"
-                      + ("; a small keepsake is gone." if took else "."))
+                      + (f"; {took} is gone." if took else "."))
     moods.remember(sim, target, "fear", 0.7,
                    "someone had been inside their home", [r.rid])
     g.log.append((sim.tick, f"got inside {first(target)}'s home"
-                            + (" and took a keepsake" if took else "")))
+                            + (f" and took {took}" if took else "")))
     _note_player(sim, target, "your shutter's been forced and your things "
                  "disturbed — someone was inside while you slept out.")
     _emit(sim, "trespass", r, target, place,

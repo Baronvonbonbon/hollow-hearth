@@ -68,6 +68,7 @@ def _resident_to(r):
         "job_rank": r.job_rank, "job_shifts": r.job_shifts,
         "fired_from": r.fired_from,
         "mood": dict(r.mood), "memories": [dict(m) for m in r.memories],
+        "keepsakes": [dict(k) for k in r.keepsakes],
         "sightings": [asdict(s) for s in r.sightings],
         "goals": [_goal_to(g) for g in r.goals],
         "watching": r.watching, "suspicion": r.suspicion,
@@ -102,6 +103,7 @@ def _resident_from(d):
     r.fired_from = d.get("fired_from", [])
     r.mood = dict(d.get("mood", {}))
     r.memories = [dict(m) for m in d.get("memories", [])]
+    r.keepsakes = [dict(k) for k in d.get("keepsakes", [])]
     r.sightings = [Sighting(**s) for s in d["sightings"]]
     r.goals = [_goal_from(g) for g in d["goals"]]
     r.pursuing = None                    # transient; the agent re-decides
@@ -213,6 +215,7 @@ def to_state(sim):
         "favors": sim.favors,
         "player_dwelling": sim.player_dwelling,
         "player_comfort": sim.player_comfort,
+        "player_decor": list(sim.player_decor),
         "player_garden": sim.player_garden,
         "case_count": sim.case_count,
         "cold_cases": sim.cold_cases,
@@ -292,6 +295,7 @@ def from_state(state, tuning=None):
     sim.favors = state.get("favors", [])
     sim.player_dwelling = state.get("player_dwelling", "tavern")
     sim.player_comfort = state.get("player_comfort", 0)
+    sim.player_decor = state.get("player_decor", []) or []
     sim.player_garden = state.get("player_garden")
     sim.case_count = state.get("case_count", 1)
     sim.cold_cases = state.get("cold_cases", [])
