@@ -239,6 +239,11 @@ class PlayerTuning:
     accuse_convict_min: int = 2        # supported claims to make a conviction stick
     accuse_prevent_min: int = 1        # ...and to set a watch that prevents the deed
     report_suspicion_nudge: float = 0.12   # fresh facts to the law put wind up the named
+    # --- phase 1.1a: your life is your investigative kit ---
+    friend_tip_chance: float = 0.34    # chance/day a trusting friend volunteers a lead
+    friend_levels_min: float = 25.0    # trust at which a friend tells you straight
+    vouch_standing_min: float = 45.0   # standing (or a friend's word) that lowers
+                                       # the bar for the law to act on your report
 
 
 @dataclass

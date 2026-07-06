@@ -1708,7 +1708,28 @@ def cmd_report(sim, player, args):
         lines = [f"{first(constable)} is out, so you set down a written "
                  f"account at the Watch House: {len(facts)} thing(s), "
                  f"{new} of them news to the law."]
-    if len(alarming) >= sim.tuning.suspicion.watch_facts_min:
+    # phase 1.1a: your word is worth your name. A player of standing — or one
+    # a present friend will vouch for — gets the law to act on less. The
+    # newcomer with nothing behind them must bring more than talk.
+    pt = sim.tuning.player
+    voucher = next((o for o in _present(sim, player)
+                    if o is not constable and o is not target
+                    and o.rel(player.rid).trust >= sim.tuning.life.friend_trust
+                    and o.standing() >= pt.vouch_standing_min), None)
+    weighty = player.standing() >= pt.vouch_standing_min or voucher is not None
+    threshold = sim.tuning.suspicion.watch_facts_min
+    if weighty:
+        threshold = max(1, threshold - 1)
+        if voucher is not None:
+            lines.append(f"{first(voucher)} speaks up beside you — the "
+                         f"constable weighs your word the heavier for it.")
+        else:
+            lines.append("Your word carries weight in this town; the "
+                         "constable takes it seriously.")
+    elif player.standing() < pt.warn_standing_min and not alarming:
+        lines.append("(A newcomer's say-so only goes so far — bring a "
+                     "sighting, a note, a witness.)")
+    if len(alarming) >= threshold:
         constable.vigil = (target.rid, sim.tick + 2 * TICKS_PER_DAY)
         if new:
             # the law asking around puts wind up the named: covert plans

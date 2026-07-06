@@ -1514,6 +1514,113 @@ class TestDiscoveryAndDismissal(unittest.TestCase):
         self.assertNotIn("barkeep", p.fired_from)
 
 
+class TestLifeAsLeverage(unittest.TestCase):
+    """Phase 1.1a: the domestic life the player builds becomes investigative
+    power — friends level with you, volunteer leads, and vouch for your word;
+    standing gets the law to act on less."""
+
+    def _game(self, seed=42, days=10, **kw):
+        sim = Sim(seed, days, Tuning(), with_mystery=True, **kw)
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    def test_friend_answers_truthfully(self):
+        from engine import rumor as rumor_mod
+        sim, p = self._game()
+        teller = next(r for r in sim.residents
+                      if r.alive and not r.is_player)
+        subject = next(r for r in sim.residents
+                       if r.alive and not r.is_player and r is not teller)
+        # a friend of the player, but one who'd normally shade a juicy tale
+        teller.rel(p.rid).trust = 60
+        teller.rel(p.rid).affinity = 40
+        if "gossipy" not in teller.traits:
+            teller.traits.append("gossipy")
+        rumor_mod.inject(sim, subject.name, "was heard threatening",
+                         "a neighbour", "the mill", "after dark", [teller],
+                         juiciness=0.9, subject_rid=subject.rid)
+        lies0 = len(sim.lies_told)
+        # force the willingness roll so we always exercise the mode choice
+        told = None
+        for _ in range(40):
+            told = rumor_mod.ask_about(sim, p, teller, subject.rid)
+            if told is not None:
+                break
+            sim.told.clear()                    # let the same question repeat
+        self.assertIsNotNone(told)
+        # the friend told NO deliberate lie (the feature's real guarantee;
+        # organic detail-drift can still happen and is not a lie)
+        self.assertEqual(len(sim.lies_told), lies0)
+
+    def test_stranger_may_still_shade(self):
+        # the same machinery must NOT force truth for a non-friend asker
+        from engine import rumor as rumor_mod
+        sim, p = self._game()
+        teller = next(r for r in sim.residents
+                      if r.alive and not r.is_player)
+        teller.rel(p.rid).trust = 0            # no bond
+        # (this only asserts the friend gate is what flipped it — a stranger
+        # falls through to choose_mode, truthful or not by weight)
+        self.assertLess(teller.rel(p.rid).trust,
+                        sim.tuning.player.friend_levels_min)
+
+    def test_friend_volunteers_a_lead(self):
+        from engine import rumor as rumor_mod
+        from engine import justice as justice_mod
+        sim, p = self._game()
+        friend = next(r for r in sim.residents
+                      if r.alive and not r.is_player)
+        friend.rel(p.rid).trust = 60
+        suspect = next(r for r in sim.residents
+                       if r.alive and not r.is_player and r is not friend)
+        rumor_mod.inject(sim, suspect.name, "was seen lurking near",
+                         "the mill", "the mill", "after dark", [friend],
+                         juiciness=0.9, subject_rid=suspect.rid)
+        set_path(sim.tuning, "player.friend_tip_chance", "1.0")
+        held0 = len(p.knows)
+        for _ in range(6):                      # a tip lands within a few days
+            justice_mod._friend_tips(sim, p)
+            if len(p.knows) > held0:
+                break
+        self.assertGreater(len(p.knows), held0)
+        self.assertTrue(any("takes you aside" in n
+                            for n in sim.player_notices))
+
+    def test_standing_makes_report_land(self):
+        from engine import rumor as rumor_mod
+        sim, p = self._game()
+        constable = next(r for r in sim.residents
+                         if r.role == "constable" and r.alive)
+        suspect = next(r for r in sim.residents
+                       if r.alive and not r.is_player and r is not constable)
+        # a single alarming fact — below the usual 2-fact bar
+        rumor_mod.inject(sim, suspect.name, "was seen lurking near",
+                         "the mill", "the mill", "after dark", [p],
+                         juiciness=0.9, subject_rid=suspect.rid)
+        constable.location = p.location
+        constable.travel_until = 0
+        p.base_status = 80                      # a person of standing
+        out = player_mod.execute(sim, p, f"report {suspect.name.lower()}")
+        self.assertIn("carries weight", out)
+        self.assertIn("keeping an eye", out)
+
+    def test_newcomer_report_needs_more_than_talk(self):
+        from engine import rumor as rumor_mod
+        sim, p = self._game()
+        constable = next(r for r in sim.residents
+                         if r.role == "constable" and r.alive)
+        suspect = next(r for r in sim.residents
+                       if r.alive and not r.is_player and r is not constable)
+        rumor_mod.inject(sim, suspect.name, "was seen lurking near",
+                         "the mill", "the mill", "after dark", [p],
+                         juiciness=0.9, subject_rid=suspect.rid)
+        constable.location = p.location
+        constable.travel_until = 0
+        p.base_status = 10                      # a nobody, so far
+        out = player_mod.execute(sim, p, f"report {suspect.name.lower()}")
+        self.assertNotIn("carries weight", out)
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:

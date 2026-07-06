@@ -321,7 +321,15 @@ def ask_about(sim, asker, teller, subject_rid):
         if teller.covert_business() and teller.suspicion > stn.guarded_threshold:
             willing *= stn.guard_share_mult
         if sim.rng.random() < willing:
-            mode = choose_mode(sim, teller, fact)
+            # phase 1.1a: a friend levels with the player. Someone who trusts
+            # you and bears you no ill will over the subject tells it straight
+            # — the friendships you build are worth more than any interrogation.
+            # (player only; NPC↔NPC asking is unchanged.)
+            pt = sim.tuning.player
+            befriended = (asker.is_player and rel.trust >= pt.friend_levels_min
+                          and rel.affinity > 0
+                          and fact.subject_rid != asker.rid)
+            mode = "truthful" if befriended else choose_mode(sim, teller, fact)
             if mode == "truthful":
                 answered = organic_retell(sim, fact)
             else:

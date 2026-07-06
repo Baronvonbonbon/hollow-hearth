@@ -20,7 +20,7 @@ the player uses on suspects.
 Imports only core + rumor; called from sim.step's daily hooks and player verbs.
 """
 
-from .core import (first, clamp, clampi, day_of, phase_of, hour_of,
+from .core import (first, clamp, clampi, drama, day_of, phase_of, hour_of,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from . import rumor
 
@@ -86,6 +86,7 @@ def daily(sim):
     _collect_rent(sim, player)
     _check_shifts(sim, player)
     _favors_daily(sim, player)
+    _friend_tips(sim, player)
     _garden_daily(sim, player)
     _burgle_player(sim, player)
     _maybe_frame(sim, player)
@@ -268,6 +269,46 @@ def _favors_daily(sim, player):
             f"{first(asker)} asks a kindness: carry a parcel to "
             f"{first(target)} when you can. (deliver "
             f"{first(target).lower()})")
+
+
+def _friend_tips(sim, player):
+    """Phase 1.1a: a friend who fears for the valley brings the player what
+    they've seen — unbidden. The web of trust you build IS the way in: a
+    played investigator no longer depends on stumbling across a lead (the
+    G1 complaint), because the people who think well of you tell you things.
+    Only alarming knowledge travels this way, and only from real friends."""
+    from . import suspicion as susp
+    pt = sim.tuning.player
+    lt = sim.tuning.life
+    if not player.alive or sim.player_jailed:
+        return
+    rng = sim.stream("friendtip")
+    if rng.random() > pt.friend_tip_chance:
+        return
+    friends = [r for r in sim.residents
+               if r.alive and not r.is_player
+               and r.rel(player.rid).trust >= lt.friend_trust]
+    rng.shuffle(friends)
+    for friend in friends:
+        fresh = [f for f in friend.knows.values()
+                 if f.lineage not in player.knows and f.subject_rid >= 0
+                 and f.subject_rid != player.rid
+                 and (f.kind in ("crime", "clue")
+                      or f.juiciness >= sim.tuning.suspicion.alarm_juiciness
+                      or drama(f) >= sim.tuning.suspicion.watch_drama_min)]
+        if not fresh:
+            continue
+        f = max(fresh, key=lambda f: (f.kind in ("crime", "clue"),
+                                      f.juiciness, drama(f)))
+        copy = f.copy()
+        copy.heard_from = friend.rid
+        rumor.receive(sim, player, copy)
+        subj = sim.byid(f.subject_rid)
+        about = first(subj) if subj else "someone"
+        sim.player_notices.append(
+            f"{first(friend)} takes you aside — they trust you, and they're "
+            f"uneasy: “{f.text()}” (about {about})")
+        return                           # one friend unburdens themselves a day
 
 
 def _surface_traces(sim, player):
