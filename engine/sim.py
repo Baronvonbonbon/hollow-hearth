@@ -67,6 +67,8 @@ class Sim:
         self.player_framed = False
         self.player_arrears = 0.0
         self.player_worked = set()       # days on which the player worked
+        self.player_job_day = 1          # day the current trade was taken on
+        self.player_fired_days = {}      # trade -> day dismissed (rehire clock)
         self.player_jailed = None        # verdict dict once the town convicts
         self.player_slain = None         # set if a threat arc reaches the player
         # --- phase 1b: emergent threat ---

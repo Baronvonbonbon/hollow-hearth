@@ -353,25 +353,39 @@ def _collect_rent(sim, player):
 
 
 def _check_shifts(sim, player):
-    lt = sim.tuning.life
+    lt, mt = sim.tuning.life, sim.tuning.mastery
     if not player.job or player.job_fired or not player.alive:
         return
     yesterday = day_of(sim.tick) - 1
     if yesterday < 1:
         return
+    if yesterday <= sim.player_job_day:
+        return                           # the day you were taken on is free
     if yesterday in sim.player_worked:
         player.missed_shifts = 0
         return
     player.missed_shifts += 1
     if player.missed_shifts >= lt.missed_shift_limit:
+        if player.job_rank > 1:
+            # earned standing absorbs the blow: demoted, not dismissed
+            player.job_rank -= 1
+            player.job_shifts = mt.rank2_shifts if player.job_rank == 2 else 0
+            player.missed_shifts = 0
+            sim.player_notices.append(
+                f"One shift too many gone undone: you are DEMOTED at the "
+                f"{player.job}'s work. The slate is wiped — but so is the "
+                f"rank you had earned.")
+            return
         player.job_fired = True
         if player.job not in player.fired_from:
             player.fired_from.append(player.job)
+        sim.player_fired_days[player.job] = day_of(sim.tick)
         sim.chron("event", f"{first(player)} has been dismissed — the "
                            f"{player.job}'s work went undone once too often.")
         sim.player_notices.append(
             f"You are dismissed from your post as {player.job}. The wage "
-            f"stops; the rent will not.")
+            f"stops; the rent will not. (In {lt.rehire_days} days, hat in "
+            f"hand, they may take you back.)")
     else:
         sim.player_notices.append(
             f"You missed yesterday's shift ({player.missed_shifts} of "

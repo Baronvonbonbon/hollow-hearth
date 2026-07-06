@@ -238,6 +238,7 @@ class PlayerTuning:
     alerted_suspicion: float = 0.35    # the real culprit hears an accusation flew
     accuse_convict_min: int = 2        # supported claims to make a conviction stick
     accuse_prevent_min: int = 1        # ...and to set a watch that prevents the deed
+    report_suspicion_nudge: float = 0.12   # fresh facts to the law put wind up the named
 
 
 @dataclass
@@ -267,6 +268,8 @@ class LifeTuning:
     rent_period_days: int = 7
     wage_per_hour: float = 1.2
     missed_shift_limit: int = 3        # consecutive missed workdays -> dismissed
+                                       # (rank absorbs one round: demoted first)
+    rehire_days: int = 7               # days before a dismissed trade will re-hire
     treat_price: float = 2.0           # standing someone a drink
     treat_affinity: float = 6.0
     treat_trust: float = 4.0

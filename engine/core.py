@@ -289,6 +289,7 @@ class Resident:
     suspicion: float = 0.0                        # 0..1 — "I am being watched"
     wary_of: set = field(default_factory=set)     # rids suspected of following me
     warned: bool = False                          # tipped off about a threat
+    warned_by: int = -1                           # rid whose warning it was
     vigil: tuple = None                           # (suspect rid, until tick) — committed watching
     has_shame: bool = False                       # confided a guilty secret
     means_held: list = field(default_factory=list)

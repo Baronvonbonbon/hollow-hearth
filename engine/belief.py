@@ -169,6 +169,7 @@ def daily(sim):
             # the town has seen enough: the constable steps in.
             arc.state = "done"
             victim.warned = True
+            victim.warned_by = con.rid
             sim.__dict__.setdefault("_threat_cd", {})[(a.rid, arc.target)] = \
                 day_of(sim.tick)
             who = "you" if victim.is_player else first(victim)
@@ -194,6 +195,7 @@ def daily(sim):
             con.vigil = (a.rid, sim.tick + 2 * TICKS_PER_DAY)
             if b >= bt.warn_threshold and not victim.warned:
                 victim.warned = True
+                victim.warned_by = con.rid
                 who = "you" if victim.is_player else first(victim)
                 sim.chron("suspicion",
                           f"{first(con)} has a quiet word with {who}: mind "

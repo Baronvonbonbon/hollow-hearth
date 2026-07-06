@@ -73,6 +73,7 @@ def _resident_to(r):
         "goals": [_goal_to(g) for g in r.goals],
         "watching": r.watching, "suspicion": r.suspicion,
         "wary_of": sorted(r.wary_of), "warned": r.warned,
+        "warned_by": r.warned_by,
         "vigil": list(r.vigil) if r.vigil else None,
         "has_shame": r.has_shame, "means_held": r.means_held,
         "reacted": sorted(r.reacted), "is_player": r.is_player,
@@ -109,6 +110,7 @@ def _resident_from(d):
     r.pursuing = None                    # transient; the agent re-decides
     r.watching = d["watching"]; r.suspicion = d["suspicion"]
     r.wary_of = set(d["wary_of"]); r.warned = d["warned"]
+    r.warned_by = d.get("warned_by", -1)
     r.vigil = tuple(d["vigil"]) if d["vigil"] else None
     r.has_shame = d["has_shame"]; r.means_held = d["means_held"]
     r.reacted = set(d["reacted"])
@@ -131,6 +133,7 @@ def _mystery_to(m):
         "prevention_claimed": m.prevention_claimed,
         "closed_tick": m.closed_tick, "cold": m.cold,
         "moves": sorted(m.moves), "fled": m.fled,
+        "worry_told": sorted(m.worry_told),
         "solution_path": m.solution_path,
         "discoverable": sorted(m.discoverable),
         "player_found": sorted(m.player_found),
@@ -161,6 +164,7 @@ def _mystery_from(d, sim):
     m.cold = d.get("cold", False)
     m.moves = set(d.get("moves", []))
     m.fled = d.get("fled", False)
+    m.worry_told = set(d.get("worry_told", []))
     m.solution_path = d["solution_path"]
     m.discoverable = set(d["discoverable"])
     m.player_found = set(d.get("player_found", []))
@@ -200,6 +204,8 @@ def to_state(sim):
         "player_framed": sim.player_framed,
         "player_arrears": sim.player_arrears,
         "player_worked": sorted(sim.player_worked),
+        "player_job_day": sim.player_job_day,
+        "player_fired_days": dict(sim.player_fired_days),
         "player_jailed": sim.player_jailed,
         "player_slain": sim.player_slain,
         "drives": {str(a): {str(b): dict(v) for b, v in tgts.items()}
@@ -284,6 +290,8 @@ def from_state(state, tuning=None):
     sim.player_framed = state.get("player_framed", False)
     sim.player_arrears = state.get("player_arrears", 0.0)
     sim.player_worked = set(state.get("player_worked", []))
+    sim.player_job_day = state.get("player_job_day", 1)
+    sim.player_fired_days = dict(state.get("player_fired_days", {}))
     sim.player_jailed = state.get("player_jailed")
     sim.player_slain = state.get("player_slain")
     sim.drives = {int(a): {int(b): dict(v) for b, v in tgts.items()}

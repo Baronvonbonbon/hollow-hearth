@@ -130,13 +130,18 @@ def watch_candidate(sim, r):
 
 
 def maybe_warn(sim):
-    """A watcher who can link a threat to a target quietly warns the target."""
+    """A watcher who can link a threat to a target quietly warns the target.
+    `--prevent` sharpens this reflex — but only in a headless town. When a
+    player is playing, warning the endangered is THEIR lever to pull; the
+    town's own watchers stay at their natural vigilance."""
     tn = sim.tuning.suspicion
+    vigilant = sim.prevent and not any(
+        r.is_player and r.alive for r in sim.residents)
     for w in sim.residents:
         if not w.alive:
             continue
         if not (w.role == "constable"
-                or (sim.prevent and w.has("curious"))):
+                or (vigilant and w.has("curious"))):
             continue
         threats = {}
         for f in w.knows.values():
@@ -144,9 +149,9 @@ def maybe_warn(sim):
                                        or f.juiciness >= tn.alarm_juiciness):
                 threats.setdefault(f.subject_rid, []).append(f)
         for who, facts in threats.items():
-            if len(facts) < (1 if sim.prevent else tn.warn_facts_min):
+            if len(facts) < (1 if vigilant else tn.warn_facts_min):
                 continue
-            if not sim.prevent and sim.rng.random() > tn.base_vigilance:
+            if not vigilant and sim.rng.random() > tn.base_vigilance:
                 continue
             # who seems to be in this person's way? the most-named object
             targets = [f.object_rid for f in facts if f.object_rid >= 0]
@@ -157,6 +162,7 @@ def maybe_warn(sim):
             if victim is None or not victim.alive or victim.warned:
                 continue
             victim.warned = True
+            victim.warned_by = w.rid
             sim.chron("suspicion",
                       f"{first(w)} takes {first(victim)} aside and quietly "
                       f"warns them: be careful around {first(suspect)}, and "

@@ -366,6 +366,19 @@ def cmd_sleep(sim, player, args):
         if hunger_decay_hr > 0:
             floor_hours = int(player.needs["hunger"] / hunger_decay_hr)
             hours = max(1, min(hours, floor_hours))
+    # the shift bell: a working soul does not sleep through their own
+    # shift — sleep is capped to wake at the hour work begins, unless
+    # that day's shift is already worked.
+    bell = ""
+    if player.job and not player.job_fired:
+        job = JOBS[player.job]
+        to_shift = (job["start"] - hour_of(sim.tick)) % 24
+        if 0 < to_shift < hours:
+            wake_tick = sim.tick + to_shift * TICKS_PER_HOUR
+            if day_of(wake_tick) not in sim.player_worked:
+                hours = to_shift
+                bell = f"\n  the habit of the {player.job}'s bell wakes " \
+                       f"you — your shift is starting."
     rough = player.homeless or player.location != player.home
     player.action = "sleep"
     advance(sim, hours * TICKS_PER_HOUR, player)
@@ -381,7 +394,8 @@ def cmd_sleep(sim, player, args):
     nudge = "\n  you wake hungry — best eat before the day runs you down." \
         if player.needs["hunger"] < 0.2 else ""
     return f"you sleep {hours} hour(s) {where}. " \
-           f"Energy {e:.0%}, hunger {player.needs['hunger']:.0%}.{nudge}", 0
+           f"Energy {e:.0%}, hunger {player.needs['hunger']:.0%}." \
+           f"{bell}{nudge}", 0
 
 
 def cmd_eat(sim, player, args):
@@ -867,6 +881,7 @@ def cmd_warn(sim, player, args):
         or player.standing() >= pt.warn_standing_min
     if trusts:
         target.warned = True
+        target.warned_by = player.rid
         sim.chron("suspicion", f"{first(player)} quietly warns "
                                f"{first(target)}: stay among folk after dark.")
         return f"{first(target)} hears you out, pale, and nods.", 2
@@ -1430,9 +1445,18 @@ def cmd_apply(sim, player, args):
         return "apply <trade>: " + ", ".join(JOBS), 0
     if match == player.job and not player.job_fired:
         return f"you already work the {match}'s post.", 0
+    rehired = ""
     if match in player.fired_from:
-        return f"the {match}'s door is closed to you — you were dismissed "\
-               f"once already.", 0
+        lt = sim.tuning.life
+        since = day_of(sim.tick) - sim.player_fired_days.get(match, -10**9)
+        if since < lt.rehire_days:
+            return f"the {match}'s door is closed to you — you were " \
+                   f"dismissed. Come back humbler in " \
+                   f"{lt.rehire_days - since} day(s).", 0
+        player.fired_from.remove(match)
+        sim.player_fired_days.pop(match, None)
+        rehired = " Hat in hand, you are taken back — at the bottom, " \
+                  "and watched."
     if match == "deputy":
         constable = next((r for r in sim.residents
                           if r.role == "constable" and r.alive), None)
@@ -1442,16 +1466,19 @@ def cmd_apply(sim, player, args):
                 and player.standing() < mt.deputy_standing_min:
             return f"{first(constable)} looks you over: “Earn some trust "\
                    f"first.” (the constable must think well of you)", 1
-    if player.job and player.job_fired:
+    if player.job and player.job_fired and player.job != match \
+            and player.job not in player.fired_from:
         player.fired_from.append(player.job)
+        sim.player_fired_days.setdefault(player.job, day_of(sim.tick))
     player.job = match
     player.job_fired = False
     player.job_rank = 1
     player.job_shifts = 0
     player.missed_shifts = 0
+    sim.player_job_day = day_of(sim.tick)
     j = JOBS[match]
     return f"taken on: {match}, {j['start']:02d}:00–{j['end']:02d}:00 at " \
-           f"{j['place']}. {j['blurb']}.", 2
+           f"{j['place']}. {j['blurb']}.{rehired}", 2
 
 
 def cmd_court(sim, player, args):
@@ -1683,6 +1710,12 @@ def cmd_report(sim, player, args):
                  f"{new} of them news to the law."]
     if len(alarming) >= sim.tuning.suspicion.watch_facts_min:
         constable.vigil = (target.rid, sim.tick + 2 * TICKS_PER_DAY)
+        if new:
+            # the law asking around puts wind up the named: covert plans
+            # get postponed while the feeling of being watched lasts
+            target.suspicion = clamp(
+                target.suspicion
+                + sim.tuning.player.report_suspicion_nudge)
         sim.chron("suspicion",
                   f"{first(player)} lays their case before "
                   f"{first(constable)}, who starts watching "
@@ -1698,17 +1731,38 @@ def cmd_report(sim, player, args):
 
 
 # ------------------------------------------------------- casebook & justice
+def _fact_weight(f):
+    """Salience: case clues outrank crimes outrank menace outrank chatter."""
+    if f.kind == "clue":
+        return 3.0 + f.juiciness
+    if f.kind == "crime":
+        return 2.0 + f.juiciness
+    return drama(f) / 4.0 + f.juiciness
+
+
 def cmd_casebook(sim, player, args):
     if not player.knows:
         return "your casebook is empty.", 0
     lines = ["CASEBOOK"]
+    case = [f for f in player.knows.values() if f.kind == "clue"]
+    if case:
+        lines.append("★ THE CASE:")
+        for f in sorted(case, key=lambda f: f.day):
+            src = "witnessed" if f.heard_from < 0 else \
+                f"per {first(sim.byid(f.heard_from))}" \
+                if sim.byid(f.heard_from) else "heard"
+            lines.append(f"    “{f.text()}” ({src})")
     by_subject = {}
     for f in player.knows.values():
+        if f.kind == "clue":
+            continue
         by_subject.setdefault(f.subject_rid, []).append(f)
-    for rid, facts in by_subject.items():
+    ordered = sorted(by_subject.items(),
+                     key=lambda kv: -max(_fact_weight(f) for f in kv[1]))
+    for rid, facts in ordered:
         o = sim.byid(rid)
         lines.append(f"— {o.name if o else '(unclear)'}:")
-        for f in facts:
+        for f in sorted(facts, key=_fact_weight, reverse=True):
             src = "witnessed" if f.heard_from < 0 else \
                 f"per {first(sim.byid(f.heard_from))}" \
                 if sim.byid(f.heard_from) else "heard"

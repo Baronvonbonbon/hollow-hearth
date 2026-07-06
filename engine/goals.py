@@ -147,8 +147,45 @@ def daily(sim):
                 g.log.append((sim.tick, "the moment passed; the plan came "
                                         "to nothing"))
                 if not g.next_step() is None and g.kind == "harm":
-                    sim.chron("event", f"Whatever {first(r)} intended, the "
-                                       f"chance for it has slipped away.")
+                    tgt = sim.byid(g.target)
+                    toward = f" toward {first(tgt)}" if tgt else ""
+                    sim.chron("event", f"Whatever {first(r)} intended"
+                                       f"{toward}, the chance for it has "
+                                       f"slipped away.")
+                    _credit_prevention(sim, r, tgt)
+
+
+def _credit_prevention(sim, culprit, target):
+    """A collapsed harm plot whose victim the PLAYER put on guard is the
+    player's win, and the game says so."""
+    if target is None or not target.warned:
+        return
+    player = next((x for x in sim.residents
+                   if x.is_player and x.alive), None)
+    if player is None or target.warned_by != player.rid:
+        return
+    sim.player_notices.append(
+        f"It comes out in the telling: {first(target)} kept among folk and "
+        f"barred the door because YOU warned them. Whatever was meant for "
+        f"them never found its moment.")
+
+
+def _warning_held(sim, culprit, target, flavor):
+    """The victim just refused the culprit's approach because they were
+    warned — if the player's warning did it, the player hears of it."""
+    player = next((x for x in sim.residents
+                   if x.is_player and x.alive), None)
+    if (player is None or not target.warned
+            or target.warned_by != player.rid):
+        return
+    key = ("warning_held", culprit.rid, target.rid, day_of(sim.tick))
+    seen = sim.__dict__.setdefault("_warning_held_told", set())
+    if key in seen:
+        return
+    seen.add(key)
+    sim.player_notices.append(
+        f"Word reaches you: {flavor.format(v=first(target))} Your warning "
+        f"is holding.")
 
 
 def _act_allows(sim, g):
@@ -284,6 +321,8 @@ def try_execute(sim, r):
         HANDLERS[s.kind](sim, r, g, s, target, observers)
         if g.kind in DARK_KINDS and s.done:
             g.data["last_step_day"] = day_of(sim.tick)
+            if sim.mystery and g is sim.mystery.goal:
+                sim.mystery.note_step(sim, s.kind)
         _stop(r)
         return
 
@@ -373,6 +412,10 @@ def _do_strike(sim, r, g, s, target, observers):
         s.attempts += 1
         g.log.append((sim.tick, f"sent word to lure {first(target)} out — "
                                 f"but they would not come"))
+        if target.alive:
+            _warning_held(sim, r, target,
+                          "someone tried to draw {v} out after dark, and "
+                          "{v} would not go.")
         if s.attempts >= tn.lure_attempts_notice and not target.warned:
             target.warned = True
             sim.chron("suspicion",
@@ -382,6 +425,7 @@ def _do_strike(sim, r, g, s, target, observers):
             g.state = "failed"
             g.log.append((sim.tick, "the plan has collapsed; the moment "
                                     "will not come again"))
+            _credit_prevention(sim, r, target)
         return
     target.alive = False
     target.location = "— gone —"
@@ -497,10 +541,14 @@ def _do_steal(sim, r, g, s, target, observers):
         s.attempts += 1
         g.log.append((sim.tick, "found the house barred and new locks on "
                                 "the shutters"))
+        _warning_held(sim, r, target,
+                      "someone tried {v}'s door in the night and found it "
+                      "barred, new locks on the shutters.")
         if s.attempts >= tn.max_attempts:
             g.state = "failed"
             g.log.append((sim.tick, "the chance never came; the thing "
                                     "stays where it is"))
+            _credit_prevention(sim, r, target)
         return
     target.wealth = max(0.0, target.wealth - tt.heirloom_value)
     r.means_held.append("the stolen heirloom")
@@ -528,9 +576,13 @@ def _do_dose(sim, r, g, s, target, observers):
         s.attempts += 1
         g.log.append((sim.tick, "the larder was locked away and the dog "
                                 "set loose"))
+        _warning_held(sim, r, target,
+                      "{v} has taken to locking the larder and minding "
+                      "every plate set before them.")
         if s.attempts >= tn.max_attempts:
             g.state = "failed"
             g.log.append((sim.tick, "the moment for it has passed"))
+            _credit_prevention(sim, r, target)
         return
     target.ill = True
     s.done = True

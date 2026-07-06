@@ -1317,6 +1317,203 @@ class TestW7toW13(unittest.TestCase):
         self.assertIn("identity", sim.mystery.discoverable)
 
 
+class TestDiscoveryAndDismissal(unittest.TestCase):
+    """2026-07-06 playthrough-batch fixes: the mystery announces itself
+    (M1), prevention is player-causal (M2), a bystander at the site can
+    fall under wrongful suspicion (M3), the casebook leads with the case
+    (M5), and the job-dismissal cascade is softened (S1)."""
+
+    def _game(self, seed=42, days=8, **kw):
+        sim = Sim(seed, days, Tuning(), with_mystery=True, **kw)
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    # ------------------------------------------------------------- M1
+    def test_worry_beat_fires_for_player(self):
+        sim, p = self._game()
+        sim.mystery.template = "theft"          # any harm template
+        sim.mystery.note_step(sim, "confront")
+        self.assertIn("confront", sim.mystery.worry_told)
+        self.assertTrue(any("uneasy talk" in n for n in sim.player_notices))
+        n = len(sim.player_notices)
+        sim.mystery.note_step(sim, "confront")   # once only
+        self.assertEqual(len(sim.player_notices), n)
+
+    def test_worry_beat_silent_headless(self):
+        sim = Sim(42, 4, Tuning(), with_mystery=True)
+        log0 = len(sim.log)
+        sim.mystery.note_step(sim, "confront")
+        self.assertEqual(sim.mystery.worry_told, set())
+        self.assertEqual(len(sim.log), log0)
+
+    def test_aftermath_opens_case_for_player(self):
+        sim, p = self._game()
+        m = sim.mystery
+        for s in m.goal.steps:
+            s.done = True
+        m.event_fired = True
+        m.event_day = 2
+        m.aftermath(sim)
+        self.assertIn("case_opened", m.player_found)
+        self.assertTrue(any("THE CASE IS OPEN" in n
+                            for n in sim.player_notices))
+
+    # ------------------------------------------------------------- M3
+    def test_bystander_at_site_draws_suspicion(self):
+        sim, p = self._game()
+        m = sim.mystery
+        constable = next((r for r in sim.residents
+                          if r.role == "constable" and r.alive), None)
+        self.assertIsNotNone(constable)
+        witness = next(r for r in sim.residents
+                       if r.alive and not r.is_player and r is not constable)
+        # an honest NPC saw the player at the site the night it happened
+        night_tick = 1 * TICKS_PER_DAY + 23 * (TICKS_PER_DAY // 24)
+        witness.observe(night_tick, p.rid, m.site, "lurking")
+        for s in m.goal.steps:
+            s.done = True
+        m.event_fired = True
+        m.event_day = 2
+        m.aftermath(sim)
+        held = [f for f in constable.knows.values()
+                if f.kind == "crime" and f.subject_rid == p.rid]
+        self.assertTrue(held)
+        self.assertIn(p.rid, constable.wary_of)
+        self.assertTrue(any("what business had you" in n
+                            for n in sim.player_notices))
+
+    # ------------------------------------------------------------- M2
+    def test_player_warning_is_credited(self):
+        from engine import goals as goals_mod
+        sim, p = self._game()
+        C, V = sim.mystery.cast["culprit"], sim.mystery.cast["victim"]
+        V.warned, V.warned_by = True, p.rid
+        goals_mod._credit_prevention(sim, C, V)
+        self.assertTrue(any("because YOU warned them" in n
+                            for n in sim.player_notices))
+
+    def test_prevent_flag_does_not_auto_warn_when_played(self):
+        from engine import suspicion as susp
+        from engine import rumor as rumor_mod
+        for played in (True, False):
+            sim = Sim(42, 6, Tuning(), with_mystery=True, prevent=True)
+            if played:
+                p = player_mod.make_player(sim)
+            watcher = next(r for r in sim.residents
+                           if r.alive and not r.is_player
+                           and r.role != "constable")
+            if "curious" not in watcher.traits:
+                watcher.traits.append("curious")
+            suspect, victim = [r for r in sim.residents
+                               if r.alive and not r.is_player
+                               and r is not watcher][:2]
+            rumor_mod.inject(sim, suspect.name, "was heard threatening",
+                             first(victim), "the mill", "after dark",
+                             [watcher], juiciness=0.95,
+                             subject_rid=suspect.rid, object_rid=victim.rid)
+            # scrub any warning state the worldgen may have left
+            victim.warned, victim.warned_by = False, -1
+            constable = next((r for r in sim.residents
+                              if r.role == "constable" and r.alive), None)
+            if constable is not None:
+                constable.knows.clear()
+            susp.maybe_warn(sim)
+            if played:
+                self.assertFalse(victim.warned,
+                                 "curious NPC auto-warned despite a player")
+            else:
+                self.assertTrue(victim.warned,
+                                "headless --prevent should still auto-warn")
+                self.assertEqual(victim.warned_by, watcher.rid)
+
+    def test_report_puts_wind_up_the_named(self):
+        from engine import rumor as rumor_mod
+        sim, p = self._game()
+        constable = next(r for r in sim.residents
+                         if r.role == "constable" and r.alive)
+        suspect = next(r for r in sim.residents
+                       if r.alive and not r.is_player and r is not constable)
+        for i in range(2):
+            rumor_mod.inject(sim, suspect.name, "was seen lurking near",
+                             "the mill", "the mill", "after dark", [p],
+                             juiciness=0.9, subject_rid=suspect.rid)
+        constable.location = p.location
+        constable.travel_until = 0
+        s0 = suspect.suspicion
+        out = player_mod.execute(sim, p, f"report {suspect.name.lower()}")
+        self.assertIn("keeping an eye", out)
+        self.assertGreater(suspect.suspicion, s0)
+
+    # ------------------------------------------------------------- M5
+    def test_casebook_leads_with_the_case(self):
+        from engine import rumor as rumor_mod
+        sim, p = self._game()
+        m = sim.mystery
+        other = next(r for r in sim.residents
+                     if r.alive and not r.is_player)
+        rumor_mod.inject(sim, other.name, "was seen talking with",
+                         "a neighbour", "the square", "at midday", [p],
+                         juiciness=0.3, subject_rid=other.rid)
+        for s in m.goal.steps:
+            s.done = True
+        m.open_case(sim, p)
+        out = player_mod.execute(sim, p, "casebook")
+        self.assertIn("★ THE CASE", out)
+        self.assertLess(out.index("★ THE CASE"), out.index("—"))
+
+    # ------------------------------------------------------------- S1
+    def test_sleep_wakes_for_the_shift(self):
+        from engine.core import hour_of
+        sim, p = self._game()
+        p.job = "farmhand"                       # 07:00–12:00
+        tick_hr = TICKS_PER_DAY // 24
+        sim.tick = 1 * TICKS_PER_DAY + 22 * tick_hr      # day 2, 22:00
+        p.needs["hunger"] = 1.0
+        out = player_mod.execute(sim, p, "sleep 12")
+        self.assertIn("bell", out)
+        self.assertEqual(hour_of(sim.tick), 7)
+
+    def test_new_job_first_day_is_free(self):
+        from engine import justice as justice_mod
+        sim, p = self._game()
+        p.job, p.missed_shifts = "barkeep", 0
+        sim.player_job_day = 3
+        sim.tick = 3 * TICKS_PER_DAY + 5         # day 4: yesterday = day 3
+        justice_mod._check_shifts(sim, p)
+        self.assertEqual(p.missed_shifts, 0)
+        sim.tick = 4 * TICKS_PER_DAY + 5         # day 5: yesterday = day 4
+        justice_mod._check_shifts(sim, p)
+        self.assertEqual(p.missed_shifts, 1)
+
+    def test_rank_absorbs_dismissal_as_demotion(self):
+        from engine import justice as justice_mod
+        sim, p = self._game()
+        p.job, p.job_rank, p.job_shifts = "barkeep", 3, 20
+        p.missed_shifts = 2
+        sim.tick = 5 * TICKS_PER_DAY + 5
+        justice_mod._check_shifts(sim, p)
+        self.assertFalse(p.job_fired)
+        self.assertEqual(p.job_rank, 2)
+        self.assertEqual(p.missed_shifts, 0)
+        self.assertTrue(any("DEMOTED" in n for n in sim.player_notices))
+
+    def test_rehire_after_cooldown(self):
+        sim, p = self._game()
+        p.job, p.job_fired = "barkeep", True
+        p.fired_from = ["barkeep"]
+        sim.player_fired_days["barkeep"] = 1
+        sim.tick = 3 * TICKS_PER_DAY             # day 4 — too soon
+        out = player_mod.execute(sim, p, "apply barkeep")
+        self.assertIn("Come back humbler", out)
+        self.assertTrue(p.job_fired)
+        sim.tick = 8 * TICKS_PER_DAY             # day 9 — cooldown served
+        out = player_mod.execute(sim, p, "apply barkeep")
+        self.assertIn("taken back", out)
+        self.assertFalse(p.job_fired)
+        self.assertEqual(p.job_rank, 1)
+        self.assertNotIn("barkeep", p.fired_from)
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:

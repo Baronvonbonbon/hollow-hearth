@@ -24,7 +24,7 @@ stays fully reconstructable. `--prevent` simply makes the town's natural
 watchers (the constable, the curious) vigilant enough to do this reliably.
 """
 
-from .core import (first, drama, stamp, day_of, clampi,
+from .core import (first, drama, stamp, day_of, phase_of, clampi,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from . import goals as goals_mod
 
@@ -95,6 +95,7 @@ class Mystery:
         self.cold = False
         self.moves = set()             # W12: culprit countermeasures used
         self.fled = False
+        self.worry_told = set()        # pre-crime worry beats already voiced
         self.setup()
 
     # ------------------------------------------------------------------ setup
@@ -347,6 +348,38 @@ class Mystery:
             supports=False, about_rid=C.rid, unlocked_by="scout",
             text=f"{first(C)} swears they never left home that night.")
 
+    # --------------------------------------------- pre-crime worry beats
+    def note_step(self, sim, kind):
+        """A dark step just completed: the town FEELS it, even before it
+        knows what it is. These beats are the player's way in — the case
+        announcing that it exists — and they name the one in danger, never
+        the one moving. The FALSE mystery (departure) gets the same worried
+        talk, so a signal is a lead, not an answer. Played sessions only:
+        a headless town has no one to tell."""
+        player = next((r for r in sim.residents
+                       if r.is_player and r.alive), None)
+        if player is None or sim.player_jailed or kind in self.worry_told:
+            return
+        V = self.cast["victim"]
+        line = ""
+        if self.template == "departure":
+            if kind == "settle":
+                line = (f"{first(V)} has been quietly settling every account "
+                        f"they have in town. Folk wonder what it means.")
+        elif kind == "confront":
+            line = (f"There is worried talk about {first(V)}: hard words "
+                    f"thrown in public, and those who wish them well are "
+                    f"uneasy.")
+        elif kind == "scout":
+            line = (f"{first(V)} has felt watched of late — something moved "
+                    f"by their fence after dark, where nothing should. "
+                    f"Their friends are afraid for them.")
+        if not line:
+            return
+        self.worry_told.add(kind)
+        sim.chron("suspicion", line)
+        sim.player_notices.append(f"uneasy talk: {line}")
+
     # ------------------------------------------------------------ aftermath
     def aftermath(self, sim):
         """The event happened un-stopped: the town reacts by template, and
@@ -401,6 +434,62 @@ class Mystery:
                 sim.chron("suspicion",
                           f"{first(constable)} has opened an inquiry, and is "
                           f"watching {first(o)} closely.")
+        # the case announces itself to the player: the lead lands in the
+        # casebook unbidden, flagged as THE CASE — investigation has a
+        # doorway even for a player who missed every whisper before it.
+        player = next((r for r in sim.residents
+                       if r.is_player and r.alive), None)
+        if player is not None and not sim.player_jailed:
+            c = self.open_case(sim, player)
+            if c is not None:
+                sim.player_notices.append(
+                    f"THE CASE IS OPEN — {c.text} The town wants answers. "
+                    f"(casebook, board, ask <name> about <name>, "
+                    f"search <place>)")
+            self._suspect_bystander(sim, player, constable)
+
+    def _suspect_bystander(self, sim, player, constable):
+        """Full stakes, telegraphed: a player whom honest folk saw at the
+        site around the deed becomes a real suspect. The fact is FALSE as a
+        charge (the player did nothing), so justice's alibi test decides it
+        — but a snoop who truly was there after dark has no 'elsewhere'
+        to be seen at, and the town wants someone to blame."""
+        if constable is None or not player.alive:
+            return
+        near = {self.site}
+        seen_by = None
+        for o in sim.residents:
+            if o.is_player or not o.alive:
+                continue
+            for s in o.sightings:
+                if (s.who == player.rid and s.where in near
+                        and self.event_day - 1 <= day_of(s.tick)
+                        <= self.event_day
+                        and phase_of(s.tick) == "night"):
+                    seen_by = o
+                    break
+            if seen_by:
+                break
+        if seen_by is None:
+            return
+        from . import rumor
+        rumor.inject(
+            sim, player.name, "was seen lurking near", self.site, self.site,
+            "the night it happened", [constable, seen_by], juiciness=0.85,
+            subject_rid=player.rid, kind="crime",
+            day=self.event_day, phase="night",
+            note=f"{first(player)} was at {self.site} that very night — "
+                 f"{first(seen_by)} will say so plainly.")
+        constable.wary_of.add(player.rid)
+        constable.vigil = (player.rid, sim.tick + 2 * TICKS_PER_DAY)
+        sim.chron("suspicion",
+                  f"{first(seen_by)} recalls seeing {first(player)} near "
+                  f"{self.site} that night — and {first(constable)}'s eye "
+                  f"turns on the newcomer.")
+        sim.player_notices.append(
+            f"{first(constable)} asks, not gently: what business had you "
+            f"near {self.site} that night? Best hope honest folk saw you "
+            f"elsewhere — the town wants someone to blame.")
 
     # ------------------------------------------------- the player's way in
     def step_done(self, kind):
@@ -556,6 +645,7 @@ class Mystery:
         elif pre_event and n_supported >= prevent_min:
             self.prevention_claimed = True
             V.warned = True
+            V.warned_by = player.rid
             constable = next((r for r in sim.residents
                               if r.role == "constable" and r.alive), None)
             if constable:
@@ -775,8 +865,13 @@ class Mystery:
         elif g.state == "failed" and acted:
             # don't claim a warning "saved" them unless you actually set the
             # watch — a plot can collapse on its own before any warning lands.
+            player = next((r for r in self.sim.residents if r.is_player),
+                          None)
             if getattr(self, "prevention_claimed", False):
                 how = "you named them, and the watch closed the window"
+            elif (V.warned and player is not None
+                    and V.warned_by == player.rid):
+                how = "you warned them, and the door stayed barred"
             elif V.warned:
                 how = "the town grew wary, and the moment never came"
             else:
