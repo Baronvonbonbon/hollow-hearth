@@ -305,9 +305,49 @@ reading the town, not just a spirits lever:
 Player-only (a REPL command; no engine change), so nothing in the NPC sim or
 determinism moved. 3 new tests (118 total green).
 
-**Phase 1.1d — not started.** Campaign residue — a solved friend/kin culprit's
-family grudge seeded into `drives` as a new arc against the player; grief from a
-lost loved one persisting via `moods` into the next case; the town remembering
-your last accusation's grounding. Depends on 1.1a/1.1b personal stakes (in
-place). This is the one remaining milestone and the most involved (it wires
-across campaign boundaries in `justice._campaign` and the drives/moods systems).
+**Phase 1.1d — the campaign remembers your entanglement — DONE.** A case now
+leaves residue on the player, wired through the drives/moods systems that carry
+across campaign boundaries:
+- **Solving at a personal cost** (`mystery._solve_fallout`, on conviction): the
+  culprit's kin (family/partner/close friend) bear the player a real grudge —
+  `solve_kin_grudge` grievance seeded into `drives` (which can itself climb the
+  threat ladder into a *new arc aimed at the player*), plus an anger memory and a
+  telegraphed notice ("their grief has your face on it now").
+- **Naming a friend is a private grief**: if the culprit was the player's own
+  friend/kin, a gloom memory and a notice mark the hollow win.
+- **A lost loved one is carried** (`mystery.aftermath`): when a beloved victim
+  falls, a strong `lost_love_grief` gloom memory persists on the player into the
+  chapters to come — grief that isn't a clue to be filed.
+- **Reputation precedes you**: already recorded — `public_accuse` banks whether
+  your last accusation was grounded, and standing carries it into the next case.
+
+Player-gated, so the headless mystery + threat stream hashes stay byte-identical.
+4 new tests (122 total green). Validator unchanged (sleuth 5/5 — the accuse path
+that fires the fallout is exercised — mix 17:47:35, 0 violations, victim battery
+10/10). Dials added: `campaign.solve_kin_grudge` (0.4), `campaign.lost_love_grief`
+(0.9).
+
+---
+
+## PHASE 1.1 COMPLETE
+
+All four milestones built atop the Phase 1 engine, every change player-gated so
+the headless NPC simulation and its determinism are byte-identical throughout:
+
+| Milestone | What it wove |
+|-----------|--------------|
+| 1.1a | Standing/friends/household as investigative leverage — friends level with you, volunteer leads, and vouch for your word |
+| 1.1b | The mystery casts the people you love (telegraphed), a `--classic-casting` regression dial, and your whole household as a hostage of the dark arc |
+| 1.1c | Venues as an investigation surface — attendance, conspicuous absences, visible rifts |
+| 1.1d | The campaign remembers — a solved culprit's kin bear a grudge that can grow, and grief persists into the next case |
+
+**Totals:** 20 new tests (122 green); headless mystery + 45-day threat stream
+hashes byte-identical to pre-1.1; validator unchanged across every milestone
+(sleuth 5/5, outcome mix 17:47:35, 0 reconstructability violations, victim
+battery 10/10 telegraphed). Commits d7c8366 (doc+1.1a), cc199b7 (1.1b), 87cd0bc
+(1.1c), and this one (1.1d).
+
+**Next candidates** (from the recommendations pass, not yet specced): the sim
+track's spirits floor for solo workers and survival floor for the jobless
+(S1/S2); the mystery track's procedural clue-graph variation (the big
+replayability lever); or a Godot frontend consuming the event stream.

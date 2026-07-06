@@ -403,6 +403,11 @@ class CampaignTuning:
     case_cooldown_days: int = 4         # after a resolution
     cold_case_cooldown_days: int = 7    # after an unsolved window closes
     newcomer_delay_days: int = 2
+    # --- phase 1.1d: the residue a case leaves on the player ---
+    solve_kin_grudge: float = 0.4       # grievance the culprit's kin bear the
+                                        # player who named them (can grow to an arc)
+    lost_love_grief: float = 0.9        # a beloved victim's fall marks the player
+                                        # for chapters (a persistent gloom memory)
 
 
 @dataclass

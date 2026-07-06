@@ -1714,6 +1714,70 @@ class TestCastingYourCircle(unittest.TestCase):
         self.assertEqual(len(sim.player_notices), n)
 
 
+class TestCampaignResidue(unittest.TestCase):
+    """Phase 1.1d: a case leaves residue on the player — the culprit's kin
+    bear a grudge that can grow, naming a friend is a private grief, and a
+    beloved victim's fall is a wound carried into the chapters to come."""
+
+    def _game(self, seed=42):
+        sim = Sim(seed, 0, Tuning(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    def _convict(self, sim, p, C):
+        for cid in ("bad_blood", "motive", "means", "proximity"):
+            if cid in sim.mystery.clues:
+                sim.mystery._grant(sim, p, sim.mystery.clues[cid])
+        sim.mystery.event_fired = True
+        return sim.mystery.accuse(sim, p, C)
+
+    def test_culprits_kin_bear_a_grudge(self):
+        from engine import drives
+        sim, p = self._game()
+        C = sim.mystery.cast["culprit"]
+        V = sim.mystery.cast["victim"]
+        kin = next(o for o in sim.residents
+                   if not o.is_player and o is not C and o is not V)
+        kin.rel(C.rid).bond = "family"
+        v = self._convict(sim, p, C)
+        self.assertEqual(v["outcome"], "convicted")
+        self.assertGreater(drives._ds(sim, kin.rid, p.rid)["grievance"], 0)
+        self.assertTrue(any(m["val"] == "anger" for m in kin.memories))
+        self.assertTrue(any("will not forget" in n
+                            for n in sim.player_notices))
+
+    def test_naming_a_friend_is_a_private_grief(self):
+        sim, p = self._game()
+        C = sim.mystery.cast["culprit"]
+        p.rel(C.rid).bond = "close_friend"
+        p.rel(C.rid).trust = 60
+        self._convict(sim, p, C)
+        self.assertTrue(any(m["val"] == "gloom" for m in p.memories))
+        self.assertTrue(any("trust, once" in n for n in sim.player_notices))
+
+    def test_stranger_culprit_no_private_grief(self):
+        sim, p = self._game()
+        C = sim.mystery.cast["culprit"]
+        p.rel(C.rid).bond = "acquaintance"
+        p.rel(C.rid).trust = 0
+        self._convict(sim, p, C)
+        self.assertFalse(any("trust, once" in n for n in sim.player_notices))
+
+    def test_lost_loved_victim_is_carried(self):
+        sim, p = self._game()
+        V = sim.mystery.cast["victim"]
+        p.rel(V.rid).bond = "partner"
+        p.rel(V.rid).attraction = 100
+        for s in sim.mystery.goal.steps:
+            s.done = True
+        sim.mystery.event_fired = True
+        sim.mystery.event_day = 2
+        sim.mystery.aftermath(sim)
+        self.assertTrue(any(m["val"] == "gloom" and "could not save" in m["text"]
+                            for m in p.memories))
+        self.assertTrue(any("you will carry" in n for n in sim.player_notices))
+
+
 class TestVenuesAsInvestigation(unittest.TestCase):
     """Phase 1.1c: a gathering is a surface to read the town — first-hand
     sightings, conspicuous absences among watched faces, visible rifts."""

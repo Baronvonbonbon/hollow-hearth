@@ -24,7 +24,7 @@ stays fully reconstructable. `--prevent` simply makes the town's natural
 watchers (the constable, the curious) vigilant enough to do this reliably.
 """
 
-from .core import (first, drama, stamp, day_of, phase_of, clampi,
+from .core import (first, drama, stamp, day_of, phase_of, clamp, clampi,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from . import goals as goals_mod
 from . import moods
@@ -501,6 +501,20 @@ class Mystery:
                     f"(casebook, board, ask <name> about <name>, "
                     f"search <place>)")
             self._suspect_bystander(sim, player, constable)
+            # phase 1.1d: if the fallen was dear to the player, the grief is
+            # not a clue to be filed — it is a wound that persists (a gloom
+            # memory carried into the chapters to come).
+            V = self.cast["victim"]
+            prel = player.rel(V.rid)
+            if prel.bond in ("family", "partner", "close_friend") \
+                    or prel.attraction >= sim.tuning.romance.propose_attraction \
+                    * 0.6:
+                moods.remember(sim, player, "gloom",
+                               sim.tuning.campaign.lost_love_grief,
+                               f"you could not save {first(V)}", [V.rid])
+                sim.player_notices.append(
+                    f"{first(V)} is gone, and the case in your hands is cold "
+                    f"comfort. This one you will carry.")
 
     def _suspect_bystander(self, sim, player, constable):
         """Full stakes, telegraphed: a player whom honest folk saw at the
@@ -721,6 +735,7 @@ class Mystery:
                                f"valley breathes again.")
             from .world import open_vacancy
             open_vacancy(sim, C)
+            self._solve_fallout(sim, player, C)
             outcome = "convicted"
         else:
             # the right name, but too little to make it stick
@@ -734,7 +749,43 @@ class Mystery:
                 "support": support, "n_supported": n_supported,
                 "outcome": outcome}
 
-    # -------------------------------------------------- W11: the slow poison
+    # ------------------------------------------- phase 1.1d: the residue
+    def _solve_fallout(self, sim, player, culprit):
+        """Naming a culprit is never free. Those who loved them do not thank
+        the newcomer who took them to the assizes — the grief curdles into a
+        grudge, seeded straight into the drives that can climb into a fresh
+        arc aimed at the player. When the culprit was the player's OWN friend
+        or kin, the wound cuts both ways: the town's next case inherits it."""
+        from . import drives, moods
+        if player is None or not player.alive:
+            return
+        ct = sim.tuning.campaign
+        mourners = [o for o in sim.residents
+                    if o.alive and not o.is_player and o is not culprit
+                    and o.rel(culprit.rid).bond in ("family", "partner",
+                                                    "close_friend")]
+        for o in mourners:
+            ds = drives._ds(sim, o.rid, player.rid)
+            ds["grievance"] = clamp(ds["grievance"] + ct.solve_kin_grudge)
+            moods.remember(sim, o, "anger", 0.6,
+                           f"{first(player)} took {first(culprit)} from them",
+                           [player.rid])
+        if mourners:
+            sim.player_notices.append(
+                f"It is done — but {first(culprit)}'s people watched you name "
+                f"them, and they will not forget whose word it was. Their "
+                f"grief has your face on it now.")
+        # was the culprit dear to YOU? then the win is a private grief too
+        prel = player.rel(culprit.rid)
+        if prel.bond in ("family", "partner", "close_friend") \
+                or prel.trust >= sim.tuning.life.friend_trust:
+            moods.remember(sim, player, "gloom", 0.7,
+                           f"you gave up {first(culprit)}, once a friend",
+                           [culprit.rid])
+            sim.player_notices.append(
+                f"You did what was right, and it feels like nothing of the "
+                f"kind. {first(culprit)} was yours to trust, once.")
+
     def poison_tick(self, sim):
         """Each morning, the poisoning presses: unresolved, the victim
         fails; resolved (the dosing named and stopped), they mend."""
