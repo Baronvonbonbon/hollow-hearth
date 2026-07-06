@@ -223,5 +223,30 @@ the letter; profiles vary how contested/corroborated the path to it is).
 
 ## BUILD STATUS
 
-*Not started — design draft awaiting review and ratification of the four open
-questions.*
+**Phase 1.2a — the generator seam, P1-only, + `--classic-clues` — DONE.** The
+pure, byte-identical refactor that puts the profile seam in place. Per the
+ratified build choices: the **full declarative `CaseProfile`** is stood up now
+(all fields, inert ones included) in a **new `engine/profiles.py`**.
+- `engine/profiles.py`: the `CaseProfile` dataclass (name, claims, convergence,
+  build, + the `depth`/`corroborate`/`false_trail` fields declared now but not
+  yet honored — 1.2b consumes them), the single `TEXTBOOK` profile, a `REGISTRY`,
+  and `choose(sim, template)` (always textbook for now; respects
+  `templates.classic_clues`).
+- `mystery.build_clues` now dispatches to `self.profile.build(self)`; the
+  original body is `_build_textbook_clues` (verbatim), so the graph is
+  reproduced exactly. `setup()` picks the profile before the re-cast loop;
+  `open_act3` reuses it.
+- `Clue` gains `corroborates`/`counter_to` (default `""`); `Mystery` gains
+  `profile`. `templates.classic_clues` dial + `--classic-clues` flag added.
+- Snapshot persists the profile name and the two new Clue fields (old saves load
+  as textbook / empty).
+
+**Exit criterion met:** headless mystery + 45-day threat + 7-day stream hashes
+byte-identical to pre-1.2 (`b52f0fe9…`, `02c3b436…`, `874b8abf…`). 7 new tests
+(129 total green); validator unchanged (sleuth 5/5, mix 17:47:35, 0
+reconstructability violations, victim battery 10/10). Dial: `templates.classic_clues`.
+
+**Phase 1.2b–d — not started.** 1.2b (corroboration + active disproof + P3/P4)
+is the first milestone that honors the inert profile fields and generalizes
+`claim_support`/`solve`/`board`; it needs the four open questions above resolved
+(esp. #1 profile count and #2 teach-the-bot).

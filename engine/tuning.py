@@ -384,6 +384,8 @@ class TemplatesTuning:
     force: str = ""                     # name a template (tests, scenarios)
     poison_days: int = 4                # untreated, the poisoned fail
     heirloom_value: float = 20.0
+    classic_clues: bool = False         # --classic-clues: pin the textbook
+                                        # clue graph (phase 1.2 regression)
 
 
 @dataclass

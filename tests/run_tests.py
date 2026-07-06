@@ -1826,6 +1826,75 @@ class TestVenuesAsInvestigation(unittest.TestCase):
         self.assertIn("far side of the room", out)
 
 
+class TestCaseProfiles(unittest.TestCase):
+    """Phase 1.2a: the clue graph is generated from a declarative CaseProfile.
+    Only the textbook profile ships yet — it must reproduce the pre-1.2 graph
+    byte-for-byte, with the seam (fields, dial, snapshot) in place for 1.2b."""
+
+    def test_textbook_profile_is_the_default(self):
+        from engine import profiles
+        sim = Sim(42, 6, Tuning(), with_mystery=True)
+        self.assertEqual(sim.mystery.profile.name, "textbook")
+        self.assertIs(sim.mystery.profile, profiles.TEXTBOOK)
+        self.assertEqual(sim.mystery.profile.convergence,
+                         frozenset({"motive", "means", "proximity"}))
+
+    def test_textbook_graph_is_the_pre_1_2_clue_set(self):
+        sim = Sim(42, 6, Tuning(), with_mystery=True)
+        # the exact clue ids the hand-written graph produced (harm template)
+        self.assertLessEqual(
+            {"case_opened", "bad_blood", "motive", "means", "proximity",
+             "anomaly", "identity", "rh_grudge", "alibi"},
+            set(sim.mystery.clues))
+
+    def test_new_clue_fields_default_empty(self):
+        sim = Sim(42, 6, Tuning(), with_mystery=True)
+        for c in sim.mystery.clues.values():
+            self.assertEqual(c.corroborates, "")
+            self.assertEqual(c.counter_to, "")
+
+    def test_baseline_byte_identical(self):
+        # the 1.2a exit criterion: the event stream is unchanged by the refactor
+        a = Sim(11, 6, Tuning(), with_mystery=True)
+        a.run()
+        self.assertTrue(a.events.stream_hash().startswith("b52f0fe9e03dbd34"))
+        # and it is deterministic run-to-run
+        b = Sim(11, 6, Tuning(), with_mystery=True)
+        b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_classic_clues_dial_pins_textbook(self):
+        t = Tuning()
+        set_path(t, "templates.classic_clues", "true")
+        sim = Sim(42, 6, t, with_mystery=True)
+        self.assertEqual(sim.mystery.profile.name, "textbook")
+        base = Sim(42, 6, Tuning(), with_mystery=True)
+        self.assertEqual(set(sim.mystery.clues), set(base.mystery.clues))
+
+    def test_profile_and_fields_snapshot_round_trip(self):
+        sim = Sim(42, 6, Tuning(), with_mystery=True)
+        st = snapshot.to_state(sim)
+        back = snapshot.from_state(st, Tuning())
+        self.assertEqual(back.mystery.profile.name, "textbook")
+        for cid, c in sim.mystery.clues.items():
+            self.assertEqual(back.mystery.clues[cid].corroborates,
+                             c.corroborates)
+            self.assertEqual(back.mystery.clues[cid].counter_to, c.counter_to)
+
+    def test_case_still_solvable_and_recasts(self):
+        # the profile seam must not break the solver or the act-3 recast
+        sim = Sim(103, 0, Tuning(), with_mystery=True)
+        self.assertIn("identity", sim.mystery.discoverable)
+        p = player_mod.make_player(sim)
+        for r in sim.residents:
+            if not r.is_player:
+                p.rel(r.rid).affinity = 40
+                p.rel(r.rid).trust = 40
+        sim.mystery.open_act3(sim)
+        self.assertEqual(sim.mystery.profile.name, "textbook")
+        self.assertIn("identity", sim.mystery.discoverable)
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:

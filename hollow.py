@@ -62,6 +62,9 @@ def main():
     # --classic-casting: reproduce the pre-1.1b warmth-blind mystery cast
     if "--classic-casting" in flags:
         tuning.pacing.classic_casting = True
+    # --classic-clues: pin the textbook clue graph (phase 1.2 regression)
+    if "--classic-clues" in flags:
+        tuning.templates.classic_clues = True
 
     if load_path:
         sim = snapshot.load(load_path, tuning)

@@ -28,6 +28,7 @@ from .core import (first, drama, stamp, day_of, phase_of, clamp, clampi,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from . import goals as goals_mod
 from . import moods
+from . import profiles as profiles_mod
 
 MEANS = ["a coil of rope", "a vial of laudanum", "a heavy iron cudgel",
          "a length of chain", "a bottle of spirits and a locked door"]
@@ -64,7 +65,7 @@ CASE_OPENED = {
 class Clue:
     def __init__(self, cid, claim, text, prereqs, source_kind,
                  source_rid=-1, reliability=0.8, supports=True,
-                 about_rid=-1, unlocked_by=""):
+                 about_rid=-1, unlocked_by="", corroborates="", counter_to=""):
         self.cid = cid
         self.claim = claim            # lead | motive | means | opportunity | identity
         self.text = text
@@ -75,6 +76,11 @@ class Clue:
         self.supports = supports      # False = red herring
         self.about_rid = about_rid    # whom the clue points at (board bookkeeping)
         self.unlocked_by = unlocked_by  # plot step that must have HAPPENED first
+        # phase 1.2: which claim this clue independently supports (for
+        # corroboration counting), and which cid it disproves (for active
+        # false trails). Both inert until 1.2b honors them; "" = pre-1.2.
+        self.corroborates = corroborates
+        self.counter_to = counter_to
 
 
 class Mystery:
@@ -97,6 +103,7 @@ class Mystery:
         self.moves = set()             # W12: culprit countermeasures used
         self.fled = False
         self.worry_told = set()        # pre-crime worry beats already voiced
+        self.profile = profiles_mod.TEXTBOOK   # the case's shape (phase 1.2)
         self.setup()
 
     # ------------------------------------------------------------------ setup
@@ -106,6 +113,7 @@ class Mystery:
                    tt.w_departure]
         self.template = tt.force if tt.force in TEMPLATES else \
             self.rng.choices(TEMPLATES, weights=weights)[0]
+        self.profile = profiles_mod.choose(self.sim, self.template)
         for _ in range(8):                     # re-cast until provably solvable
             self.cast_roles()
             self.build_clues()
@@ -298,6 +306,11 @@ class Mystery:
         return self.rng.choice(cands)
 
     def build_clues(self):
+        """Generate this case's clue graph from its profile (phase 1.2). The
+        profile's builder owns and populates self.clues."""
+        self.profile.build(self)
+
+    def _build_textbook_clues(self):
         C, V = self.cast["culprit"], self.cast["victim"]
         R = self.cast["red_herring"]
         ex = {C, V}

@@ -134,6 +134,7 @@ def _mystery_to(m):
         "closed_tick": m.closed_tick, "cold": m.cold,
         "moves": sorted(m.moves), "fled": m.fled,
         "worry_told": sorted(m.worry_told),
+        "profile": m.profile.name,
         "solution_path": m.solution_path,
         "discoverable": sorted(m.discoverable),
         "player_found": sorted(m.player_found),
@@ -142,7 +143,9 @@ def _mystery_to(m):
                    "prereqs": c.prereqs, "source_kind": c.source_kind,
                    "source_rid": c.source_rid, "reliability": c.reliability,
                    "supports": c.supports, "about_rid": c.about_rid,
-                   "unlocked_by": c.unlocked_by} for c in m.clues.values()],
+                   "unlocked_by": c.unlocked_by,
+                   "corroborates": c.corroborates,
+                   "counter_to": c.counter_to} for c in m.clues.values()],
     }
 
 
@@ -165,6 +168,8 @@ def _mystery_from(d, sim):
     m.moves = set(d.get("moves", []))
     m.fled = d.get("fled", False)
     m.worry_told = set(d.get("worry_told", []))
+    from . import profiles as profiles_mod
+    m.profile = profiles_mod.by_name(d.get("profile", "textbook"))
     m.solution_path = d["solution_path"]
     m.discoverable = set(d["discoverable"])
     m.player_found = set(d.get("player_found", []))
