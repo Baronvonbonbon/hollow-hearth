@@ -197,6 +197,13 @@ input[type=number] {
   padding: .2rem .55rem; cursor: pointer; font: inherit; font-size: .82rem;
 }
 .qv:hover { border-color: var(--amber); color: var(--gold); }
+.comphint {
+  flex: none; padding: .3rem .7rem; border-top: 1px solid var(--edge);
+  font-size: .82rem; color: var(--dim); background: #0003;
+  white-space: nowrap; overflow-x: auto;
+}
+.comphint .m { margin-right: 1rem; }
+.comphint .m.on { color: var(--gold); }
 .cmd { flex: none; display: flex; align-items: center; gap: .5rem; padding: .5rem .7rem; border-top: 1px solid var(--edge2); background: #0004; }
 #prompt { color: var(--gold); }
 #cmd { flex: 1; background: transparent; border: none; color: var(--ink); font: inherit; outline: none; }

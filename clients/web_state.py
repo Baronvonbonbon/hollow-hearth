@@ -74,6 +74,21 @@ def api_help():
     return json.dumps(repl_doc.split("Commands:")[1] if repl_doc else "")
 
 
+def api_vocab():
+    """The fixed vocabulary tab-completion needs (verbs and the static word
+    lists). People and places come live from the view."""
+    from .repl import COMMANDS
+    return json.dumps({
+        "verbs": sorted(COMMANDS.keys()),
+        "jobs": list(JOBS.keys()),
+        "keepsakes": list(keepsakes.GIFTABLE),
+        "crops": list(farm.CROPS.keys()),
+        "dishes": list(farm.COOK.keys()),
+        "crafts": list(farm.CRAFT.keys()),
+        "animals": list(farm.ANIMALS.keys()),
+    })
+
+
 def api_save():
     """The full game state as a JSON string (the same snapshot the CLI writes),
     for the browser to stash in localStorage."""

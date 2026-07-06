@@ -25,6 +25,8 @@ async function boot() {
     pyodide.runPython("import sys; sys.path.insert(0, '/home/pyodide')");
     setBoot("reading the rolls…", 78);
     api = pyodide.pyimport("clients.web_state");
+    try { VOCAB = JSON.parse(api.api_vocab()); } catch (e) { /* keep defaults */ }
+    loadHistory();
     setBoot("ready", 100);
     showStart();
   } catch (e) {
@@ -485,6 +487,117 @@ function toast(msg) {
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hidden"), 1900);
 }
 
+/* --------------------------------------------- history + tab-completion --- */
+let VOCAB = { verbs: [], jobs: [], keepsakes: [], crops: [], dishes: [],
+              crafts: [], animals: [] };
+const PERSON_VERBS = new Set(["talk", "chat", "treat", "follow", "warn", "spread",
+  "rummage", "breakin", "break", "whereabouts", "report", "accuse", "court",
+  "propose", "lend", "deliver", "routine", "pay", "give", "ask"]);
+const HIST_KEY = "hh:history";
+let history = [], histIdx = 0, draft = "";
+let comp = null;
+
+function loadHistory() {
+  try { history = JSON.parse(localStorage.getItem(HIST_KEY)) || []; }
+  catch (e) { history = []; }
+  histIdx = history.length;
+}
+function pushHistory(cmd) {
+  if (!cmd) return;
+  if (history[history.length - 1] !== cmd) history.push(cmd);
+  if (history.length > 60) history = history.slice(-60);
+  histIdx = history.length;
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(history)); } catch (e) { /* ok */ }
+}
+function setCaretEnd(input) { const v = input.value; input.value = ""; input.value = v; }
+function histPrev(input) {
+  if (!history.length) return;
+  if (histIdx === history.length) draft = input.value;
+  if (histIdx > 0) histIdx--;
+  input.value = history[histIdx] || ""; setCaretEnd(input); resetComp();
+}
+function histNext(input) {
+  if (histIdx >= history.length) return;
+  histIdx++;
+  input.value = histIdx === history.length ? draft : history[histIdx];
+  setCaretEnd(input); resetComp();
+}
+
+function peopleCands() {
+  const h = (V && V.here) || {};
+  const names = [...(h.present || []), ...(h.passersby || [])]
+    .map((o) => o.name.split(" ")[0]);
+  return [...new Set(names)].map((t) => ({ token: t, label: t }));
+}
+function placeCands() {
+  return ((V && V.map && V.map.legend) || []).map((p) =>
+    ({ token: p.name.replace(/^the /, "").split(" ")[0].toLowerCase(), label: p.name }));
+}
+const listCands = (a) => (a || []).map((x) => ({ token: x, label: x }));
+
+function candidatesFor(toks) {
+  const i = toks.length - 1;
+  if (i === 0) return listCands(VOCAB.verbs);
+  const verb = toks[0].toLowerCase();
+  const m = (V && V.menus) || {};
+  if (verb === "give") return i === 1 ? peopleCands() : listCands(VOCAB.keepsakes);
+  if (verb === "ask") {
+    const a = toks.indexOf("about");
+    if (a === -1) return i === 1 ? peopleCands() : [{ token: "about", label: "about" }];
+    return peopleCands().concat([{ token: "case", label: "the case" }]);
+  }
+  if (verb === "go") return placeCands();
+  if (verb === "plant") return listCands(m.plant || VOCAB.crops);
+  if (verb === "cook") return listCands(m.cook || VOCAB.dishes);
+  if (verb === "craft") return listCands(m.craft || VOCAB.crafts);
+  if (verb === "sell") return listCands(m.sell || []);
+  if (verb === "coop") return listCands(VOCAB.animals);
+  if (verb === "apply") return listCands(VOCAB.jobs);
+  if (verb === "home") return listCands(["rent", "buy"]);
+  if (PERSON_VERBS.has(verb)) return peopleCands();
+  return [];
+}
+function commonPrefix(arr) {
+  if (!arr.length) return "";
+  let p = arr[0];
+  for (const s of arr) { let i = 0; while (i < p.length && i < s.length && p[i] === s[i]) i++; p = p.slice(0, i); }
+  return p;
+}
+function tabComplete(input) {
+  const text = input.value;
+  if (comp && comp.full === text) {            // repeated Tab → cycle matches
+    comp.idx = (comp.idx + 1) % comp.matches.length;
+    input.value = comp.base + comp.matches[comp.idx].token;
+    comp.full = input.value; setCaretEnd(input); showComp(); return;
+  }
+  const toks = text.split(" ");
+  const last = toks[toks.length - 1];
+  const base = text.slice(0, text.length - last.length);
+  const cands = candidatesFor(toks)
+    .filter((c) => c.token.toLowerCase().startsWith(last.toLowerCase()));
+  resetComp();
+  if (!cands.length) return;
+  if (cands.length === 1) { input.value = base + cands[0].token + " "; setCaretEnd(input); return; }
+  const cp = commonPrefix(cands.map((c) => c.token.toLowerCase()));
+  if (cp.length > last.length) {
+    const m0 = cands.find((c) => c.token.toLowerCase().startsWith(cp));
+    input.value = base + m0.token.slice(0, cp.length);
+    comp = { base, matches: cands, idx: -1, full: input.value };
+  } else {
+    input.value = base + cands[0].token;
+    comp = { base, matches: cands, idx: 0, full: input.value };
+  }
+  setCaretEnd(input); showComp();
+}
+function showComp() {
+  const el = $("comphint");
+  if (!comp) { el.classList.add("hidden"); return; }
+  el.innerHTML = comp.matches.map((mm, ix) =>
+    `<span class="m${ix === comp.idx ? " on" : ""}">${esc(mm.label)}</span>`).join("");
+  el.classList.remove("hidden");
+}
+function resetComp() { comp = null; $("comphint").classList.add("hidden"); }
+
 /* ------------------------------------------------------------- game over */
 function gameOver(over) {
   const titles = {
@@ -502,9 +615,21 @@ function esc(s) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  $("cmd").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { const c = e.target.value; e.target.value = ""; closePop(); send(c); }
+  const cmdEl = $("cmd");
+  cmdEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      const c = e.target.value.trim(); e.target.value = "";
+      resetComp(); closePop();
+      if (c) { pushHistory(c); send(c); }
+    } else if (e.key === "Tab") {
+      e.preventDefault(); tabComplete(e.target);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault(); histPrev(e.target);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault(); histNext(e.target);
+    }
   });
+  cmdEl.addEventListener("input", resetComp);   // typing invalidates a completion cycle
   // click outside an open popover (and not on the thing that opened it) closes it
   document.addEventListener("click", (e) => {
     if (popEl && !e.target.closest(".popmenu")
