@@ -258,14 +258,36 @@ Snapshotted (`player_plots`/`player_animals`/`player_larder`); 82 tests.
 1e AC home/gifting · 1f Stardew farm/craft), atop the headless engine (1a) and
 the emergent threat + social-conviction core (1b). Phase 1 is content-complete.
 
-**Remaining before Phase 1 is fully closed (validation & refinements):**
-- Refinements: `accuse` as a belief-shifting public speech act (currently only
-  the mystery accuse exists; `report` is the working belief lever); repeated
-  bind-overs of the same stalker should escalate to removal (currently they
-  re-onset after cooldown and get checked again — realistic but repetitive);
-  co-conspirator loyalty *cracking* under pressure (recruited, not yet cracked).
-- Validation: arc-reconstructability prover; victim bot policy; tune the
-  outcome mix toward the design target if a deadlier valley is wanted.
+**Refinements & validation — DONE.**
+- **`accuse` as a public speech act** (`belief.public_accuse`): with no cast
+  case, accusing stakes the player's standing to shift town belief. A grounded
+  accusation (real menace-traces already whispered) takes hold and turns the
+  constable's eye; a baseless one recoils — standing lost, and the wronged party
+  earns a grudge that can itself grow into an arc against the player. Belief now
+  folds in a decaying accusation weight; `accusations` snapshotted.
+- **Bind-over escalation to removal** (`belief.daily`): a stalker checked
+  `bindover_limit` times (2) is no longer just re-warned — the constable takes
+  them to the assizes (removed, vacancy → `newcomer_due`). `_bindovers`
+  snapshotted; new `removed` outcome in the telemetry.
+- **Co-conspirator loyalty cracks** (`threat._work_conspiracies`): a recruited
+  accomplice's loyalty erodes with town conviction + tier height (timid/honest
+  crack soonest; cunning/secretive hold). On cracking they turn informer — a
+  *truthful* trace against the principal reaches the town and constable, and the
+  two are set at odds. The "work the weak link" surface, now live.
+- **Validation**: arc-reconstructability prover (`bots.arc_evidence_violations`
+  — 0 violations across the batch); **victim bot policy** + `run_victim` battery
+  (force the player into a menace's sights, passive vs. defending) proving the
+  locked promise — *full stakes but always telegraphed* (a lethal-tuned config
+  lands, and every death is preceded by warnings). `python -m clients.validate`
+  now prints the victim battery and threat-weather (outcome mix + prover).
+- 88 tests; determinism preserved; 7-day mystery validator baseline unchanged.
+
+**Outcome-mix tuning (deferred, tonal):** the emergent mix runs
+≈ landed 0% : prevented ~60% : fizzled ~38% vs. the design's 25:40:35 — the
+social-conviction machinery prevents almost everything. Now measured and
+instrumented (validate's threat-weather block); making the valley deadlier
+(fewer preventions, some NPC arcs allowed to land) is a deliberate tonal dial
+left for a conscious balance pass, not baked in.
 
 ## Migration notes
 

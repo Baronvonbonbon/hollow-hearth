@@ -475,6 +475,111 @@ class TestFarm(unittest.TestCase):
         self.assertEqual(sim2.player_larder.get("cheese"), 2)
 
 
+class TestRefinements(unittest.TestCase):
+    """Phase 1 refinements: accuse as a public speech act, bind-over escalation
+    to removal, and a co-conspirator's loyalty cracking under pressure."""
+
+    def _arc(self, sim, a, b, tier, ally=None):
+        from engine import goals as goals_mod
+        from engine.core import day_of
+        g = goals_mod.Goal("threat", a.rid, b.rid, covert=False, urgency=0.9,
+                           data={"tier": tier, "motive": "grievance",
+                                 "last_climb": day_of(sim.tick), "peak": tier})
+        if ally is not None:
+            g.data["ally"] = ally.rid
+            g.data["ally_loyalty"] = 0.40
+        a.goals.append(g)
+        return g
+
+    def _others(self, sim, n):
+        return [r for r in sim.residents if r.alive and not r.is_player
+                and r.role != "constable"][:n]
+
+    def test_baseless_accuse_costs_the_accuser(self):
+        from engine import belief
+        sim = Sim(2, 10, Tuning())
+        p = player_mod.make_player(sim)
+        suspect = self._others(sim, 1)[0]
+        rep0 = p.reputation
+        r = belief.public_accuse(sim, p, suspect)   # no traces held anywhere
+        self.assertFalse(r["grounded"])
+        self.assertLess(p.reputation, rep0)          # crying wolf costs standing
+        # the wronged party now bears a grudge that can itself grow
+        self.assertGreater(
+            sim.drives.get(suspect.rid, {}).get(p.rid, {}).get("grievance", 0), 0)
+
+    def test_grounded_accuse_shifts_belief(self):
+        from engine import belief, rumor
+        sim = Sim(2, 10, Tuning())
+        p = player_mod.make_player(sim)
+        a, b = self._others(sim, 2)
+        con = belief.constable(sim)
+        for _ in range(4):                           # real menace traces exist
+            rumor.inject(sim, a.name, "was heard threatening", b.name,
+                         "the Tavern", "tonight", [con], juiciness=1.0,
+                         subject_rid=a.rid, object_rid=b.rid)
+        before = belief.belief_of(sim, con, a.rid)
+        r = belief.public_accuse(sim, p, a)
+        self.assertTrue(r["grounded"])
+        self.assertGreater(belief.belief_of(sim, con, a.rid), before)  # belief shifts
+
+    def test_repeat_offender_is_removed(self):
+        from engine import belief, rumor
+        sim = Sim(2, 30, Tuning())
+        con = belief.constable(sim)
+        a, b = self._others(sim, 2)
+        for _ in range(6):                           # damning belief against a
+            rumor.inject(sim, a.name, "was heard threatening", b.name,
+                         "the Tavern", "tonight", [con], juiciness=1.0,
+                         subject_rid=a.rid, object_rid=b.rid)
+        self._arc(sim, a, b, tier=7)
+        belief.daily(sim)                            # first time: bound over
+        self.assertTrue(a.alive)
+        self._arc(sim, a, b, tier=7)
+        belief.daily(sim)                            # second time: removed
+        self.assertFalse(a.alive)
+        self.assertIsNotNone(sim.newcomer_due)
+
+    def test_conspirator_loyalty_cracks(self):
+        from engine import threat
+        sim = Sim(2, 30, Tuning())
+        a, b, ally = self._others(sim, 3)
+        g = self._arc(sim, a, b, tier=7, ally=ally)
+        threat._work_conspiracies(sim)
+        self.assertTrue(g.data.get("ally_cracked"))
+        # the truth slips: a real trace against the principal now exists
+        truthful = [f for r in sim.residents for f in r.knows.values()
+                    if f.subject_rid == a.rid and f.is_truth
+                    and "threaten" in f.verb]
+        self.assertTrue(truthful)
+        self.assertLess(ally.rel(a.rid).affinity, 0)  # set at odds
+
+    def test_arc_reaching_high_leaves_a_trail(self):
+        """Arc-reconstructability: any arc that climbs to a menacing tier must
+        leave the town a recoverable trace."""
+        from clients.bots import arc_evidence_violations
+        for seed in (2, 5, 7, 11):
+            sim = Sim(seed, 30, Tuning())
+            sim.run()
+            self.assertEqual(arc_evidence_violations(sim), [],
+                             f"seed {seed}: a high arc left no reconstructable trace")
+
+    def test_player_slain_is_always_telegraphed(self):
+        """Locked decision #3: full stakes, but never a bolt from the blue —
+        even cranked to lethal, a death is always preceded by warning signs."""
+        from clients.bots import run_victim
+        t = Tuning()
+        t.belief.enabled = False              # remove the town's rescue
+        t.threat.player_target_weight = 2.5   # ...and make the fixation lethal
+        t.threat.dwell_days = 1
+        any_slain = False
+        for seed in (1, 2, 3):
+            r = run_victim(seed, 70, tuning=t, defend=False)
+            self.assertTrue(r["telegraphed_if_slain"])
+            any_slain = any_slain or r["slain"]
+        self.assertTrue(any_slain, "expected the lethal config to land at least once")
+
+
 class TestMoods(unittest.TestCase):
     """Phase 1c: episodic memories decaying into moods that bend behaviour."""
 

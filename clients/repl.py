@@ -1718,7 +1718,23 @@ def cmd_accuse(sim, player, args):
     if not target:
         return "accuse <name> — whom?", 0
     if not sim.mystery:
-        return "accuse them of what, exactly?", 0
+        # no cast case: accuse is a PUBLIC SPEECH ACT that shifts town belief
+        from engine import belief
+        r = belief.public_accuse(sim, player, target)
+        if r["grounded"]:
+            lines = [f"You stand up and name {first(target)} before the town. "
+                     f"There's enough already whispered that it takes hold — "
+                     f"eyes turn, and the constable's among them.",
+                     f"Town belief against them: {r['belief']:.0%}; "
+                     f"{r['conviction']} now count themselves convinced."]
+        else:
+            lines = [f"You name {first(target)} before the town — but you've "
+                     f"nothing to show for it. The muttering turns on YOU, not "
+                     f"them. Your standing takes the blow, and {first(target)} "
+                     f"will remember the insult.",
+                     "Bring something real next time — a sighting, a note, a "
+                     "witness — or hold your tongue."]
+        return "\n".join(lines), 2
     v = sim.mystery.accuse(sim, player, target)
     outcome = v.get("outcome")
     lines = []

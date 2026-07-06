@@ -209,6 +209,10 @@ def to_state(sim):
         "drama": sim.__dict__.get("_drama"),
         "threat_cd": [[a, b, d] for (a, b), d
                       in sim.__dict__.get("_threat_cd", {}).items()],
+        "accusations": {str(k): v
+                        for k, v in sim.__dict__.get("accusations", {}).items()},
+        "bindovers": {str(k): v
+                      for k, v in sim.__dict__.get("_bindovers", {}).items()},
         "player_chats": [[list(k), v] for k, v in sim.player_chats.items()],
         "gathering": list(sim.gathering) if sim.gathering else None,
         "act": sim.story_act,
@@ -290,6 +294,10 @@ def from_state(state, tuning=None):
     if state.get("drama") is not None:
         sim._drama = state["drama"]
     sim._threat_cd = {(a, b): d for a, b, d in state.get("threat_cd", [])}
+    sim.accusations = {int(k): v
+                       for k, v in state.get("accusations", {}).items()}
+    sim._bindovers = {int(k): v
+                      for k, v in state.get("bindovers", {}).items()}
     sim.player_chats = {tuple(k): v
                         for k, v in state.get("player_chats", [])}
     g = state.get("gathering")

@@ -14,7 +14,55 @@ weight.
 
 import sys
 
-from .bots import POLICIES, run_bot
+from engine.sim import Sim
+from engine.tuning import Tuning
+from .bots import POLICIES, run_bot, run_victim, arc_evidence_violations
+
+
+def _victim_block(n_seeds):
+    """The victim battery: force the player into a menace's sights, then compare
+    standing passive against DEFENDING (report / stay among folk / lock up).
+    Validates the locked promise — full stakes, but always telegraphed."""
+    days = 45
+    passive = [run_victim(s, days, defend=False) for s in range(1, n_seeds + 1)]
+    defend = [run_victim(s, days, defend=True) for s in range(1, n_seeds + 1)]
+    n = n_seeds
+    print(f"\nvictim battery ({n} seeds × {days} days, player targeted)")
+    print(f"  {'stance':<10}{'slain':>8}{'menacer removed':>18}"
+          f"{'telegraphed':>13}")
+    for label, rows in (("passive", passive), ("defend", defend)):
+        tele = sum(r["telegraphed_if_slain"] for r in rows)
+        print(f"  {label:<10}{sum(r['slain'] for r in rows):>6}/{n}"
+              f"{sum(r['removed'] for r in rows):>16}/{n}{tele:>11}/{n}")
+    if any(not r["telegraphed_if_slain"] for r in passive + defend):
+        print("  !! INVARIANT VIOLATED: a slaying arrived un-telegraphed")
+
+
+def _threat_weather(n_seeds):
+    """Emergent-run outcome mix vs the 25:40:35 landed:prevented:fizzled target,
+    and the arc-reconstructability prover across the batch."""
+    days, mix, viol, high = 45, {}, 0, 0
+    for seed in range(1, n_seeds + 1):
+        sim = Sim(seed, days, Tuning())
+        sim.run()
+        viol += len(arc_evidence_violations(sim))
+        for r in sim.residents:
+            for g in r.goals:
+                if g.kind == "threat" and g.data.get("peak", 0) >= 5:
+                    high += 1
+        for k, v in sim.__dict__.get("_drama", {}).get("outcomes", {}).items():
+            mix[k] = mix.get(k, 0) + v
+    tot = sum(mix.values()) or 1
+    landed = mix.get("struck", 0)
+    prevented = mix.get("prevented", 0) + mix.get("removed", 0)
+    fizzled = mix.get("vented", 0) + mix.get("cooled", 0)
+    print(f"\nthreat weather ({n_seeds} seeds × {days} days)")
+    print(f"  arcs reaching tier ≥5: {high}   "
+          f"reconstructability violations: {viol}")
+    print(f"  outcome mix  landed {100*landed//tot}% : "
+          f"prevented {100*prevented//tot}% : fizzled {100*fizzled//tot}%  "
+          f"(target ~25:40:35)")
+    print(f"    raw: {', '.join(f'{k} {v}' for k, v in sorted(mix.items()))}")
 
 
 def main():
@@ -40,6 +88,9 @@ def main():
               f"{sum(r['clues_found'] for r in rows) / n:>7.1f}"
               f"{sum(r['facts_held'] for r in rows) / n:>7.1f}"
               f"{sum(r['standing'] for r in rows) / n:>10.1f}")
+    if "--policy" not in args:
+        _victim_block(n_seeds)
+        _threat_weather(n_seeds)
     return 0
 
 

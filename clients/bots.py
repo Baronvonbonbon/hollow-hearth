@@ -118,6 +118,109 @@ class Meddler:
             if True else "wait 2"
 
 
+class Victim:
+    """Plays someone the town's menace may fall upon. Reads the warning signs
+    and DEFENDS: reports the stalker to the law once they can name them (asking
+    for protection — it feeds the constable's belief), stays among folk by day,
+    and locks up at night. Validates the locked decision that full stakes are
+    always telegraphed and survivable."""
+    def __init__(self):
+        self.reported = set()
+
+    def next(self, sim, player):
+        menacer = _player_menacer(sim, player)
+        if menacer is not None and menacer.rid not in self.reported:
+            self.reported.add(menacer.rid)
+            return f"report {first(menacer)}"     # ask the law for protection
+        if is_night(sim.tick):
+            return "sleep 7"                       # lock up after dark
+        if player.location != "the Tavern":
+            return "go tavern"                     # stay among folk
+        return "wait 2"
+
+
+def _player_menacer(sim, player):
+    """The NPC (if any) whose threat arc is aimed at the player. A validation
+    harness peek — it tests whether the DEFENCE MECHANICS can save you in time,
+    not blind play."""
+    from engine.threat import _arc
+    for r in sim.residents:
+        if r.alive and not r.is_player:
+            g = _arc(r)
+            if g is not None and g.target == player.rid:
+                return r
+    return None
+
+
+def _target_the_player(sim, player):
+    """Seed a strong grudge so an NPC's arc reliably onsets against the player —
+    so the victim scenario can be exercised on demand rather than waited for."""
+    cands = sorted((r for r in sim.residents if r.alive and not r.is_player
+                    and r.role != "constable"),
+                   key=lambda r: (not r.has("hot_tempered"), r.standing()))
+    if not cands:
+        return None
+    a = cands[0]
+    ds = sim.drives.setdefault(a.rid, {}).setdefault(
+        player.rid, {"grievance": 0.0, "obsession": 0.0})
+    ds["grievance"], ds["obsession"] = 0.95, 0.8
+    return a
+
+
+def run_victim(seed, days, tuning=None, defend=True):
+    """Force the player into a menace's sights, then either DEFEND (the Victim
+    policy) or stand passive. Returns survival/telegraph metrics."""
+    sim = Sim(seed, days, tuning or Tuning())      # emergent world, no cast case
+    player = make_player(sim)
+    menacer = _target_the_player(sim, player)
+    policy = Victim()
+    total = days * TICKS_PER_DAY
+    peak = 0
+    while sim.tick < total and not sim.player_jailed \
+            and not getattr(sim, "player_slain", None):
+        from engine.threat import _arc
+        g = _arc(menacer) if menacer and menacer.alive else None
+        if g is not None:
+            peak = max(peak, g.data.get("peak", g.data.get("tier", 0)))
+        if defend:
+            if player.needs["energy"] < 0.25:
+                cmd = "sleep 7"
+            elif player.needs["hunger"] < 0.25:
+                cmd = "eat" if player.location == "the Tavern" else "go tavern"
+            else:
+                cmd = policy.next(sim, player)
+            before = sim.tick
+            execute(sim, player, cmd)
+            if sim.tick == before:
+                execute(sim, player, "wait 1")
+        else:
+            sim.step()
+    slain = bool(getattr(sim, "player_slain", None))
+    return {
+        "seed": seed, "targeted": menacer is not None,
+        "peak_tier": peak, "slain": slain,
+        "telegraph_notices": len(sim.player_notices),
+        # the core invariant: never slain without prior telegraphing
+        "telegraphed_if_slain": (not slain) or len(sim.player_notices) > 0,
+        "removed": menacer is not None and not menacer.alive and not slain,
+    }
+
+
+def arc_evidence_violations(sim):
+    """Arc-reconstructability prover: every arc that climbed to a menacing tier
+    (>=5) must have left the town a reconstructable trace (menace-severity > 0).
+    Returns a list of (actor_rid, peak) that climbed high yet left nothing —
+    which should always be empty. Solvability, regrown for emergence."""
+    from engine.belief import _town_menace_severity
+    bad = []
+    for r in sim.residents:
+        for g in r.goals:
+            if g.kind == "threat" and g.data.get("peak", 0) >= 5:
+                if _town_menace_severity(sim, r.rid) <= 0.0:
+                    bad.append((r.rid, g.data.get("peak", 0)))
+    return bad
+
+
 POLICIES = {"bystander": Bystander, "sleuth": Sleuth, "shadow": Shadow,
             "meddler": Meddler}
 

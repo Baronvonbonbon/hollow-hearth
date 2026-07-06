@@ -487,6 +487,11 @@ class ThreatTuning:
     max_hot_arcs: int = 2              # ...but don't let the town boil over at once
     amplify_nudge: float = 0.06        # daily grievance push on the top tension
     amplify_floor: float = 0.30        # only amplify a pair already this tense
+    # a recruited co-conspirator's loyalty erodes under pressure and can CRACK
+    ally_crack_base: float = 0.06      # daily loyalty erosion once the heat is on
+    ally_crack_conviction: float = 0.04  # ...per townsperson convinced of the principal
+    ally_crack_tier: float = 0.02      # ...per rung the arc has climbed
+    ally_crack_floor: float = 0.35     # below this loyalty, the weak link gives way
 
 
 @dataclass
@@ -580,6 +585,15 @@ class BeliefTuning:
     believer_min: float = 0.45         # a resident this sure counts as "convinced"
     town_min: int = 3                  # this many convinced also forces action
     act_min_tier: int = 5              # ...but only once real menace has shown
+    # repeat offenders: bind over only so many times before removal
+    bindover_limit: int = 2            # bound over this many times, then taken away
+    # accuse as a public speech act (phase 1 refinement)
+    accusation_pull: float = 1.6       # weight an accusation adds to belief evidence
+    accusation_decay: float = 0.75     # a public accusation fades day by day
+    accuse_grounding_min: float = 0.4  # town menace-evidence above which it's grounded
+    true_accuse_credit: float = 3.0    # standing gained for a grounded accusation
+    false_accuse_penalty: float = 9.0  # ...and lost for crying wolf
+    false_accuse_grievance: float = 0.25  # the wronged suspect's new grudge at you
 
 
 @dataclass

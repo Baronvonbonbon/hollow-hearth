@@ -21,7 +21,7 @@ the ladder reaches its top — and the same machinery protects the player when
 the menace is aimed at them. The player's own `report` feeds the constable's
 belief directly (it transfers the facts), making it the honest lever.
 """
-from .core import first, clamp, day_of, TICKS_PER_DAY
+from .core import first, clamp, clampi, day_of, TICKS_PER_DAY
 from . import director
 
 # menacing verbs, and how damning each is as testimony (loitering is not a
@@ -41,13 +41,21 @@ def _menace_facts(observer, suspect_rid):
     return out
 
 
+def _accusation(sim, suspect_rid):
+    return sim.__dict__.get("accusations", {}).get(suspect_rid, 0.0)
+
+
 def belief_of(sim, observer, suspect_rid):
-    """observer's belief in [0..1] that suspect is behind the menace."""
+    """observer's belief in [0..1] that suspect is behind the menace — from the
+    threatening traces they hold, plus the weight of any public accusation the
+    town is chewing on."""
     facts = _menace_facts(observer, suspect_rid)
-    if not facts:
-        return 0.0
     bt = sim.tuning.belief
-    total = sum(sev * f.fidelity * (0.5 + 0.5 * f.juiciness) for f, sev in facts)
+    acc = _accusation(sim, suspect_rid) * bt.accusation_pull
+    if not facts and acc <= 0:
+        return 0.0
+    total = sum(sev * f.fidelity * (0.5 + 0.5 * f.juiciness)
+                for f, sev in facts) + acc
     b = total / (total + bt.half_evidence)     # saturating
     rel = observer.rel(suspect_rid)
     if rel.bond in ("family", "partner"):
@@ -70,11 +78,73 @@ def town_conviction(sim, suspect_rid):
                and belief_of(sim, o, suspect_rid) >= bt.believer_min)
 
 
+def _town_menace_severity(sim, suspect_rid):
+    """Total menacing-trace weight the town holds about a suspect — the ground
+    an accusation stands on (or doesn't)."""
+    seen = set()
+    total = 0.0
+    for o in sim.residents:
+        if not o.alive:
+            continue
+        for f, sev in _menace_facts(o, suspect_rid):
+            if f.lineage not in seen:          # count each distinct trace once
+                seen.add(f.lineage)
+                total += sev * f.fidelity
+    return total
+
+
+def public_accuse(sim, accuser, suspect):
+    """Accuse as a PUBLIC SPEECH ACT — the player stakes their reputation to
+    shift what the town believes. No verdict screen: the accusation's weight
+    feeds every resident's belief (so the constable's action thresholds may now
+    trip), but it only 'lands' on ground that real menace-traces support. Cry
+    wolf and your own standing pays, and the wronged party earns a grudge that
+    can itself grow into something. Returns a result dict."""
+    from . import drives
+    from .threat import _arc
+    bt = sim.tuning.belief
+    town_sev = _town_menace_severity(sim, suspect.rid)
+    grounded = _arc(suspect) is not None or town_sev >= bt.accuse_grounding_min
+    weight = clamp(accuser.standing() / 100.0)      # your word is worth your name
+    accs = sim.__dict__.setdefault("accusations", {})
+    accs[suspect.rid] = accs.get(suspect.rid, 0.0) + weight
+    con = constable(sim)
+    if grounded:
+        accuser.reputation = clampi(accuser.reputation + bt.true_accuse_credit)
+        if con is not None and _arc(suspect) is not None:
+            con.vigil = (suspect.rid, sim.tick + 2 * TICKS_PER_DAY)
+        sim.chron("suspicion",
+                  f"{first(accuser)} names {first(suspect)} before the town — "
+                  f"and there is enough already whispered to make it stick in "
+                  f"folk's minds. Eyes turn.")
+    else:
+        accuser.reputation = clampi(accuser.reputation - bt.false_accuse_penalty)
+        suspect.rel(accuser.rid).affinity = clampi(
+            suspect.rel(accuser.rid).affinity - 15)
+        ds = drives._ds(sim, suspect.rid, accuser.rid)   # the wronged resent it
+        ds["grievance"] = clamp(ds["grievance"] + bt.false_accuse_grievance)
+        sim.chron("suspicion",
+                  f"{first(accuser)} points at {first(suspect)} with nothing to "
+                  f"show for it. The town mutters — not at the accused, but at "
+                  f"the accuser. {first(suspect)} will not forget it.")
+    return {"grounded": grounded, "town_severity": round(town_sev, 2),
+            "belief": belief_of(sim, con, suspect.rid) if con else 0.0,
+            "conviction": town_conviction(sim, suspect.rid)}
+
+
 # ------------------------------------------------------------------- daily
 def daily(sim):
     bt = sim.tuning.belief
     if not bt.enabled:
         return
+    # a public accusation is a thing of the moment; it fades day by day
+    accs = sim.__dict__.get("accusations")
+    if accs:
+        for k in list(accs):
+            accs[k] *= bt.accusation_decay
+            if accs[k] < 0.05:
+                del accs[k]
+
     con = constable(sim)
     if con is None:
         return
@@ -96,16 +166,31 @@ def daily(sim):
         # STEPS IN once belief is strong AND real menace has shown itself.
         if (b >= bt.act_threshold and tier >= bt.act_min_tier) \
                 or convinced >= bt.town_min:
-            # the town has seen enough: the constable checks the menace
+            # the town has seen enough: the constable steps in.
             arc.state = "done"
             victim.warned = True
-            director.note_outcome(sim, arc, "prevented")
             sim.__dict__.setdefault("_threat_cd", {})[(a.rid, arc.target)] = \
                 day_of(sim.tick)
             who = "you" if victim.is_player else first(victim)
-            sim.chron("event", f"{first(con)} takes {first(a)} in hand over "
-                               f"{who} — bound over and watched. The menace is "
-                               f"checked before it could come to its worst.")
+            bo = sim.__dict__.setdefault("_bindovers", {})
+            bo[a.rid] = bo.get(a.rid, 0) + 1
+            if bo[a.rid] >= bt.bindover_limit:
+                # a repeat offender: bound over before and back at it — removed.
+                director.note_outcome(sim, arc, "removed")
+                a.alive = False
+                a.location = "— taken —"
+                ct = sim.tuning.campaign
+                sim.newcomer_due = (sim.tick + ct.newcomer_delay_days
+                                    * TICKS_PER_DAY, a.role, a.workplace)
+                sim.record("disappearance", a, con,
+                           f"{first(a)} — bound over once already and found "
+                           f"circling {who} again — is taken to the assizes. "
+                           f"The valley will not give a second warning.")
+            else:
+                director.note_outcome(sim, arc, "prevented")
+                sim.chron("event", f"{first(con)} takes {first(a)} in hand over "
+                                   f"{who} — bound over and watched. The menace "
+                                   f"is checked before it could come to its worst.")
         elif b >= bt.watch_threshold:
             con.vigil = (a.rid, sim.tick + 2 * TICKS_PER_DAY)
             if b >= bt.warn_threshold and not victim.warned:

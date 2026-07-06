@@ -171,6 +171,72 @@ def daily(sim):
         else:
             arc.data["tier"] = tier
 
+    _work_conspiracies(sim)
+
+
+def _work_conspiracies(sim):
+    """The weak link. A recruited accomplice's loyalty erodes as the heat rises —
+    the more of the town that believes, the higher the arc has climbed, the
+    faster their nerve goes. When it cracks they turn informer: the truth slips
+    out (a real trace against the principal), a new investigative surface the
+    player or constable can lean on. A timid or honest ally breaks soonest; a
+    cunning, secretive one holds longest."""
+    tt = sim.tuning.threat
+    from . import belief
+    for a in sim.residents:
+        if not a.alive or a.is_player:
+            continue
+        arc = _arc(a)
+        if arc is None or "ally" not in arc.data or arc.data.get("ally_cracked"):
+            continue
+        ally = sim.byid(arc.data["ally"])
+        if ally is None or not ally.alive:
+            arc.data["ally_cracked"] = True
+            continue
+        conviction = belief.town_conviction(sim, a.rid)
+        tier = arc.data.get("tier", 0)
+        erosion = (tt.ally_crack_base
+                   + tt.ally_crack_conviction * conviction
+                   + tt.ally_crack_tier * tier)
+        if ally.has("timid"):
+            erosion *= 1.5
+        if ally.has("honest"):
+            erosion *= 1.4
+        if ally.has("secretive") or ally.has("cunning"):
+            erosion *= 0.6
+        loy = arc.data.get("ally_loyalty", 1.0) - erosion
+        arc.data["ally_loyalty"] = loy
+        if loy <= tt.ally_crack_floor:
+            arc.data["ally_cracked"] = True
+            _ally_cracks(sim, a, ally, sim.byid(arc.target), arc)
+
+
+def _ally_cracks(sim, a, ally, b, arc):
+    """The accomplice breaks and tells — a truthful trace against the principal
+    reaches the town (and the constable), and the two are set at odds."""
+    tier = arc.data.get("tier", 0)
+    who = first(b) if b else "someone"
+    con = next((r for r in sim.residents
+                if r.role == "constable" and r.alive), None)
+    hearers = [con] if con else []
+    hearers += [o for o in sim.residents if o.alive and o is not a
+                and o is not ally and o not in hearers][:2]
+    rumor.inject(sim, a.name, "was heard threatening", (b.name if b else "someone"),
+                 a.location or "the Tavern", "— and I helped hide it",
+                 hearers, juiciness=0.9, subject_rid=a.rid,
+                 object_rid=(b.rid if b else -1), truth=True,
+                 note=f"{first(ally)} has broken: says {first(a)} has been moving "
+                      f"against {who}, and that they had a hand in covering it.")
+    ally.rel(a.rid).affinity = clampi(ally.rel(a.rid).affinity - 20)
+    moods.remember(sim, ally, "fear", 0.5,
+                   f"lost their nerve and informed on {first(a)}", [a.rid])
+    if b is not None:
+        _note_player(sim, b, f"word reaches you: {first(ally)} has cracked, and "
+                     f"names {first(a)} — with a hand in it themselves.")
+    _emit(sim, "crack", a, ally, ally.location or "",
+          f"{first(ally)}'s nerve broke — the accomplice has talked.",
+          events_mod.PUBLIC, tier)
+
 
 def _maybe_tradecraft(sim, a, b, arc, tier):
     """Climbing into the covert rungs, a careful actor covers their tracks:
