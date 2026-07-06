@@ -1,0 +1,245 @@
+==========================================================================
+  HOLLOW HEARTH — Phase 0.9 village simulation
+  16 residents, 5 days, seed 4
+==========================================================================
+
+THE VILLAGE
+--------------------------------------------------------------------------
+  Alden Coombe           22  baker at the Bakery  [standing 50, newcomer]
+    lazy, diligent, proud
+    ties: close friend of Edith; apprentice of Josiah; enemy of Wren
+  Barnaby Sedge          36  farmer at the Fields  [standing 40, newcomer]
+    gossipy, honest
+    ties: close friend of Susannah
+  Cordelia Marsh         29  homemaker  [standing 41, newcomer]
+    cunning, cheerful, lazy
+    ties: partner of Silas C.
+  Edith Yarrow           31  farmer at the Fields  [standing 40, old_family]
+    cunning, solitary, diligent
+    ties: close friend of Elias; family of Susannah; close friend of Alden
+  Elias Thorn            41  seamstress at the Draper's  [standing 44, old_family]
+    diligent, sociable
+    ties: close friend of Edith; family of Prudence
+  Josiah Coombe          54  blacksmith at the Smithy  [standing 52, newcomer]
+    timid, solitary
+    ties: mentor of Alden; enemy of Silas C.
+  Mabel Wick             46  tavern keeper at the Tavern  [standing 50, newcomer]
+    gossipy, solitary, curious
+    ties: enemy of Silas C.
+  Nan Larch              74  convalescent  [standing 33, old_family]
+    proud, secretive, curious
+    ties: close friend of Edith; enemy of Wren
+  Prudence Thorn         22  miller at the Mill  [standing 50, newcomer]
+    secretive, lazy
+    ties: family of Elias
+  Silas Coombe           53  doctor at the Surgery  [standing 78, old_family]
+    timid, diligent
+    ties: enemy of Mabel; partner of Cordelia
+  Silas Culpepper        80  retired  [standing 46, old_family]  †
+    honest, timid, cheerful
+    ties: enemy of Winifred; enemy of Josiah
+  Silas Vane             67  retired  [standing 47, old_family]
+    cunning, hot_tempered
+  Susannah Yarrow        40  parson at the Church  [standing 76, old_family]
+    proud, gossipy
+    ties: family of Edith; close friend of Barnaby
+  Thaddeus Bram          33  constable at the Watch House  [standing 64, old_family]
+    sociable, gloomy
+  Winifred Rooke         21  postman at the Post Office  [standing 48, newcomer]  †
+    timid, curious
+    ties: enemy of Silas C.
+  Wren Harrow            47  gravedigger at the Churchyard  [standing 6, old_family]
+    devout, greedy
+    ties: enemy of Alden; enemy of Nan
+
+FACTIONS & INSTITUTIONS
+--------------------------------------------------------------------------
+  Factions: 9 old families vs 7 newcomers
+  Church  : Wren, Susannah
+  Watch   : Winifred, Thaddeus
+  Market  : Mabel, Josiah, Elias, Alden, Prudence
+  Grange  : Edith, Barnaby
+
+THE MAP — public places & neighbourhoods
+--------------------------------------------------------------------------
+  the Market Square    public   ['busy', 'open']
+  the Tavern           public  (kept by Mabel)  ['drink', 'loud']
+  the Church           public   ['quiet', 'sacred']
+  the Churchyard       semi    (kept by Wren)  ['quiet', 'sacred', 'isolated']
+  the General Store    semi     ['busy']
+  the Post Office      semi   
+  the Surgery          semi     ['quiet']
+  the Smithy           semi    (kept by Josiah)  ['loud']
+  the Schoolhouse      semi   
+  the Bakery           semi    (kept by Alden)
+  the Mill             semi    (kept by Prudence)  ['isolated']
+  the Draper's         semi    (kept by Elias)
+  the Watch House      semi   
+  the Fields           public   ['open']
+  the old bridge       public   ['isolated', 'quiet']
+  the millpond         public   ['isolated', 'quiet']
+  the crossroads       public   ['isolated']
+  · Winifred's nearest neighbours: Edith
+
+THE CASE — hidden ground truth
+--------------------------------------------------------------------------
+  Template : The Departure  [A FALSE MYSTERY — no crime at all]
+  Victim   : Winifred Rooke (postman)
+  Culprit  : Winifred Rooke (postman)
+  Motive   : Over a courtship with Winifred that had ended in bitterness
+  Means    : 
+  Site     : the crossroads
+  Red herring: Barnaby Sedge — a plausible but innocent suspect
+
+THE PLOT, AS IT ACTUALLY UNFOLDED — the culprit's own diary
+--------------------------------------------------------------------------
+    ✦ Wed 05:10      quietly settled every account in town
+    ✦ Thu 02:20      left a sealed letter with the post, to be found when it mattered
+    ✦ Fri 00:30      walked out past the crossroads and did not look back
+  Plan: settle✓ → letter✓ → depart✓   [done]
+
+WHERE THE EVIDENCE LIVES — clue placements (your job is your lens)
+--------------------------------------------------------------------------
+    ·[  motive   ] Barnaby and Winifred had old bad blood — an easy suspect.
+         — via testimony from Mabel the tavern keeper  (reliability 50%)  [RED HERRING]
+    ·[   lead    ] The store's book shows Winifred quietly settled every account they had, the week before.
+         — via document from Elias the seamstress  (reliability 90%)
+    ·[ identity  ] A sealed letter in Winifred's own hand: they left the valley of their own free will, over a courtship with Barnaby that had ended in bitterness. There was no crime at all.
+         — via document from Nan the convalescent  (reliability 100%)
+
+SOLVABILITY PROOF — an ideal investigator's deduction path
+--------------------------------------------------------------------------
+    0. discover “case_opened” [lead]
+    1. discover “rh_grudge” [motive]  (unlocked by: case_opened)
+    2. discover “settled_up” [lead]  (unlocked by: case_opened)
+    3. discover “identity” [identity]  (unlocked by: settled_up)
+
+  ✔ Case is SOLVABLE from a cold start.
+    WHO : Winifred Rooke
+    HOW : , near the crossroads   [means + proximity]
+    WHY : over a courtship with Winifred that had ended in bitterness   [motive]
+
+OUTCOME
+--------------------------------------------------------------------------
+  ✝ The crime happened: Winifred Rooke vanished near the crossroads.
+    The causal trail persists as evidence — the case is solvable in the aftermath.
+
+THE CHRONICLE
+--------------------------------------------------------------------------
+
+  ── Day 1 (Mon) ────────────────────────────────────────
+    ☒ Mon 18:30      Bad blood hardens: Winifred and Silas C. are enemies now.
+       — 62 chats, 1 quarrels, 1 life-events, 3 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 2 (Tue) ────────────────────────────────────────
+    👁 Tue 00:00      Winifred has heard enough about Wren to start keeping a quiet eye on them.
+    👁 Tue 00:00      Mabel has heard enough about Wren to start keeping a quiet eye on them.
+    👁 Tue 00:00      Nan has heard enough about Wren to start keeping a quiet eye on them.
+    🗣 Tue 00:00      The village has begun to look askance at Wren — the talk is doing its work.
+    ✦ Tue 08:00      Silas Culpepper has taken ill and keeps to bed.
+    £ Tue 13:10      Silas V. lent Nan £13.4 in a hard week.
+    🗣 Tue 17:10      Wren hotly denies the story: “Wren Harrow was seen talking with Prudence near the tavern's back room, and it was nothing”, they insist.
+    ✦ Tue 18:00      The grange sups together at the Tavern — trade talk and long tables.
+    £ Tue 19:20      Susannah has paid Cordelia back the £37 owed — a weight off both their shoulders.
+    🗣 Tue 20:40      Wren has heard what the village is saying about them, and keeps to themselves.
+       — 53 chats, 0 quarrels, 2 life-events, 4 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 3 (Wed) ────────────────────────────────────────
+    👁 Wed 00:00      Winifred keeps glimpsing Mabel wherever they go — the feeling of being watched settles in.
+    👁 Wed 00:00      Wren keeps glimpsing Mabel wherever they go — the feeling of being watched settles in.
+    👁 Wed 00:00      Thaddeus has heard enough about Wren to start keeping a quiet eye on them.
+    ✦ Wed 09:00      Market day! The square fills with stalls and gossip.
+    ✦ Wed 10:00      A grey storm rolls off the fells; folk keep indoors.
+    £ Wed 16:20      Cordelia lent Alden £19.6 in a hard week.
+    ✦ Wed 19:00      A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+       — 47 chats, 1 quarrels, 1 life-events, 1 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 4 (Thu) ────────────────────────────────────────
+    † Thu 04:00      Silas Culpepper has died in the night.
+    ✦ Thu 10:00      A grey storm rolls off the fells; folk keep indoors.
+       — 45 chats, 0 quarrels, 1 life-events, 3 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 5 (Fri) ────────────────────────────────────────
+    👁 Fri 00:00      Winifred has heard enough about Wren to start keeping a quiet eye on them.
+    👁 Fri 00:00      Mabel has heard enough about Wren to start keeping a quiet eye on them.
+    👁 Fri 00:00      Nan has heard enough about Wren to start keeping a quiet eye on them.
+    ✦ Fri 00:00      Thaddeus takes Wren in hand over Nan — bound over and watched. The menace is checked before it could come to its worst.
+    † Fri 00:30      Winifred Rooke has VANISHED in the night. No one saw them go, and no one knows to say if they will be found.
+    ✦ Fri 00:30      Fear settles over the village: doors are barred early, and no one walks alone after dark.
+    👁 Fri 00:30      Thaddeus has opened an inquiry, and is watching Wren closely.
+    🗡 Fri 12:00      Susannah betrayed a secret Edith had confided.
+    ✦ Fri 19:00      Cards night at the Tavern — coin on the table and eyes across it.
+       — 51 chats, 0 quarrels, 2 life-events, 10 deliberate distortions; no rumor yet stirs. —
+
+THE LIVING HISTORY — life-events written during the run
+--------------------------------------------------------------------------
+    Day 1 Mon 18:30      [    feud     ] Bad blood hardens: Winifred and Silas C. are enemies now.
+    Day 2 Tue 13:10      [    debt     ] Silas V. lent Nan £13.4 in a hard week.
+    Day 2 Tue 19:20      [  repayment  ] Susannah has paid Cordelia back the £37 owed — a weight off both their shoulders.
+    Day 3 Wed 16:20      [    debt     ] Cordelia lent Alden £19.6 in a hard week.
+    Day 4 Thu 04:00      [    death    ] Silas Culpepper has died in the night.
+    Day 5 Fri 00:30      [disappearance] Winifred Rooke has VANISHED in the night. No one saw them go, and no one knows to say if they will be found.
+    Day 5 Fri 12:00      [  betrayal   ] Susannah betrayed a secret Edith had confided.
+
+GOALS & DEEDS — what people were really up to
+--------------------------------------------------------------------------
+  Winifred: harm → Winifred (covert)  [done]
+      Wed 05:10      quietly settled every account in town
+      Thu 02:20      left a sealed letter with the post, to be found when it mattered
+      Fri 00:30      walked out past the crossroads and did not look back
+  Edith: repay_debt → Alden  [active]
+  Wren: sabotage → Alden (covert)  [active]
+  Wren: threat → Nan  [done]
+      Thu 07:10      lingered where Nan might pass
+  Susannah: repay_debt → Cordelia  [done]
+  Alden: threat → Wren  [active]
+  Nan: rumor_campaign → Wren (covert)  [done]
+      Mon 09:00      whispered poison about Wren to Elias
+      Mon 13:00      whispered poison about Wren to Mabel
+      Mon 14:20      whispered poison about Wren to Mabel
+      Mon 14:20      the campaign against Wren has done its work
+  Nan: threat → Wren  [active]
+      Thu 06:50      lingered where Wren might pass
+
+DELIBERATE DISTORTIONS — who poisoned the well
+--------------------------------------------------------------------------
+  Wren         8 lie(s) — e.g. [deny] “Wren Harrow was seen talking with Prudence near the tavern's back room, and it was nothing”
+  Susannah     6 lie(s) — e.g. [soften] “Edith Yarrow has a secret: a private shame near the Tavern, some while ago”
+  Alden        4 lie(s) — e.g. [smear] “Wren Harrow came to blows with Silas V. near the tavern's back room, Sunday night”
+  Nan          3 lie(s) — e.g. [campaign] “Wren Harrow was heard threatening Prudence near the tavern's back room, late one evening”
+  ...plus 1 garbled-in-good-faith variants held around town.
+
+SUSPICION — who felt watched, and what it did to them
+--------------------------------------------------------------------------
+  Winifred     wary of Mabel
+  Wren         wary of Mabel
+  Nan          was warned of danger
+
+RELATIONSHIP SPOTLIGHT
+--------------------------------------------------------------------------
+  Silas C. → Cordelia: partner
+    affinity +100  trust +88  respect +60  attraction 72
+    history: Cordelia and Silas C. are married
+  Elias → Prudence: family
+    affinity +87  trust +72  respect +45  attraction 0
+    history: Elias and Prudence are kin (Thorn)
+  Susannah → Barnaby: close friend
+    affinity +74  trust +65  respect +40  attraction 10
+    history: Susannah and Barnaby are close
+  Edith → Nan: close friend
+    affinity +68  trust +67  respect +40  attraction 8
+    history: Edith and Nan are close
+
+PLACES REMEMBER
+--------------------------------------------------------------------------
+  the Market Square: “the dance was held here” (Day 3 Wed 2)
+  the Tavern: “the grange supper was held here” (Day 2 Tue 1)
+
+THREAT WEATHER — the valley's tensions ------------------------------
+  fixations formed : 4   (director amplified 5×)
+  reached tier >=4 : 0    >=6 : 0    >=8 : 0    struck (9): 0
+  how they ended   : prevented: 1
+
+==========================================================================
+  Phase 0.5: intent, deception, reaction, and the feeling of being watched.
+==========================================================================

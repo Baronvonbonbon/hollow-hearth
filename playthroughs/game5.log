@@ -1,0 +1,242 @@
+==========================================================================
+  HOLLOW HEARTH — Phase 0.9 village simulation
+  16 residents, 6 days, seed 5
+==========================================================================
+
+THE VILLAGE
+--------------------------------------------------------------------------
+  Agnes Rooke            41  seamstress at the Draper's  [standing 24, old_family]
+    timid, generous
+    ties: enemy of Opal C.; family of Barnaby R.
+  Barnaby Rooke          50  parson at the Church  [standing 76, old_family]
+    honest, gossipy
+    ties: family of Agnes; close friend of Susannah; close friend of Horace
+  Barnaby Yarrow         31  farmer at the Fields  [standing 40, old_family]
+    hot_tempered, curious
+    ties: partner of Opal C.; enemy of Wren
+  Clara Wick             50  gravedigger at the Churchyard  [standing 31, old_family]
+    proud, devout
+    ties: family of Opal W.
+  Cornelius Harrow       37  farmer at the Fields  [standing 26, newcomer]
+    proud, lazy
+    ties: enemy of Josiah; enemy of Jasper; family of Horace
+  Elias Bram             29  blacksmith at the Smithy  [standing 52, old_family]
+    gloomy, secretive
+    ties: enemy of Elias P.
+  Elias Pike             47  tavern keeper at the Tavern  [standing 50, newcomer]
+    secretive, sociable, devout
+    ties: enemy of Elias B.; partner of Jasper
+  Hattie Fenwick         28  schoolteacher at the Schoolhouse  [standing 66, old_family]
+    gloomy, honest
+  Horace Harrow          82  retired  [standing 46, old_family]  †
+    proud, solitary
+    ties: close friend of Opal C.; close friend of Barnaby R.; family of Cornelius
+  Jasper Vane            46  homemaker  [standing 40, newcomer]
+    timid, gloomy
+    ties: partner of Elias P.; enemy of Cornelius
+  Josiah Thorn           42  miller at the Mill  [standing 50, old_family]
+    greedy, solitary
+    ties: family of Opal T.; enemy of Cornelius
+  Opal Culpepper         43  doctor at the Surgery  [standing 76, old_family]
+    hot_tempered, secretive
+    ties: partner of Barnaby Y.; enemy of Agnes; close friend of Horace
+  Opal Thorn             56  constable at the Watch House  [standing 64, old_family]
+    hot_tempered, sociable
+    ties: family of Josiah
+  Opal Wick              33  baker at the Bakery  [standing 50, old_family]
+    secretive, generous
+    ties: family of Clara
+  Susannah Coombe        40  homemaker  [standing 40, old_family]
+    greedy, timid
+    ties: close friend of Barnaby R.
+  Wren Larch             41  homemaker  [standing 42, old_family]
+    devout, generous
+    ties: enemy of Barnaby Y.; close friend of Horace
+
+FACTIONS & INSTITUTIONS
+--------------------------------------------------------------------------
+  Factions: 13 old families vs 3 newcomers
+  Church  : Hattie, Clara, Barnaby R., Elias P., Wren
+  Watch   : Opal T.
+  Market  : Agnes, Josiah, Opal W., Elias B., Elias P.
+  Grange  : Barnaby Y., Cornelius
+
+THE MAP — public places & neighbourhoods
+--------------------------------------------------------------------------
+  the Market Square    public   ['busy', 'open']
+  the Tavern           public  (kept by Elias P.)  ['drink', 'loud']
+  the Church           public   ['quiet', 'sacred']
+  the Churchyard       semi    (kept by Clara)  ['quiet', 'sacred', 'isolated']
+  the General Store    semi     ['busy']
+  the Post Office      semi   
+  the Surgery          semi     ['quiet']
+  the Smithy           semi    (kept by Elias B.)  ['loud']
+  the Schoolhouse      semi   
+  the Bakery           semi    (kept by Opal W.)
+  the Mill             semi    (kept by Josiah)  ['isolated']
+  the Draper's         semi    (kept by Agnes)
+  the Watch House      semi   
+  the Fields           public   ['open']
+  the old bridge       public   ['isolated', 'quiet']
+  the millpond         public   ['isolated', 'quiet']
+  the crossroads       public   ['isolated']
+  · Barnaby Y.'s nearest neighbours: Clara
+
+A JUICY SECRET WAS PLANTED
+--------------------------------------------------------------------------
+  TRUTH: “Cornelius Harrow was seen arguing with Josiah Thorn near the mill, Sunday night”
+  First known to Horace.
+
+THE CHRONICLE
+--------------------------------------------------------------------------
+
+  ── Day 1 (Mon) ────────────────────────────────────────
+    🗣 Mon 07:30      The rumor has reached 2 villagers in 2 version(s). Hattie now says: “Cornelius Harrow was seen talking with Josiah Thorn near the mill, some while ago”
+    🗣 Mon 17:10      The rumor has reached 5 villagers in 4 version(s). Jasper now says: “Cornelius Harrow was seen talking with Josiah Thorn near the mill, some while ago”
+    ☒ Mon 19:10      Bad blood hardens: Agnes and Opal C. are enemies now.
+    ☒ Mon 20:10      Bad blood hardens: Wren and Barnaby Y. are enemies now.
+    ⚔ Mon 20:10      Wren and Barnaby Y. quarrelled at the General Store.
+    🗣 Mon 20:10      Wren has heard what the village is saying about them, and keeps to themselves.
+    🗣 Mon 20:40      The rumor has reached 8 villagers in 5 version(s). Josiah now says: “Cornelius Harrow had a bitter quarrel with Josiah Thorn near the mill, Sunday night”
+       — 59 chats, 4 quarrels, 2 life-events, 3 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 2 (Tue) ────────────────────────────────────────
+    ✦ Tue 08:00      Horace Harrow has taken ill and keeps to bed.
+    £ Tue 13:20      Opal W. has paid Wren back the £25 owed — a weight off both their shoulders.
+    £ Tue 16:40      Wren lent Clara £9.6 in a hard week.
+    ✦ Tue 18:00      The grange sups together at the Tavern — trade talk and long tables.
+    🗣 Tue 20:10      The rumor has reached 12 villagers in 7 version(s). Wren now says: “Cornelius Harrow was seen talking with Josiah Thorn near the mill, Monday night”
+    £ Tue 20:20      Agnes has paid Clara back the £34 owed — a weight off both their shoulders.
+    ☍ Tue 21:30      Cornelius confronted Jasper over the talk going round.
+    🗣 Tue 21:30      Cornelius confronted Jasper over the rumor: “Cornelius Harrow had a bitter quarrel with Josiah Thorn near the mill, Sunday night”.
+    ☒ Tue 21:30      Bad blood hardens: Cornelius and Jasper are enemies now.
+       — 72 chats, 0 quarrels, 5 life-events, 7 deliberate distortions; the rumor reaches 13. —
+
+  ── Day 3 (Wed) ────────────────────────────────────────
+    👁 Wed 00:00      Barnaby Y. has heard enough about Agnes to start keeping a quiet eye on them.
+    † Wed 04:00      Horace Harrow has died in the night.
+    † Wed 04:00        Horace Harrow's estate (£72.5) passes to Cornelius.
+    ✦ Wed 09:00      Market day! The square fills with stalls and gossip.
+    🗣 Wed 13:00      Elias P. has heard what the village is saying about them, and keeps to themselves.
+    ✦ Wed 19:00      A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    🗣 Wed 21:10      Agnes has heard what the village is saying about them, and keeps to themselves.
+       — 66 chats, 1 quarrels, 1 life-events, 6 deliberate distortions; the rumor reaches 14. —
+
+  ── Day 4 (Thu) ────────────────────────────────────────
+    🗣 Thu 00:00      The village has begun to look askance at Agnes — the talk is doing its work.
+    ⚔ Thu 18:00      Agnes and Opal C. quarrelled at the Church.
+       — 56 chats, 2 quarrels, 0 life-events, 0 deliberate distortions; the rumor reaches 15. —
+
+  ── Day 5 (Fri) ────────────────────────────────────────
+    👁 Fri 00:00      Opal T. has heard enough about Agnes to start keeping a quiet eye on them.
+    🗣 Fri 00:00      The village has begun to look askance at Cornelius — the talk is doing its work.
+    ✦ Fri 10:00      A grey storm rolls off the fells; folk keep indoors.
+    ✦ Fri 19:00      Cards night at the Tavern — coin on the table and eyes across it.
+    🗣 Fri 19:00      Agnes has heard what the village is saying about them, and keeps to themselves.
+    ⚔ Fri 19:50      Cornelius and Josiah quarrelled at the Tavern.
+    £ Fri 21:50      Clara lent Elias B. £22.7 in a hard week.
+       — 63 chats, 4 quarrels, 1 life-events, 13 deliberate distortions; the rumor reaches 15. —
+
+  ── Day 6 (Sat) ────────────────────────────────────────
+    £ Sat 09:10      Wren lent Jasper £15.7 in a hard week.
+    ⚔ Sat 09:10      Josiah and Cornelius quarrelled at the Tavern.
+    🗣 Sat 10:50      Jasper has heard what the village is saying about them, and keeps to themselves.
+    🗣 Sat 13:50      The rumor has reached 16 villagers in 6 version(s). Barnaby Y. now says: “Cornelius Harrow was seen arguing with Josiah Thorn near the mill, Sunday night”
+    ⚔ Sat 18:50      Cornelius and Jasper quarrelled at the Tavern.
+    🗣 Sat 19:20      Agnes has heard what the village is saying about them, and keeps to themselves.
+       — 65 chats, 6 quarrels, 1 life-events, 12 deliberate distortions; the rumor reaches 16. —
+
+  ── Day 7 (Sun) ────────────────────────────────────────
+    👁 Sun 00:00      Barnaby Y. has heard enough about Agnes to start keeping a quiet eye on them.
+
+THE LIVING HISTORY — life-events written during the run
+--------------------------------------------------------------------------
+    Day 1 Mon 19:10      [    feud     ] Bad blood hardens: Agnes and Opal C. are enemies now.
+    Day 1 Mon 20:10      [    feud     ] Bad blood hardens: Wren and Barnaby Y. are enemies now.
+    Day 2 Tue 13:20      [  repayment  ] Opal W. has paid Wren back the £25 owed — a weight off both their shoulders.
+    Day 2 Tue 16:40      [    debt     ] Wren lent Clara £9.6 in a hard week.
+    Day 2 Tue 20:20      [  repayment  ] Agnes has paid Clara back the £34 owed — a weight off both their shoulders.
+    Day 2 Tue 21:30      [   slight    ] Cornelius confronted Jasper over the talk going round.
+    Day 2 Tue 21:30      [    feud     ] Bad blood hardens: Cornelius and Jasper are enemies now.
+    Day 3 Wed 04:00      [    death    ] Horace Harrow has died in the night.
+    Day 5 Fri 21:50      [    debt     ] Clara lent Elias B. £22.7 in a hard week.
+    Day 6 Sat 09:10      [    debt     ] Wren lent Jasper £15.7 in a hard week.
+
+GOALS & DEEDS — what people were really up to
+--------------------------------------------------------------------------
+  Hattie: win_back → Susannah  [done]
+      Wed 15:50      has been courting Susannah in earnest
+  Barnaby Y.: threat → Wren  [active]
+      Thu 10:10      lingered where Wren might pass
+      Fri 21:40      lingered where Wren might pass
+  Agnes: repay_debt → Clara  [done]
+  Agnes: threat → Opal C.  [active]
+      Fri 16:00      lingered where Opal C. might pass
+      Sat 10:30      lingered where Opal C. might pass
+  Opal C.: rumor_campaign → Agnes (covert)  [done]
+      Tue 19:40      whispered poison about Agnes to Hattie
+      Tue 21:00      whispered poison about Agnes to Hattie
+      Wed 08:10      whispered poison about Agnes to Opal T.
+      Wed 08:10      the campaign against Agnes has done its work
+  Opal C.: threat → Agnes  [active]
+      Sat 10:10      lingered where Agnes might pass
+  Opal W.: repay_debt → Wren  [done]
+  Elias B.: threat → Elias P.  [active]
+      Fri 08:30      lingered where Elias P. might pass
+      Sat 07:40      lingered where Elias P. might pass
+  Cornelius: threat → Jasper  [active]
+      Wed 10:00      lingered where Jasper might pass
+      Thu 07:10      lingered where Jasper might pass
+      Fri 09:00      loitered near Jasper Vane's cottage
+      Sat 07:20      loitered near Jasper Vane's cottage
+  Wren: threat → Barnaby Y.  [active]
+  Jasper: win_back → Horace  [active]
+  Jasper: threat → Cornelius  [active]
+      Sat 06:40      lingered where Cornelius might pass
+
+DELIBERATE DISTORTIONS — who poisoned the well
+--------------------------------------------------------------------------
+  Wren         7 lie(s) — e.g. [soften] “Wren Larch quarrelled with Barnaby Yarrow near the old bridge, some while ago”
+  Barnaby R.   7 lie(s) — e.g. [soften] “Agnes Rooke had a bitter quarrel with Clara near the crossroads, some while ago”
+  Josiah       6 lie(s) — e.g. [smear] “Cornelius Harrow was heard threatening Josiah Thorn near the mill, Sunday night”
+  Jasper       5 lie(s) — e.g. [smear] “Cornelius Harrow was seen arguing with Josiah Thorn near the mill, some while ago”
+  Cornelius    5 lie(s) — e.g. [soften] “Cornelius Harrow was seen walking with Josiah Thorn near the mill, some while ago”
+  Agnes        5 lie(s) — e.g. [soften] “Agnes Rooke had a bitter quarrel with Clara near the crossroads, some while ago”
+  Opal C.      3 lie(s) — e.g. [campaign] “Agnes Rooke was heard threatening Clara near the crossroads, late one evening”
+  Elias P.     2 lie(s) — e.g. [soften] “Cornelius Harrow was heard threatening Josiah Thorn near the mill, some while ago”
+  Horace       1 lie(s) — e.g. [soften] “Cornelius Harrow was seen talking with Josiah Thorn near the mill, some while ago”
+  ...plus 8 garbled-in-good-faith variants held around town.
+
+SUSPICION — who felt watched, and what it did to them
+--------------------------------------------------------------------------
+  (no one felt eyes on their back this run)
+
+RELATIONSHIP SPOTLIGHT
+--------------------------------------------------------------------------
+  Elias P. → Jasper: partner
+    affinity +100  trust +100  respect +60  attraction 63
+    history: Jasper and Elias P. are married
+  Barnaby Y. → Opal C.: partner
+    affinity +73  trust +76  respect +60  attraction 55
+    history: Opal C. and Barnaby Y. are married
+  Barnaby R. → Susannah: close friend
+    affinity +100  trust +68  respect +40  attraction 11
+    history: Barnaby R. and Susannah are close
+  Josiah → Cornelius: enemy
+    affinity -91  trust -70  respect -28  attraction 0
+    history: an old feud
+
+PLACES REMEMBER
+--------------------------------------------------------------------------
+  the Market Square: “the dance was held here” (Day 3 Wed 2)
+  the Tavern: “Cornelius and Jasper quarrelled here” (Day 6 Sat 1)
+  the Church: “Agnes and Opal C. quarrelled here” (Day 4 Thu 1)
+  the General Store: “Wren and Barnaby Y. quarrelled here” (Day 1 Mon 2)
+
+THREAT WEATHER — the valley's tensions ------------------------------
+  fixations formed : 7   (director amplified 5×)
+  reached tier >=4 : 0    >=6 : 0    >=8 : 0    struck (9): 0
+
+==========================================================================
+  Phase 0.5: intent, deception, reaction, and the feeling of being watched.
+==========================================================================

@@ -1,0 +1,244 @@
+==========================================================================
+  HOLLOW HEARTH — Phase 0.9 village simulation
+  16 residents, 7 days, seed 3
+==========================================================================
+
+THE VILLAGE
+--------------------------------------------------------------------------
+  Agnes Culpepper        41  seamstress at the Draper's  [standing 20, newcomer]
+    greedy, secretive, diligent
+    ties: enemy of Elias L.; family of Mabel
+  Agnes Harrow           22  miller at the Mill  [standing 50, old_family]
+    greedy, sociable
+    ties: enemy of Elias Y.; enemy of Amos
+  Alden Vane             47  baker at the Bakery  [standing 49, old_family]
+    diligent, gossipy
+    ties: close friend of Wren F.; family of Florence V.
+  Amos Pike              46  parson at the Church  [standing 76, old_family]
+    gossipy, secretive
+    ties: enemy of Agnes H.; close friend of Lottie
+  Elias Larch            60  farmer at the Fields  [standing 40, old_family]
+    hot_tempered, lazy, cunning
+    ties: enemy of Agnes C.; enemy of Elias Y.
+  Elias Yarrow           38  gravedigger at the Churchyard  [standing 30, old_family]
+    sociable, curious, timid
+    ties: enemy of Elias L.; enemy of Agnes H.; family of Josiah
+  Florence Thorn         45  homemaker  [standing 41, old_family]
+    gloomy, solitary
+    ties: close friend of Wren F.; enemy of Wren A.
+  Florence Vane          20  shopkeeper at the General Store  [standing 54, newcomer]
+    diligent, cheerful, gossipy
+    ties: family of Alden; apprentice of Mabel; close friend of Lottie
+  Hattie Coombe          28  doctor at the Surgery  [standing 79, newcomer]
+    proud, greedy
+    ties: rival of Silas
+  Josiah Yarrow          68  retired  [standing 46, newcomer]
+    diligent, gloomy
+    ties: family of Elias Y.
+  Lottie Bram            79  convalescent  [standing 34, newcomer]  †
+    secretive, gossipy, hot_tempered
+    ties: close friend of Amos; close friend of Florence V.
+  Mabel Culpepper        49  tavern keeper at the Tavern  [standing 51, old_family]
+    honest, cheerful, proud
+    ties: family of Agnes C.; mentor of Florence V.
+  Silas Sedge            29  homemaker  [standing 40, old_family]
+    devout, timid
+    ties: rival of Hattie
+  Winifred Culpepper     39  blacksmith at the Smithy  [standing 51, newcomer]
+    warm, honest
+  Wren Ashby             39  constable at the Watch House  [standing 64, old_family]
+    timid, gloomy
+    ties: enemy of Florence T.
+  Wren Fenwick           21  farmer at the Fields  [standing 40, old_family]
+    cheerful, gossipy
+    ties: close friend of Alden; close friend of Florence T.
+
+FACTIONS & INSTITUTIONS
+--------------------------------------------------------------------------
+  Factions: 10 old families vs 6 newcomers
+  Church  : Elias Y., Amos, Silas
+  Watch   : Wren A.
+  Market  : Agnes H., Agnes C., Florence V., Alden, Mabel, Winifred
+  Grange  : Elias L., Wren F.
+
+THE MAP — public places & neighbourhoods
+--------------------------------------------------------------------------
+  the Market Square    public   ['busy', 'open']
+  the Tavern           public  (kept by Mabel)  ['drink', 'loud']
+  the Church           public   ['quiet', 'sacred']
+  the Churchyard       semi    (kept by Elias Y.)  ['quiet', 'sacred', 'isolated']
+  the General Store    semi    (kept by Florence V.)  ['busy']
+  the Post Office      semi   
+  the Surgery          semi     ['quiet']
+  the Smithy           semi    (kept by Winifred)  ['loud']
+  the Schoolhouse      semi   
+  the Bakery           semi    (kept by Alden)
+  the Mill             semi    (kept by Agnes H.)  ['isolated']
+  the Draper's         semi    (kept by Agnes C.)
+  the Watch House      semi   
+  the Fields           public   ['open']
+  the old bridge       public   ['isolated', 'quiet']
+  the millpond         public   ['isolated', 'quiet']
+  the crossroads       public   ['isolated']
+  · Elias L.'s nearest neighbours: Florence T.
+
+A JUICY SECRET WAS PLANTED
+--------------------------------------------------------------------------
+  TRUTH: “Mabel Culpepper was seen arguing with Hattie Coombe near the mill, Sunday night”
+  First known to Agnes C..
+
+THE CHRONICLE
+--------------------------------------------------------------------------
+
+  ── Day 1 (Mon) ────────────────────────────────────────
+    ✦ Mon 10:00      A grey storm rolls off the fells; folk keep indoors.
+    ☒ Mon 16:20      Bad blood hardens: Elias L. and Elias Y. are enemies now.
+    £ Mon 16:50      Florence T. lent Agnes H. £17.1 in a hard week.
+    ☒ Mon 20:40      Bad blood hardens: Amos and Agnes H. are enemies now.
+    🗣 Mon 20:40      The rumor has reached 2 villagers in 2 version(s). Winifred now says: “Mabel Culpepper was seen walking with Hattie Coombe near the mill, some while ago”
+    ⚔ Mon 21:30      Agnes H. and Elias Y. quarrelled at the Church.
+    🗣 Mon 21:30      Agnes H. has heard what the village is saying about them, and keeps to themselves.
+       — 63 chats, 4 quarrels, 3 life-events, 5 deliberate distortions; the rumor reaches 2. —
+
+  ── Day 2 (Tue) ────────────────────────────────────────
+    ✦ Tue 08:00      Lottie Bram has taken ill and keeps to bed.
+    £ Tue 08:50      Agnes C. has paid Mabel back the £39 owed — a weight off both their shoulders.
+    ✦ Tue 18:00      The grange sups together at the Tavern — trade talk and long tables.
+    ⚔ Tue 20:00      Wren A. and Florence T. quarrelled at the Tavern.
+    🗣 Tue 21:10      Agnes C. has heard what the village is saying about them, and keeps to themselves.
+    £ Tue 21:20      Wren F. has paid Winifred back the £45 owed — a weight off both their shoulders.
+       — 74 chats, 2 quarrels, 2 life-events, 2 deliberate distortions; the rumor reaches 4. —
+
+  ── Day 3 (Wed) ────────────────────────────────────────
+    👁 Wed 00:00      Wren A. has heard enough about Agnes C. to start keeping a quiet eye on them.
+    🗣 Wed 00:00      The village has begun to look askance at Agnes C. — the talk is doing its work.
+    † Wed 04:00      Lottie Bram has died in the night.
+    ✦ Wed 09:00      Market day! The square fills with stalls and gossip.
+    ✦ Wed 10:00      A grey storm rolls off the fells; folk keep indoors.
+    🗣 Wed 17:10      Agnes C. has heard what the village is saying about them, and keeps to themselves.
+    🗣 Wed 18:00      Winifred has heard what the village is saying about them, and keeps to themselves.
+    ✦ Wed 19:00      A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+       — 60 chats, 1 quarrels, 1 life-events, 8 deliberate distortions; the rumor reaches 4. —
+
+  ── Day 4 (Thu) ────────────────────────────────────────
+    £ Thu 17:20      Mabel lent Elias Y. £18.6 in a hard week.
+    £ Thu 18:00      Hattie lent Agnes C. £17.6 in a hard week.
+       — 76 chats, 2 quarrels, 2 life-events, 7 deliberate distortions; the rumor reaches 4. —
+
+  ── Day 5 (Fri) ────────────────────────────────────────
+    ✦ Fri 19:00      Cards night at the Tavern — coin on the table and eyes across it.
+    🗡 Fri 21:00      Florence V. betrayed a secret Alden had confided.
+       — 79 chats, 1 quarrels, 1 life-events, 6 deliberate distortions; the rumor reaches 4. —
+
+  ── Day 6 (Sat) ────────────────────────────────────────
+    👁 Sat 00:00      Elias Y. has heard enough about Agnes C. to start keeping a quiet eye on them.
+    🗣 Sat 08:40      Agnes C. has heard what the village is saying about them, and keeps to themselves.
+    ✦ Sat 10:00      A grey storm rolls off the fells; folk keep indoors.
+    🗣 Sat 15:20      Alden has heard what the village is saying about them, and keeps to themselves.
+       — 56 chats, 1 quarrels, 0 life-events, 7 deliberate distortions; the rumor reaches 4. —
+
+  ── Day 7 (Sun) ────────────────────────────────────────
+    👁 Sun 00:00      Wren A. has heard enough about Agnes C. to start keeping a quiet eye on them.
+    ✦ Sun 10:00      A grey storm rolls off the fells; folk keep indoors.
+    ⚔ Sun 11:40      Agnes H. and Elias Y. quarrelled at the Church.
+    ✦ Sun 17:00      The choir gathers at the Church; voices carry out over the lane.
+    ⚔ Sun 18:30      Elias L. and Elias Y. quarrelled at the Church.
+       — 62 chats, 7 quarrels, 0 life-events, 10 deliberate distortions; the rumor reaches 4. —
+
+THE LIVING HISTORY — life-events written during the run
+--------------------------------------------------------------------------
+    Day 1 Mon 16:20      [    feud     ] Bad blood hardens: Elias L. and Elias Y. are enemies now.
+    Day 1 Mon 16:50      [    debt     ] Florence T. lent Agnes H. £17.1 in a hard week.
+    Day 1 Mon 20:40      [    feud     ] Bad blood hardens: Amos and Agnes H. are enemies now.
+    Day 2 Tue 08:50      [  repayment  ] Agnes C. has paid Mabel back the £39 owed — a weight off both their shoulders.
+    Day 2 Tue 21:20      [  repayment  ] Wren F. has paid Winifred back the £45 owed — a weight off both their shoulders.
+    Day 3 Wed 04:00      [    death    ] Lottie Bram has died in the night.
+    Day 4 Thu 17:20      [    debt     ] Mabel lent Elias Y. £18.6 in a hard week.
+    Day 4 Thu 18:00      [    debt     ] Hattie lent Agnes C. £17.6 in a hard week.
+    Day 5 Fri 21:00      [  betrayal   ] Florence V. betrayed a secret Alden had confided.
+
+GOALS & DEEDS — what people were really up to
+--------------------------------------------------------------------------
+  Elias L.: rumor_campaign → Agnes C. (covert)  [done]
+      Mon 14:40      whispered poison about Agnes C. to Mabel
+      Mon 17:50      whispered poison about Agnes C. to Mabel
+      Mon 21:30      whispered poison about Agnes C. to Alden
+      Mon 21:30      the campaign against Agnes C. has done its work
+  Elias L.: threat → Elias Y.  [active]
+      Tue 08:40      lingered where Elias Y. might pass
+      Wed 07:30      lingered where Elias Y. might pass
+      Thu 15:20      loitered near the Churchyard
+      Fri 10:40      loitered near the Churchyard
+      Sat 07:10      asked after Elias Y.'s routine
+      Sun 07:30      asked after Elias Y.'s routine
+  Wren F.: repay_debt → Winifred  [done]
+  Agnes H.: threat → Elias Y.  [active]
+      Wed 09:00      lingered where Elias Y. might pass
+      Thu 07:50      lingered where Elias Y. might pass
+      Fri 12:10      loitered near the Churchyard
+      Sat 07:10      loitered near the Churchyard
+      Sun 07:00      asked after Elias Y.'s routine
+  Agnes C.: repay_debt → Mabel  [done]
+  Agnes C.: threat → Elias L.  [active]
+      Sat 07:10      lingered where Elias L. might pass
+      Sun 08:30      lingered where Elias L. might pass
+  Elias Y.: threat → Agnes H.  [active]
+      Sat 07:00      lingered where Agnes H. might pass
+      Sun 05:10      lingered where Agnes H. might pass
+  Amos: win_back → Florence V.  [done]
+      Wed 15:50      has been courting Florence V. in earnest
+  Amos: threat → Agnes H.  [active]
+      Sat 06:40      lingered where Agnes H. might pass
+      Sun 05:10      lingered where Agnes H. might pass
+  Hattie: win_back → Silas  [done]
+      Wed 17:20      has been courting Silas in earnest
+  Florence T.: threat → Wren A.  [active]
+      Fri 08:40      lingered where Wren A. might pass
+      Sat 09:30      lingered where Wren A. might pass
+      Sun 08:50      loitered near the Watch House
+
+DELIBERATE DISTORTIONS — who poisoned the well
+--------------------------------------------------------------------------
+  Elias L.     15 lie(s) — e.g. [campaign] “Agnes Culpepper was heard threatening Wren A. near the tavern's back room, late one evening”
+  Agnes H.     8 lie(s) — e.g. [soften] “Agnes Harrow quarrelled with Elias Yarrow near Church, some while ago”
+  Mabel        7 lie(s) — e.g. [deflect] “Silas Sedge came to blows with Wren A. near the tavern's back room, Monday night”
+  Florence V.  5 lie(s) — e.g. [deflect] “Winifred Culpepper came to blows with Wren A. near the tavern's back room, Monday night”
+  Winifred     3 lie(s) — e.g. [deflect] “Josiah Yarrow came to blows with Wren A. near the tavern's back room, Monday night”
+  Agnes C.     2 lie(s) — e.g. [soften] “Mabel Culpepper was seen walking with Hattie Coombe near the mill, some while ago”
+  Elias Y.     2 lie(s) — e.g. [smear] “Agnes Harrow quarrelled with Elias Yarrow near Church, Mon evening”
+  Florence T.  2 lie(s) — e.g. [smear] “Wren Ashby quarrelled with Florence Thorn near Tavern, Tue evening”
+  Alden        1 lie(s) — e.g. [soften] “Alden Vane has a secret: a private shame near the General Store, some while ago”
+  ...plus 5 garbled-in-good-faith variants held around town.
+
+SUSPICION — who felt watched, and what it did to them
+--------------------------------------------------------------------------
+  (no one felt eyes on their back this run)
+
+RELATIONSHIP SPOTLIGHT
+--------------------------------------------------------------------------
+  Elias Y. → Josiah: family
+    affinity +96  trust +69  respect +45  attraction 0
+    history: Elias Y. and Josiah are kin (Yarrow)
+  Agnes C. → Mabel: family
+    affinity +89  trust +68  respect +49  attraction 0
+    history: Agnes C. and Mabel are kin (Culpepper)
+  Florence V. → Alden: family
+    affinity +76  trust +65  respect +45  attraction 0
+    history: Florence V. and Alden are kin (Vane)
+  Wren F. → Alden: close friend
+    affinity +67  trust +59  respect +40  attraction 6
+    history: Wren F. and Alden are close
+
+PLACES REMEMBER
+--------------------------------------------------------------------------
+  the Market Square: “the dance was held here” (Day 3 Wed 2)
+  the Tavern: “cards night was held here” (Day 5 Fri 2)
+  the Church: “Elias L. and Elias Y. quarrelled here” (Day 7 Sun 1)
+
+THREAT WEATHER — the valley's tensions ------------------------------
+  fixations formed : 6   (director amplified 6×)
+  reached tier >=4 : 0    >=6 : 0    >=8 : 0    struck (9): 0
+
+==========================================================================
+  Phase 0.5: intent, deception, reaction, and the feeling of being watched.
+==========================================================================

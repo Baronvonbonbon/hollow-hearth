@@ -1,0 +1,256 @@
+==========================================================================
+  HOLLOW HEARTH — Phase 0.9 village simulation
+  16 residents, 5 days, seed 9
+==========================================================================
+
+THE VILLAGE
+--------------------------------------------------------------------------
+  Alden Dell             75  convalescent  [standing 34, old_family]
+    gossipy, solitary, generous
+    ties: family of Mabel; rival of Opal; close friend of Jasper V.
+  Amos Fenwick           64  schoolteacher at the Schoolhouse  [standing 66, newcomer]
+    curious, generous
+  Elias Vane             35  seamstress at the Draper's  [standing 45, old_family]
+    cheerful, sociable, cunning
+    ties: family of Jasper V.
+  Ezra Ashby             51  doctor at the Surgery  [standing 78, newcomer]
+    cheerful, cunning
+    ties: close friend of Josiah P.; family of Horace A.
+  Hattie Harrow          35  miller at the Mill  [standing 50, newcomer]
+    secretive, devout, solitary
+    ties: partner of Silas
+  Horace Ashby           48  homemaker  [standing 40, old_family]
+    devout, lazy
+    ties: family of Ezra; close friend of Silas
+  Horace Bram            33  blacksmith at the Smithy  [standing 52, newcomer]
+    greedy, gloomy
+    ties: family of Opal; apprentice of Jasper V.
+  Jasper Coombe          38  homemaker  [standing 40, old_family]
+    warm, greedy, diligent
+    ties: enemy of Mabel; enemy of Silas; close friend of Josiah P.
+  Jasper Vane            64  tavern keeper at the Tavern  [standing 50, newcomer]
+    generous, gossipy
+    ties: family of Elias; mentor of Horace B.; close friend of Alden
+  Josiah Pike            48  shopkeeper at the General Store  [standing 54, newcomer]
+    cheerful, hot_tempered
+    ties: close friend of Ezra; close friend of Jasper C.
+  Josiah Sedge           25  gravedigger at the Churchyard  [standing 30, old_family]
+    proud, warm
+  Mabel Dell             48  parson at the Church  [standing 76, newcomer]  †
+    curious, diligent
+    ties: enemy of Wren; family of Alden; enemy of Jasper C.
+  Opal Bram              64  constable at the Watch House  [standing 64, old_family]
+    gossipy, devout
+    ties: family of Horace B.; enemy of Wren; rival of Alden
+  Silas Culpepper        35  farmer at the Fields  [standing 40, old_family]
+    secretive, lazy, greedy
+    ties: partner of Hattie; close friend of Horace A.; enemy of Jasper C.
+  Verity Marsh           46  farmer at the Fields  [standing 41, newcomer]
+    curious, diligent
+  Wren Vane              74  retired  [standing 46, old_family]
+    lazy, greedy, sociable
+    ties: enemy of Mabel; enemy of Opal
+
+FACTIONS & INSTITUTIONS
+--------------------------------------------------------------------------
+  Factions: 8 old families vs 8 newcomers
+  Church  : Hattie, Josiah S., Amos, Mabel, Opal, Horace A.
+  Watch   : Opal
+  Market  : Hattie, Elias, Horace B., Josiah P., Jasper V.
+  Grange  : Verity, Silas
+
+THE MAP — public places & neighbourhoods
+--------------------------------------------------------------------------
+  the Market Square    public   ['busy', 'open']
+  the Tavern           public  (kept by Jasper V.)  ['drink', 'loud']
+  the Church           public   ['quiet', 'sacred']
+  the Churchyard       semi    (kept by Josiah S.)  ['quiet', 'sacred', 'isolated']
+  the General Store    semi    (kept by Josiah P.)  ['busy']
+  the Post Office      semi   
+  the Surgery          semi     ['quiet']
+  the Smithy           semi    (kept by Horace B.)  ['loud']
+  the Schoolhouse      semi   
+  the Bakery           semi   
+  the Mill             semi    (kept by Hattie)  ['isolated']
+  the Draper's         semi    (kept by Elias)
+  the Watch House      semi   
+  the Fields           public   ['open']
+  the old bridge       public   ['isolated', 'quiet']
+  the millpond         public   ['isolated', 'quiet']
+  the crossroads       public   ['isolated']
+  · Hattie's nearest neighbours: Verity
+
+THE CASE — hidden ground truth
+--------------------------------------------------------------------------
+  Template : The Departure  [A FALSE MYSTERY — no crime at all]
+  Victim   : Mabel Dell (parson)
+  Culprit  : Mabel Dell (parson)
+  Motive   : To settle a feud with Mabel that had festered for years
+  Means    : 
+  Site     : the millpond
+  Red herring: Jasper Coombe — a plausible but innocent suspect
+
+THE PLOT, AS IT ACTUALLY UNFOLDED — the culprit's own diary
+--------------------------------------------------------------------------
+    ✦ Tue 20:30      quietly settled every account in town
+    ✦ Wed 20:10      left a sealed letter with the post, to be found when it mattered
+    ✦ Thu 03:20      walked out past the millpond and did not look back
+  Plan: settle✓ → letter✓ → depart✓   [done]
+
+WHERE THE EVIDENCE LIVES — clue placements (your job is your lens)
+--------------------------------------------------------------------------
+    ·[  motive   ] Jasper C. and Mabel had old bad blood — an easy suspect.
+         — via testimony from Jasper V. the tavern keeper  (reliability 50%)  [RED HERRING]
+    ·[   lead    ] The store's book shows Mabel quietly settled every account they had, the week before.
+         — via document from Josiah P. the shopkeeper  (reliability 90%)
+    ·[ identity  ] A sealed letter in Mabel's own hand: they left the valley of their own free will, to settle a feud with Jasper C. that had festered for years. There was no crime at all.
+         — via document from Josiah P. the shopkeeper  (reliability 100%)
+
+SOLVABILITY PROOF — an ideal investigator's deduction path
+--------------------------------------------------------------------------
+    0. discover “case_opened” [lead]
+    1. discover “rh_grudge” [motive]  (unlocked by: case_opened)
+    2. discover “settled_up” [lead]  (unlocked by: case_opened)
+    3. discover “identity” [identity]  (unlocked by: settled_up)
+
+  ✔ Case is SOLVABLE from a cold start.
+    WHO : Mabel Dell
+    HOW : , near the millpond   [means + proximity]
+    WHY : to settle a feud with Mabel that had festered for years   [motive]
+
+OUTCOME
+--------------------------------------------------------------------------
+  ✝ The crime happened: Mabel Dell vanished near the millpond.
+    The causal trail persists as evidence — the case is solvable in the aftermath.
+    Mabel had been quietly warned to stay among folk.
+
+THE CHRONICLE
+--------------------------------------------------------------------------
+
+  ── Day 1 (Mon) ────────────────────────────────────────
+    ⚔ Mon 17:30      Wren and Opal quarrelled at the General Store.
+    👁 Mon 18:00      Opal takes Opal aside and quietly warns them: be careful around Wren, and stay among folk after dark.
+       — 58 chats, 2 quarrels, 1 life-events, 3 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 2 (Tue) ────────────────────────────────────────
+    👁 Tue 00:00      Opal has heard enough about Wren to start keeping a quiet eye on them.
+    ⚔ Tue 07:20      Opal and Wren quarrelled at the Market Square.
+    🗣 Tue 07:20      Wren hotly denies the story: “Wren Vane was seen talking with Opal Bram near General Store, and it was nothing”, they insist.
+    ✦ Tue 08:00      Alden Dell has taken ill and keeps to bed.
+    👁 Tue 08:00      Opal takes Wren aside and quietly warns them: be careful around Opal, and stay among folk after dark.
+    ☒ Tue 16:00      Bad blood hardens: Wren and Mabel are enemies now.
+    ⚔ Tue 16:00      Wren and Mabel quarrelled at the Church.
+    👁 Tue 16:00      Mabel takes Mabel aside and quietly warns them: be careful around Wren, and stay among folk after dark.
+    ✦ Tue 18:00      The grange sups together at the Tavern — trade talk and long tables.
+    ⚔ Tue 18:00      Wren and Mabel quarrelled at the Church.
+    £ Tue 21:30      Verity lent Jasper V. £18.7 in a hard week.
+       — 64 chats, 6 quarrels, 4 life-events, 8 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 3 (Wed) ────────────────────────────────────────
+    👁 Wed 00:00      Verity has heard enough about Opal to start keeping a quiet eye on them.
+    👁 Wed 00:00      Mabel has heard enough about Wren to start keeping a quiet eye on them.
+    ✦ Wed 09:00      Market day! The square fills with stalls and gossip.
+    ☒ Wed 16:20      Bad blood hardens: Silas and Jasper C. are enemies now.
+    ✦ Wed 19:00      A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+       — 65 chats, 1 quarrels, 1 life-events, 3 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 4 (Thu) ────────────────────────────────────────
+    👁 Thu 00:00      Amos has heard enough about Opal to start keeping a quiet eye on them.
+    † Thu 03:20      Mabel Dell has VANISHED in the night. No one saw them go, and no one knows to say if they will be found.
+    ✦ Thu 03:20      Fear settles over the village: doors are barred early, and no one walks alone after dark.
+       — 51 chats, 1 quarrels, 2 life-events, 8 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 5 (Fri) ────────────────────────────────────────
+    ✦ Fri 10:00      The village gathers at the Churchyard to grieve for Mabel, and to trade fearful whispers.
+    ✦ Fri 10:00      A grey storm rolls off the fells; folk keep indoors.
+    ⚔ Fri 16:30      Jasper C. and Silas quarrelled at the Church.
+    ✦ Fri 19:00      Cards night at the Tavern — coin on the table and eyes across it.
+    ⚔ Fri 20:50      Opal and Wren quarrelled at the Tavern.
+    🗡 Fri 21:30      Ezra betrayed a secret Josiah P. had confided.
+    🗡 Fri 21:50      Elias betrayed a secret Jasper V. had confided.
+       — 62 chats, 5 quarrels, 2 life-events, 10 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 6 (Sat) ────────────────────────────────────────
+    👁 Sat 00:00      Verity has heard enough about Opal to start keeping a quiet eye on them.
+    ✦ Sat 00:00      Josiah P. will not forgive Ezra — and has begun to talk.
+
+THE LIVING HISTORY — life-events written during the run
+--------------------------------------------------------------------------
+    Day 1 Mon 18:00      [    care     ] Opal warned Opal of danger.
+    Day 2 Tue 08:00      [    care     ] Opal warned Wren of danger.
+    Day 2 Tue 16:00      [    feud     ] Bad blood hardens: Wren and Mabel are enemies now.
+    Day 2 Tue 16:00      [    care     ] Mabel warned Mabel of danger.
+    Day 2 Tue 21:30      [    debt     ] Verity lent Jasper V. £18.7 in a hard week.
+    Day 3 Wed 16:20      [    feud     ] Bad blood hardens: Silas and Jasper C. are enemies now.
+    Day 4 Thu 03:20      [disappearance] Mabel Dell has VANISHED in the night. No one saw them go, and no one knows to say if they will be found.
+    Day 4 Thu 03:20      [    grief    ] Alden is inconsolable over Mabel.
+    Day 5 Fri 21:30      [  betrayal   ] Ezra betrayed a secret Josiah P. had confided.
+    Day 5 Fri 21:50      [  betrayal   ] Elias betrayed a secret Jasper V. had confided.
+
+GOALS & DEEDS — what people were really up to
+--------------------------------------------------------------------------
+  Verity: repay_debt → Josiah P.  [active]
+  Josiah S.: win_back → Horace A.  [done]
+      Wed 20:30      has been courting Horace A. in earnest
+  Elias: repay_debt → Jasper V.  [active]
+  Mabel: harm → Mabel (covert)  [done]
+      Tue 20:30      quietly settled every account in town
+      Wed 20:10      left a sealed letter with the post, to be found when it mattered
+      Thu 03:20      walked out past the millpond and did not look back
+  Silas: threat → Jasper C.  [active]
+      Fri 07:10      lingered where Jasper C. might pass
+  Josiah P.: rumor_campaign → Ezra (covert)  [active]
+  Wren: threat → Opal  [active]
+      Wed 05:50      lingered where Opal might pass
+      Thu 07:40      lingered where Opal might pass
+      Fri 09:10      loitered near the Watch House
+  Jasper C.: threat → Mabel  [done]
+      Thu 02:00      lingered where Mabel might pass
+  Jasper C.: threat → Silas  [active]
+
+DELIBERATE DISTORTIONS — who poisoned the well
+--------------------------------------------------------------------------
+  Wren         21 lie(s) — e.g. [soften] “Wren Vane quarrelled with Opal Bram near General Store, some while ago”
+  Opal         4 lie(s) — e.g. [smear] “Wren Vane quarrelled with Opal Bram near General Store, Mon evening”
+  Jasper C.    4 lie(s) — e.g. [smear] “Mabel Dell has vanished without trace near — away — near the millpond, in the night”
+  Horace B.    1 lie(s) — e.g. [soften] “Opal Bram quarrelled with Wren Vane near Market Square, some while ago”
+  Ezra         1 lie(s) — e.g. [soften] “Josiah Pike has a secret: a private shame near the Tavern, some while ago”
+  Elias        1 lie(s) — e.g. [soften] “Jasper Vane has a secret: a private shame near the Tavern, some while ago”
+  ...plus 12 garbled-in-good-faith variants held around town.
+
+SUSPICION — who felt watched, and what it did to them
+--------------------------------------------------------------------------
+  Mabel        was warned of danger
+  Opal         was warned of danger
+  Wren         was warned of danger
+
+RELATIONSHIP SPOTLIGHT
+--------------------------------------------------------------------------
+  Hattie → Silas: partner
+    affinity +86  trust +83  respect +60  attraction 63
+    history: Hattie and Silas are married
+  Silas → Horace A.: close friend
+    affinity +93  trust +81  respect +40  attraction 8
+    history: Silas and Horace A. are close
+  Opal → Wren: enemy
+    affinity -100  trust -74  respect -42  attraction 0
+    history: an old feud
+  Josiah P. → Jasper C.: close friend
+    affinity +83  trust +63  respect +40  attraction 19
+    history: Josiah P. and Jasper C. are close
+
+PLACES REMEMBER
+--------------------------------------------------------------------------
+  the Market Square: “the dance was held here” (Day 3 Wed 2)
+  the Tavern: “cards night was held here” (Day 5 Fri 2)
+  the Church: “Jasper C. and Silas quarrelled here” (Day 5 Fri 1)
+  the Churchyard: “The village gathers at the Churchyard to grieve for Mabel, and to trade fearful whispers.” (Day 5 Fri 1)
+  the General Store: “Wren and Opal quarrelled here” (Day 1 Mon 1)
+
+THREAT WEATHER — the valley's tensions ------------------------------
+  fixations formed : 4   (director amplified 5×)
+  reached tier >=4 : 0    >=6 : 0    >=8 : 0    struck (9): 0
+
+==========================================================================
+  Phase 0.5: intent, deception, reaction, and the feeling of being watched.
+==========================================================================
