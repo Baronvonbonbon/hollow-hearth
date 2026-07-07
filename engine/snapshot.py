@@ -194,7 +194,7 @@ def to_state(sim):
         "told": sorted(sim.told),
         "told_log": [list(x) for x in sim.told_log],
         "pair_cd": [[min(k), max(k), v] for k, v in sim.pair_cd.items()],
-        "logged_quarrels": [sorted(k) for k in sim.logged_quarrels],
+        "logged_quarrels": sorted(sorted(k) for k in sim.logged_quarrels),
         "seed_milestones": sorted(sim.seed_milestones),
         "secret_lineages": {str(k): v for k, v in sim.secret_lineages.items()},
         "lies_told": [[t, rid, mode, asdict(v)]
