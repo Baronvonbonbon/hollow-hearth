@@ -41,10 +41,14 @@ def run_sim(seed, days, template="", **kw):
 
 
 def classic():
-    """A Tuning pinned to the original Disappearance template, for tests
-    whose expectations are seed-and-template specific."""
+    """A Tuning pinned to the original Disappearance template AND the classic
+    16-soul town, for tests whose expectations are seed-and-template specific
+    (they were calibrated before the default became a market town in 1.4f)."""
     t = Tuning()
     set_path(t, "templates.force", "disappearance")
+    set_path(t, "world.n_working", "12")
+    set_path(t, "world.n_idle", "4")
+    set_path(t, "world.family_max", "2")
     return t
 
 
@@ -1136,11 +1140,22 @@ class TestW7toW13(unittest.TestCase):
         v = m.accuse(sim, p, innocent)
         self.assertFalse(v["correct"])   # every name is a wrong one
 
+    def _small_tmpl(self, name):
+        """Template forced in the classic 16-soul town — these crime-mechanics
+        checks are calibrated there, and a crowded market town fires such crimes
+        too rarely in a short run to catch one reliably."""
+        t = self._tmpl(name)
+        set_path(t, "world.n_working", "12")
+        set_path(t, "world.n_idle", "4")
+        set_path(t, "world.family_max", "2")
+        return t
+
     def test_theft_leaves_victim_alive_and_fires(self):
-        # crime-firing is a low-probability, prevention-favoured event, so scan
-        # a wide seed range — robust at any town size (a crime WILL fire in one)
+        # crime-firing is a low-probability, prevention-favoured event: scan a
+        # wide seed range in the classic-calibrated town (a crime WILL fire)
         for seed in range(1, 40):
-            sim = run_sim(seed, 9, template="theft", with_mystery=True)
+            sim = Sim(seed, 9, self._small_tmpl("theft"), with_mystery=True)
+            sim.run()
             if sim.mystery.event_fired:
                 V = sim.mystery.cast["victim"]
                 self.assertTrue(V.alive)
@@ -1150,7 +1165,7 @@ class TestW7toW13(unittest.TestCase):
         self.fail("no theft fired across 39 seeds")
 
     def test_poisoning_untreated_kills_on_the_clock(self):
-        t = self._tmpl("poisoning")
+        t = self._small_tmpl("poisoning")
         set_path(t, "templates.poison_days", "2")
         for seed in range(1, 40):
             sim = Sim(seed, 10, t, with_mystery=True)
@@ -2208,11 +2223,11 @@ class TestTownDensity(unittest.TestCase):
         return sum(1 for r in s.residents for rl in r.rels.values()
                    if rl.bond in ("rival", "enemy"))
 
-    def test_default_town_is_the_classic_sixteen(self):
-        self.assertEqual(len(self._town().residents), 16)
-        # ...but a bigger, denser town is a dial away
+    def test_default_town_is_a_market_town(self):
+        # 1.4f: the default is a market town; classic 16 is a dial away
+        self.assertEqual(len(self._town().residents), 26)
         self.assertEqual(
-            len(self._town(n_working=18, n_idle=8).residents), 26)
+            len(self._town(n_working=12, n_idle=4).residents), 16)
 
     def test_bigger_town_has_proportionally_more_conflict(self):
         small = self._town(n_working=12, n_idle=4)

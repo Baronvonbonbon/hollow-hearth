@@ -685,8 +685,12 @@ class BeliefTuning:
 
 @dataclass
 class WorldTuning:
-    n_working: int = 12
-    n_idle: int = 4
+    # 1.4f: the default is a market town (~26 souls, growing past 30 over a
+    # campaign) — big enough for rich families, affairs and inheritance drama,
+    # with victim-wariness scaled so the mystery still fires. Classic hamlet:
+    # n_working=12, n_idle=4, family_max=2.
+    n_working: int = 18
+    n_idle: int = 8
     newcomer_chance: float = 0.34
     travel_speed: float = 2.5          # map units per tick
     neighbor_radius: float = 2.2
@@ -704,7 +708,7 @@ class WorldTuning:
     # = more inheritance & kin drama). Defaults reproduce the classic town.
     density: float = 1.0
     density_baseline: int = 16         # the population the fixed counts assume
-    family_max: int = 2               # kin linked per surname-clan (2 = classic)
+    family_max: int = 3               # kin linked per surname-clan (2 = classic)
 
 
 @dataclass
