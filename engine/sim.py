@@ -816,10 +816,59 @@ class Sim:
                 h.wealth += share
             self.chron("death", f"  {r.name}'s estate (£{r.wealth:g}) passes to "
                                 f"{', '.join(first(h) for h in heirs)}.")
+        self._contest_estate(r, heirs)       # 1.4b: a will can set kin against kin
         for o in self.residents:
             if o.alive and o.rel(r.rid).affinity > 30:
                 o.needs["fun"] = clamp(o.needs["fun"] - 0.2)
         open_vacancy(self, r)                # a working role, if any, wants filling
+
+    def _contest_estate(self, r, heirs):
+        """A sizable estate can curdle into a motive (1.4b). Whoever got the
+        lion's share — the in-married spouse, or the co-heir the will favoured —
+        draws the resentment of those who feel cheated of it: an estranged
+        former partner cut out entirely, or blood kin galled to see the family's
+        money go to (or be shared with) another. A ready spring for the next
+        dark deed."""
+        ht = self.tuning.hearts
+        if not heirs or r.wealth < ht.inherit_grudge_estate_min:
+            return
+        from . import drives
+        partner = next((h for h in heirs
+                        if r.rel(h.rid).bond == "partner"), None)
+        primary = partner or heirs[0]
+        heir_ids = {h.rid for h in heirs}
+
+        aggrieved = []
+        for o in self.residents:
+            if not o.alive or o.is_player or o is primary or o is r:
+                continue
+            rel = o.rel(r.rid)
+            grasping = o.has("greedy") or o.has("proud")
+            # an estranged ex is cut out entirely — no temperament needed to
+            # feel it; a grasping intimate left out of the will, or galled to
+            # merely share it, feels the "that should have been mine" sting.
+            estranged = rel.bond == "estranged"
+            left_out = o.rid not in heir_ids and rel.affinity > 25 \
+                and rel.bond in ("close_friend", "family")
+            co_heir = o.rid in heir_ids and rel.bond == "family"
+            if estranged or ((left_out or co_heir) and grasping):
+                aggrieved.append((rel.affinity, o))
+        seeded = []
+        for _aff, o in sorted(aggrieved, key=lambda t: -t[0]):
+            ds = drives._ds(self, o.rid, primary.rid)
+            ds["grievance"] = clamp(ds["grievance"] + ht.inherit_grudge)
+            o.rel(primary.rid).affinity = clampi(
+                o.rel(primary.rid).affinity - 15)
+            seeded.append(o)
+        if seeded:
+            self.chron("feud",
+                       f"{r.short}'s estate has set kin against kin — "
+                       f"{first(seeded[0])} will not soon forgive "
+                       f"{first(primary)} for what the will left them.")
+            if primary.is_player and len(self.player_notices) < 12:
+                self.player_notices.append(
+                    f"{first(seeded[0])} blames YOU for how {r.short}'s estate "
+                    f"was divided. There is a coldness there now.")
 
     # ==================================================================== run
     def step(self):

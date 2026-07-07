@@ -2370,6 +2370,52 @@ class TestHearts(unittest.TestCase):
         hearts._discover(sim, af)
         self.assertLess(strayer.reputation, rep0)
 
+    # --------------------------------------------------- 1.4b inheritance
+    def _heirs_and_primary(self, sim, dec):
+        heirs = [o for o in sim.residents if o.alive
+                 and o.rel(dec.rid).bond in ("partner", "family")]
+        primary = next((h for h in heirs
+                        if dec.rel(h.rid).bond == "partner"), heirs[0])
+        return heirs, primary
+
+    def test_estranged_ex_cut_out_of_estate_gains_a_grudge(self):
+        sim, p = self._game(360)
+        dec, heir, ex = self._two_npcs(sim, 3)
+        dec.wealth = 100.0
+        dec.rel(heir.rid).bond = heir.rel(dec.rid).bond = "partner"
+        dec.rel(ex.rid).bond = ex.rel(dec.rid).bond = "estranged"
+        sim._die(dec)
+        ds = sim.drives.get(ex.rid, {}).get(heir.rid, {})
+        self.assertGreater(ds.get("grievance", 0), 0)
+
+    def test_grasping_coheir_resents_sharing_a_large_estate(self):
+        sim, p = self._game(360)
+        dec = self._two_npcs(sim, 1)[0]
+        dec.wealth = 100.0
+        fam = [o for o in sim.residents if not o.is_player and o.alive
+               and o is not dec][:2]
+        for h in fam:
+            dec.rel(h.rid).bond = h.rel(dec.rid).bond = "family"
+        greedy = fam[1]
+        if "greedy" not in greedy.traits:
+            greedy.traits.append("greedy")
+        _heirs, primary = self._heirs_and_primary(sim, dec)
+        sim._die(dec)
+        if greedy is primary:                 # order gave greedy the estate; skip
+            return
+        ds = sim.drives.get(greedy.rid, {}).get(primary.rid, {})
+        self.assertGreater(ds.get("grievance", 0), 0)
+
+    def test_small_estate_breeds_no_grudge(self):
+        sim, p = self._game(360)
+        dec, heir, ex = self._two_npcs(sim, 3)
+        dec.wealth = 1.0                      # nothing worth feuding over
+        dec.rel(heir.rid).bond = heir.rel(dec.rid).bond = "partner"
+        dec.rel(ex.rid).bond = ex.rel(dec.rid).bond = "estranged"
+        sim._die(dec)
+        ds = sim.drives.get(ex.rid, {}).get(heir.rid, {})
+        self.assertEqual(ds.get("grievance", 0), 0)
+
     # --------------------------------------------------- snapshot
     def test_affairs_and_prev_homes_round_trip(self):
         from engine import hearts

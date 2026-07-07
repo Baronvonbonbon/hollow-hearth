@@ -412,6 +412,9 @@ class HeartsTuning:
     jilt_obsession: float = 0.22        # a jilted suitor may fixate on the beloved
     bustup_obsession: float = 0.30      # a dumped lover may fixate on the one who left
     affair_is_leverage: bool = True     # a glimpsed affair becomes a blackmailable secret
+    # --- 1.4b: contested inheritance ---
+    inherit_grudge_estate_min: float = 25.0   # an estate worth feuding over
+    inherit_grudge: float = 0.45              # the disinherited/short-changed's grievance
 
 
 @dataclass
