@@ -43,6 +43,16 @@ def _live(sim):
     return [af for af in sim.affairs if not af["resolved"]]
 
 
+def _affair_cap(sim):
+    """The town-wide cap on live affairs, scaled to population so a bigger town
+    stays proportionally as scandalous (1.4e). At the baseline size this is just
+    hearts.max_affairs."""
+    ht = sim.tuning.hearts
+    n = sum(1 for r in sim.residents if r.alive and not r.is_player)
+    base = sim.tuning.world.density_baseline
+    return max(ht.max_affairs, int(round(ht.max_affairs * n / max(1, base))))
+
+
 def _notice(sim, text):
     player = next((r for r in sim.residents if r.is_player), None)
     if player is not None and player.alive and not sim.player_jailed \
@@ -242,7 +252,7 @@ def daily(sim):
                 _bustup(sim, af)
 
     # a new spark, if the town isn't already busy enough
-    if len(_live(sim)) < ht.max_affairs and rng.random() < ht.form_chance:
+    if len(_live(sim)) < _affair_cap(sim) and rng.random() < ht.form_chance:
         _form(sim, rng)
 
     _try_reconcile(sim, rng)

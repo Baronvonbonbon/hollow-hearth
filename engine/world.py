@@ -304,6 +304,13 @@ def _set(a, b, bond, aff, trust, resp, attr, mutual=True, lock=False, note=""):
             rb.log.append(note)
 
 
+def _dens(wt, res, base):
+    """Scale a fixed seed-count to the town's size and density dial, so a bigger
+    town stays as relationally rich as a small one. At the baseline population
+    with density 1.0 this returns `base` unchanged (classic behaviour)."""
+    return int(round(base * wt.density * len(res) / max(1, wt.density_baseline)))
+
+
 def _seed_relationships(sim, rng, wt):
     res = sim.residents
 
@@ -316,15 +323,20 @@ def _seed_relationships(sim, rng, wt):
                 _set(a, b, "acquaintance", base, base // 2, rng.randint(-5, 10), 0,
                      mutual=True)
 
-    # family: cluster a few same-surname pairs into kin
+    # family: cluster same-surname folk into kin. `family_max` sets how large a
+    # clan can get — a bigger family means more heirs to a will and more kin to
+    # take sides, so it feeds the inheritance & parting drama (1.4b/1.3).
     by_sur = {}
     for r in res:
         by_sur.setdefault(r.name.split()[1], []).append(r)
     for sur, members in by_sur.items():
-        if len(members) >= 2:
-            a, b = members[0], members[1]
-            _set(a, b, "family", 55, 55, 45, 0, lock=True,
-                 note=f"{a.short} and {b.short} are kin ({sur})")
+        clan = members[:max(2, wt.family_max)]
+        if len(clan) >= 2:
+            for i in range(len(clan)):
+                for j in range(i + 1, len(clan)):
+                    a, b = clan[i], clan[j]
+                    _set(a, b, "family", 55, 55, 45, 0, lock=True,
+                         note=f"{a.short} and {b.short} are kin ({sur})")
 
     # marriages (partners share a home)
     singles = [r for r in res if 24 <= r.age <= 70
@@ -363,10 +375,12 @@ def _seed_relationships(sim, rng, wt):
             if a.rid < b.rid and not a.rel(b.rid).locked
             and a.rel(b.rid).bond == "acquaintance"]
     rng.shuffle(free)
-    for a, b in free[:wt.n_rivalries]:
+    n_riv = _dens(wt, res, wt.n_rivalries)
+    n_fri = _dens(wt, res, wt.n_friendships)
+    for a, b in free[:n_riv]:
         _set(a, b, "rival", -55, -35, rng.randint(-10, 20), 0,
              note=f"{a.short} and {b.short} are rivals")
-    for a, b in free[wt.n_rivalries:wt.n_rivalries + wt.n_friendships]:
+    for a, b in free[n_riv:n_riv + n_fri]:
         _set(a, b, "close_friend", 62, 58, 40, 0,
              note=f"{a.short} and {b.short} are close")
 
@@ -404,18 +418,18 @@ def _seed_histories(sim, rng, wt):
                 break
         return out
 
-    for a, b in take(wt.n_debts):           # debts (borrower owes lender)
+    for a, b in take(_dens(wt, res, wt.n_debts)):   # debts (borrower owes lender)
         amt = rng.randint(15, 60)
         add("debt", a, b, f"{a.short} owes {b.short} a debt of £{amt}.", amount=amt)
         a.rel(b.rid).trust -= 15; b.rel(a.rid).respect -= 10
 
-    for a, b in take(wt.n_breakups):        # past courtships that soured
+    for a, b in take(_dens(wt, res, wt.n_breakups)):  # past courtships that soured
         add("breakup", a, b,
             f"{a.short} and {b.short} once courted; it ended badly.")
         a.rel(b.rid).attraction = 20; a.rel(b.rid).affinity -= 20
         b.rel(a.rid).attraction = 10; b.rel(a.rid).affinity -= 25
 
-    for a, b in take(wt.n_feuds):           # long feuds
+    for a, b in take(_dens(wt, res, wt.n_feuds)):     # long feuds
         add("feud", a, b, f"{a.short} and {b.short} have feuded for years.")
         _set(a, b, "enemy", -70, -55, -20, 0, note="an old feud")
 

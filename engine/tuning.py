@@ -693,6 +693,15 @@ class WorldTuning:
     n_debts: int = 2
     n_breakups: int = 2
     n_feuds: int = 2
+    # 1.4e: keep a bigger town as RELATIONALLY dense as a small one. The seed
+    # counts above are scaled by (population / density_baseline) * density, so a
+    # larger town gets proportionally more rivalries/friendships/debts/etc.
+    # instead of the same fixed few spread thin. `density` cranks drama at any
+    # size; `family_max` sets how many kin a surname-clan links (bigger families
+    # = more inheritance & kin drama). Defaults reproduce the classic town.
+    density: float = 1.0
+    density_baseline: int = 16         # the population the fixed counts assume
+    family_max: int = 2               # kin linked per surname-clan (2 = classic)
 
 
 @dataclass

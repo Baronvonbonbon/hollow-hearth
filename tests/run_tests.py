@@ -2187,6 +2187,46 @@ class TestPlaytestFindings(unittest.TestCase):
         self.assertEqual(back.slander_exposed, {99})
 
 
+class TestTownDensity(unittest.TestCase):
+    """Phase 1.4e: a bigger town stays relationally dense, and drama scales with
+    it. Defaults reproduce the classic 16-soul village byte-for-byte."""
+
+    def _town(self, **world):
+        t = Tuning()
+        for k, v in world.items():
+            setattr(t.world, k, v)
+        return Sim(42, 0, t)
+
+    def _conflict(self, s):
+        return sum(1 for r in s.residents for rl in r.rels.values()
+                   if rl.bond in ("rival", "enemy"))
+
+    def test_default_town_is_the_classic_sixteen(self):
+        self.assertEqual(len(self._town().residents), 16)
+
+    def test_bigger_town_has_proportionally_more_conflict(self):
+        small = self._town(n_working=12, n_idle=4)
+        big = self._town(n_working=24, n_idle=12)
+        self.assertGreater(self._conflict(big), self._conflict(small))
+
+    def test_density_dial_adds_conflict_at_the_same_size(self):
+        plain = self._town(n_working=16, n_idle=8, density=1.0)
+        dense = self._town(n_working=16, n_idle=8, density=2.5)
+        self.assertGreater(self._conflict(dense), self._conflict(plain))
+
+    def test_family_max_builds_bigger_clans(self):
+        big = self._town(n_working=24, n_idle=12, family_max=4)
+        widest = max(sum(1 for rl in r.rels.values() if rl.bond == "family")
+                     for r in big.residents)
+        self.assertGreaterEqual(widest, 2)   # a clan of 3+ (>=2 kin links) exists
+
+    def test_affair_cap_scales_with_population(self):
+        from engine import hearts
+        small = self._town(n_working=12, n_idle=4)
+        big = self._town(n_working=24, n_idle=12)
+        self.assertGreater(hearts._affair_cap(big), hearts._affair_cap(small))
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:
