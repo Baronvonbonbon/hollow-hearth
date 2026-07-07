@@ -100,6 +100,9 @@ class BondTuning:
     marriage_affinity: float = 62
     marriage_trust: float = 50
     marriage_chance: float = 0.06      # per qualifying interaction
+    suitor_max: int = 2                # 1.4f: concurrent courtships a heart can
+                                       # hold — 2 lets two suitors vie for one
+                                       # person (a triangle); 1 = classic, no rivalry
 
 
 @dataclass

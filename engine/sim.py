@@ -495,6 +495,9 @@ class Sim:
     def _courting(self, r):
         return any(rel.bond == "courting" for rel in r.rels.values())
 
+    def _n_courting(self, r):
+        return sum(1 for rel in r.rels.values() if rel.bond == "courting")
+
     def v_chat(self, a, b, p):
         d = self.rng.randint(2, 5)
         self._adj(a, b, aff=d, trust=1); self._adj(b, a, aff=d, trust=1)
@@ -706,11 +709,20 @@ class Sim:
         if ra.bond not in ("partner", "family", "colleague") \
                 and both[0] > bt.courting_attraction and both[1] > bt.courting_affinity:
             if ra.bond != "courting":
-                if self._courting(a) or self._courting(b) or self._partnered(a) or self._partnered(b):
-                    return                       # already spoken for — no love triangles
+                # partnered folk don't court (that path is an affair, hearts.py);
+                # otherwise up to `suitor_max` hearts may vie for one person —
+                # a courtship rivalry (1.4f). At suitor_max=1 this is the classic
+                # no-triangles rule.
+                sm = self.tuning.bonds.suitor_max
+                if self._partnered(a) or self._partnered(b) \
+                        or self._n_courting(a) >= sm or self._n_courting(b) >= sm:
+                    return
+                rivalled = self._courting(a) or self._courting(b)
                 ra.bond = rb.bond = "courting"
                 self.record("romance", a, b,
-                            f"{first(a)} and {first(b)} have started courting.")
+                            f"{first(a)} and {first(b)} have started courting"
+                            + (" — and they are not the only ones interested."
+                               if rivalled else "."))
             elif both[1] > bt.marriage_affinity \
                     and min(ra.trust, rb.trust) > bt.marriage_trust \
                     and not self._partnered(a) and not self._partnered(b) \

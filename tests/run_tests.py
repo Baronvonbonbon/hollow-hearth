@@ -2418,6 +2418,53 @@ class TestHearts(unittest.TestCase):
         hearts._discover(sim, af)
         self.assertLess(strayer.reputation, rep0)
 
+    # --------------------------------------------------- 1.4f courtship rivalry
+    def _single_trio(self, sim):
+        """Three residents, stripped of any worldgen partner/kin bond so they're
+        free to court (and each pairwise bond reset to plain acquaintance)."""
+        trio = self._two_npcs(sim, 3)
+        for x in trio:
+            for rl in x.rels.values():
+                if rl.bond in ("partner", "family", "courting", "estranged"):
+                    rl.bond = "acquaintance"; rl.locked = False
+        return trio
+
+    def _warm_pair(self, a, b, attr=60, aff=60):
+        for x, y, v in ((a, b, attr), (b, a, aff)):
+            r = x.rel(y.rid)
+            r.bond = "acquaintance"; r.locked = False
+            r.attraction = r.affinity = v
+
+    def test_two_suitors_can_court_one_person(self):
+        sim, p = self._game(360)
+        a, b, c = self._single_trio(sim)
+        self._warm_pair(a, b); self._warm_pair(a, c)
+        sim.tuning.bonds.suitor_max = 2
+        sim._romance_progress(a, b)
+        sim._romance_progress(a, c)
+        self.assertEqual(sim._n_courting(a), 2)   # a love triangle
+
+    def test_suitor_max_one_forbids_triangles(self):
+        sim, p = self._game(360)
+        a, b, c = self._single_trio(sim)
+        self._warm_pair(a, b); self._warm_pair(a, c)
+        sim.tuning.bonds.suitor_max = 1
+        sim._romance_progress(a, b)
+        sim._romance_progress(a, c)
+        self.assertEqual(sim._n_courting(a), 1)   # classic: no rival suitor
+
+    def test_losing_suitor_is_jilted_when_rival_weds(self):
+        sim, p = self._game(360)
+        a, b, c = self._single_trio(sim)
+        sim.tuning.bonds.suitor_max = 2
+        self._warm_pair(a, b); self._warm_pair(a, c)
+        sim._romance_progress(a, b)
+        sim._romance_progress(a, c)               # b and c both court a
+        sim._wed(a, b)                            # a chooses b
+        self.assertNotEqual(a.rel(c.rid).bond, "courting")   # c is jilted
+        ds = sim.drives.get(c.rid, {}).get(b.rid, {})        # ...and resents b
+        self.assertGreater(ds.get("grievance", 0), 0)
+
     # --------------------------------------------------- 1.4b inheritance
     def _heirs_and_primary(self, sim, dec):
         heirs = [o for o in sim.residents if o.alive
