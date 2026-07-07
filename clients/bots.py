@@ -76,9 +76,12 @@ class Sleuth:
             runner = max((v for k, v in counts.items() if k != best),
                          default=0)
             last_day = sim.tick >= (sim.days - 1) * TICKS_PER_DAY
-            if counts[best] >= n_claims or \
-                    (last_day and counts[best] >= n_claims - 1
-                     and counts[best] > runner):
+            # a lone claim is never enough (a single emergent motive shouldn't
+            # convict on the last day of a 2-claim case); the endgame needs a
+            # strict lead of at least two supported claims.
+            endgame = last_day and counts[best] >= max(2, n_claims - 1) \
+                and counts[best] > runner
+            if counts[best] >= n_claims or endgame:
                 return f"accuse {first(sim.byid(best))}"
         if self.queue:
             return self.queue.pop(0)

@@ -1808,6 +1808,11 @@ _PROFILE_HINT = {
     "unreliable_witness": "One witness will not be enough. OPPORTUNITY needs "
                           "CORROBORATION — a second, independent sighting — "
                           "before it will hold.",
+    "confession": "The physical evidence is thin. Build the MOTIVE, then press "
+                  "the weak link — a CONFESSION is what will name them here.",
+    "contested_motive": "Two people had reason enough. Motive alone won't part "
+                        "them — it is the physical TRACE at the scene that "
+                        "settles who.",
 }
 
 

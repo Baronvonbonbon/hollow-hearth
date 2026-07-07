@@ -1881,15 +1881,16 @@ class TestCaseProfiles(unittest.TestCase):
 
     # ------------------------------------------------- the menu & mechanics
     def test_menu_is_live_and_varied(self):
+        from engine import profiles
         # over many seeds the harm-template profile actually varies
         seen = set()
         for seed in range(1, 40):
             t = Tuning()
             set_path(t, "templates.force", "disappearance")
+            set_path(t, "templates.difficulty_ramp", "false")  # full menu
             seen.add(Sim(seed, 6, t, with_mystery=True).mystery.profile.name)
-        self.assertGreater(len(seen), 1)
-        self.assertLessEqual(seen, {"textbook", "hidden_opportunity",
-                                    "frame", "unreliable_witness"})
+        self.assertGreater(len(seen), 2)
+        self.assertLessEqual(seen, set(profiles._HARM_MENU))
 
     def test_departure_keeps_textbook(self):
         t = Tuning()
@@ -1959,6 +1960,89 @@ class TestCaseProfiles(unittest.TestCase):
         sim.mystery.open_act3(sim)
         self.assertEqual(sim.mystery.profile.name, "frame")
         self.assertIn("identity", sim.mystery.discoverable)
+
+
+class TestHardProfilesAndRamp(unittest.TestCase):
+    """Phase 1.2c/1.2d: the confession (P5) and contested-motive (P6) profiles,
+    the campaign difficulty ramp, and the coverage/telemetry harness."""
+
+    def _forced(self, profile, seed=42, days=6):
+        t = Tuning()
+        set_path(t, "templates.force", "disappearance")
+        set_path(t, "templates.force_profile", profile)
+        sim = Sim(seed, days, t, with_mystery=True)
+        return sim, player_mod.make_player(sim)
+
+    def test_confession_converges_on_motive_and_a_confession(self):
+        sim, p = self._forced("confession")
+        m = sim.mystery
+        self.assertEqual(m.profile.claims, ("motive", "confession"))
+        m._grant(sim, p, m.clues["bad_blood"])
+        m._grant(sim, p, m.clues["motive"])
+        self.assertNotIn("identity", m.player_found)   # motive alone won't do
+        m._grant(sim, p, m.clues["confession"])
+        self.assertIn("identity", m.player_found)
+
+    def test_contested_motive_needs_the_trace_not_just_motive(self):
+        sim, p = self._forced("contested_motive")
+        m = sim.mystery
+        C, R = m.cast["culprit"], m.cast["red_herring"]
+        # the false motive makes R look motivated — but R has no trace
+        m._grant(sim, p, m.clues["motive_contested"])
+        self.assertEqual(m.claim_support(sim, p, "motive", R.rid), "supported")
+        self.assertEqual(m.claim_support(sim, p, "trace", R.rid), "none")
+        # the trace is what settles it on the real culprit
+        m._grant(sim, p, m.clues["means"])
+        m._grant(sim, p, m.clues["trace"])
+        self.assertIn("identity", m.player_found)
+        self.assertEqual(m.claim_support(sim, p, "trace", C.rid), "supported")
+
+    def test_accuse_weighs_the_profiles_own_claims(self):
+        # P5 conviction rests on motive+confession, not the fixed triple
+        sim, p = self._forced("confession")
+        m = sim.mystery
+        C = m.cast["culprit"]
+        for cid in ("bad_blood", "motive", "confession"):
+            m._grant(sim, p, m.clues[cid])
+        v = m.accuse(sim, p, C)
+        self.assertIn("confession", v["support"])
+        self.assertGreaterEqual(v["n_supported"], 2)
+
+    def test_difficulty_ramp_gates_hard_profiles_early(self):
+        from engine import profiles
+        t = Tuning()
+        set_path(t, "templates.force", "disappearance")
+        first_case, later = set(), set()
+        for seed in range(1, 40):
+            s1 = Sim(seed, 6, t, with_mystery=True)
+            first_case.add(s1.mystery.profile.name)
+        # a first case never draws a hard profile...
+        self.assertFalse(first_case & profiles._HARD)
+        # ...but a town several cases deep does
+        for seed in range(1, 40):
+            s = Sim(seed, 6, t, with_mystery=True)
+            s.case_count = 6
+            later.add(profiles.choose(s, "disappearance").name)
+        self.assertTrue(later & profiles._HARD)
+
+    def test_ramp_dial_off_opens_the_full_menu_immediately(self):
+        from engine import profiles
+        t = Tuning()
+        set_path(t, "templates.force", "disappearance")
+        set_path(t, "templates.difficulty_ramp", "false")
+        seen = {Sim(s, 6, t, with_mystery=True).mystery.profile.name
+                for s in range(1, 40)}
+        self.assertTrue(seen & profiles._HARD)
+
+    def test_profile_coverage_harness_runs(self):
+        from clients.validate import _profile_coverage, _clues_to_solve
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            _profile_coverage(6)
+        out = buf.getvalue()
+        for name in ("textbook", "confession", "contested_motive"):
+            self.assertIn(name, out)
+        self.assertNotIn("!!", out)                    # nothing unsolvable
 
 
 class TestBots(unittest.TestCase):

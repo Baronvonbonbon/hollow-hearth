@@ -554,6 +554,63 @@ class Mystery:
                  f"{first(C)}.")
         self._herrings(add, C, R, V)
 
+    def _build_confession_clues(self):
+        """P5: the physical evidence is thin — this case turns on a CONFESSION.
+        Build the motive, and it opens the way to the thing that names them
+        outright: a co-conspirator's account, or the culprit's own incautious
+        words, set down and lodged where they can be found. Work the story,
+        not the ledger."""
+        actors = self._case_actors()
+        C, V, R, postman, shopman, miller, gossip, ledger_keeper, near = actors
+        self.clues = {}
+        add = lambda **k: self.clues.__setitem__(k["cid"], Clue(**k))
+        self._spine(add, C, V, R, gossip, postman, ledger_keeper, near)
+        accomplice = self._neutral({C, V, R}, ("timid", "meek"))
+        # the weak link talked — and it was set down in a statement carried by
+        # the post, so a diligent search of the mails turns it up.
+        add(cid="confession", claim="confession", prereqs=["motive"],
+            source_kind="document", source_rid=postman.rid, reliability=0.95,
+            about_rid=C.rid, unlocked_by="confront",
+            text=f"A statement in the post, in {first(accomplice)}'s shaking "
+                 f"hand: it was {first(C)} — and here is how they know. As "
+                 f"good as a confession.")
+        add(cid="identity", claim="identity",
+            prereqs=["motive", "confession"],
+            source_kind="document", reliability=1.0, about_rid=C.rid,
+            text=f"Motive, and a confession that names {first(C)}: it is done.")
+        self._herrings(add, C, R, V)
+
+    def _build_contested_motive_clues(self):
+        """P6: the MEANS is plain and the deed certain — but two people had
+        reason to want it, and the town cannot say which. The physical TRACE
+        left at the scene is what parts the guilty from the merely bitter."""
+        actors = self._case_actors()
+        C, V, R, postman, shopman, miller, gossip, ledger_keeper, near = actors
+        self.clues = {}
+        add = lambda **k: self.clues.__setitem__(k["cid"], Clue(**k))
+        self._spine(add, C, V, R, gossip, postman, ledger_keeper, near)
+        # a SECOND, equally plausible motive — pointing the wrong way
+        add(cid="motive_contested", claim="motive", prereqs=[],
+            source_kind="testimony", source_rid=gossip.rid, reliability=0.7,
+            supports=False, about_rid=R.rid, unlocked_by="confront",
+            text=f"{first(R)} had every bit as much reason as anyone to wish "
+                 f"{first(V)} ill — the town is split on which of them it was.")
+        # the physical trace that settles it — tied to the real culprit
+        add(cid="trace", claim="trace", prereqs=["case_opened"],
+            source_kind="object", source_rid=miller.rid, reliability=0.9,
+            about_rid=C.rid, unlocked_by="scout",
+            text=f"Left at the scene, a thing that could only be {first(C)}'s — "
+                 f"the trace that no bitter word can explain away.")
+        add(cid="identity", claim="identity",
+            prereqs=["means", "trace"],
+            source_kind="observation", reliability=1.0, about_rid=C.rid,
+            text=f"The means, and a trace that is {first(C)}'s alone: it "
+                 f"could have been no one else.")
+        add(cid="alibi", claim="lead", prereqs=[],
+            source_kind="testimony", source_rid=C.rid, reliability=0.3,
+            supports=False, about_rid=C.rid, unlocked_by="scout",
+            text=f"{first(C)} swears they never left home that night.")
+
     def _herrings(self, add, C, R, V):
         """The passive red herrings shared by textbook/hidden/unreliable."""
         add(cid="rh_grudge", claim="motive", prereqs=[],
@@ -869,8 +926,11 @@ class Mystery:
         pre_event = not self.event_fired and self.goal.state == "active"
         # in the false mystery there is no culprit: every name is a wrong one
         correct = suspect is C and self.template != "departure"
+        # phase 1.2b: weigh the claims THIS case turns on (the profile's set —
+        # motive/means/opportunity for the classic shapes, but e.g.
+        # motive/confession for P5). Textbook is unchanged.
         support = {cl: self.claim_support(sim, player, cl, suspect.rid)
-                   for cl in ("motive", "means", "opportunity")}
+                   for cl in self.profile.claims}
         n_supported = sum(1 for v in support.values() if v == "supported")
 
         # a name alone does not carry the day: prevention needs at least one

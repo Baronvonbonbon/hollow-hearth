@@ -396,7 +396,11 @@ class TemplatesTuning:
     w_hidden: float = 0.7               # motive/means easy, opportunity gated
     w_frame: float = 0.6               # an innocent is set up; disprove it
     w_unreliable: float = 0.6          # one witness isn't enough; corroborate
+    w_confession: float = 0.5          # thin evidence; crack the weak link
+    w_contested: float = 0.5           # two motives, one trace to part them
     force_profile: str = ""             # name a profile (tests, scenarios)
+    difficulty_ramp: bool = True        # hard profiles fade in over a campaign
+    ramp_cases: int = 3                 # ...reaching full weight by ~this case
 
 
 @dataclass

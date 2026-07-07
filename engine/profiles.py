@@ -82,26 +82,66 @@ UNRELIABLE_WITNESS = CaseProfile(
     false_trail="passive",
 )
 
+# P5 — thin physical evidence; the case turns on a CONFESSION reached via motive.
+CONFESSION = CaseProfile(
+    name="confession",
+    claims=("motive", "confession"),
+    convergence=frozenset({"motive", "confession"}),
+    build=lambda m: m._build_confession_clues(),
+    depth={"motive": 2, "confession": 3},
+    corroborate=(),
+    false_trail="passive",
+)
+
+# P6 — the means is plain; TWO motives point two ways, a trace settles it.
+CONTESTED_MOTIVE = CaseProfile(
+    name="contested_motive",
+    claims=("motive", "means", "trace"),
+    convergence=frozenset({"means", "trace"}),
+    build=lambda m: m._build_contested_motive_clues(),
+    depth={"motive": 1, "means": 1, "trace": 2},
+    corroborate=(),
+    false_trail="passive",
+)
+
 REGISTRY = {p.name: p for p in
-            (TEXTBOOK, HIDDEN_OPPORTUNITY, FRAME, UNRELIABLE_WITNESS)}
+            (TEXTBOOK, HIDDEN_OPPORTUNITY, FRAME, UNRELIABLE_WITNESS,
+             CONFESSION, CONTESTED_MOTIVE)}
 
 # the harm-template menu (departure keeps its bespoke trail → textbook only)
-_HARM_MENU = ("textbook", "hidden_opportunity", "frame", "unreliable_witness")
+_HARM_MENU = ("textbook", "hidden_opportunity", "frame", "unreliable_witness",
+              "confession", "contested_motive")
+# the harder half — held back until a town has a case or two behind it, when
+# the campaign difficulty ramp is on
+_HARD = frozenset({"frame", "unreliable_witness", "confession",
+                   "contested_motive"})
 
 
 def choose(sim, template):
     """Pick the profile for a case, from a DEDICATED rng stream so the choice
     never shifts the town simulation. --classic-clues (or a forced profile)
-    overrides; the false mystery (departure) always keeps textbook."""
+    overrides; the false mystery (departure) always keeps textbook. With the
+    campaign difficulty ramp on (1.2d), a town's FIRST case skews to the
+    gentler profiles to teach the shape; the harder ones enter as cases
+    accumulate."""
     tt = sim.tuning.templates
     if getattr(tt, "force_profile", "") in REGISTRY:
         return REGISTRY[tt.force_profile]
     if getattr(tt, "classic_clues", False) or template == "departure":
         return TEXTBOOK
     weights = {"textbook": tt.w_textbook, "hidden_opportunity": tt.w_hidden,
-               "frame": tt.w_frame, "unreliable_witness": tt.w_unreliable}
+               "frame": tt.w_frame, "unreliable_witness": tt.w_unreliable,
+               "confession": tt.w_confession,
+               "contested_motive": tt.w_contested}
     names = list(_HARM_MENU)
     w = [max(0.0, weights[n]) for n in names]
+    if getattr(tt, "difficulty_ramp", True):
+        # the hard profiles fade IN over the first few cases (case_count is
+        # 1-based); by ~case 3 they carry full weight.
+        case = max(0, getattr(sim, "case_count", 1) - 1)
+        ramp = min(1.0, case / max(1, tt.ramp_cases))
+        w = [wi * (ramp if names[i] in _HARD else 1.0)
+             for i, wi in enumerate(w)]
     if sum(w) <= 0:
         return TEXTBOOK
     return REGISTRY[sim.stream("casegen").choices(names, weights=w)[0]]
