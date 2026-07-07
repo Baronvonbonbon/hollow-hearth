@@ -1556,6 +1556,11 @@ def cmd_propose(sim, player, args):
     ra = player.rel(o.rid)
     ra.bond = ro.bond = "partner"
     ra.locked = ro.locked = True
+    # marriage is exclusive: clear any courtship the two were in with others,
+    # so no jilted suitor's stale 'courting' bond ripens into a rival wedding
+    # to the very person you just married.
+    sim._break_courtships(player, o.rid)
+    sim._break_courtships(o, player.rid)
     if sim.player_dwelling in ("rented", "owned"):
         o.home = player.home
     else:

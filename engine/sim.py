@@ -585,9 +585,29 @@ class Sim:
             self.record("feud", a, b,
                         f"Bad blood hardens: {first(a)} and {first(b)} are enemies now.")
 
+    def _break_courtships(self, r, keep_rid):
+        """End every courtship r is in with anyone but keep_rid, both ways —
+        called when r weds, so no stale 'courting' bond lingers to fire a
+        second marriage and leave someone partnered to two people at once."""
+        for oid, rel in list(r.rels.items()):
+            if oid == keep_rid or rel.bond != "courting":
+                continue
+            rel.bond = "friend"
+            o = self.byid(oid)
+            if o is not None:
+                oro = o.rel(r.rid)
+                if oro.bond == "courting":
+                    oro.bond = "friend"
+
     def _romance_progress(self, a, b):
         bt = self.tuning.bonds
         ra, rb = a.rel(b.rid), b.rel(a.rid)
+        # a courtship whose member has since wed another is over — dissolve it,
+        # so it can never ripen into a second, bigamous marriage.
+        if ra.bond == "courting" and (self._partnered(a) or self._partnered(b)):
+            self._break_courtships(a, b.rid)
+            self._break_courtships(b, a.rid)
+            return
         both = min(ra.attraction, rb.attraction), min(ra.affinity, rb.affinity)
         if ra.bond not in ("partner", "family", "colleague") \
                 and both[0] > bt.courting_attraction and both[1] > bt.courting_affinity:
@@ -599,9 +619,12 @@ class Sim:
                             f"{first(a)} and {first(b)} have started courting.")
             elif both[1] > bt.marriage_affinity \
                     and min(ra.trust, rb.trust) > bt.marriage_trust \
+                    and not self._partnered(a) and not self._partnered(b) \
                     and self.rng.random() < bt.marriage_chance:
                 ra.bond = rb.bond = "partner"; ra.locked = rb.locked = True
                 b.home = a.home
+                self._break_courtships(a, b.rid)   # marriage is exclusive:
+                self._break_courtships(b, a.rid)   # no other suitors left waiting
                 self.record("marriage", a, b,
                             f"{first(a)} and {first(b)} are to be married!")
 
