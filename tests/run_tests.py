@@ -2203,5 +2203,143 @@ class TestBots(unittest.TestCase):
                              sum(r["crime"] for r in idle))
 
 
+class TestHearts(unittest.TestCase):
+    """Phase 1.3: affairs, jealousy & partings — and the marriage-exclusivity
+    bug the casual 100-day playtest surfaced."""
+
+    def _game(self, seed=42, job="", mystery=False, **kw):
+        t = Tuning()
+        t.pacing.acts_enabled = mystery
+        sim = Sim(seed, 0, t, with_mystery=mystery, **kw)
+        return sim, player_mod.make_player(sim, job=job)
+
+    def _two_npcs(self, sim, n=2):
+        return [r for r in sim.residents if not r.is_player and r.alive][:n]
+
+    # --------------------------------------------------- the bug: exclusivity
+    def test_marriage_is_exclusive_stale_courtship_cannot_bigamy(self):
+        sim, p = self._game(360)
+        a, b, c = self._two_npcs(sim, 3)
+        # a is courting b; then b weds c (as the player's propose would do)
+        a.rel(b.rid).bond = b.rel(a.rid).bond = "courting"
+        sim._wed(b, c)
+        # b's stale courtship with a must be gone; nobody holds two partners
+        self.assertNotEqual(b.rel(a.rid).bond, "courting")
+        for r in sim.residents:
+            partners = [oid for oid, rl in r.rels.items() if rl.bond == "partner"]
+            self.assertLessEqual(len(partners), 1, f"{r.name} doubly-wed")
+
+    def test_player_propose_clears_rival_courtship(self):
+        sim, p = self._game(360)
+        a, rival = self._two_npcs(sim, 2)
+        # rival is courting the person the player is about to marry (a)
+        a.rel(rival.rid).bond = rival.rel(a.rid).bond = "courting"
+        a.rel(p.rid).affinity = a.rel(p.rid).attraction = 80
+        p.rel(a.rid).affinity = p.rel(a.rid).attraction = 80
+        p.location = a.location; a.travel_until = 0; a.action = "idle"
+        player_mod.execute(sim, p, f"propose {first(a).lower()}")
+        self.assertEqual(a.rel(p.rid).bond, "partner")
+        self.assertNotEqual(a.rel(rival.rid).bond, "courting")
+
+    # --------------------------------------------------- the parting primitive
+    def test_dissolve_returns_the_in_marrier_home(self):
+        sim, p = self._game(360)
+        a, b = self._two_npcs(sim, 2)
+        a_home, b_home = a.home, b.home
+        sim._wed(a, b)                      # b moves into a's home
+        self.assertEqual(b.home, a_home)
+        sim.dissolve_partnership(a, b)
+        self.assertEqual(a.rel(b.rid).bond, "estranged")
+        self.assertFalse(a.rel(b.rid).locked)
+        self.assertEqual(a.home, a_home)    # owner keeps the home
+        self.assertEqual(b.home, b_home)    # in-marrier goes back
+
+    # --------------------------------------------------- jealousy
+    def test_discovery_gives_the_spouse_a_grievance_toward_the_rival(self):
+        from engine import hearts
+        sim, p = self._game(360)
+        strayer, spouse, rival = self._two_npcs(sim, 3)
+        sim._wed(strayer, spouse)
+        af = hearts.start_affair(sim, strayer, rival)
+        hearts._discover(sim, af)
+        ds = sim.drives.get(spouse.rid, {}).get(rival.rid, {})
+        self.assertGreater(ds.get("grievance", 0), 0)
+        self.assertTrue(af["discovered"])
+
+    # --------------------------------------------------- jilted suitor grudge
+    def test_jilted_suitor_carries_a_grudge(self):
+        sim, p = self._game(360)
+        jilted, beloved, rival = self._two_npcs(sim, 3)
+        # jilted was courting `beloved`, who then weds `rival` instead
+        jilted.rel(beloved.rid).bond = beloved.rel(jilted.rid).bond = "courting"
+        a0 = jilted.rel(beloved.rid).affinity
+        sim._wed(beloved, rival)
+        # a wound toward the one who threw them over...
+        self.assertLess(jilted.rel(beloved.rid).affinity, a0)
+        # ...and a seed of resentment toward the rival who won them
+        ds = sim.drives.get(jilted.rid, {}).get(rival.rid, {})
+        self.assertGreater(ds.get("grievance", 0), 0)
+
+    # --------------------------------------------------- full lifecycle, capped
+    def test_affair_lifecycle_never_produces_a_bigamist(self):
+        t = Tuning()
+        t.hearts.form_chance = 1.0; t.hearts.form_attraction_min = 1.0
+        t.hearts.discover_chance = 1.0
+        t.hearts.elope_chance = 1.0; t.hearts.elope_attraction_min = 1.0
+        sim = Sim(360, 40, t)
+        sim.run()
+        self.assertTrue(sim.affairs, "no affairs formed under forced dials")
+        for r in sim.residents:
+            partners = [oid for oid, rl in r.rels.items() if rl.bond == "partner"]
+            self.assertLessEqual(len(partners), 1, f"{r.name} doubly-wed")
+
+    def test_affairs_are_capped(self):
+        t = Tuning()
+        t.hearts.form_chance = 1.0; t.hearts.form_attraction_min = 1.0
+        t.hearts.discover_chance = 0.0        # keep them all live
+        sim = Sim(360, 20, t)
+        sim.run()
+        live = [af for af in sim.affairs if not af["resolved"]]
+        self.assertLessEqual(len(live), t.hearts.max_affairs)
+
+    # --------------------------------------------------- player verbs
+    def test_player_can_court_a_married_soul_into_an_affair(self):
+        from engine import hearts
+        sim, p = self._game(360)
+        o, spouse = self._two_npcs(sim, 2)
+        sim._wed(o, spouse)
+        o.rel(p.rid).affinity = 40; p.rel(o.rid).affinity = 40
+        o.rel(p.rid).attraction = 40; p.rel(o.rid).attraction = 40
+        p.location = o.location; o.travel_until = 0; o.action = "idle"
+        player_mod.execute(sim, p, f"court {first(o).lower()}")
+        self.assertTrue(hearts._in_affair(sim, p, o))
+
+    def test_player_leave_ends_marriage_and_returns_to_tavern(self):
+        sim, p = self._game(360)
+        o = self._two_npcs(sim, 1)[0]
+        o.rel(p.rid).affinity = o.rel(p.rid).attraction = 80
+        p.rel(o.rid).affinity = p.rel(o.rid).attraction = 80
+        p.location = o.location; o.travel_until = 0; o.action = "idle"
+        player_mod.execute(sim, p, f"propose {first(o).lower()}")
+        self.assertEqual(p.rel(o.rid).bond, "partner")
+        player_mod.execute(sim, p, f"leave {first(o).lower()}")
+        self.assertEqual(p.rel(o.rid).bond, "estranged")
+        self.assertEqual(sim.player_dwelling, "tavern")
+
+    # --------------------------------------------------- snapshot
+    def test_affairs_and_prev_homes_round_trip(self):
+        from engine import hearts
+        sim, p = self._game(360)
+        a, b, c = self._two_npcs(sim, 3)
+        sim._wed(a, b)
+        hearts.start_affair(sim, a, c)
+        path = os.path.join(os.path.dirname(__file__), "_hearts_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(len(sim2.affairs), len(sim.affairs))
+        self.assertEqual(sim2.prev_homes.get(b.rid), sim.prev_homes.get(b.rid))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

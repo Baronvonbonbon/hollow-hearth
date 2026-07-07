@@ -386,6 +386,29 @@ class RomanceTuning:
 
 
 @dataclass
+class HeartsTuning:
+    """Affairs, jealousy, and partings (phase 1.3). Kept 'occasional' by a
+    town-wide cap and low daily chances — a rare, dramatic thread."""
+    max_affairs: int = 2                # town-wide cap on live affairs
+    form_chance: float = 0.06           # daily odds a new affair kindles
+    form_attraction_min: float = 30.0   # ...between a pair drawn at least this
+    discover_chance: float = 0.14       # daily odds a live affair is found out
+    elope_chance: float = 0.10          # discovered + hot → the strayer leaves
+    elope_attraction_min: float = 62.0
+    bustup_chance: float = 0.22         # discovered → the affair collapses
+    reconcile_chance: float = 0.05      # an estranged pair may, rarely, mend
+    fizzle_days: int = 12               # an undiscovered affair cools after this
+    jealousy_grievance: float = 0.5     # spouse's grievance toward the rival
+    jealousy_affinity_hit: float = 30.0 # ...and the wound to the straying spouse
+    jilt_affinity_hit: float = 18.0     # a jilted suitor's wound (wedded & rival)
+    jilt_grievance: float = 0.25        # ...and a seed of resentment
+    kin_affinity_hit: float = 12.0      # a wronged spouse's kin cool on the strayer
+    part_affinity_floor: float = -25.0  # estranged partners land here
+    confront_chance: float = 0.5        # player confront lands the blow / cools it
+    forgive_relief: float = 0.4         # player forgive drains the jealousy grievance
+
+
+@dataclass
 class TemplatesTuning:
     """Which mystery is cast. 'departure' is the false mystery: no crime
     at all — the vanished left of their own will."""
@@ -686,6 +709,7 @@ class Tuning:
     mastery: MasteryTuning = field(default_factory=MasteryTuning)
     calendar: CalendarTuning = field(default_factory=CalendarTuning)
     romance: RomanceTuning = field(default_factory=RomanceTuning)
+    hearts: HeartsTuning = field(default_factory=HeartsTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

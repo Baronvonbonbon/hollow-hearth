@@ -45,7 +45,14 @@ Commands:
   sell <item> [n]            sell produce & wares at market (a living of your own)
   larder                     your holding: larder, rows, coop
   apply <trade>              take up different work (deputy needs trust)
-  court <name> / propose     a courtship, and maybe a household
+  court <name> / propose     a courtship, and maybe a household — court a soul
+                             already spoken for (or court while wed) and it is
+                             no courtship but an AFFAIR, with all its danger
+  leave <name>               end your own marriage (they keep the home if it's
+                             theirs; you take a room back at the Tavern)
+  confront <name>            have it out with a straying spouse or their lover —
+                             a public scene that may shatter the affair
+  forgive <name>             let go of the jealousy, and warm back toward them
   favors                     what the town has asked of you
   lend <name>                make good on a neighbour's asked-for loan
   deliver <name>             hand over a parcel you were trusted with
@@ -1516,8 +1523,12 @@ def cmd_court(sim, player, args):
     rel_o = o.rel(player.rid)
     if rel_o.bond in ("family",):
         return "that would not do, and you know it.", 0
-    if sim._partnered(o):
-        return f"{first(o)} is spoken for.", 1
+    # courting the spoken-for (or courting another while you yourself are wed)
+    # is no courtship at all — it is the start of an affair (phase 1.3).
+    theirs = sim._partnered(o) and player.rel(o.rid).bond != "partner"
+    yours = sim._partnered(player) and player.rel(o.rid).bond != "partner"
+    if theirs or yours:
+        return _court_affair(sim, player, o)
     if rel_o.affinity < rt.court_min_affinity:
         return f"{first(o)} deflects it kindly — they hardly know you. "\
                f"(warm them up first)", 2
@@ -1537,6 +1548,99 @@ def cmd_court(sim, player, args):
              "give it a little time before courting them again)"
     return f"a walk, a word, a look held — {first(o)} smiles despite " \
            f"themselves.{suffix}", 3
+
+
+def _court_affair(sim, player, o):
+    """An affair, from the player's side: build a forbidden attraction, and once
+    it kindles, start it as a real affair arc that hearts.py will carry to
+    discovery and — if you both dare — an elopement."""
+    from engine import hearts
+    rt, ht = sim.tuning.romance, sim.tuning.hearts
+    if o.rel(player.rid).affinity < rt.court_min_affinity:
+        return f"{first(o)} keeps a careful distance — there's not enough " \
+               f"between you to risk so much.", 2
+    key = (o.rid, "court")
+    fresh = sim.tick - sim.player_chats.get(key, -9999) \
+        >= sim.tuning.life.chat_cooldown_hours * TICKS_PER_HOUR
+    if fresh:
+        sim.player_chats[key] = sim.tick
+        sim._adj(player, o, attr=rt.court_attraction_gain, aff=2)
+        sim._adj(o, player, attr=rt.court_attraction_gain - 1, aff=2)
+    pull = min(player.rel(o.rid).attraction, o.rel(player.rid).attraction)
+    if pull >= ht.form_attraction_min and not hearts._in_affair(sim, player, o):
+        hearts.start_affair(sim, player, o)
+        who = "you both are spoken for" if sim._partnered(player) \
+            and sim._partnered(o) else "one of you is spoken for"
+        return f"something kindles between you and {first(o)} that should not " \
+               f"have — {who}, and you both know the danger of it now.", 3
+    suffix = "" if fresh else " (give it time before you press again)"
+    return f"a look held too long with {first(o)}; whatever this is, it is " \
+           f"not nothing.{suffix}", 3
+
+
+def cmd_leave(sim, player, args):
+    """End your own marriage (phase 1.3). The owner keeps the home; if you
+    married into theirs, you move back to a room at the Tavern."""
+    o = _find(sim, args)
+    if not o:
+        return "leave whom?", 0
+    if player.rel(o.rid).bond != "partner":
+        return f"{first(o)} is not yours to leave.", 0
+    sim.dissolve_partnership(player, o, reason="left by the player")
+    moved = ""
+    if sim.player_dwelling == "spouse":
+        player.home = "the Tavern"
+        player.homeless = False
+        sim.player_dwelling = "tavern"
+        sim.player_arrears = 0.0
+        moved = " You take a room back at the Tavern, and the quiet of it " \
+                "is its own kind of loud."
+    return f"you tell {first(o)} it is over between you. They go still, then " \
+           f"cold.{moved}", 4
+
+
+def cmd_confront(sim, player, args):
+    """Have it out — with a straying spouse or the rival who took them. A public
+    scene; it may shatter the affair, or only the peace (phase 1.3)."""
+    from engine import hearts
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to confront.", 1
+    ht = sim.tuning.hearts
+    spouse = hearts._partner_of(sim, player)
+    af = None
+    for a in sim.affairs:
+        if a["resolved"]:
+            continue
+        ids = {a["a"], a["b"]}
+        if spouse and spouse.rid in ids and (o.rid in ids or o is spouse):
+            af = a
+            break
+    p = sim.town.places[player.location]
+    sim.v_insult(player, o, p)                 # hard words, before the room
+    if af and sim.stream("hearts").random() < ht.confront_chance:
+        hearts._bustup(sim, af)
+        return f"you have it out with {first(o)} where the whole room can " \
+               f"hear. Something breaks in the telling — the affair cannot " \
+               f"survive the daylight you've thrown on it.", 3
+    return f"you confront {first(o)} — hard words, and every head turns. " \
+           f"Nothing is mended; but nothing is hidden now, either.", 3
+
+
+def cmd_forgive(sim, player, args):
+    """Choose to forgive — drain the jealousy, and warm back toward them."""
+    o = _find(sim, args)
+    if not o:
+        return "forgive whom?", 0
+    ht = sim.tuning.hearts
+    ds = sim.drives.get(player.rid, {}).get(o.rid)
+    relief = ""
+    if ds and ds.get("grievance", 0) > 0:
+        ds["grievance"] = clamp(ds["grievance"] - ht.forgive_relief, 0, 1)
+        relief = " The knot of it in your chest loosens."
+    sim._adj(player, o, aff=8, trust=4)
+    sim._adj(o, player, aff=4, trust=2)
+    return f"you choose to forgive {first(o)}.{relief}", 2
 
 
 def cmd_propose(sim, player, args):
@@ -1562,6 +1666,7 @@ def cmd_propose(sim, player, args):
     sim._break_courtships(player, o.rid)
     sim._break_courtships(o, player.rid)
     if sim.player_dwelling in ("rented", "owned"):
+        sim.prev_homes.setdefault(o.rid, o.home)   # so a parting sends them back
         o.home = player.home
     else:
         player.home = o.home
@@ -2057,6 +2162,7 @@ COMMANDS = {
     "larder": cmd_larder,
     "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
     "court": cmd_court, "propose": cmd_propose,
+    "leave": cmd_leave, "confront": cmd_confront, "forgive": cmd_forgive,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "status": cmd_status,
 }

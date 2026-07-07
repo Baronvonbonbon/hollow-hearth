@@ -1,0 +1,1738 @@
+==========================================================================
+  HOLLOW HEARTH — Phase 0.9 village simulation
+  21 residents, endless (day 100), seed 360
+==========================================================================
+
+THE VILLAGE
+--------------------------------------------------------------------------
+  Agnes Bram             22  miller at the Mill  [standing 50, newcomer]
+    curious, warm, honest
+  Agnes Pike             80  retired  [standing 46, old_family]  †
+    cheerful, sociable
+    ties: family of Lottie; enemy of Winifred
+  Ambrose Vane           21  postman at the Post Office  [standing 32, newcomer]
+    gloomy, honest, gossipy
+    ties: close friend of Lottie; partner of Silas; close friend of Edith
+  Amos Ashby             78  farmer at the Fields  [standing 14, old_family]  †
+    proud, hot_tempered, warm
+    ties: close friend of Lottie; close friend of Silas; close friend of Wren
+  Amos Dell              58  baker at the Bakery  [standing 47, newcomer]  †
+    sociable, honest
+    ties: family of Silas; courting of Wren; enemy of Amos F.
+  Amos Fenwick           38  blacksmith at the Smithy  [standing 26, newcomer]  †
+    gloomy, honest, timid
+    ties: apprentice of Lottie; enemy of Amos D.; family of Wren
+  Barnaby Thorn          56  farmer at the Fields  [standing 30, newcomer]
+    secretive, cheerful
+    ties: close friend of Opal
+  Cordelia Larch         63  farmer at the Fields  [standing 15, newcomer]  †
+    hot_tempered, solitary, generous
+    ties: enemy of Silas; family of Edith; enemy of Amos F.
+  Edith Larch            56  tavern keeper at the Tavern  [standing 27, old_family]  †
+    timid, warm
+    ties: close friend of Wren; close friend of Ambrose; close friend of Opal
+  Ezra Rooke             54  constable at the Watch House  [standing 43, newcomer]
+    sociable, solitary, greedy
+    ties: close friend of Silas; close friend of Opal; courting of Mabel
+  Horace Larch           33  farmer at the Fields  [standing 15, old_family]  †
+    lazy, solitary, honest
+    ties: close friend of Edith; enemy of Wren; courting of Opal
+  Lottie Pike            61  blacksmith at the Smithy  [standing 44, old_family]  †
+    cunning, lazy, timid
+    ties: close friend of Wren; close friend of Opal; mentor of Amos F.
+  Mabel Ashby            22  doctor at the Surgery  [standing 64, old_family]
+    generous, curious
+    ties: close friend of Lottie; close friend of Silas; close friend of Edith
+  Mabel Bram             29  blacksmith at the Smithy  [standing 49, newcomer]
+    cheerful, curious
+  Opal Vane              21  farmer at the Fields  [standing 31, old_family]
+    secretive, cunning
+    ties: close friend of Lottie; close friend of Silas; close friend of Edith
+  Reuben Thorn           40  tavern keeper at the Tavern  [standing 24, old_family]  †
+    generous, greedy
+    ties: partner of Lottie; close friend of Silas; close friend of Edith
+  Rue Vessel             30  newcomer  [standing 20, newcomer]
+    curious
+    ties: partner of Edith
+  Silas Dell             43  miller at the Mill  [standing 25, old_family]  †
+    sociable, generous, devout
+    ties: family of Amos D.; partner of Ambrose; close friend of Opal
+  Susannah Pike          36  tavern keeper at the Tavern  [standing 43, newcomer]
+    solitary, lazy, timid
+  Winifred Culpepper     53  gravedigger at the Churchyard  [standing 16, newcomer]
+    gossipy, lazy, cheerful
+    ties: close friend of Lottie; close friend of Edith; close friend of Ambrose
+  Wren Fenwick           56  parson at the Church  [standing 63, newcomer]
+    warm, secretive
+    ties: close friend of Lottie; courting of Amos D.; close friend of Edith
+
+FACTIONS & INSTITUTIONS
+--------------------------------------------------------------------------
+  Factions: 9 old families vs 12 newcomers
+  Church  : Silas, Wren, Winifred
+  Watch   : Ambrose, Ezra
+  Market  : Lottie, Amos D., Silas, Edith, Amos F., Reuben, Mabel B., Susannah, Agnes B.
+  Grange  : Opal, Cordelia, Horace, Amos A., Barnaby
+
+THE MAP — public places & neighbourhoods
+--------------------------------------------------------------------------
+  the Market Square    public   ['busy', 'open']
+  the Tavern           public  (kept by Susannah)  ['drink', 'loud']
+  the Church           public   ['quiet', 'sacred']
+  the Churchyard       semi    (kept by Winifred)  ['quiet', 'sacred', 'isolated']
+  the General Store    semi     ['busy']
+  the Post Office      semi   
+  the Surgery          semi     ['quiet']
+  the Smithy           semi    (kept by Mabel B.)  ['loud']
+  the Schoolhouse      semi   
+  the Bakery           semi    (kept by Amos D.)
+  the Mill             semi    (kept by Agnes B.)  ['isolated']
+  the Draper's         semi    (kept by Amos F.)
+  the Watch House      semi   
+  the Fields           public   ['open']
+  the old bridge       public   ['isolated', 'quiet']
+  the millpond         public   ['isolated', 'quiet']
+  the crossroads       public   ['isolated']
+  · Lottie's nearest neighbours: Mabel B.
+
+PAST CASES — this town remembers
+--------------------------------------------------------------------------
+  #1: the poisoning of Amos Fenwick (culprit: Amos Dell) — collapsed
+  #2: the departure of Amos Dell (culprit: Amos Dell) — resolved
+  #3: the theft of Winifred Culpepper (culprit: Silas Dell) — collapsed
+  #4: the disappearance of Winifred Culpepper (culprit: Wren Fenwick) — collapsed
+  #5: the disappearance of Ambrose Vane (culprit: Edith Larch) — collapsed
+  #6: the poisoning of Amos Ashby (culprit: Reuben Thorn) — collapsed
+  #7: the theft of Reuben Thorn (culprit: Amos Ashby) — collapsed
+
+THE CASE — hidden ground truth
+--------------------------------------------------------------------------
+  Template : The Poisoning  (case #8)
+  Victim   : Winifred Culpepper (gravedigger)
+  Culprit  : Wren Fenwick (parson)
+  Motive   : To settle a feud with Winifred that had festered for years
+  Means    : a vial of laudanum
+  Site     : Winifred Culpepper's cottage
+  Red herring: Opal Vane — a plausible but innocent suspect
+
+THE PLOT, AS IT ACTUALLY UNFOLDED — the culprit's own diary
+--------------------------------------------------------------------------
+    ✦  Sun 20:40     bought a vial of laudanum at the store
+    ✦  Mon 19:20     quarrelled with Winifred at the Tavern in front of everyone
+    ✦  Sun 00:00     the moment passed; the plan came to nothing
+  Plan: acquire✓ → confront✓ → scout✗ → dose✗   [failed]
+
+WHERE THE EVIDENCE LIVES — clue placements (your job is your lens)
+--------------------------------------------------------------------------
+    ·[   lead    ] Gossip at the tavern: Wren and Winifred had bad blood between them.
+         — via testimony from Ambrose the postman  (reliability 70%)
+    ·[  motive   ] A letter in the post reveals Wren's reason to act to settle a feud with Winifred that had festered for years.
+         — via document from Ambrose the postman  (reliability 90%)
+    ·[   means   ] The store ledger shows Wren bought a vial of laudanum shortly before.
+         — via object from Ezra the constable  (reliability 90%)
+    ·[opportunity] Silas thinks they saw Wren near Winifred's cottage that night — but the light was poor, and they won't swear to it.
+         — via testimony from Silas the miller  (reliability 40%)
+    ·[opportunity] Wren, normally home by dark, kept no such routine that night.
+         — via observation  (reliability 50%)
+    ·[ identity  ] Motive, means, and two independent sightings converge on Wren.
+         — via observation  (reliability 100%)
+    ·[  motive   ] Opal also bore Winifred a grudge — an easy suspect.
+         — via testimony from Opal the farmer  (reliability 50%)  [RED HERRING]
+    ·[   lead    ] Wren swears they never left home that night.
+         — via testimony from Wren the parson  (reliability 30%)  [RED HERRING]
+
+SOLVABILITY PROOF — an ideal investigator's deduction path
+--------------------------------------------------------------------------
+    0. discover “case_opened” [lead]
+    1. discover “bad_blood” [lead]
+    2. discover “motive” [motive]  (unlocked by: bad_blood)
+    3. discover “means” [means]  (unlocked by: case_opened)
+    4. discover “proximity” [opportunity]  (unlocked by: bad_blood)
+    5. discover “anomaly” [opportunity]  (unlocked by: bad_blood)
+    6. discover “identity” [identity]  (unlocked by: motive, means, proximity, anomaly)
+    7. discover “rh_grudge” [motive]
+    8. discover “alibi” [lead]  (unlocked by: bad_blood)
+
+  ✔ Case is SOLVABLE from a cold start.
+    WHO : Wren Fenwick
+    HOW : a vial of laudanum, near Winifred Culpepper's cottage   [means + proximity]
+    WHY : to settle a feud with Winifred that had festered for years   [motive]
+
+OUTCOME
+--------------------------------------------------------------------------
+  ✔ PREVENTED. Winifred is safe — the plot collapsed (the town grew wary, and the moment never came).
+    But motive, means, and the quarrel all still happened, so the PLOT
+    remains fully reconstructable: you can prove what Wren intended.
+    (Best ending: the tragedy averted AND the truth understood.)
+    Winifred had been quietly warned to stay among folk.
+
+THE HEADLINE RUMOR (a real clue — watch it rot)
+--------------------------------------------------------------------------
+  TRUTH: “Wren Fenwick was seen arguing with Winifred Culpepper near Winifred Culpepper's cottage, that night”
+  First known to Opal.
+
+THE CHRONICLE
+--------------------------------------------------------------------------
+
+  ── Day 1 (Mon) ────────────────────────────────────────
+    ⚔ Mon 18:40      Cordelia and Silas quarrelled at the Tavern.
+    ☒ Mon 19:20      Bad blood hardens: Cordelia and Amos F. are enemies now.
+    ⚔ Mon 19:20      Cordelia and Amos F. quarrelled at the Tavern.
+       — 78 chats, 4 quarrels, 1 life-events, 0 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 2 (Tue) ────────────────────────────────────────
+    ✦ Tue 08:00      Agnes Pike has taken ill and keeps to bed.
+    £ Tue 09:40      Edith has paid Mabel back the £41 owed — a weight off both their shoulders.
+    ☍ Tue 16:00      Cordelia confronted Opal over the talk going round.
+    🗣 Tue 16:00      Cordelia confronted Opal over the rumor: “Cordelia Larch quarrelled with Amos Fenwick near the old bridge, late one evening”.
+    ✦ Tue 18:00      The grange sups together at the Tavern — trade talk and long tables.
+    £ Tue 19:00      Amos F. lent Winifred £16.1 in a hard week.
+    ✦ Tue 19:30      Words were had between Horace and Wren at the grange supper — the room went quiet.
+       — 74 chats, 0 quarrels, 3 life-events, 6 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 3 (Wed) ────────────────────────────────────────
+    ✦ Wed 09:00      Market day! The square fills with stalls and gossip.
+    ✦ Wed 19:00      A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+       — 70 chats, 2 quarrels, 0 life-events, 6 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 4 (Thu) ────────────────────────────────────────
+    † Thu 04:00      Agnes Pike has died in the night.
+    † Thu 04:00        Agnes Pike's estate (£62.6) passes to Lottie.
+    £ Thu 07:40      Lottie has paid Opal back the £31 owed — a weight off both their shoulders.
+    🗡 Thu 17:00      Lottie betrayed a secret Wren had confided.
+    🗣 Thu 20:40      Wren has heard what the village is saying about them, and keeps to themselves.
+    £ Thu 21:50      Mabel lent Reuben £17 in a hard week.
+       — 68 chats, 2 quarrels, 4 life-events, 3 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 5 (Fri) ────────────────────────────────────────
+    ✦ Fri 00:00      Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+    🗣 Fri 11:00      Silas hotly denies the story: “Silas Dell was seen talking with Amos D. near the crossroads, and it was nothing”, they insist.
+    🗡 Fri 16:10      Reuben betrayed a secret Silas had confided.
+    ✦ Fri 19:00      Cards night at the Tavern — coin on the table and eyes across it.
+    £ Fri 21:00      Lottie lent Silas £22.4 in a hard week.
+    🗣 Fri 22:20      Silas hotly denies the story: “Silas Dell was seen talking with Amos F. near the mill, and it was nothing”, they insist.
+       — 77 chats, 1 quarrels, 2 life-events, 15 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 6 (Sat) ────────────────────────────────────────
+    ✦ Sat 10:00      A grey storm rolls off the fells; folk keep indoors.
+    ⚔ Sat 19:50      Wren and Horace quarrelled at the Market Square.
+    £ Sat 21:50      Ezra lent Ambrose £18.9 in a hard week.
+       — 74 chats, 2 quarrels, 1 life-events, 16 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 7 (Sun) ────────────────────────────────────────
+    ✦ Sun 17:00      The choir gathers at the Church; voices carry out over the lane.
+       — 68 chats, 0 quarrels, 0 life-events, 8 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 8 (Mon) ────────────────────────────────────────
+    👁 Mon 00:00      Ezra has heard enough about Silas to start keeping a quiet eye on them.
+    🗣 Mon 00:00      The village has begun to look askance at Mabel — the talk is doing its work.
+    ✦ Mon 10:00      A grey storm rolls off the fells; folk keep indoors.
+    ❀ Mon 15:40      Amos D. and Wren have started courting.
+       — 62 chats, 0 quarrels, 1 life-events, 13 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 9 (Tue) ────────────────────────────────────────
+    👁 Tue 00:00      Silas keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    🗣 Tue 07:30      Mabel hotly denies the story: “Mabel Ashby was seen talking with Amos F. near the mill, and it was nothing”, they insist.
+    🗣 Tue 10:40      Opal has heard what the village is saying about them, and keeps to themselves.
+    ✦ Tue 18:00      The grange sups together at the Tavern — trade talk and long tables.
+    🗡 Tue 19:10      Amos D. betrayed a secret Silas had confided.
+       — 74 chats, 1 quarrels, 1 life-events, 15 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 10 (Wed) ────────────────────────────────────────
+    👁  Wed 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    ✦  Wed 00:00     Something has curdled in the valley — you can feel it in how doors close at dusk.
+    👁  Wed 07:30     Rue lays it out plainly: Amos D. means harm to Amos F.. The village stirs; watch is set.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Wed 12:00     The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Wed 12:40     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the Tavern, and it was nothing”, they insist.
+    🗣  Wed 13:50     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the Church, and it was nothing”, they insist.
+    ⚔  Wed 14:20     Cordelia and Silas quarrelled at the Market Square.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    🗡  Wed 20:10     Amos F. betrayed a secret Wren had confided.
+       — 122 chats, 4 quarrels, 1 life-events, 40 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 11 (Thu) ────────────────────────────────────────
+    🗣  Thu 15:30     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Thu 16:50     Amos Dell was seen buying a paper of rat-bane at the store — an odd purchase, folk thought.
+    🗡  Thu 22:00     Lottie betrayed a secret Wren had confided.
+       — 68 chats, 0 quarrels, 1 life-events, 23 deliberate distortions; no rumor yet stirs. —
+
+  ── Day 12 (Fri) ────────────────────────────────────────
+    👁  Fri 00:00     Amos D. keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    ✦  Fri 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ⚔  Fri 16:30     Amos D. and Amos F. quarrelled at the Tavern.
+    👁  Fri 16:30     There is worried talk about Amos F.: hard words thrown in public, and those who wish them well are uneasy.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    🗣  Fri 21:00     The rumor has reached 4 villagers in 2 version(s). Winifred now says: “Amos Dell was seen arguing with Amos Fenwick near Amos Fenwick's cottage, late one evening”
+    🗣  Fri 22:00     The rumor has reached 5 villagers in 3 version(s). Amos A. now says: “Amos Dell was seen walking with Amos Fenwick near Amos Fenwick's cottage, some while ago”
+       — 72 chats, 2 quarrels, 0 life-events, 25 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 13 (Sat) ────────────────────────────────────────
+    👁  Sat 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    🗣  Sat 00:00     Cordelia is at pains to mention having spent the whole evening at the Church.
+       — 76 chats, 0 quarrels, 0 life-events, 11 deliberate distortions; the rumor reaches 6. —
+
+  ── Day 14 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Ezra has heard enough about Cordelia to start keeping a quiet eye on them.
+    👁  Sun 00:00     Ezra takes Silas aside and quietly warns them: be careful around Cordelia, and stay among folk after dark.
+    🗣  Sun 00:00     The village has begun to look askance at Cordelia — the talk is doing its work.
+    ✦  Sun 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Sun 16:50     Horace has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗣  Sun 17:10     Ambrose hotly denies the story: “Ambrose Vane was seen talking with Amos D. near the crossroads, and it was nothing”, they insist.
+    🗣  Sun 18:10     Rue hotly denies the story: “Rue Vessel was seen talking with Opal near the tavern's back room, and it was nothing”, they insist.
+    🗣  Sun 21:10     Rue has heard what the village is saying about them, and keeps to themselves.
+    ☍  Sun 21:20     Cordelia confronted Amos F. over the talk going round.
+    🗣  Sun 21:20     Cordelia confronted Amos F. over the rumor: “Cordelia Larch came to blows with Silas Dell near the Tavern, Sunday night”.
+       — 69 chats, 0 quarrels, 2 life-events, 20 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 15 (Mon) ────────────────────────────────────────
+    🗣  Mon 07:10     Amos D. hotly denies the story: “Amos Dell was seen talking with Amos Fenwick near Amos Fenwick's cottage, and it was nothing”, they insist.
+    ❀  Mon 11:20     Amos A. and Edith have started courting.
+       — 68 chats, 0 quarrels, 1 life-events, 13 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 16 (Tue) ────────────────────────────────────────
+    🗣  Tue 00:00     The village has begun to look askance at Horace — the talk is doing its work.
+    ✦  Tue 00:00     Humiliation sits ill with Cordelia; their eye keeps drifting to the Draper's.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    ✦  Tue 18:10     Words were had between Amos F. and Amos D. at the grange supper — the room went quiet.
+    ☍  Tue 20:40     Cordelia confronted Ezra over the talk going round.
+    🗣  Tue 20:40     Cordelia confronted Ezra over the rumor: “Cordelia Larch was heard threatening Wren Fenwick near the Market Square, to their face”.
+       — 88 chats, 1 quarrels, 1 life-events, 12 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 17 (Wed) ────────────────────────────────────────
+    ✦  Wed 00:00     Whatever Amos D. intended toward Amos F., the chance for it has slipped away.
+    👁  Wed 00:00     Mabel has heard enough about Cordelia to start keeping a quiet eye on them.
+    🗣  Wed 00:00     Horace is at pains to mention having spent the whole evening at Horace Larch's cottage.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Wed 16:20     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+       — 65 chats, 2 quarrels, 0 life-events, 16 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 18 (Thu) ────────────────────────────────────────
+    🗣  Thu 07:40     Amos D. hotly denies the story: “Amos Dell was seen talking with Amos Fenwick near Tavern, and it was nothing”, they insist.
+    🗣  Thu 21:10     Amos F. has heard what the village is saying about them, and keeps to themselves.
+       — 76 chats, 2 quarrels, 0 life-events, 24 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 19 (Fri) ────────────────────────────────────────
+    👁  Fri 00:00     Amos D. keeps glimpsing Amos F. wherever they go — the feeling of being watched settles in.
+    👁  Fri 00:00     Amos F. keeps glimpsing Amos D. wherever they go — the feeling of being watched settles in.
+    👁  Fri 00:00     Ezra has heard enough about Cordelia to start keeping a quiet eye on them.
+    🗡  Fri 08:30     Reuben betrayed a secret Silas had confided.
+    ✦  Fri 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    ⚔  Fri 19:40     Amos D. and Amos F. quarrelled at the Tavern.
+    🗣  Fri 20:10     Rue has heard what the village is saying about them, and keeps to themselves.
+       — 72 chats, 3 quarrels, 1 life-events, 25 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 20 (Sat) ────────────────────────────────────────
+    🗡  Sat 11:20     Winifred betrayed a secret Silas had confided.
+    🗣  Sat 11:30     Amos F. has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sat 12:00     The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Sat 14:40     Amos D. hotly denies the story: “Amos Dell was seen talking with the Draper's near the Draper's, and it was nothing”, they insist.
+    ⚔  Sat 15:10     Cordelia and Silas quarrelled at the Market Square.
+    🗣  Sat 17:50     Silas has heard what the village is saying about them, and keeps to themselves.
+       — 120 chats, 3 quarrels, 1 life-events, 46 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 21 (Sun) ────────────────────────────────────────
+    🗣  Sun 00:00     The village has begun to look askance at Wren — the talk is doing its work.
+    🗣  Sun 00:00     The village has begun to look askance at Horace — the talk is doing its work.
+    ✦  Sun 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    ✦  Sun 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ⚭  Sun 11:20     Rue and Edith are to be married! The whole valley will drink to it.
+    🗣  Sun 12:10     Horace hotly denies the story: “Horace Larch was seen talking with Wren Fenwick near the old bridge, and it was nothing”, they insist.
+    👁  Sun 13:00     Rue quietly warns Amos D.: stay among folk after dark.
+    🗡  Sun 15:30     Edith betrayed a secret Silas had confided.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗡  Sun 18:00     Amos D. betrayed a secret Silas had confided.
+    ⚔  Sun 18:20     Amos F. and Cordelia quarrelled at the Tavern.
+       — 71 chats, 4 quarrels, 3 life-events, 28 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 22 (Mon) ────────────────────────────────────────
+    ❀  Mon 12:00     Reuben and Amos A. have started courting.
+    ⚔  Mon 19:30     Cordelia and Amos F. quarrelled at the Tavern.
+    👁  Mon 20:10     Amos D. has been quietly settling every account they have in town. Folk wonder what it means.
+       — 70 chats, 4 quarrels, 1 life-events, 31 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 23 (Tue) ────────────────────────────────────────
+    👁  Tue 00:00     Silas keeps glimpsing Amos F. wherever they go — the feeling of being watched settles in.
+    👁  Tue 00:00     Amos F. keeps glimpsing Silas wherever they go — the feeling of being watched settles in.
+    👁  Tue 00:00     Mabel has heard enough about Cordelia to start keeping a quiet eye on them.
+    ✦  Tue 00:00     Ezra takes Amos F. in hand over Cordelia — bound over and watched. The menace is checked before it could come to its worst.
+    ✦  Tue 00:00     Ezra takes Horace in hand over Wren — bound over and watched. The menace is checked before it could come to its worst.
+    ☍  Tue 10:00     Amos A. confronted Silas over the talk going round.
+    🗣  Tue 10:00     Amos A. confronted Silas over the rumor: “Amos Ashby came to blows with Amos A. near the tavern's back room, late one evening”.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+       — 78 chats, 0 quarrels, 1 life-events, 32 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 24 (Wed) ────────────────────────────────────────
+    👁  Wed 00:00     Ezra has heard enough about Cordelia to start keeping a quiet eye on them.
+    ✦  Wed 00:00     Humiliation sits ill with Amos A.; their eye keeps drifting to the Mill.
+    †  Wed 02:00     Amos Dell has VANISHED in the night. No one saw them go, and no one knows to say if they will be found.
+    ✦  Wed 02:00     Fear settles over the village: doors are barred early, and no one walks alone after dark.
+    👁  Wed 02:00     Ezra has opened an inquiry, and is watching Cordelia closely.
+    🗣  Wed 07:40     Horace hotly denies the story: “Horace Larch was seen talking with Wren Fenwick near the mill, and it was nothing”, they insist.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    🗣  Wed 16:40     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the General Store, and it was nothing”, they insist.
+    ❀  Wed 18:10     Silas and Ambrose have started courting.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ⚒  Wed 20:30     the Mill was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+       — 58 chats, 0 quarrels, 4 life-events, 33 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 25 (Thu) ────────────────────────────────────────
+    ✦  Thu 10:00     The village gathers at the Churchyard to grieve for Amos D., and to trade fearful whispers.
+    🗡  Thu 11:20     Winifred betrayed a secret Silas had confided.
+    ⚔  Thu 13:00     Horace and Wren quarrelled at the Tavern.
+    £  Thu 19:50     Edith lent Silas £16.7 in a hard week.
+    £  Thu 21:00     Mabel lent Silas £19.8 in a hard week.
+       — 64 chats, 2 quarrels, 3 life-events, 25 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 26 (Fri) ────────────────────────────────────────
+    🗣  Fri 18:10     Ambrose has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+       — 63 chats, 0 quarrels, 0 life-events, 29 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 27 (Sat) ────────────────────────────────────────
+    🗣  Sat 00:00     The village has begun to look askance at Amos F. — the talk is doing its work.
+    £  Sat 10:20     Opal lent Cordelia £15.4 in a hard week.
+    🗣  Sat 17:40     Amos F. has heard what the village is saying about them, and keeps to themselves.
+       — 52 chats, 0 quarrels, 1 life-events, 23 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 28 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Ezra has heard enough about Cordelia to start keeping a quiet eye on them.
+    👁  Sun 00:00     Mabel has heard enough about Cordelia to start keeping a quiet eye on them.
+    🗣  Sun 00:00     The village has begun to look askance at Silas — the talk is doing its work.
+    🗣  Sun 00:00     Silas is at pains to mention having spent the whole evening at the Church.
+    🗣  Sun 00:00     Silas is at pains to mention having spent the whole evening at the Tavern.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗡  Sun 21:50     Lottie betrayed a secret Edith had confided.
+       — 59 chats, 0 quarrels, 1 life-events, 24 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 29 (Mon) ────────────────────────────────────────
+    ❀  Mon 08:30     Winifred and Amos F. have started courting.
+       — 54 chats, 0 quarrels, 1 life-events, 23 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 30 (Tue) ────────────────────────────────────────
+    ✦  Tue 00:00     Ezra takes Cordelia in hand over Amos F. — bound over and watched. The menace is checked before it could come to its worst.
+    🗣  Tue 09:20     Edith has heard what the village is saying about them, and keeps to themselves.
+    ⚭  Tue 10:50     Reuben and Amos A. are to be married!
+    ✦  Tue 12:00     The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Tue 13:30     Ezra hotly denies the story: “Ezra Rooke was seen talking with Wren Fenwick near the Church, and it was nothing”, they insist.
+    🗡  Tue 16:30     Winifred betrayed a secret Edith had confided.
+    🗡  Tue 16:50     Lottie betrayed a secret Amos F. had confided.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 18:10     Edith has heard what the village is saying about them, and keeps to themselves.
+    ☍  Tue 21:10     Cordelia confronted Reuben over the talk going round.
+    🗣  Tue 21:10     Cordelia confronted Reuben over the rumor: “Cordelia Larch came to blows with Wren Fenwick near the crossroads, to their face”.
+       — 112 chats, 1 quarrels, 4 life-events, 42 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 31 (Wed) ────────────────────────────────────────
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Wed 18:00     Silas betrayed a secret Amos D. had confided.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ✦  Wed 19:50     Winifred and Ambrose danced every dance at the dance; the town noted it.
+       — 62 chats, 0 quarrels, 1 life-events, 21 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 32 (Thu) ────────────────────────────────────────
+    ✦  Thu 00:00     The trail has gone cold; the town speaks of it only in low voices now.
+    ✦  Thu 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Thu 14:00     Lottie betrayed a secret Silas had confided.
+    🗣  Thu 17:40     Winifred hotly denies the story: “Winifred Culpepper was seen talking with Amos Fenwick near the tavern's back room, and it was nothing”, they insist.
+    🗣  Thu 17:40     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the Market Square, and it was nothing”, they insist.
+    🗣  Thu 21:20     Rue hotly denies the story: “Rue Vessel was seen talking with Amos Fenwick near the Church, and it was nothing”, they insist.
+       — 55 chats, 0 quarrels, 1 life-events, 22 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 33 (Fri) ────────────────────────────────────────
+    ✦  Fri 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+       — 58 chats, 1 quarrels, 0 life-events, 17 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 34 (Sat) ────────────────────────────────────────
+    🗣  Sat 00:00     Amos A. is at pains to mention having spent the whole evening at the Tavern.
+    🗣  Sat 15:30     Winifred hotly denies the story: “Winifred Culpepper was seen talking with Cordelia Larch near the Fields, and it was nothing”, they insist.
+    🗣  Sat 20:30     Someone glimpsed Lottie and Reuben together at the millpond, after dark...
+    🗣  Sat 21:50     Someone glimpsed Reuben and Lottie together at the millpond, after dark...
+       — 58 chats, 0 quarrels, 0 life-events, 32 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 35 (Sun) ────────────────────────────────────────
+    ✦  Sun 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Sun 12:20     The truth is out: Amos D. left the valley of their own free will. There was never a crime — only an empty chair.
+    🗡  Sun 14:10     Winifred betrayed a secret Edith had confided.
+    🗣  Sun 14:30     Edith has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗣  Sun 21:00     Edith has heard what the village is saying about them, and keeps to themselves.
+       — 47 chats, 0 quarrels, 1 life-events, 21 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 36 (Mon) ────────────────────────────────────────
+    👁  Mon 00:00     Mabel has heard enough about Cordelia to start keeping a quiet eye on them.
+    🗣  Mon 00:00     The village has begun to look askance at Wren — the talk is doing its work.
+    🗣  Mon 00:00     Amos A. is at pains to mention having spent the whole evening at the Tavern.
+    ⚙  Mon 00:00     Horace, Cordelia's neighbour, takes up the trade of farmer in their stead.
+    †  Mon 00:00     Cordelia — bound over once already and found circling Amos F. again — is taken to the assizes. The valley will not give a second warning.
+    🗣  Mon 18:40     Mabel hotly denies the story: “Mabel Ashby was seen talking with Edith Larch near Edith Larch's cottage, and it was nothing”, they insist.
+    ☍  Mon 19:00     Amos A. confronted Wren over the talk going round — though the tale never came from them.
+    🗣  Mon 19:00     Amos A. confronted Wren over the rumor: “Amos Ashby was seen arguing with Edith Larch near Edith Larch's cottage, some while ago” — though the tale never came from them.
+    🗣  Mon 21:30     Silas has heard what the village is saying about them, and keeps to themselves.
+       — 51 chats, 0 quarrels, 3 life-events, 28 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 37 (Tue) ────────────────────────────────────────
+    👁  Tue 00:00     Ezra has a quiet word with Horace: mind Wren, and keep among folk after dark.
+    🗣  Tue 11:10     Lottie has heard what the village is saying about them, and keeps to themselves.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 20:30     Wren has heard what the village is saying about them, and keeps to themselves.
+    🗣  Tue 21:10     Winifred has heard what the village is saying about them, and keeps to themselves.
+       — 61 chats, 0 quarrels, 0 life-events, 27 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 38 (Wed) ────────────────────────────────────────
+    👁  Wed 00:00     Horace keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    🗣  Wed 00:00     The village has begun to look askance at Amos A. — the talk is doing its work.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    🗣  Wed 19:10     Edith has heard what the village is saying about them, and keeps to themselves.
+    🗣  Wed 20:30     Horace hotly denies the story: “Horace Larch was seen talking with Cordelia Larch near the Fields, and it was nothing”, they insist.
+       — 50 chats, 1 quarrels, 0 life-events, 30 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 39 (Thu) ────────────────────────────────────────
+    🗡  Thu 00:00     Amos A. has learned of Reuben and Lottie — and the whole valley soon will.
+    ✦  Thu 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    🗣  Thu 15:50     Lottie has heard what the village is saying about them, and keeps to themselves.
+    🗣  Thu 18:10     Rue has heard what the village is saying about them, and keeps to themselves.
+       — 51 chats, 0 quarrels, 0 life-events, 30 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 40 (Fri) ────────────────────────────────────────
+    👁  Fri 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    ✦  Fri 12:00     The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Fri 12:30     Winifred has heard what the village is saying about them, and keeps to themselves.
+    🗡  Fri 14:20     Ambrose betrayed a secret Opal had confided.
+    🗣  Fri 17:10     Ezra has heard what the village is saying about them, and keeps to themselves.
+    🗣  Fri 17:20     Reuben has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+       — 102 chats, 0 quarrels, 1 life-events, 59 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 41 (Sat) ────────────────────────────────────────
+    👁  Sat 00:00     Wren keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    🗣  Sat 00:00     The village has begun to look askance at Amos A. — the talk is doing its work.
+    🗡  Sat 00:00     Amos A. has learned of Reuben and Silas — and the whole valley soon will.
+    ✦  Sat 07:20     Silas Dell was seen buying a set of skeleton keys at the store — an odd purchase, folk thought.
+    ✦  Sat 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Sat 11:30     Winifred betrayed a secret Wren had confided.
+    🗣  Sat 11:50     Reuben hotly denies the story: “Reuben Thorn was seen talking with Edith Larch near the mill, and it was nothing”, they insist.
+    ☍  Sat 15:30     Amos A. confronted Edith over the talk going round.
+    🗣  Sat 15:30     Amos A. confronted Edith over the rumor: “Amos Ashby came to blows with Wren Fenwick near the Church, to their face”.
+    🗣  Sat 16:40     Silas hotly denies the story: “Silas Dell was seen talking with Cordelia Larch near the Fields, and it was nothing”, they insist.
+    ❀  Sat 17:30     Opal and Horace have started courting.
+    🗡  Sat 21:00     Winifred betrayed a secret Ambrose had confided.
+    👁  Sat 22:50     Amos A. breaks their routine and keeps to home — something has them spooked.
+       — 50 chats, 0 quarrels, 4 life-events, 29 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 42 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Silas keeps glimpsing Mabel wherever they go — the feeling of being watched settles in.
+    👁  Sun 00:00     Mabel keeps glimpsing Silas wherever they go — the feeling of being watched settles in.
+    ✦  Sun 00:00     Humiliation sits ill with Amos A.; their eye keeps drifting to the Tavern.
+    👁  Sun 00:20     Amos A. breaks their routine and keeps to home — something has them spooked.
+    👁  Sun 02:20     Amos A. breaks their routine and keeps to home — something has them spooked.
+    ⚔  Sun 08:10     Silas and Winifred quarrelled at the Market Square.
+    👁  Sun 08:10     There is worried talk about Winifred: hard words thrown in public, and those who wish them well are uneasy.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗡  Sun 18:10     Edith betrayed a secret Silas had confided.
+    🗣  Sun 18:20     Opal has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 21:20     Someone glimpsed Silas and Reuben together at the old bridge, after dark...
+    🗣  Sun 21:20     Someone glimpsed Reuben and Silas together at the old bridge, after dark...
+       — 62 chats, 1 quarrels, 1 life-events, 25 deliberate distortions; the rumor reaches 4. —
+
+  ── Day 43 (Mon) ────────────────────────────────────────
+    👁  Mon 00:00     Opal keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    🗣  Mon 00:00     The village has begun to look askance at Opal — the talk is doing its work.
+    👁  Mon 00:50     Amos A. breaks their routine and keeps to home — something has them spooked.
+    👁  Mon 00:50     Amos A. breaks their routine and keeps to home — something has them spooked.
+    ✦  Mon 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ❀  Mon 20:40     Lottie and Mabel have started courting.
+    ⚔  Mon 21:40     Wren and Horace quarrelled at the Market Square.
+       — 47 chats, 2 quarrels, 1 life-events, 21 deliberate distortions; the rumor reaches 6. —
+
+  ── Day 44 (Tue) ────────────────────────────────────────
+    🗡  Tue 00:00     Reuben and Amos A. have parted — the marriage is over, and the valley will talk of nothing else.
+    ⚭  Tue 00:00     Lottie and Reuben, who caused such a scandal, are to be married after all!
+    ⚒  Tue 01:20     the Tavern was WRECKED in the night — sprung joints, fouled works. Edith is ruined for weeks. By whom, no one saw.
+    ✦  Tue 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 18:20     Silas hotly denies the story: “Silas Dell was seen talking with Winifred Culpepper near Winifred Culpepper's cottage, and it was nothing”, they insist.
+    🗣  Tue 19:50     Edith has heard what the village is saying about them, and keeps to themselves.
+       — 65 chats, 0 quarrels, 3 life-events, 36 deliberate distortions; the rumor reaches 8. —
+
+  ── Day 45 (Wed) ────────────────────────────────────────
+    ⚙  Wed 00:00     Amos A., Horace's neighbour, takes up the trade of farmer in their stead.
+    †  Wed 00:00     Horace — bound over once already and found circling Wren again — is taken to the assizes. The valley will not give a second warning.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Wed 17:40     The rumor has reached 9 villagers in 5 version(s). Winifred now says: “Silas Dell had a bitter quarrel with Winifred Culpepper near the tavern's back room, that night”
+    🗣  Wed 17:50     Rue hotly denies the story: “Reuben has broken: says Amos A. has been moving against Edith, and that they had a hand in covering it.”, they insist.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ✦  Wed 20:30     Ezra and Winifred danced every dance at the dance; the town noted it.
+    ✦  Wed 21:00     Silas and Mabel danced every dance at the dance; the town noted it.
+       — 49 chats, 0 quarrels, 2 life-events, 23 deliberate distortions; the rumor reaches 11. —
+
+  ── Day 46 (Thu) ────────────────────────────────────────
+    ✦  Thu 00:00     Whatever Silas intended toward Winifred, the chance for it has slipped away.
+    👁  Thu 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    ☒  Thu 00:00     Whatever there was between Silas and Reuben has curdled — they cannot bear the sight of one another now.
+    ✦  Thu 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Thu 18:20     Lottie has heard what the village is saying about them, and keeps to themselves.
+    🗣  Thu 21:40     Someone glimpsed Lottie and Wren together at the old bridge, after dark...
+    🗣  Thu 21:40     Someone glimpsed Wren and Lottie together at the old bridge, after dark...
+       — 53 chats, 1 quarrels, 0 life-events, 30 deliberate distortions; the rumor reaches 11. —
+
+  ── Day 47 (Fri) ────────────────────────────────────────
+    👁  Fri 00:00     Lottie keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    👁  Fri 00:00     Wren keeps glimpsing Lottie wherever they go — the feeling of being watched settles in.
+    ✦  Fri 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Fri 15:20     Winifred betrayed a secret Amos A. had confided.
+    🗣  Fri 16:30     The rumor has reached 12 villagers in 6 version(s). Mabel now says: “Silas Dell had a bitter quarrel with Winifred Culpepper near the tavern's back room, that night”
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    🗣  Fri 19:50     Opal has heard what the village is saying about them, and keeps to themselves.
+    🗣  Fri 21:20     Amos F. has heard what the village is saying about them, and keeps to themselves.
+       — 50 chats, 0 quarrels, 1 life-events, 26 deliberate distortions; the rumor reaches 12. —
+
+  ── Day 48 (Sat) ────────────────────────────────────────
+    👁  Sat 00:00     Ezra has heard enough about Wren to start keeping a quiet eye on them.
+    ✦  Sat 00:00     Amos A. will not forgive Winifred — and has begun to talk.
+    ✦  Sat 10:00     A grey storm rolls off the fells; folk keep indoors.
+       — 39 chats, 0 quarrels, 0 life-events, 22 deliberate distortions; the rumor reaches 12. —
+
+  ── Day 49 (Sun) ────────────────────────────────────────
+    🗣  Sun 00:00     The village has begun to look askance at Winifred — the talk is doing its work.
+    ✦  Sun 00:00     Reuben has been turning something over — something they know about Amos A..
+    🗣  Sun 16:40     Opal has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    ✉  Sun 18:00     Reuben and Amos A. spoke low and briefly; Amos A. left pale.
+    🗣  Sun 21:10     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the Tavern, and it was nothing”, they insist.
+       — 49 chats, 0 quarrels, 1 life-events, 28 deliberate distortions; the rumor reaches 12. —
+
+  ── Day 50 (Mon) ────────────────────────────────────────
+    👁  Mon 00:00     Ezra takes Lottie aside and quietly warns them: be careful around Wren, and stay among folk after dark.
+    🗣  Mon 00:00     Winifred is at pains to mention having spent the whole evening at the Tavern.
+    ✦  Mon 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    🗣  Mon 08:40     Amos F. has heard what the village is saying about them, and keeps to themselves.
+    ✦  Mon 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Mon 10:10     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Mon 12:00     The Midwinter fire! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Mon 15:30     Opal has heard what the village is saying about them, and keeps to themselves.
+    🗣  Mon 16:20     Ezra hotly denies the story: “Ezra Rooke was seen talking with Wren Fenwick near the Church, and it was nothing”, they insist.
+    ✦  Mon 20:30     Wren Fenwick was seen buying a heavy iron cudgel at the store — an odd purchase, folk thought.
+       — 92 chats, 0 quarrels, 1 life-events, 51 deliberate distortions; the rumor reaches 12. —
+
+  ── Day 51 (Tue) ────────────────────────────────────────
+    👁  Tue 00:00     Ezra has heard enough about Wren to start keeping a quiet eye on them.
+    🗡  Tue 00:00     Reuben has learned of Lottie and Wren — and the whole valley soon will.
+    🗣  Tue 09:00     Ambrose hotly denies the story: “Ambrose Vane was seen talking with Amos Ashby near the Fields, and it was nothing”, they insist.
+    🗣  Tue 10:50     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 18:40     Silas hotly denies the story: “Silas Dell was seen talking with Amos F. near the tavern's back room, and it was nothing”, they insist.
+    🗣  Tue 20:30     Silas hotly denies the story: “Silas Dell was seen talking with Amos Ashby near the Fields, and it was nothing”, they insist.
+    ⚔  Tue 21:10     Wren and Winifred quarrelled at the Market Square.
+    👁  Tue 21:10     There is worried talk about Winifred: hard words thrown in public, and those who wish them well are uneasy.
+       — 55 chats, 1 quarrels, 0 life-events, 37 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 52 (Wed) ────────────────────────────────────────
+    🗣  Wed 00:00     The village has begun to look askance at Opal — the talk is doing its work.
+    🗡  Wed 08:10     Winifred betrayed a secret Silas had confided.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ✦  Wed 19:50     Mabel and Winifred danced every dance at the dance; the town noted it.
+    🗣  Wed 20:30     Amos F. has heard what the village is saying about them, and keeps to themselves.
+    👁  Wed 21:30     Winifred has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+    🗣  Wed 21:30     Lottie has heard what the village is saying about them, and keeps to themselves.
+       — 50 chats, 0 quarrels, 1 life-events, 30 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 53 (Thu) ────────────────────────────────────────
+    🗣  Thu 00:00     The village has begun to look askance at Rue — the talk is doing its work.
+    🗣  Thu 07:30     Reuben hotly denies the story: “Reuben Thorn was seen talking with Winifred Culpepper near the millpond, and it was nothing”, they insist.
+    ✦  Thu 10:00     A grey storm rolls off the fells; folk keep indoors.
+    £  Thu 13:00     Amos F. lent Amos A. £18.4 in a hard week.
+    🗣  Thu 17:30     Silas has heard what the village is saying about them, and keeps to themselves.
+    👁  Thu 20:50     Winifred has received strange notes urging them out after dark — and has grown careful.
+       — 47 chats, 0 quarrels, 1 life-events, 28 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 54 (Fri) ────────────────────────────────────────
+    👁  Fri 00:00     Ezra takes Edith aside and quietly warns them: be careful around Ezra, and stay among folk after dark.
+    🗣  Fri 15:20     Mabel hotly denies the story: “Mabel Ashby was seen talking with Wren Fenwick near the Tavern, and it was nothing”, they insist.
+    🗣  Fri 16:10     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    🗡  Fri 21:30     Ambrose betrayed a secret Lottie had confided.
+       — 52 chats, 0 quarrels, 2 life-events, 27 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 55 (Sat) ────────────────────────────────────────
+    ✦  Sat 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Sat 16:30     Ambrose hotly denies the story: “Ambrose Vane was seen talking with a private shame near the General Store, and it was nothing”, they insist.
+    🗡  Sat 18:50     Lottie betrayed a secret Reuben had confided.
+    ☍  Sat 22:00     Amos A. confronted Rue over the talk going round — though the tale never came from them.
+    🗣  Sat 22:00     Amos A. confronted Rue over the rumor: “Amos Ashby was heard threatening Cordelia near the mill, late one evening” — though the tale never came from them.
+       — 45 chats, 0 quarrels, 2 life-events, 21 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 56 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Ezra has heard enough about Wren to start keeping a quiet eye on them.
+    ☒  Sun 00:00     Whatever there was between Lottie and Wren has curdled — they cannot bear the sight of one another now.
+    🗣  Sun 14:50     Edith has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗣  Sun 17:10     Rue hotly denies the story: “Rue Vessel was seen talking with Wren Fenwick near the old bridge, and it was nothing”, they insist.
+    🗣  Sun 17:40     Wren has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 18:40     Lottie has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 21:20     Lottie has heard what the village is saying about them, and keeps to themselves.
+    🗡  Sun 22:10     Ambrose betrayed a secret Edith had confided.
+    ☍  Sun 22:10     Amos A. confronted Reuben over the talk going round.
+    🗣  Sun 22:10     Amos A. confronted Reuben over the rumor: “Amos Ashby was heard threatening Amos F. near the tavern's back room, after dark”.
+       — 58 chats, 0 quarrels, 2 life-events, 39 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 57 (Mon) ────────────────────────────────────────
+    🗣  Mon 00:00     The village has begun to look askance at Ezra — the talk is doing its work.
+    🗣  Mon 12:00     Edith has heard what the village is saying about them, and keeps to themselves.
+    🗣  Mon 18:10     Edith has heard what the village is saying about them, and keeps to themselves.
+       — 47 chats, 0 quarrels, 0 life-events, 25 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 58 (Tue) ────────────────────────────────────────
+    🗣  Tue 00:00     The village has begun to look askance at Edith — the talk is doing its work.
+    🗣  Tue 00:00     Amos A. is at pains to mention having spent the whole evening at the Tavern.
+    🗡  Tue 10:30     Winifred betrayed a secret Wren had confided.
+    🗣  Tue 15:20     Amos F. has heard what the village is saying about them, and keeps to themselves.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    ☍  Tue 18:20     Amos A. confronted Edith over the talk going round.
+    🗣  Tue 18:20     Amos A. confronted Edith over the rumor: “Amos Ashby was seen arguing with Edith Larch near Edith Larch's cottage, some while ago”.
+    🗣  Tue 20:40     Ambrose has heard what the village is saying about them, and keeps to themselves.
+       — 65 chats, 0 quarrels, 2 life-events, 34 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 59 (Wed) ────────────────────────────────────────
+    👁  Wed 00:00     Ezra has heard enough about Wren to start keeping a quiet eye on them.
+    👁  Wed 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    ✦  Wed 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    🗣  Wed 08:00     Amos F. has heard what the village is saying about them, and keeps to themselves.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    🗡  Wed 14:10     Edith betrayed a secret Amos F. had confided.
+    🗣  Wed 18:40     Lottie has heard what the village is saying about them, and keeps to themselves.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    🗡  Wed 19:40     Ambrose betrayed a secret Wren had confided.
+    🗣  Wed 20:00     Ezra has heard what the village is saying about them, and keeps to themselves.
+    🗣  Wed 21:00     Reuben has heard what the village is saying about them, and keeps to themselves.
+    ⚭  Wed 22:20     Ambrose and Silas are to be married!
+       — 52 chats, 0 quarrels, 3 life-events, 31 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 60 (Thu) ────────────────────────────────────────
+    🗣  Thu 00:00     Amos A. is at pains to mention having spent the whole evening at Amos Ashby's cottage.
+    ✦  Thu 09:00     Edith Larch was seen buying a bottle of spirits and a locked door at the store — an odd purchase, folk thought.
+    ✦  Thu 12:00     The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+    ☍  Thu 13:10     Amos A. confronted Reuben over the talk going round — though the tale never came from them.
+    🗣  Thu 13:10     Amos A. confronted Reuben over the rumor: “Amos Ashby has a secret: a private shame near the Market Square, some while ago” — though the tale never came from them.
+    ❀  Thu 13:50     Mabel and Ezra have started courting.
+    🗣  Thu 16:30     Reuben has heard what the village is saying about them, and keeps to themselves.
+    🗡  Thu 21:30     Winifred betrayed a secret Edith had confided.
+    👁  Thu 22:10     Amos A. breaks their routine and keeps to home — something has them spooked.
+       — 105 chats, 0 quarrels, 3 life-events, 62 deliberate distortions; the rumor reaches 5. —
+
+  ── Day 61 (Fri) ────────────────────────────────────────
+    🗣  Fri 00:00     The village has begun to look askance at Lottie — the talk is doing its work.
+    🗣  Fri 00:00     The village has begun to look askance at Wren — the talk is doing its work.
+    🗣  Fri 00:00     The village has begun to look askance at Opal — the talk is doing its work.
+    👁  Fri 00:50     Amos A. breaks their routine and keeps to home — something has them spooked.
+    ⚔  Fri 08:20     Edith and Ambrose quarrelled at the General Store.
+    👁  Fri 08:20     There is worried talk about Ambrose: hard words thrown in public, and those who wish them well are uneasy.
+    🗣  Fri 17:20     Ambrose has heard what the village is saying about them, and keeps to themselves.
+    🗣  Fri 18:10     Silas has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    🗣  Fri 22:10     Opal has heard what the village is saying about them, and keeps to themselves.
+       — 44 chats, 1 quarrels, 0 life-events, 20 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 62 (Sat) ────────────────────────────────────────
+    👁  Sat 00:00     Wren keeps glimpsing Reuben wherever they go — the feeling of being watched settles in.
+    ✦  Sat 00:00     Humiliation sits ill with Amos A.; their eye keeps drifting to the Tavern.
+    🗣  Sat 00:00     Winifred is at pains to mention having spent the whole evening at the Church.
+    👁  Sat 00:40     Amos A. breaks their routine and keeps to home — something has them spooked.
+    ✦  Sat 05:00     Edith was glimpsed near the crossroads after dark, where they had no business.
+    👁  Sat 05:00     Ambrose has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+    🗡  Sat 16:00     Ambrose betrayed a secret Reuben had confided.
+    🗣  Sat 16:10     Wren has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sat 18:00     Silas has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sat 21:00     Reuben hotly denies the story: “Reuben Thorn was seen talking with a private shame near the Tavern, and it was nothing”, they insist.
+       — 41 chats, 0 quarrels, 1 life-events, 19 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 63 (Sun) ────────────────────────────────────────
+    🗣  Sun 00:00     The village has begun to look askance at Ambrose — the talk is doing its work.
+    ⚒  Sun 02:30     the Tavern was WRECKED in the night — sprung joints, fouled works. Edith is ruined for weeks. By whom, no one saw.
+    👁  Sun 02:40     Ambrose has received strange notes urging them out after dark — and has grown careful.
+    🗣  Sun 11:50     Wren has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 13:00     Winifred hotly denies the story: “Winifred Culpepper was seen talking with Lottie Pike near the Smithy, and it was nothing”, they insist.
+    🗣  Sun 13:00     Edith has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 15:00     Mabel has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗡  Sun 17:10     Edith betrayed a secret Amos A. had confided.
+       — 43 chats, 0 quarrels, 2 life-events, 16 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 64 (Mon) ────────────────────────────────────────
+    ✦  Mon 00:00     Amos A. will not forgive Edith — and has begun to talk.
+    🗡  Mon 09:20     Winifred betrayed a secret Edith had confided.
+    ✦  Mon 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Mon 11:40     Silas has heard what the village is saying about them, and keeps to themselves.
+    🗡  Mon 19:30     Amos A. betrayed a secret Lottie had confided.
+       — 50 chats, 0 quarrels, 2 life-events, 41 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 65 (Tue) ────────────────────────────────────────
+    👁  Tue 00:00     Reuben keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    🗣  Tue 00:00     The village has begun to look askance at Opal — the talk is doing its work.
+    🗣  Tue 00:00     Reuben is at pains to mention having spent the whole evening at Lottie Pike's cottage.
+    ✦  Tue 00:00     Ezra takes Edith in hand over Reuben — bound over and watched. The menace is checked before it could come to its worst.
+    🗡  Tue 08:10     Edith betrayed a secret Silas had confided.
+    ✦  Tue 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Tue 17:30     Ambrose betrayed a secret Reuben had confided.
+    🗡  Tue 17:50     Lottie betrayed a secret Reuben had confided.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗡  Tue 19:50     Ambrose betrayed a secret Wren had confided.
+    🗣  Tue 20:10     Reuben hotly denies the story: “Reuben Thorn was seen talking with Amos Ashby near the Fields, and it was nothing”, they insist.
+       — 58 chats, 0 quarrels, 4 life-events, 33 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 66 (Wed) ────────────────────────────────────────
+    🗣  Wed 00:00     The village has begun to look askance at Reuben — the talk is doing its work.
+    🗣  Wed 08:30     Winifred has heard what the village is saying about them, and keeps to themselves.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    🗣  Wed 16:30     Edith has heard what the village is saying about them, and keeps to themselves.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    🗣  Wed 19:50     Ezra hotly denies the story: “Mabel has broken: says Amos A. has been moving against Edith, and that they had a hand in covering it.”, they insist.
+    ✦  Wed 20:20     Ezra and Silas danced every dance at the dance; the town noted it.
+    🗡  Wed 20:50     Ambrose betrayed a secret Reuben had confided.
+    ✦  Wed 21:50     Silas and Amos F. danced every dance at the dance; the town noted it.
+       — 49 chats, 0 quarrels, 1 life-events, 26 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 67 (Thu) ────────────────────────────────────────
+    🗣  Thu 00:00     Reuben is at pains to mention having spent the whole evening at the Tavern.
+    🗡  Thu 12:30     Winifred betrayed a secret Silas had confided.
+    🗡  Thu 15:10     Reuben betrayed a secret Silas had confided.
+    🗣  Thu 15:30     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the Tavern, and it was nothing”, they insist.
+    🗣  Thu 20:10     Ezra hotly denies the story: “Ezra Rooke was seen talking with Edith Larch near the old bridge, and it was nothing”, they insist.
+    ⚒  Thu 20:30     the Smithy was WRECKED in the night — Lottie is ruined for weeks. By whom, no one saw.
+       — 40 chats, 0 quarrels, 3 life-events, 22 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 68 (Fri) ────────────────────────────────────────
+    🗣  Fri 07:20     Mabel hotly denies the story: “Mabel has broken: says Amos A. has been moving against Edith, and that they had a hand in covering it.”, they insist.
+    🗣  Fri 09:40     Wren has heard what the village is saying about them, and keeps to themselves.
+    🗣  Fri 16:20     Reuben hotly denies the story: “Lottie has broken: says Reuben has been moving against Edith, and that they had a hand in covering it.”, they insist.
+    🗣  Fri 18:20     Rue hotly denies the story: “Rue Vessel was seen talking with Edith Larch near the old bridge, and it was nothing”, they insist.
+    🗣  Fri 18:50     Reuben has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    †  Fri 20:40     Lottie came to harm in the night — and Winifred had been circling them for weeks.
+    †  Fri 20:40     Lottie Pike has died in the night.
+    †  Fri 20:40       Lottie Pike's estate (£16.4) passes to Reuben.
+    ⚙  Fri 20:40     Amos F., Lottie's apprentice, takes up the trade of blacksmith in their stead — the seamstress the valley managed without..
+    👁  Fri 22:40     Reuben breaks their routine and keeps to home — something has them spooked.
+       — 55 chats, 0 quarrels, 3 life-events, 40 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 69 (Sat) ────────────────────────────────────────
+    ✦  Sat 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    ✦  Sat 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Sat 10:30     Reuben Thorn was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+    🗣  Sat 20:00     Amos F. has heard what the village is saying about them, and keeps to themselves.
+    👁  Sat 20:40     Reuben breaks their routine and keeps to home — something has them spooked.
+       — 43 chats, 0 quarrels, 0 life-events, 19 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 70 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Ezra has heard the newcomer keeps odd hours about Amos A.'s place — and wonders what business a stranger has there with the valley so uneasy.
+    👁  Sun 00:00     An ugly whisper is going round about Rue — someone started it on purpose.
+    👁  Sun 03:00     Reuben breaks their routine and keeps to home — something has them spooked.
+    ✦  Sun 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ⚔  Sun 11:20     Reuben and Amos A. quarrelled at the Fields.
+    👁  Sun 11:20     There is worried talk about Amos A.: hard words thrown in public, and those who wish them well are uneasy.
+    ✦  Sun 12:00     The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Sun 12:20     Silas has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 15:40     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗣  Sun 21:00     Winifred hotly denies the story: “Rue was seen prowling near Amos Ashby's cottage after dark — or so the whisper goes.”, they insist.
+       — 71 chats, 2 quarrels, 0 life-events, 35 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 71 (Mon) ────────────────────────────────────────
+    🗣  Mon 12:40     Edith has heard what the village is saying about them, and keeps to themselves.
+    🗣  Mon 13:30     Edith has heard what the village is saying about them, and keeps to themselves.
+    🗡  Mon 18:20     Edith betrayed a secret Amos A. had confided.
+    🗣  Mon 19:10     Edith has heard what the village is saying about them, and keeps to themselves.
+    👁  Mon 21:50     Reuben breaks their routine and keeps to home — something has them spooked.
+    👁  Mon 21:50     Reuben breaks their routine and keeps to home — something has them spooked.
+    🗣  Mon 22:10     Amos F. has heard what the village is saying about them, and keeps to themselves.
+       — 43 chats, 0 quarrels, 1 life-events, 23 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 72 (Tue) ────────────────────────────────────────
+    ✦  Tue 00:00     Amos A. will not forgive Edith — and has begun to talk.
+    👁  Tue 00:20     Reuben breaks their routine and keeps to home — something has them spooked.
+    🗣  Tue 08:30     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the Tavern, and it was nothing”, they insist.
+    🗡  Tue 10:40     Winifred betrayed a secret Edith had confided.
+    🗣  Tue 11:10     Reuben hotly denies the story: “Reuben Thorn was seen talking with a private shame near the Market Square, and it was nothing”, they insist.
+    🗡  Tue 15:50     Amos A. betrayed a secret Silas had confided.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    👁  Tue 21:50     Reuben breaks their routine and keeps to home — something has them spooked.
+    🗡  Tue 21:50     Ambrose betrayed a secret Amos F. had confided.
+       — 50 chats, 0 quarrels, 3 life-events, 27 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 73 (Wed) ────────────────────────────────────────
+    👁  Wed 00:00     Amos F. keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    👁  Wed 00:00     Reuben keeps glimpsing Winifred wherever they go — the feeling of being watched settles in.
+    👁  Wed 01:00     Reuben breaks their routine and keeps to home — something has them spooked.
+    🗣  Wed 06:50     Reuben has heard what the village is saying about them, and keeps to themselves.
+    🗡  Wed 08:30     Ambrose betrayed a secret Edith had confided.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Wed 15:30     Silas has heard what the village is saying about them, and keeps to themselves.
+    🗣  Wed 16:10     Ambrose hotly denies the story: “Mabel has broken: says Amos A. has been moving against Edith, and that they had a hand in covering it.”, they insist.
+    🗣  Wed 18:00     Reuben hotly denies the story: “Reuben Thorn was seen talking with Wren Fenwick near the mill, and it was nothing”, they insist.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ✦  Wed 20:50     Silas and Ezra danced every dance at the dance; the town noted it.
+    ✦  Wed 21:50     Opal and Amos A. danced every dance at the dance; the town noted it.
+       — 39 chats, 0 quarrels, 1 life-events, 22 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 74 (Thu) ────────────────────────────────────────
+    👁  Thu 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    ⚙  Thu 00:00     Reuben, Edith's neighbour, takes up the trade of tavern keeper in their stead.
+    †  Thu 00:00     Edith — bound over once already and found circling Reuben again — is taken to the assizes. The valley will not give a second warning.
+    👁  Thu 00:30     Reuben breaks their routine and keeps to home — something has them spooked.
+    🗡  Thu 07:30     Winifred betrayed a secret Reuben had confided.
+    🗡  Thu 12:10     Ambrose betrayed a secret Edith had confided.
+    🗡  Thu 16:40     Winifred betrayed a secret Opal had confided.
+    🗡  Thu 19:00     Ambrose betrayed a secret Wren had confided.
+       — 29 chats, 0 quarrels, 6 life-events, 12 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 75 (Fri) ────────────────────────────────────────
+    ✦  Fri 00:00     Humiliation sits ill with Amos A.; their eye keeps drifting to the Tavern.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+       — 36 chats, 0 quarrels, 0 life-events, 20 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 76 (Sat) ────────────────────────────────────────
+    ✦  Sat 00:00     Whatever Reuben intended toward Amos A., the chance for it has slipped away.
+    ⚒  Sat 02:10     the Tavern was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+    🗡  Sat 06:50     Winifred betrayed a secret Amos F. had confided.
+    ✦  Sat 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Sat 12:50     Reuben betrayed a secret Amos A. had confided.
+       — 31 chats, 0 quarrels, 3 life-events, 16 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 77 (Sun) ────────────────────────────────────────
+    ✦  Sun 00:00     Amos A. will not forgive Reuben — and has begun to talk.
+    🗣  Sun 00:00     Ezra is at pains to mention having spent the whole evening at Ezra Rooke's cottage.
+    🗣  Sun 10:40     Winifred has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 16:40     Opal has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗣  Sun 18:00     Reuben has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 19:40     Ambrose hotly denies the story: “Ambrose Vane was seen talking with Lottie Pike near the tavern's back room, and it was nothing”, they insist.
+    ⚭  Sun 22:00     Winifred and Amos F. are to be married!
+       — 40 chats, 0 quarrels, 1 life-events, 29 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 78 (Mon) ────────────────────────────────────────
+    ✦  Mon 00:00     Humiliation sits ill with Amos A.; their eye keeps drifting to the Tavern.
+    ✦  Mon 00:00     Ezra takes Winifred in hand over Reuben — bound over and watched. The menace is checked before it could come to its worst.
+    ✦  Mon 00:00     Ezra takes Reuben in hand over Winifred — bound over and watched. The menace is checked before it could come to its worst.
+    ✦  Mon 00:00     Ezra takes Amos A. in hand over Silas — bound over and watched. The menace is checked before it could come to its worst.
+       — 39 chats, 0 quarrels, 0 life-events, 20 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 79 (Tue) ────────────────────────────────────────
+    ✦  Tue 00:00     Ezra takes Silas in hand over Reuben — bound over and watched. The menace is checked before it could come to its worst.
+    ⚒  Tue 03:20     the Tavern was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+    🗣  Tue 10:30     Winifred hotly denies the story: “Winifred Culpepper was seen talking with Ambrose Vane near the Mill, and it was nothing”, they insist.
+    🗣  Tue 11:10     Mabel hotly denies the story: “Mabel Ashby was seen talking with Ambrose Vane near the Mill, and it was nothing”, they insist.
+    🗣  Tue 16:40     Silas hotly denies the story: “Silas Dell was seen talking with Opal near the churchyard, and it was nothing”, they insist.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 19:10     Rue hotly denies the story: “Rue Vessel was seen talking with Lottie Pike near the Smithy, and it was nothing”, they insist.
+       — 40 chats, 0 quarrels, 1 life-events, 32 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 80 (Wed) ────────────────────────────────────────
+    🗣  Wed 00:00     Opal is at pains to mention having spent the whole evening at the Tavern.
+    ✦  Wed 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 12:00     The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Wed 12:40     Mabel hotly denies the story: “Mabel Ashby was seen talking with Silas Dell near the General Store, and it was nothing”, they insist.
+    ☍  Wed 13:00     Amos A. confronted Rue over the talk going round — though the tale never came from them.
+    🗣  Wed 13:00     Amos A. confronted Rue over the rumor: “Amos Ashby was heard threatening Silas Dell near the tavern's back room, to their face” — though the tale never came from them.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    🗣  Wed 19:30     Rue hotly denies the story: “Rue was seen prowling near Amos Ashby's cottage after dark — or so the whisper goes.”, they insist.
+    🗡  Wed 20:30     Winifred betrayed a secret Amos F. had confided.
+    ✦  Wed 21:40     Amos Ashby was seen buying a pry-bar at the store — an odd purchase, folk thought.
+       — 75 chats, 0 quarrels, 2 life-events, 43 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 81 (Thu) ────────────────────────────────────────
+    👁  Thu 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    🗣  Thu 00:00     Amos F. is at pains to mention having spent the whole evening at the Church.
+    🗣  Thu 00:00     Amos F. is at pains to mention having spent the whole evening at the Tavern.
+    🗣  Thu 16:40     Reuben hotly denies the story: “Reuben Thorn was seen talking with Winifred near the tavern's back room, and it was nothing”, they insist.
+    ☍  Thu 20:50     Amos A. confronted Amos F. over the talk going round.
+    🗣  Thu 20:50     Amos A. confronted Amos F. over the rumor: “Amos Ashby had a bitter quarrel with Ambrose Vane near the Mill, some while ago”.
+    🗡  Thu 21:50     Winifred betrayed a secret Edith had confided.
+       — 27 chats, 0 quarrels, 2 life-events, 17 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 82 (Fri) ────────────────────────────────────────
+    🗡  Fri 10:30     Silas betrayed a secret Winifred had confided.
+    👁  Fri 10:40     There is worried talk about Reuben: hard words thrown in public, and those who wish them well are uneasy.
+    🗡  Fri 16:50     Ambrose betrayed a secret Winifred had confided.
+    🗣  Fri 18:50     Silas has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    🗣  Fri 21:50     Someone glimpsed Opal and Silas together at the old bridge, after dark...
+    ☍  Fri 22:10     Amos A. confronted Silas over the talk going round.
+    🗣  Fri 22:10     Amos A. confronted Silas over the rumor: “Amos Ashby was heard threatening Reuben Thorn near the tavern's back room, Monday night”.
+       — 42 chats, 1 quarrels, 3 life-events, 30 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 83 (Sat) ────────────────────────────────────────
+    †  Sat 00:00     Amos F. — bound over once already and found circling Ambrose again — is taken to the assizes. The valley will not give a second warning.
+    ✦  Sat 01:40     Amos A. was glimpsed near Lottie Pike's cottage after dark, where they had no business.
+    👁  Sat 01:40     Reuben has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+    🗣  Sat 09:10     Mabel has heard what the village is saying about them, and keeps to themselves.
+       — 21 chats, 1 quarrels, 1 life-events, 17 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 84 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Mabel keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    †  Sun 00:00     Reuben — bound over once already and found circling Winifred again — is taken to the assizes. The valley will not give a second warning.
+    †  Sun 00:00     Amos A. — bound over once already and found circling Silas again — is taken to the assizes. The valley will not give a second warning.
+    🗡  Sun 00:00     Ambrose has learned of Silas and Opal — and the whole valley soon will.
+    🗣  Sun 16:10     Ambrose has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+       — 16 chats, 0 quarrels, 2 life-events, 9 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 85 (Mon) ────────────────────────────────────────
+    ☒  Mon 00:00     Whatever there was between Silas and Opal has curdled — they cannot bear the sight of one another now.
+    ⚒  Mon 02:40     the Mill was WRECKED in the night — Silas is ruined for weeks. By whom, no one saw.
+    ✦  Mon 07:00     Mabel B. has come to the valley to take up the blacksmith's work. New face, new talk.
+    ✦  Mon 07:00     Mabel B. has arrived in the valley — the new blacksmith, lodging where the last life left off.
+    🗣  Mon 18:10     Wren has heard what the village is saying about them, and keeps to themselves.
+    £  Mon 18:30     Opal lent Silas £21.2 in a hard week.
+       — 18 chats, 0 quarrels, 3 life-events, 12 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 86 (Tue) ────────────────────────────────────────
+    ✦  Tue 07:00     Susannah has come to the valley to take up the tavern keeper's work. New face, new talk.
+    ✦  Tue 07:00     Susannah has arrived in the valley — the new tavern keeper, lodging where the last life left off.
+    ✦  Tue 07:00     Barnaby has come to the valley to take up the farmer's work. New face, new talk.
+    ✦  Tue 07:00     Barnaby has arrived in the valley — the new farmer, lodging where the last life left off.
+    🗣  Tue 09:50     Opal has heard what the village is saying about them, and keeps to themselves.
+    🗣  Tue 14:10     Mabel hotly denies the story: “Mabel Ashby was seen talking with Opal near the old bridge, and it was nothing”, they insist.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 21:40     Silas hotly denies the story: “Silas Dell was seen talking with a private shame near the tavern's back room, and it was nothing”, they insist.
+       — 37 chats, 0 quarrels, 2 life-events, 18 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 87 (Wed) ────────────────────────────────────────
+    ✦  Wed 00:00     Whatever Amos A. intended toward Reuben, the chance for it has slipped away.
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ✦  Wed 21:40     Mabel and Silas danced every dance at the dance; the town noted it.
+       — 32 chats, 0 quarrels, 0 life-events, 10 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 88 (Thu) ────────────────────────────────────────
+    ✦  Thu 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Thu 19:10     Silas has heard what the village is saying about them, and keeps to themselves.
+    🗣  Thu 19:50     Opal has heard what the village is saying about them, and keeps to themselves.
+       — 36 chats, 0 quarrels, 0 life-events, 9 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 89 (Fri) ────────────────────────────────────────
+    🗣  Fri 09:40     Winifred hotly denies the story: “Winifred Culpepper was seen talking with a private shame near the Market Square, and it was nothing”, they insist.
+    ✦  Fri 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+       — 33 chats, 0 quarrels, 0 life-events, 17 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 90 (Sat) ────────────────────────────────────────
+    ✦  Sat 10:00     A grey storm rolls off the fells; folk keep indoors.
+    ✦  Sat 12:00     The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+    🗣  Sat 14:10     Ezra has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sat 14:50     Silas has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sat 15:30     Wren has heard what the village is saying about them, and keeps to themselves.
+    🗡  Sat 18:00     Ambrose betrayed a secret Edith had confided.
+    🗣  Sat 20:20     Rue hotly denies the story: “Rue Vessel was seen talking with Reuben Thorn near the millpond, and it was nothing”, they insist.
+    🗣  Sat 20:20     Silas hotly denies the story: “Winifred has broken: says Amos F. has been moving against Ambrose, and that they had a hand in covering it.”, they insist.
+       — 64 chats, 0 quarrels, 1 life-events, 34 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 91 (Sun) ────────────────────────────────────────
+    👁  Sun 00:00     Mabel has heard enough about Silas to start keeping a quiet eye on them.
+    🗣  Sun 00:00     The village has begun to look askance at Wren — the talk is doing its work.
+    🗣  Sun 00:00     The village has begun to look askance at Ambrose — the talk is doing its work.
+    🗣  Sun 00:00     The village has begun to look askance at Opal — the talk is doing its work.
+    ✦  Sun 00:00     Trouble does not sleep long in the valley: something new is moving under the surface.
+    🗣  Sun 11:40     Susannah has heard what the village is saying about them, and keeps to themselves.
+    🗣  Sun 15:00     Ambrose hotly denies the story: “Ambrose Vane was seen talking with Silas Dell near the Mill, and it was nothing”, they insist.
+    🗣  Sun 16:50     Susannah has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗣  Sun 17:10     Ambrose has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 20:40     Wren Fenwick was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+       — 29 chats, 0 quarrels, 0 life-events, 10 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 92 (Mon) ────────────────────────────────────────
+    👁  Mon 00:00     Silas keeps glimpsing Winifred wherever they go — the feeling of being watched settles in.
+    🗣  Mon 11:40     Opal has heard what the village is saying about them, and keeps to themselves.
+    £  Mon 13:50     Susannah lent Wren £12.8 in a hard week.
+    🗡  Mon 17:20     Winifred betrayed a secret Silas had confided.
+    👁  Mon 19:20     There is worried talk about Winifred: hard words thrown in public, and those who wish them well are uneasy.
+       — 35 chats, 1 quarrels, 2 life-events, 16 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 93 (Tue) ────────────────────────────────────────
+    ✦  Tue 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗡  Tue 18:00     Winifred betrayed a secret Silas had confided.
+    ✦  Tue 18:00     The grange sups together at the Tavern — trade talk and long tables.
+    🗣  Tue 20:00     Rue has heard what the village is saying about them, and keeps to themselves.
+    ⚒  Tue 22:20     the Mill was WRECKED in the night — Silas is ruined for weeks. By whom, no one saw.
+       — 37 chats, 0 quarrels, 2 life-events, 10 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 94 (Wed) ────────────────────────────────────────
+    ✦  Wed 09:00     Market day! The square fills with stalls and gossip.
+    ✦  Wed 19:00     A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+       — 33 chats, 0 quarrels, 0 life-events, 12 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 95 (Thu) ────────────────────────────────────────
+    🗣  Thu 00:00     The village has begun to look askance at Wren — the talk is doing its work.
+    🗣  Thu 00:00     Mabel is at pains to mention having spent the whole evening at the Church.
+    †  Thu 00:00     Silas — bound over once already and found circling Ezra again — is taken to the assizes. The valley will not give a second warning.
+    ✦  Thu 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Thu 13:50     Wren has heard what the village is saying about them, and keeps to themselves.
+    👁  Thu 22:00     Wren breaks their routine and keeps to home — something has them spooked.
+       — 25 chats, 0 quarrels, 1 life-events, 17 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 96 (Fri) ────────────────────────────────────────
+    👁  Fri 00:00     Ezra keeps glimpsing Wren wherever they go — the feeling of being watched settles in.
+    🗣  Fri 16:40     Wren has heard what the village is saying about them, and keeps to themselves.
+    ✦  Fri 19:00     Cards night at the Tavern — coin on the table and eyes across it.
+    👁  Fri 20:00     Wren breaks their routine and keeps to home — something has them spooked.
+       — 28 chats, 0 quarrels, 0 life-events, 12 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 97 (Sat) ────────────────────────────────────────
+    ✦  Sat 07:00     Agnes B. has come to the valley to take up the miller's work. New face, new talk.
+    ✦  Sat 07:00     Agnes B. has arrived in the valley — the new miller, lodging where the last life left off.
+    🗣  Sat 10:00     Mabel hotly denies the story: “Mabel Ashby was seen talking with Silas Dell near the tavern's back room, and it was nothing”, they insist.
+    🗣  Sat 13:10     Susannah has heard what the village is saying about them, and keeps to themselves.
+    👁  Sat 22:00     Wren breaks their routine and keeps to home — something has them spooked.
+       — 27 chats, 0 quarrels, 1 life-events, 13 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 98 (Sun) ────────────────────────────────────────
+    ✦  Sun 00:00     Whatever Wren intended toward Winifred, the chance for it has slipped away.
+    👁  Sun 03:40     Wren breaks their routine and keeps to home — something has them spooked.
+    ✦  Sun 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Sun 16:50     Susannah has heard what the village is saying about them, and keeps to themselves.
+    ✦  Sun 17:00     The choir gathers at the Church; voices carry out over the lane.
+    🗡  Sun 19:10     Winifred betrayed a secret Silas had confided.
+       — 29 chats, 0 quarrels, 1 life-events, 9 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 99 (Mon) ────────────────────────────────────────
+    👁  Mon 00:00     Ambrose keeps glimpsing Ezra wherever they go — the feeling of being watched settles in.
+    ✦  Mon 10:00     A grey storm rolls off the fells; folk keep indoors.
+    🗣  Mon 17:10     Rue hotly denies the story: “Rue Vessel was seen talking with Amos Ashby near the Fields, and it was nothing”, they insist.
+       — 25 chats, 0 quarrels, 0 life-events, 9 deliberate distortions; the rumor reaches 3. —
+
+  ── Day 100 (Tue) ────────────────────────────────────────
+    👁 0 Tue 00:00    Ezra keeps glimpsing Ambrose wherever they go — the feeling of being watched settles in.
+    👁 0 Tue 00:00    Mabel B. has heard enough about Winifred to start keeping a quiet eye on them.
+
+THE LIVING HISTORY — life-events written during the run
+--------------------------------------------------------------------------
+    Day 1 Mon 19:20      [    feud     ] Bad blood hardens: Cordelia and Amos F. are enemies now.
+    Day 2 Tue 09:40      [  repayment  ] Edith has paid Mabel back the £41 owed — a weight off both their shoulders.
+    Day 2 Tue 16:00      [   slight    ] Cordelia confronted Opal over the talk going round.
+    Day 2 Tue 19:00      [    debt     ] Amos F. lent Winifred £16.1 in a hard week.
+    Day 4 Thu 04:00      [    death    ] Agnes Pike has died in the night.
+    Day 4 Thu 07:40      [  repayment  ] Lottie has paid Opal back the £31 owed — a weight off both their shoulders.
+    Day 4 Thu 17:00      [  betrayal   ] Lottie betrayed a secret Wren had confided.
+    Day 4 Thu 21:50      [    debt     ] Mabel lent Reuben £17 in a hard week.
+    Day 5 Fri 16:10      [  betrayal   ] Reuben betrayed a secret Silas had confided.
+    Day 5 Fri 21:00      [    debt     ] Lottie lent Silas £22.4 in a hard week.
+    Day 6 Sat 21:50      [    debt     ] Ezra lent Ambrose £18.9 in a hard week.
+    Day 8 Mon 15:40      [   romance   ] Amos D. and Wren have started courting.
+    Day 9 Tue 19:10      [  betrayal   ] Amos D. betrayed a secret Silas had confided.
+    Day 10 Wed 20:10     [  betrayal   ] Amos F. betrayed a secret Wren had confided.
+    Day 11 Thu 22:00     [  betrayal   ] Lottie betrayed a secret Wren had confided.
+    Day 14 Sun 00:00     [    care     ] Ezra warned Silas of danger.
+    Day 14 Sun 21:20     [   slight    ] Cordelia confronted Amos F. over the talk going round.
+    Day 15 Mon 11:20     [   romance   ] Amos A. and Edith have started courting.
+    Day 16 Tue 20:40     [   slight    ] Cordelia confronted Ezra over the talk going round.
+    Day 19 Fri 08:30     [  betrayal   ] Reuben betrayed a secret Silas had confided.
+    Day 20 Sat 11:20     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+    Day 21 Sun 11:20     [  marriage   ] Rue and Edith are to be married! The whole valley will drink to it.
+    Day 21 Sun 15:30     [  betrayal   ] Edith betrayed a secret Silas had confided.
+    Day 21 Sun 18:00     [  betrayal   ] Amos D. betrayed a secret Silas had confided.
+    Day 22 Mon 12:00     [   romance   ] Reuben and Amos A. have started courting.
+    Day 23 Tue 10:00     [   slight    ] Amos A. confronted Silas over the talk going round.
+    Day 24 Wed 02:00     [disappearance] Amos Dell has VANISHED in the night. No one saw them go, and no one knows to say if they will be found.
+    Day 24 Wed 02:00     [    grief    ] Silas is inconsolable over Amos D..
+    Day 24 Wed 18:10     [   romance   ] Silas and Ambrose have started courting.
+    Day 24 Wed 20:30     [  sabotage   ] the Mill was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+    Day 25 Thu 11:20     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+    Day 25 Thu 19:50     [    debt     ] Edith lent Silas £16.7 in a hard week.
+    Day 25 Thu 21:00     [    debt     ] Mabel lent Silas £19.8 in a hard week.
+    Day 27 Sat 10:20     [    debt     ] Opal lent Cordelia £15.4 in a hard week.
+    Day 28 Sun 21:50     [  betrayal   ] Lottie betrayed a secret Edith had confided.
+    Day 29 Mon 08:30     [   romance   ] Winifred and Amos F. have started courting.
+    Day 30 Tue 10:50     [  marriage   ] Reuben and Amos A. are to be married!
+    Day 30 Tue 16:30     [  betrayal   ] Winifred betrayed a secret Edith had confided.
+    Day 30 Tue 16:50     [  betrayal   ] Lottie betrayed a secret Amos F. had confided.
+    Day 30 Tue 21:10     [   slight    ] Cordelia confronted Reuben over the talk going round.
+    Day 31 Wed 18:00     [  betrayal   ] Silas betrayed a secret Amos D. had confided.
+    Day 32 Thu 14:00     [  betrayal   ] Lottie betrayed a secret Silas had confided.
+    Day 34 Sat 00:00     [   romance   ] Lottie and Reuben nurse a secret affection.
+    Day 35 Sun 14:10     [  betrayal   ] Winifred betrayed a secret Edith had confided.
+    Day 36 Mon 00:00     [ succession  ] Horace, Cordelia's neighbour, takes up the trade of farmer in their stead.
+    Day 36 Mon 00:00     [disappearance] Cordelia — bound over once already and found circling Amos F. again — is taken to the assizes. The valley will not give a second warning.
+    Day 36 Mon 19:00     [   slight    ] Amos A. confronted Wren over the talk going round — though the tale never came from them.
+    Day 40 Fri 00:00     [   romance   ] Silas and Reuben nurse a secret affection.
+    Day 40 Fri 14:20     [  betrayal   ] Ambrose betrayed a secret Opal had confided.
+    Day 41 Sat 11:30     [  betrayal   ] Winifred betrayed a secret Wren had confided.
+    Day 41 Sat 15:30     [   slight    ] Amos A. confronted Edith over the talk going round.
+    Day 41 Sat 17:30     [   romance   ] Opal and Horace have started courting.
+    Day 41 Sat 21:00     [  betrayal   ] Winifred betrayed a secret Ambrose had confided.
+    Day 42 Sun 18:10     [  betrayal   ] Edith betrayed a secret Silas had confided.
+    Day 43 Mon 20:40     [   romance   ] Lottie and Mabel have started courting.
+    Day 44 Tue 00:00     [  betrayal   ] Reuben and Amos A. have parted — the marriage is over, and the valley will talk of nothing else.
+    Day 44 Tue 00:00     [  marriage   ] Lottie and Reuben, who caused such a scandal, are to be married after all!
+    Day 44 Tue 01:20     [  sabotage   ] the Tavern was WRECKED in the night — sprung joints, fouled works. Edith is ruined for weeks. By whom, no one saw.
+    Day 45 Wed 00:00     [ succession  ] Amos A., Horace's neighbour, takes up the trade of farmer in their stead.
+    Day 45 Wed 00:00     [disappearance] Horace — bound over once already and found circling Wren again — is taken to the assizes. The valley will not give a second warning.
+    Day 45 Wed 00:00     [   romance   ] Lottie and Wren nurse a secret affection.
+    Day 47 Fri 15:20     [  betrayal   ] Winifred betrayed a secret Amos A. had confided.
+    Day 49 Sun 18:00     [  blackmail  ] Reuben and Amos A. spoke low and briefly; Amos A. left pale.
+    Day 50 Mon 00:00     [    care     ] Ezra warned Lottie of danger.
+    Day 52 Wed 08:10     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+    Day 53 Thu 13:00     [    debt     ] Amos F. lent Amos A. £18.4 in a hard week.
+    Day 54 Fri 00:00     [    care     ] Ezra warned Edith of danger.
+    Day 54 Fri 21:30     [  betrayal   ] Ambrose betrayed a secret Lottie had confided.
+    Day 55 Sat 18:50     [  betrayal   ] Lottie betrayed a secret Reuben had confided.
+    Day 55 Sat 22:00     [   slight    ] Amos A. confronted Rue over the talk going round — though the tale never came from them.
+    Day 56 Sun 22:10     [  betrayal   ] Ambrose betrayed a secret Edith had confided.
+    Day 56 Sun 22:10     [   slight    ] Amos A. confronted Reuben over the talk going round.
+    Day 58 Tue 10:30     [  betrayal   ] Winifred betrayed a secret Wren had confided.
+    Day 58 Tue 18:20     [   slight    ] Amos A. confronted Edith over the talk going round.
+    Day 59 Wed 14:10     [  betrayal   ] Edith betrayed a secret Amos F. had confided.
+    Day 59 Wed 19:40     [  betrayal   ] Ambrose betrayed a secret Wren had confided.
+    Day 59 Wed 22:20     [  marriage   ] Ambrose and Silas are to be married!
+    Day 60 Thu 13:10     [   slight    ] Amos A. confronted Reuben over the talk going round — though the tale never came from them.
+    Day 60 Thu 13:50     [   romance   ] Mabel and Ezra have started courting.
+    Day 60 Thu 21:30     [  betrayal   ] Winifred betrayed a secret Edith had confided.
+    Day 62 Sat 16:00     [  betrayal   ] Ambrose betrayed a secret Reuben had confided.
+    Day 63 Sun 02:30     [  sabotage   ] the Tavern was WRECKED in the night — sprung joints, fouled works. Edith is ruined for weeks. By whom, no one saw.
+    Day 63 Sun 17:10     [  betrayal   ] Edith betrayed a secret Amos A. had confided.
+    Day 64 Mon 09:20     [  betrayal   ] Winifred betrayed a secret Edith had confided.
+    Day 64 Mon 19:30     [  betrayal   ] Amos A. betrayed a secret Lottie had confided.
+    Day 65 Tue 08:10     [  betrayal   ] Edith betrayed a secret Silas had confided.
+    Day 65 Tue 17:30     [  betrayal   ] Ambrose betrayed a secret Reuben had confided.
+    Day 65 Tue 17:50     [  betrayal   ] Lottie betrayed a secret Reuben had confided.
+    Day 65 Tue 19:50     [  betrayal   ] Ambrose betrayed a secret Wren had confided.
+    Day 66 Wed 20:50     [  betrayal   ] Ambrose betrayed a secret Reuben had confided.
+    Day 67 Thu 12:30     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+    Day 67 Thu 15:10     [  betrayal   ] Reuben betrayed a secret Silas had confided.
+    Day 67 Thu 20:30     [  sabotage   ] the Smithy was WRECKED in the night — Lottie is ruined for weeks. By whom, no one saw.
+    Day 68 Fri 20:40     [disappearance] Lottie came to harm in the night — and Winifred had been circling them for weeks.
+    Day 68 Fri 20:40     [    death    ] Lottie Pike has died in the night.
+    Day 68 Fri 20:40     [ succession  ] Amos F., Lottie's apprentice, takes up the trade of blacksmith in their stead — the seamstress the valley managed without..
+    Day 71 Mon 18:20     [  betrayal   ] Edith betrayed a secret Amos A. had confided.
+    Day 72 Tue 10:40     [  betrayal   ] Winifred betrayed a secret Edith had confided.
+    Day 72 Tue 15:50     [  betrayal   ] Amos A. betrayed a secret Silas had confided.
+    Day 72 Tue 21:50     [  betrayal   ] Ambrose betrayed a secret Amos F. had confided.
+    Day 73 Wed 08:30     [  betrayal   ] Ambrose betrayed a secret Edith had confided.
+    Day 74 Thu 00:00     [ succession  ] Reuben, Edith's neighbour, takes up the trade of tavern keeper in their stead.
+    Day 74 Thu 00:00     [disappearance] Edith — bound over once already and found circling Reuben again — is taken to the assizes. The valley will not give a second warning.
+    Day 74 Thu 07:30     [  betrayal   ] Winifred betrayed a secret Reuben had confided.
+    Day 74 Thu 12:10     [  betrayal   ] Ambrose betrayed a secret Edith had confided.
+    Day 74 Thu 16:40     [  betrayal   ] Winifred betrayed a secret Opal had confided.
+    Day 74 Thu 19:00     [  betrayal   ] Ambrose betrayed a secret Wren had confided.
+    Day 76 Sat 02:10     [  sabotage   ] the Tavern was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+    Day 76 Sat 06:50     [  betrayal   ] Winifred betrayed a secret Amos F. had confided.
+    Day 76 Sat 12:50     [  betrayal   ] Reuben betrayed a secret Amos A. had confided.
+    Day 77 Sun 22:00     [  marriage   ] Winifred and Amos F. are to be married!
+    Day 79 Tue 03:20     [  sabotage   ] the Tavern was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+    Day 80 Wed 13:00     [   slight    ] Amos A. confronted Rue over the talk going round — though the tale never came from them.
+    Day 80 Wed 20:30     [  betrayal   ] Winifred betrayed a secret Amos F. had confided.
+    Day 81 Thu 00:00     [   romance   ] Silas and Opal nurse a secret affection.
+    Day 81 Thu 20:50     [   slight    ] Amos A. confronted Amos F. over the talk going round.
+    Day 81 Thu 21:50     [  betrayal   ] Winifred betrayed a secret Edith had confided.
+    Day 82 Fri 10:30     [  betrayal   ] Silas betrayed a secret Winifred had confided.
+    Day 82 Fri 16:50     [  betrayal   ] Ambrose betrayed a secret Winifred had confided.
+    Day 82 Fri 22:10     [   slight    ] Amos A. confronted Silas over the talk going round.
+    Day 83 Sat 00:00     [disappearance] Amos F. — bound over once already and found circling Ambrose again — is taken to the assizes. The valley will not give a second warning.
+    Day 84 Sun 00:00     [disappearance] Reuben — bound over once already and found circling Winifred again — is taken to the assizes. The valley will not give a second warning.
+    Day 84 Sun 00:00     [disappearance] Amos A. — bound over once already and found circling Silas again — is taken to the assizes. The valley will not give a second warning.
+    Day 85 Mon 02:40     [  sabotage   ] the Mill was WRECKED in the night — Silas is ruined for weeks. By whom, no one saw.
+    Day 85 Mon 07:00     [   arrival   ] Mabel B. has come to the valley to take up the blacksmith's work. New face, new talk.
+    Day 85 Mon 18:30     [    debt     ] Opal lent Silas £21.2 in a hard week.
+    Day 86 Tue 07:00     [   arrival   ] Susannah has come to the valley to take up the tavern keeper's work. New face, new talk.
+    Day 86 Tue 07:00     [   arrival   ] Barnaby has come to the valley to take up the farmer's work. New face, new talk.
+    Day 90 Sat 18:00     [  betrayal   ] Ambrose betrayed a secret Edith had confided.
+    Day 92 Mon 13:50     [    debt     ] Susannah lent Wren £12.8 in a hard week.
+    Day 92 Mon 17:20     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+    Day 93 Tue 18:00     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+    Day 93 Tue 22:20     [  sabotage   ] the Mill was WRECKED in the night — Silas is ruined for weeks. By whom, no one saw.
+    Day 95 Thu 00:00     [disappearance] Silas — bound over once already and found circling Ezra again — is taken to the assizes. The valley will not give a second warning.
+    Day 95 Thu 00:00     [   romance   ] Wren and Ambrose nurse a secret affection.
+    Day 97 Sat 07:00     [   arrival   ] Agnes B. has come to the valley to take up the miller's work. New face, new talk.
+    Day 98 Sun 19:10     [  betrayal   ] Winifred betrayed a secret Silas had confided.
+
+GOALS & DEEDS — what people were really up to
+--------------------------------------------------------------------------
+  Lottie: repay_debt → Opal  [done]
+  Lottie: tryst → Reuben (covert)  [done]
+       Sat 20:30     met Reuben at the millpond, out of sight
+       Sat 21:50     met Reuben at the millpond, out of sight
+  Lottie: threat → Reuben  [active]
+       Sun 09:00     lingered where Reuben might pass
+       Mon 09:20     lingered where Reuben might pass
+       Tue 07:10     loitered near Lottie Pike's cottage
+       Wed 09:30     loitered near Lottie Pike's cottage
+       Thu 07:40     lingered where Reuben might pass
+       Fri 06:50     lingered where Reuben might pass
+  Lottie: tryst → Wren (covert)  [done]
+       Wed 21:30     met Wren at the old bridge, out of sight
+       Thu 21:40     met Wren at the old bridge, out of sight
+  Amos D.: harm → Amos D. (covert)  [done]
+       Mon 20:10     quietly settled every account in town
+       Tue 14:30     left a sealed letter with the post, to be found when it mattered
+       Wed 02:00     walked out past the crossroads and did not look back
+  Amos D.: harm → Amos F. (covert)  [failed]
+       Thu 16:50     bought a paper of rat-bane at the store
+       Fri 16:30     quarrelled with Amos F. at the Tavern in front of everyone
+       Wed 00:00     the moment passed; the plan came to nothing
+  Amos D.: threat → Amos F.  [failed]
+      Sat 08:00      lingered where Amos F. might pass
+      Sun 07:20      lingered where Amos F. might pass
+      Mon 07:10      loitered near the Draper's
+      Tue 08:10      loitered near the Draper's
+      Mon 00:00      whatever warmth this was, it curdled into something darker
+  Amos D.: threat → Amos F.  [active]
+       Thu 18:30     lingered where Amos F. might pass
+       Fri 18:00     lingered where Amos F. might pass
+       Sat 07:40     loitered near the Draper's
+       Sun 07:50     loitered near the Draper's
+       Mon 07:50     asked after Amos F.'s routine
+       Tue 07:30     asked after Amos F.'s routine
+  Silas: harm → Winifred (covert)  [failed]
+       Sat 07:20     bought a set of skeleton keys at the store
+       Sun 08:10     quarrelled with Winifred at the Market Square in front of everyone
+       Thu 00:00     the moment passed; the plan came to nothing
+  Silas: threat → Cordelia  [done]
+      Sat 07:00      lingered where Cordelia might pass
+      Sun 12:40      lingered where Cordelia might pass
+      Mon 08:00      loitered near the Fields
+      Tue 08:40      loitered near the Fields
+       Wed 07:30     asked after Cordelia's routine
+       Thu 06:50     asked after Cordelia's routine
+  Silas: threat → Cordelia  [done]
+       Sun 06:30     lingered where Cordelia might pass
+  Silas: threat → Reuben  [done]
+       Sat 09:30     lingered where Reuben might pass
+       Sun 16:30     lingered where Reuben might pass
+       Mon 10:10     lingered where Reuben might pass
+       Tue 06:50     loitered near Lottie Pike's cottage
+       Wed 11:10     loitered near Lottie Pike's cottage
+       Thu 07:10     asked after Reuben's routine
+  Silas: tryst → Reuben (covert)  [done]
+       Sat 20:40     met Reuben at the old bridge, out of sight
+       Sun 21:20     met Reuben at the old bridge, out of sight
+  Silas: threat → Reuben  [done]
+       Sun 19:00     lingered where Reuben might pass
+       Mon 08:40     lingered where Reuben might pass
+       Tue 16:20     loitered near Lottie Pike's cottage
+       Wed 15:50     loitered near Lottie Pike's cottage
+       Thu 11:20     lingered where Reuben might pass
+       Fri 13:10     lingered where Reuben might pass
+  Silas: tryst → Opal (covert)  [failed]
+       Fri 21:10     met Opal at the old bridge, out of sight
+       Sat 05:00     waited at the old bridge, but there were eyes about (Ezra)
+       Sun 03:20     waited at the old bridge, but there were eyes about (Ezra)
+       Mon 01:40     gave it up — the chance never came
+  Silas: threat → Ezra  [done]
+  Edith: harm → Ambrose (covert)  [failed]
+       Thu 09:00     bought a bottle of spirits and a locked door at the store
+       Fri 08:20     quarrelled with Ambrose at the General Store in front of everyone
+       Sat 03:40     waited at the crossroads, but there were eyes about (Winifred)
+       Sat 05:00     scouted the crossroads after dark
+       Sat 05:00     ...and was glimpsed there by Winifred
+       Sun 02:20     sent word to lure Ambrose out — but they would not come
+  Edith: repay_debt → Mabel  [done]
+  Edith: threat → Reuben  [done]
+       Fri 07:10     lingered where Reuben might pass
+       Sat 07:00     lingered where Reuben might pass
+       Sun 07:20     lingered where Reuben might pass
+       Mon 06:40     lingered where Reuben might pass
+       Tue 07:00     lingered where Reuben might pass
+       Wed 08:10     lingered where Reuben might pass
+  Edith: threat → Reuben  [done]
+  Wren: harm → Winifred (covert)  [failed]
+       Sun 20:40     bought a vial of laudanum at the store
+       Mon 19:20     quarrelled with Winifred at the Tavern in front of everyone
+       Sun 00:00     the moment passed; the plan came to nothing
+  Wren: harm → Winifred (covert)  [failed]
+       Mon 20:30     bought a heavy iron cudgel at the store
+       Tue 21:10     quarrelled with Winifred at the Market Square in front of everyone
+       Wed 21:30     scouted the crossroads after dark
+       Thu 03:10     sent word to lure Winifred out — but they would not come
+       Thu 20:50     sent word to lure Winifred out — but they would not come
+       Thu 22:10     sent word to lure Winifred out — but they would not come
+  Wren: win_back → Winifred  [done]
+      Tue 20:30      has been courting Winifred in earnest
+  Wren: threat → Horace  [done]
+       Thu 07:10     lingered where Horace might pass
+       Fri 10:10     lingered where Horace might pass
+       Sat 07:50     loitered near Horace Larch's cottage
+       Sun 08:50     loitered near Horace Larch's cottage
+       Mon 08:10     asked after Horace's routine
+       Tue 09:10     asked after Horace's routine
+  Wren: tryst → Lottie (covert)  [done]
+       Wed 21:30     met Lottie at the old bridge, out of sight
+       Thu 21:40     met Lottie at the old bridge, out of sight
+  Wren: threat → Edith  [done]
+       Wed 06:50     lingered where Edith might pass
+       Thu 07:00     lingered where Edith might pass
+       Fri 07:00     loitered near the Tavern
+       Sat 07:40     loitered near the Tavern
+       Sun 08:00     asked after Edith's routine
+       Mon 01:30     asked after Edith's routine
+  Wren: threat → Reuben  [done]
+       Sat 08:00     lingered where Reuben might pass
+       Sun 08:10     lingered where Reuben might pass
+       Mon 07:50     loitered near the Tavern
+       Tue 07:50     loitered near the Tavern
+       Wed 07:50     asked after Reuben's routine
+       Thu 07:40     asked after Reuben's routine
+  Wren: threat → Ambrose  [active]
+       Tue 11:10     lingered where Ambrose might pass
+       Wed 11:00     lingered where Ambrose might pass
+       Thu 12:50     loitered near the Post Office
+       Fri 09:40     loitered near the Post Office
+       Sat 08:30     asked after Ambrose's routine
+       Mon 09:50     asked after Ambrose's routine
+  Wren: tryst → Ambrose (covert)  [failed]
+       Thu 21:50     waited at the millpond, but there were eyes about (Ezra)
+       Thu 22:00     held off — the feeling of being watched was too strong
+       Fri 20:00     held off — the feeling of being watched was too strong
+       Sat 05:30     waited at the millpond, but there were eyes about (Ezra)
+       Sat 21:50     waited at the millpond, but there were eyes about (Ezra)
+       Sat 22:00     held off — the feeling of being watched was too strong
+  Ambrose: threat → Silas  [done]
+       Sat 07:40     lingered where Silas might pass
+       Sun 07:10     lingered where Silas might pass
+       Mon 07:00     loitered near the Mill
+       Tue 07:30     loitered near the Mill
+       Wed 07:10     asked after Silas's routine
+       Thu 07:00     asked after Silas's routine
+  Ambrose: tryst → Wren (covert)  [failed]
+       Sat 22:10     waited at the millpond, but there were eyes about (Ezra)
+       Sun 02:30     waited at the millpond, but there were eyes about (Ezra)
+       Sun 03:50     waited at the millpond, but there were eyes about (Ezra)
+       Sun 23:00     waited at the millpond, but there were eyes about (Ezra)
+       Mon 03:20     waited at the millpond, but there were eyes about (Ezra)
+       Mon 04:40     waited at the millpond, but there were eyes about (Ezra)
+  Ambrose: threat → Winifred  [active]
+       Sat 08:00     lingered where Winifred might pass
+       Sun 10:00     lingered where Winifred might pass
+       Mon 11:10     loitered near the Churchyard
+  Opal: threat → Lottie  [done]
+       Sun 09:10     lingered where Lottie might pass
+       Mon 12:30     lingered where Lottie might pass
+       Tue 20:10     loitered near the Smithy
+       Wed 07:00     loitered near the Smithy
+       Thu 07:40     asked after Lottie's routine
+       Fri 10:00     asked after Lottie's routine
+  Opal: threat → Silas  [done]
+       Tue 08:00     lingered where Silas might pass
+       Wed 06:50     lingered where Silas might pass
+       Thu 07:10     loitered near the Mill
+       Fri 07:00     loitered near the Mill
+       Sat 06:50     asked after Silas's routine
+       Sun 07:20     asked after Silas's routine
+  Opal: tryst → Silas (covert)  [done]
+       Fri 21:10     met Silas at the old bridge, out of sight
+       Fri 21:50     met Silas at the old bridge, out of sight
+  Opal: threat → Silas  [done]
+       Thu 07:30     lingered where Silas might pass
+       Fri 08:40     lingered where Silas might pass
+       Sat 08:00     loitered near the Mill
+       Sun 06:40     loitered near the Mill
+       Mon 07:40     asked after Silas's routine
+       Tue 07:30     asked after Silas's routine
+  Opal: threat → Winifred  [active]
+       Sat 09:50     lingered where Winifred might pass
+       Sun 10:20     lingered where Winifred might pass
+       Mon 11:40     loitered near the Churchyard
+  Ezra: win_back → Agnes  [active]
+  Ezra: threat → Silas  [done]
+       Thu 08:00     lingered where Silas might pass
+       Sat 08:30     lingered where Silas might pass
+       Sun 07:20     loitered near the Mill
+       Mon 06:30     asked after Silas's routine
+       Fri 06:50     asked after Silas's routine
+       Sat 06:40     put fear into Silas
+  Ezra: threat → Winifred  [active]
+       Sat 07:40     lingered where Winifred might pass
+       Sun 19:40     lingered where Winifred might pass
+       Mon 14:50     loitered near the Churchyard
+  Cordelia: rumor_campaign → Silas (covert)  [done]
+      Fri 07:40      whispered poison about Silas to Lottie
+      Fri 09:00      whispered poison about Silas to Rue
+      Fri 10:20      whispered poison about Silas to Lottie
+      Fri 10:20      the campaign against Silas has done its work
+  Cordelia: threat → Silas  [done]
+      Fri 11:40      lingered where Silas might pass
+      Sat 18:00      lingered where Silas might pass
+      Sun 07:20      loitered near the Mill
+      Mon 08:20      loitered near the Mill
+      Tue 09:10      asked after Silas's routine
+       Wed 10:30     asked after Silas's routine
+  Cordelia: threat → Amos F.  [done]
+       Mon 07:20     lingered where Amos F. might pass
+       Tue 07:30     lingered where Amos F. might pass
+       Wed 08:10     loitered near the Draper's
+       Thu 08:50     loitered near the Draper's
+       Fri 07:30     asked after Amos F.'s routine
+       Sat 08:50     asked after Amos F.'s routine
+  Cordelia: sabotage → Amos F. (covert)  [active]
+  Cordelia: threat → Amos F.  [done]
+  Cordelia: threat → Amos F.  [done]
+  Mabel: threat → Silas  [done]
+       Mon 07:10     lingered where Silas might pass
+       Tue 07:30     lingered where Silas might pass
+       Wed 10:00     loitered near the Mill
+       Thu 07:50     loitered near the Mill
+       Fri 08:10     asked after Silas's routine
+       Sat 09:00     asked after Silas's routine
+  Mabel: threat → Winifred  [active]
+       Sat 08:20     lingered where Winifred might pass
+       Sun 07:30     lingered where Winifred might pass
+       Mon 07:20     loitered near the Churchyard
+      0 Tue 02:50    loitered near the Churchyard
+  Amos F.: threat → Cordelia  [done]
+       Mon 08:00     lingered where Cordelia might pass
+       Tue 08:00     lingered where Cordelia might pass
+       Wed 07:30     loitered near the Fields
+       Thu 08:10     loitered near the Fields
+       Fri 08:10     lingered where Cordelia might pass
+       Sat 08:40     lingered where Cordelia might pass
+  Amos F.: threat → Cordelia  [done]
+       Wed 08:00     lingered where Cordelia might pass
+       Thu 07:00     lingered where Cordelia might pass
+       Fri 07:30     loitered near the Fields
+       Sat 08:40     loitered near the Fields
+       Sun 07:50     asked after Cordelia's routine
+  Amos F.: threat → Ambrose  [done]
+       Thu 08:10     lingered where Ambrose might pass
+       Fri 07:50     lingered where Ambrose might pass
+       Sat 08:30     loitered near the Post Office
+       Sun 07:20     loitered near the Post Office
+       Mon 07:30     loitered near the Post Office
+       Tue 06:50     loitered near the Post Office
+  Winifred: threat → Amos A.  [done]
+       Fri 09:20     lingered where Amos A. might pass
+       Sat 07:40     lingered where Amos A. might pass
+       Sun 07:40     loitered near Reuben Thorn's cottage
+       Mon 08:50     loitered near Reuben Thorn's cottage
+       Tue 10:40     asked after Amos A.'s routine
+       Wed 11:10     asked after Amos A.'s routine
+  Winifred: threat → Lottie  [done]
+       Wed 09:00     lingered where Lottie might pass
+       Thu 15:00     lingered where Lottie might pass
+       Fri 08:00     loitered near the Smithy
+       Sat 07:40     loitered near the Smithy
+       Sun 08:10     asked after Lottie's routine
+       Mon 07:40     asked after Lottie's routine
+  Winifred: threat → Reuben  [done]
+       Sat 07:40     lingered where Reuben might pass
+       Sun 07:40     lingered where Reuben might pass
+       Mon 08:40     loitered near Lottie Pike's cottage
+       Tue 08:10     loitered near Lottie Pike's cottage
+       Wed 08:10     asked after Reuben's routine
+       Thu 08:20     asked after Reuben's routine
+  Winifred: threat → Reuben  [done]
+  Winifred: threat → Ambrose  [done]
+       Tue 08:10     lingered where Ambrose might pass
+       Wed 08:20     lingered where Ambrose might pass
+       Thu 09:50     loitered near the Post Office
+       Fri 08:00     loitered near the Post Office
+       Sat 08:00     asked after Ambrose's routine
+       Sun 07:20     asked after Ambrose's routine
+  Winifred: threat → Mabel  [active]
+       Thu 07:40     lingered where Mabel might pass
+       Fri 07:00     lingered where Mabel might pass
+       Sat 08:00     loitered near the Surgery
+       Sun 07:10     loitered near the Surgery
+       Mon 07:10     asked after Mabel's routine
+      0 Tue 02:50    asked after Mabel's routine
+  Horace: threat → Wren  [done]
+      Sun 09:00      lingered where Wren might pass
+      Mon 07:50      lingered where Wren might pass
+      Tue 08:40      loitered near the Church
+       Wed 08:50     loitered near the Church
+       Thu 08:00     asked after Wren's routine
+       Fri 09:00     asked after Wren's routine
+  Horace: threat → Wren  [done]
+       Mon 09:10     lingered where Wren might pass
+       Tue 08:20     lingered where Wren might pass
+       Wed 09:10     loitered near the Church
+       Thu 09:00     loitered near the Church
+       Fri 08:00     asked after Wren's routine
+       Sat 10:00     asked after Wren's routine
+  Horace: threat → Wren  [done]
+  Reuben: harm → Amos A. (covert)  [failed]
+       Sat 10:30     bought a vial of laudanum at the store
+       Sun 11:20     quarrelled with Amos A. at the Fields in front of everyone
+       Mon 21:50     held off — the feeling of being watched was too strong
+       Tue 21:50     held off — the feeling of being watched was too strong
+       Sat 00:00     the moment passed; the plan came to nothing
+  Reuben: threat → Edith  [done]
+       Sun 07:10     lingered where Edith might pass
+       Mon 07:10     lingered where Edith might pass
+       Tue 07:30     loitered near the Tavern
+       Wed 07:20     loitered near the Tavern
+       Thu 07:40     loitered near the Tavern
+       Fri 09:20     loitered near the Tavern
+  Reuben: tryst → Lottie (covert)  [done]
+       Sat 20:30     met Lottie at the millpond, out of sight
+       Sat 21:50     met Lottie at the millpond, out of sight
+  Reuben: tryst → Silas (covert)  [done]
+       Sat 20:40     met Silas at the old bridge, out of sight
+       Sun 21:20     met Silas at the old bridge, out of sight
+  Reuben: blackmail → Amos A. (covert)  [done]
+       Sun 17:10     waited at the Fields, but there were eyes about (Opal)
+       Sun 18:00     put the price to Amos A.: silence is not free
+       Mon 21:10     collected £12 from Amos A.
+       Tue 07:10     collected £12 from Amos A.
+       Tue 11:00     collected £12 from Amos A.
+  Reuben: threat → Edith  [done]
+       Mon 07:00     lingered where Edith might pass
+       Tue 07:40     lingered where Edith might pass
+       Wed 08:10     loitered near the Tavern
+       Thu 07:30     loitered near the Tavern
+       Fri 07:30     asked after Edith's routine
+       Sat 02:00     asked after Edith's routine
+  Reuben: threat → Winifred  [done]
+       Sat 07:10     lingered where Winifred might pass
+       Sun 07:10     lingered where Winifred might pass
+  Reuben: threat → Winifred  [done]
+  Amos A.: harm → Reuben (covert)  [failed]
+       Wed 21:40     bought a pry-bar at the store
+       Fri 10:40     quarrelled with Reuben at the Tavern in front of everyone
+       Sat 01:40     scouted Lottie Pike's cottage after dark
+       Sat 01:40     ...and was glimpsed there by Silas
+       Wed 00:00     the moment passed; the plan came to nothing
+  Amos A.: sabotage → Silas (covert)  [done]
+       Wed 20:30     wrecked the works at the Mill
+  Amos A.: threat → Edith  [done]
+       Fri 07:10     lingered where Edith might pass
+       Sat 08:30     lingered where Edith might pass
+       Sun 07:40     loitered near the Tavern
+       Mon 07:20     loitered near the Tavern
+       Tue 07:40     asked after Edith's routine
+       Wed 08:20     asked after Edith's routine
+  Amos A.: sabotage → Edith (covert)  [done]
+       Sun 00:20     held off — the feeling of being watched was too strong
+       Sun 22:10     waited at the Tavern, but there were eyes about (Lottie)
+       Mon 00:50     held off — the feeling of being watched was too strong
+       Tue 01:20     wrecked the works at the Tavern
+       Tue 01:20     ...but Winifred glimpsed them slipping away
+  Amos A.: rumor_campaign → Winifred (covert)  [done]
+       Sat 11:50     whispered poison about Winifred to Edith
+       Sat 19:20     whispered poison about Winifred to Edith
+       Sat 21:30     whispered poison about Winifred to Silas
+       Sat 21:30     the campaign against Winifred has done its work
+  Amos A.: threat → Edith  [done]
+       Mon 08:00     lingered where Edith might pass
+       Tue 06:50     lingered where Edith might pass
+       Wed 07:40     loitered near the Tavern
+       Thu 08:30     loitered near the Tavern
+       Fri 06:50     asked after Edith's routine
+       Sat 06:50     asked after Edith's routine
+  Amos A.: sabotage → Edith (covert)  [done]
+       Sat 00:40     held off — the feeling of being watched was too strong
+       Sun 02:30     wrecked the works at the Tavern
+  Amos A.: rumor_campaign → Edith (covert)  [done]
+       Mon 17:50     whispered poison about Edith to Wren
+       Mon 19:40     whispered poison about Edith to Silas
+       Mon 21:00     whispered poison about Edith to Mabel
+       Mon 21:00     the campaign against Edith has done its work
+  Amos A.: threat → Edith  [done]
+       Fri 07:20     lingered where Edith might pass
+       Sat 08:00     lingered where Edith might pass
+       Sun 08:30     loitered near the Tavern
+       Mon 07:50     loitered near the Tavern
+       Tue 07:00     asked after Edith's routine
+       Wed 08:00     asked after Edith's routine
+  Amos A.: rumor_campaign → Edith (covert)  [done]
+       Tue 17:50     whispered poison about Edith to Silas
+       Wed 09:40     whispered poison about Edith to Silas
+       Wed 12:10     whispered poison about Edith to Winifred
+       Wed 12:10     the campaign against Edith has done its work
+  Amos A.: sabotage → Reuben (covert)  [done]
+       Fri 22:40     waited at the Tavern, but there were eyes about (Mabel)
+       Sat 02:10     wrecked the works at the Tavern
+  Amos A.: threat → Silas  [done]
+       Sat 06:40     lingered where Silas might pass
+       Sun 07:10     lingered where Silas might pass
+  Amos A.: rumor_campaign → Reuben (covert)  [done]
+       Sun 18:40     whispered poison about Reuben to Ambrose
+       Sun 20:50     whispered poison about Reuben to Ambrose
+       Mon 08:50     whispered poison about Reuben to Rue
+       Mon 08:50     the campaign against Reuben has done its work
+  Amos A.: sabotage → Reuben (covert)  [done]
+       Mon 22:50     waited at the Tavern, but there were eyes about (Rue)
+       Tue 03:20     wrecked the works at the Tavern
+  Amos A.: threat → Silas  [done]
+
+DELIBERATE DISTORTIONS — who poisoned the well
+--------------------------------------------------------------------------
+  Winifred     487 lie(s) — e.g. [soften] “Silas Dell was seen walking with Amos D. near the old bridge, some while ago”
+  Edith        292 lie(s) — e.g. [soften] “Cordelia Larch quarrelled with Silas Dell near Tavern, some while ago”
+  Silas        284 lie(s) — e.g. [smear] “Cordelia Larch quarrelled with Silas Dell near Tavern, Mon evening”
+  Reuben       226 lie(s) — e.g. [soften] “Silas Dell has a secret: a private shame near the Tavern, some while ago”
+  Mabel        220 lie(s) — e.g. [deny] “Mabel Ashby was seen talking with Amos F. near the mill, and it was nothing”
+  Amos A.      168 lie(s) — e.g. [soften] “Silas Dell was heard threatening Amos D. near the crossroads, some while ago”
+  Lottie       164 lie(s) — e.g. [soften] “Wren Fenwick has a secret: a private shame near the Church, some while ago”
+  Ambrose      118 lie(s) — e.g. [deny] “Ambrose Vane was seen talking with Amos D. near the crossroads, and it was nothing”
+  Ezra         80 lie(s) — e.g. [soften] “Mabel Ashby was seen arguing with Amos F. near the mill, some while ago”
+  Opal         76 lie(s) — e.g. [deflect] “Rue Vessel came to blows with Amos D. near the crossroads, late one evening”
+  Wren         71 lie(s) — e.g. [soften] “Silas Dell had a bitter quarrel with Amos D. near the crossroads, some while ago”
+  Amos F.      59 lie(s) — e.g. [smear] “Cordelia Larch quarrelled with Silas Dell near Tavern, Mon evening”
+  Cordelia     36 lie(s) — e.g. [soften] “Cordelia Larch quarrelled with Silas Dell near Tavern, some while ago”
+  Amos D.      17 lie(s) — e.g. [soften] “Silas Dell was heard threatening Amos D. near the crossroads, some while ago”
+  Horace       16 lie(s) — e.g. [campaign] “Wren Fenwick was heard threatening Ezra near the tavern's back room, late one evening”
+  Rue          9 lie(s) — e.g. [deny] “Rue Vessel was seen talking with Opal near the tavern's back room, and it was nothing”
+  Susannah     8 lie(s) — e.g. [soften] “Susannah Pike was heard threatening Silas Dell near the Tavern, some while ago”
+  Mabel B.     4 lie(s) — e.g. [deflect] “Mabel Ashby came to blows with Winifred Culpepper near the millpond, that night”
+  ...plus 152 garbled-in-good-faith variants held around town.
+
+SUSPICION — who felt watched, and what it did to them
+--------------------------------------------------------------------------
+  Lottie       wary of Ezra, Winifred; was warned of danger
+  Amos D.      wary of Ezra, Amos F.; was warned of danger
+  Silas        wary of Ambrose, Opal, Ezra, Cordelia, Mabel, Amos F., Winifred; was warned of danger
+  Edith        wary of Reuben, Amos A.; was warned of danger
+  Wren         wary of Lottie, Ezra, Horace, Reuben; suspicion 70%; was warned of danger
+  Ambrose      wary of Wren, Ezra, Amos F.; suspicion 85%; was warned of danger
+  Opal         wary of Ezra
+  Ezra         wary of Wren, Ambrose, Rue; was warned of danger
+  Cordelia     wary of Silas; was warned of danger
+  Mabel        wary of Silas, Ezra
+  Amos F.      wary of Amos D., Silas, Ezra, Cordelia; was warned of danger
+  Winifred     wary of Rue; was warned of danger
+  Horace       wary of Ezra, Rue; was warned of danger
+  Reuben       wary of Ezra, Winifred, Rue; was warned of danger
+  Amos A.      wary of Winifred, Rue; suspicion 62%
+
+RELATIONSHIP SPOTLIGHT
+--------------------------------------------------------------------------
+  Ezra → Mabel: courting
+    affinity +100  trust +100  respect +40  attraction 82
+    history: Ezra and Mabel are close
+  Silas → Mabel: close friend
+    affinity +100  trust +100  respect +11  attraction 100
+  Wren → Mabel: close friend
+    affinity +100  trust +100  respect +8  attraction 100
+  Wren → Reuben: close friend
+    affinity +100  trust +100  respect +5  attraction 100
+
+PLACES REMEMBER
+--------------------------------------------------------------------------
+  the Market Square: “the dance was held here” (Day 94 Wed )
+  the Tavern: “cards night was held here” (Day 96 Fri )
+  the Church: “the choir was held here” (Day 98 Sun )
+  the Churchyard: “The village gathers at the Churchyard to grieve for Amos D., and to trade fearful whispers.” (Day 25 Thu )
+  the General Store: “Edith and Ambrose quarrelled here” (Day 61 Fri )
+  the Smithy: “the works were wrecked here” (Day 67 Thu )
+  the Mill: “the works were wrecked here” (Day 93 Tue )
+  the Fields: “Reuben and Amos A. quarrelled here” (Day 70 Sun )
+
+THREAT WEATHER — the valley's tensions ------------------------------
+  fixations formed : 76   (director amplified 58×)
+  reached tier >=4 : 39    >=6 : 16    >=8 : 6    struck (9): 3
+  how they ended   : prevented: 8, removed: 7, struck: 1, vented: 11
+
+==========================================================================
+  Phase 0.5: intent, deception, reaction, and the feeling of being watched.
+==========================================================================

@@ -79,6 +79,8 @@ class Sim:
         self.drives = {}                 # a_rid -> {b_rid -> {grievance,obsession}}
         self.desperation = {}            # a_rid -> float
         self._drives_mark = 0            # ledger index processed for wound-spikes
+        self.affairs = []                # phase 1.3: live affair arcs (hearts.py)
+        self.prev_homes = {}             # rid -> home held before marrying in
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
         self.gathering = None            # (tick, place, text): funeral etc.
@@ -588,16 +590,99 @@ class Sim:
     def _break_courtships(self, r, keep_rid):
         """End every courtship r is in with anyone but keep_rid, both ways —
         called when r weds, so no stale 'courting' bond lingers to fire a
-        second marriage and leave someone partnered to two people at once."""
+        second marriage and leave someone partnered to two people at once.
+        The jilted suitor does not take it well (phase 1.3): a wound toward
+        both the one who wed and the rival who won them, and a seed of grudge."""
+        from . import drives
+        ht = self.tuning.hearts
+        winner = self.byid(keep_rid)
         for oid, rel in list(r.rels.items()):
             if oid == keep_rid or rel.bond != "courting":
                 continue
             rel.bond = "friend"
-            o = self.byid(oid)
-            if o is not None:
-                oro = o.rel(r.rid)
-                if oro.bond == "courting":
-                    oro.bond = "friend"
+            jilted = self.byid(oid)
+            if jilted is None:
+                continue
+            jro = jilted.rel(r.rid)
+            if jro.bond == "courting":
+                jro.bond = "friend"
+            # the sting: cool on r, and resent the rival who took them
+            jro.affinity = clampi(jro.affinity - ht.jilt_affinity_hit)
+            if winner is not None and winner is not jilted:
+                jilted.rel(winner.rid).affinity = clampi(
+                    jilted.rel(winner.rid).affinity - ht.jilt_affinity_hit)
+                ds = drives._ds(self, jilted.rid, winner.rid)
+                ds["grievance"] = clamp(ds["grievance"] + ht.jilt_grievance)
+
+    def _wed(self, a, b):
+        """Seal a marriage: exclusive partner bonds, the in-marrier moves in
+        (their old home stashed so a future parting can send them back)."""
+        ra, rb = a.rel(b.rid), b.rel(a.rid)
+        ra.bond = rb.bond = "partner"
+        ra.locked = rb.locked = True
+        ra.attraction = clampi(ra.attraction, 0, 100)
+        if b.home != a.home:
+            self.prev_homes.setdefault(b.rid, b.home)
+            b.home = a.home
+        self._break_courtships(a, b.rid)     # marriage is exclusive:
+        self._break_courtships(b, a.rid)     # no other suitors left waiting
+
+    def dissolve_partnership(self, a, b, reason="parting"):
+        """End a living marriage (phase 1.3). Owner keeps the home; the one who
+        moved in goes back to their old door, or lodges rough. Both land
+        estranged and free to love again. Divorce, elopement, the player's
+        'leave' all route here."""
+        from . import moods
+        ra, rb = a.rel(b.rid), b.rel(a.rid)
+        if ra.bond != "partner":
+            return False
+        ht = self.tuning.hearts
+        for x, y, rxy in ((a, b, ra), (b, a, rb)):
+            rxy.bond = "estranged"
+            rxy.locked = False
+            rxy.attraction = 0.0
+            rxy.affinity = clampi(min(rxy.affinity, ht.part_affinity_floor))
+            rxy.trust = clampi(rxy.trust - 20)
+        # the one who moved in (has a stashed prior home) is the one who leaves
+        for leaver, stayer in ((a, b), (b, a)):
+            if leaver.rid in self.prev_homes and leaver.home == stayer.home \
+                    and not leaver.is_player:
+                old = self.prev_homes.pop(leaver.rid)
+                leaver.home = old if old in self.town.places else stayer.home
+                if leaver.home == stayer.home:      # nowhere to go — lodges rough
+                    leaver.homeless = True
+                break
+        for x in (a, b):
+            moods.remember(self, x, "gloom", 0.7,
+                           f"the parting with {first(b if x is a else a)}")
+        self.record("betrayal", a, b,
+                    f"{first(a)} and {first(b)} have parted — the marriage is "
+                    f"over, and the valley will talk of nothing else.")
+        return True
+
+    def _jealousy(self, wronged, strayer, rival):
+        """Route a discovered betrayal into grievance + wound + mood (phase 1.3).
+        The grievance toward the rival feeds the drives/threat ladder — a
+        betrayed spouse can already turn dangerous."""
+        from . import drives, moods
+        ht = self.tuning.hearts
+        ds = drives._ds(self, wronged.rid, rival.rid)
+        ds["grievance"] = clamp(ds["grievance"] + ht.jealousy_grievance)
+        wronged.rel(rival.rid).affinity = clampi(
+            wronged.rel(rival.rid).affinity - ht.jealousy_affinity_hit)
+        wronged.rel(strayer.rid).affinity = clampi(
+            wronged.rel(strayer.rid).affinity - ht.jealousy_affinity_hit)
+        wronged.rel(strayer.rid).trust = clampi(
+            wronged.rel(strayer.rid).trust - ht.jealousy_affinity_hit)
+        moods.remember(self, wronged, "anger", 0.8,
+                       f"the sight of {first(strayer)} and {first(rival)}")
+        # a wronged spouse's kin cool on the strayer, too (full soap: kin sides)
+        for oid, rel in wronged.rels.items():
+            if rel.bond == "family":
+                kin = self.byid(oid)
+                if kin and kin.alive:
+                    kin.rel(strayer.rid).affinity = clampi(
+                        kin.rel(strayer.rid).affinity - ht.kin_affinity_hit)
 
     def _romance_progress(self, a, b):
         bt = self.tuning.bonds
@@ -621,10 +706,7 @@ class Sim:
                     and min(ra.trust, rb.trust) > bt.marriage_trust \
                     and not self._partnered(a) and not self._partnered(b) \
                     and self.rng.random() < bt.marriage_chance:
-                ra.bond = rb.bond = "partner"; ra.locked = rb.locked = True
-                b.home = a.home
-                self._break_courtships(a, b.rid)   # marriage is exclusive:
-                self._break_courtships(b, a.rid)   # no other suitors left waiting
+                self._wed(a, b)
                 self.record("marriage", a, b,
                             f"{first(a)} and {first(b)} are to be married!")
 
@@ -633,7 +715,7 @@ class Sim:
         r = a.rel(b.rid)
         self._romance_progress(a, b)
         if r.locked or r.bond in ("family", "partner", "colleague", "mentor",
-                                  "apprentice", "courting", "enemy"):
+                                  "apprentice", "courting", "enemy", "estranged"):
             return
         aff, tr = r.affinity, r.trust
         if aff > bt.close_friend_affinity and tr > bt.close_friend_trust:
@@ -778,6 +860,8 @@ class Sim:
                 threat.daily(self)       # ...then the ladder spawns/climbs
                 belief.daily(self)       # ...the town reads the traces & acts
                 director.daily(self)     # ...and the pacing hand keeps it lively
+                from . import hearts      # ...and the heart's own turmoil: affairs,
+                hearts.daily(self)        # jealousy, partings, the odd reconciliation
                 from . import keepsakes   # ...a home of your own lifts the spirits
                 keepsakes.daily(self)
                 from . import farm        # ...crops ripen, the coop lays

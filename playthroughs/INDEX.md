@@ -1,5 +1,17 @@
 # Playthrough Logs Index
 
+## Casual 100-day life (2026-07-07)
+
+Summary: [CASUAL-100.md](CASUAL-100.md) · transcript: `casual100.log` · town
+chronicle: `casual100_chronicle.md` · final report: `casual100_report.txt` ·
+`casual100_summary.json`. Harness: `casual100.py`. One rounded, reactive life
+(seed 360, barkeep) played 100 days to see what *stories* emerge, not to win.
+Rue Vessel mastered the taps and married the tavern keeper; the valley ran a
+**campaign of 7 mystery cases** around him (Rue prevented #1 on Day 10). Long-run
+threat balance held (prevented 6 / removed 6 / struck 1 / vented 8; one killing).
+**Found a bug:** a player's marriage doesn't take the spouse off the NPC marriage
+market — Edith ended up *"partner — Amos A.; partner — Rue"* (doubly-wed).
+
 ## Batch 2: fix-verification, 20 games (2026-07-07)
 
 Summary: [BATCH-PLAYED-20B.md](BATCH-PLAYED-20B.md) · roster: `roster2.json` ·
