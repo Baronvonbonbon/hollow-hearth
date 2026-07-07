@@ -1843,6 +1843,11 @@ class TestCaseProfiles(unittest.TestCase):
     def test_classic_clues_reproduces_pre_1_2_baseline(self):
         t = Tuning()
         set_path(t, "templates.classic_clues", "true")
+        # the frozen clue-graph pin was cut in the classic 16-soul town, so
+        # reproduce that town here (the default is a market town since 1.4e)
+        set_path(t, "world.n_working", "12")
+        set_path(t, "world.n_idle", "4")
+        set_path(t, "world.family_max", "2")
         a = Sim(11, 6, t, with_mystery=True)
         a.run()
         self.assertTrue(a.events.stream_hash().startswith("b52f0fe9e03dbd34"))
@@ -2203,6 +2208,9 @@ class TestTownDensity(unittest.TestCase):
 
     def test_default_town_is_the_classic_sixteen(self):
         self.assertEqual(len(self._town().residents), 16)
+        # ...but a bigger, denser town is a dial away
+        self.assertEqual(
+            len(self._town(n_working=18, n_idle=8).residents), 26)
 
     def test_bigger_town_has_proportionally_more_conflict(self):
         small = self._town(n_working=12, n_idle=4)
