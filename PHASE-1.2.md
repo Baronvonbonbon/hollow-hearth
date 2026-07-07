@@ -277,8 +277,57 @@ total green). Validator: sleuth 5/10 correct & 0 wrong vs bystander 0/10 across
 the mix, 0 reconstructability violations, mix 17:47:35, victim battery 10/10.
 `--classic-clues` still reproduces the pre-1.2 baseline.
 
-**Phase 1.2c–d — not started.** 1.2c (light: profile-coverage battery + difficulty
-telemetry in `clients/validate` — the coverage is already unit-tested, so this is
-mostly surfacing metrics); 1.2d (P5 confession via the co-conspirator crack, P6
-contested motive, and the optional campaign difficulty ramp). Neither is blocked
-on a decision now.
+**Phase 1.2c — coverage battery + difficulty telemetry — DONE.**
+`clients/validate.py` now prints a **case-profile coverage** table (every
+profile × N seeds must generate a solvable case; a `!!` flag on any gap) and a
+**difficulty read** — mean clues-to-convergence per profile plus the
+corroboration/active-frame markers, so the spread is visible (textbook 5.0,
+hidden 6.0, contested 3.0, …) and tunable.
+
+**Phase 1.2d — the confession & contested-motive profiles + campaign ramp —
+DONE.**
+- **P5 confession** (`mystery._build_confession_clues`): thin physical evidence;
+  convergence on `{motive, confession}`. The confession is a statement lodged
+  with the post (a document), reachable by the bot's search policy and gated
+  behind building motive first.
+- **P6 contested_motive** (`_build_contested_motive_clues`): the means is plain,
+  but two motives point two ways (a false motive planted on the herring); a
+  physical `trace` parts the guilty from the merely bitter. Convergence on
+  `{means, trace}`.
+- New claim types `confession`/`trace` flow through the generic readers;
+  `accuse()` now weighs the **profile's** claim set (motive/confession for P5),
+  not the fixed triple — textbook unchanged.
+- **Campaign difficulty ramp** (`profiles.choose` + `templates.difficulty_ramp`
+  / `ramp_cases`): a town's first case draws only the gentle profiles; the hard
+  half (frame/unreliable/confession/contested) fades in by ~case 3. Dial-off
+  opens the full menu immediately.
+- Bot hardened: the last-day accusation now needs a strict lead of ≥2 supported
+  claims (a lone emergent motive never convicts) → **0 wrong accusations across
+  all six profiles**.
+
+New dials: `templates.w_confession`/`w_contested`, `difficulty_ramp`,
+`ramp_cases`. 13 new tests (142 total green). Validator: all six profiles
+solvable 12/12, sleuth 5/5 beats bystander with 0 wrong, 0 reconstructability
+violations, mix 17:47:35, victim battery 10/10.
+
+---
+
+## PHASE 1.2 COMPLETE
+
+Six case profiles over a weighted, difficulty-ramped menu, each a distinct
+puzzle over the same emergent causal facts:
+
+| # | Profile | The puzzle |
+|---|---------|-----------|
+| P1 | textbook | build motive + means + opportunity |
+| P2 | hidden_opportunity | opportunity is the wall, two hops deep |
+| P3 | frame | an innocent is set up — disprove the frame |
+| P4 | unreliable_witness | one witness isn't enough — corroborate |
+| P5 | confession | thin evidence — build motive, get the confession |
+| P6 | contested_motive | two motives, one trace to part them |
+
+**Totals:** 4 milestones (1.2a seam → 1.2b corroboration/disproof/P2–P4 → 1.2c
+coverage+telemetry → 1.2d P5/P6+ramp); 34 new tests (142 green); every profile
+provably solvable; sleuth beats bystander across the mix with zero wrong
+accusations; `--classic-clues` reproduces the pre-1.2 baseline byte-for-byte.
+Commits 930de67, 893fa1f, 2521505.
