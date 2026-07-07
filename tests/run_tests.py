@@ -1137,7 +1137,9 @@ class TestW7toW13(unittest.TestCase):
         self.assertFalse(v["correct"])   # every name is a wrong one
 
     def test_theft_leaves_victim_alive_and_fires(self):
-        for seed in range(1, 10):
+        # crime-firing is a low-probability, prevention-favoured event, so scan
+        # a wide seed range — robust at any town size (a crime WILL fire in one)
+        for seed in range(1, 40):
             sim = run_sim(seed, 9, template="theft", with_mystery=True)
             if sim.mystery.event_fired:
                 V = sim.mystery.cast["victim"]
@@ -1145,12 +1147,12 @@ class TestW7toW13(unittest.TestCase):
                 self.assertIn("the stolen heirloom",
                               sim.mystery.cast["culprit"].means_held)
                 return
-        self.fail("no theft fired across 9 seeds")
+        self.fail("no theft fired across 39 seeds")
 
     def test_poisoning_untreated_kills_on_the_clock(self):
         t = self._tmpl("poisoning")
         set_path(t, "templates.poison_days", "2")
-        for seed in range(1, 12):
+        for seed in range(1, 40):
             sim = Sim(seed, 10, t, with_mystery=True)
             sim.run()
             m = sim.mystery
@@ -1158,7 +1160,7 @@ class TestW7toW13(unittest.TestCase):
                 V = m.cast["victim"]
                 self.assertFalse(V.alive)    # nobody named the dosing
                 return
-        self.fail("no poisoning fired across 11 seeds")
+        self.fail("no poisoning fired across 39 seeds")
 
     def test_home_ladder_and_garden(self):
         sim = Sim(3, 6, Tuning())

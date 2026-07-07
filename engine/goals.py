@@ -533,12 +533,20 @@ def _do_tryst(sim, r, g, s, target, observers):
 
 def _victim_wary(sim, r, target):
     """Warned (or rumor-saturated) victims bar their doors and mind their
-    food — the same systemic prevention the lure faces."""
+    food — the same systemic prevention the lure faces. The rumour threshold
+    scales with the town's size (1.4f): a bigger, chattier town carries more
+    idle menace-talk, so it takes proportionally MORE of it to truly spook a
+    victim — otherwise every plot would collapse under ambient gossip before it
+    could fire. At the baseline size this is just goals.victim_wary_facts."""
     tn = sim.tuning.goals
+    n = sum(1 for x in sim.residents if x.alive)
+    base = max(1, sim.tuning.world.density_baseline)
+    thresh = max(tn.victim_wary_facts,
+                 int(round(tn.victim_wary_facts * n / base)))
     return target.warned or sum(
         1 for f in target.knows.values()
         if f.subject_rid == r.rid and f.object_rid != target.rid
-        and f.juiciness >= 0.6) >= tn.victim_wary_facts
+        and f.juiciness >= 0.6) >= thresh
 
 
 def _do_steal(sim, r, g, s, target, observers):
