@@ -1,6 +1,13 @@
 # Playthrough Logs Index
 
-## Batch: 20 goal-directed played sessions (2026-07-06, post PHASE 1.1 + 1.2)
+## Batch 2: fix-verification, 20 games (2026-07-07)
+
+Summary: [BATCH-PLAYED-20B.md](BATCH-PLAYED-20B.md) · roster: `roster2.json` ·
+logs: `q01`–`q20`. Run to check the fixes for the first batch's findings (seeds
+241–260). Verdict: **D/E/F strongly confirmed, A works (seed-dependent), B/C
+mechanics verified but not organic.** Harness: `run20b.py`.
+
+## Batch 1: 20 goal-directed played sessions (2026-07-06, post PHASE 1.1 + 1.2)
 
 Summary: [BATCH-PLAYED-20.md](BATCH-PLAYED-20.md)
 

@@ -237,18 +237,33 @@ def befriend_deeply():
         if day_of(sim.tick) >= 25:
             return None
         h = hour_of(sim.tick)
+        j = repl.JOBS.get(p.job)
+        # work the shift for income (treats cost coin) even while befriending
+        if j and not p.job_fired and j["start"] <= h < j["end"]:
+            return "work" if p.location == j["place"] \
+                else "go " + j["place"].split()[-1]
         if h >= 22 or h < 6:
             return "sleep"
         if p.needs["hunger"] < 0.4:
             return "eat"
-        # first ~9 days: build broad, deep warmth (treat is the strongest lever)
-        if day_of(sim.tick) <= 9:
-            here = _present_names(sim, p)
-            if here:
-                o = here[i % len(here)]
-                return f"treat {first(o).lower()}" if i % 2 == 0 \
-                    else f"chat {first(o).lower()}"
-            return "go " + ["tavern", "square", "mill"][i % 3]
+        # first ~14 days: build DEEP warmth with just TWO people (enough treats
+        # to reach friend-tier, so the act-3 recast can land on someone you
+        # love). Chase them where they are; treat when there's coin.
+        if day_of(sim.tick) <= 14:
+            circle = st.setdefault("circle", [])
+            if len(circle) < 2:
+                here = _present_names(sim, p)
+                if here and first(here[0]) not in circle:
+                    circle.append(first(here[0]))
+            if circle:
+                tgt = _find_named(sim, circle[i % len(circle)])
+                if tgt and tgt.alive:
+                    if tgt.location != p.location:
+                        return "go " + tgt.location.split()[-1]
+                    if p.wealth >= 4:
+                        return f"treat {first(tgt).lower()}"
+                    return f"chat {first(tgt).lower()}"
+            return "go " + ["tavern", "square"][i % 2]
         return inv(sim, p, st, i)
     return policy
 
@@ -370,6 +385,81 @@ def subsist():
         if p.needs["energy"] < 0.4:
             return "sleep"
         return "wait 6"
+    return policy
+
+
+def cash_farmer():
+    """A farmhand who ALSO works their own land — plant/harvest/sell cash crops
+    while holding the estate post. Tests finding F: the farm work counts as the
+    trade (no demotion), and the crop loop actually pays."""
+    def policy(sim, p, st, i):
+        if day_of(sim.tick) >= 26:
+            return None
+        h = hour_of(sim.tick)
+        j = repl.JOBS.get(p.job)
+        if j and not p.job_fired and j["start"] <= h < j["end"]:
+            return "work" if p.location == j["place"] \
+                else "go " + j["place"].split()[-1]
+        if h >= 22 or h < 6:
+            return "sleep"
+        if p.needs["hunger"] < 0.4:
+            return "eat"
+        # get ground to farm as soon as we can afford it
+        if sim.player_dwelling == "tavern":
+            if p.wealth >= 15:
+                return "home rent"
+            return "wait 4"
+        from engine import farm
+        # sell stored produce at market
+        if any(farm.have(sim, c) for c in ("turnips", "barley", "pumpkins",
+                                           "herbs", "flax")):
+            if p.location != "the Market Square":
+                return "go square"
+            sellable = next(c for c in ("turnips", "barley", "pumpkins",
+                                        "herbs", "flax") if farm.have(sim, c))
+            return f"sell {sellable} 9"
+        # at home: harvest ripe rows, then keep rows planted
+        if p.location != p.home:
+            return "go " + p.home.split()[-1]
+        if farm.ripe_plots(sim):
+            return "harvest"
+        insea = [c for c in farm.CROPS
+                 if farm.CROPS[c][0] == farm.season_now(sim)]
+        if insea and len(farm._plots(sim)) < sim.tuning.farm.plot_cap:
+            return f"plant {insea[0]}"
+        return "garden"
+    return policy
+
+
+def victim_stance():
+    """Make enemies, then live quietly as a homesteader — inviting a threat arc
+    onto yourself to test household-as-hostage (finding C) through the REPL.
+    Run long (45 days) so an arc has time to climb the ladder."""
+    def policy(sim, p, st, i):
+        if day_of(sim.tick) >= 44:
+            return None
+        h = hour_of(sim.tick)
+        # first: earn some grudges by crying wolf at a few neighbours
+        if st.get("accused", 0) < 3:
+            here = _present_names(sim, p)
+            if here:
+                st["accused"] = st.get("accused", 0) + 1
+                return f"accuse {first(here[0]).lower()}"
+        # establish a home + garden + coop worth ravaging
+        if sim.player_dwelling == "tavern" and p.wealth >= 15:
+            return "home rent"
+        if sim.player_dwelling in ("rented", "owned"):
+            if not sim.player_garden and p.location == p.home:
+                return "garden"
+            if not sim.player_animals and p.wealth >= 25 \
+                    and p.location == "the Market Square":
+                return "coop hen"
+        if h >= 22 or h < 6:
+            return "sleep"
+        if p.needs["hunger"] < 0.4:
+            return "eat"
+        # otherwise just live among folk (stay a visible, static target)
+        return "go tavern" if p.location != "the Tavern" else "wait 6"
     return policy
 
 

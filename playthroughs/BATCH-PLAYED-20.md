@@ -215,13 +215,17 @@ validator baselines hold (coverage 12/12, sleuth beats bystander, mix 17:47:35,
   own plots (`plant`/`harvest`/`garden`/`feed`) is farm labour, so a farmhand
   isn't demoted for it (`justice._check_shifts`). Other trades get no such
   credit — gardening isn't barkeeping.
-- **Findings B & C — confirmed firing in real play** (the coverage gap).
-  A new `befriend_deeply` harness policy weaves the player deep into the town
-  first; the 1.1b **personal-casting telegraph fired 5/5** in those runs (the
-  case lands on someone you love). And a targeted-homesteader battery confirmed
-  the tier-7/8 **household ravage fires 3/8** (larder ransacked / garden
-  trampled / coop killed), the rest de-escalating as the calibration intends —
-  0 slain, since the loss is telegraphed and survivable.
+- **Findings B & C — mechanics verified in isolation, but NOT firing in organic
+  play** (corrected by the second batch — see BATCH-PLAYED-20B.md). Personal
+  casting (B) fires **10/10 when the player has ~6 friend-tier ties** (forced),
+  but **0/10 organically** — a 25-day run can't build friendships broad enough
+  for a loved one to fall in the crime's motive web. Household ravage (C) fires
+  **3/8 with a seeded grievance**, but **0 organically** — provocation alone
+  doesn't spawn a lethal player-targeted arc in 45 days. Both are reachable, both
+  are practically rare; closing that gap is a 1.1b tuning decision, not a bug.
+  *(An earlier note here claimed personal casting "fired 5/5"; that was a false
+  positive from a grep that matched the generic "curdled in the valley" act-3
+  line. Corrected.)*
 
 Remaining as designed, not bugs: solving a mystery 3/3 stays *rare* (it needs
 the culprit's night-scout to complete, which the plot pacing often denies), with
