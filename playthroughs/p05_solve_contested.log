@@ -1,0 +1,2645 @@
+# p05_solve_contested — GOAL: solve a CONTESTED-MOTIVE case (the trace)
+
+    ## seed 205 | template=disappearance profile=contested_motive | victim=Cornelius culprit=Jasper
+[D01 07h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+[D01 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 07h] > treat alden
+    you stand Alden a drink; they warm to you. (£18.0 left)
+[D01 07h] > chat ezra r.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 07h] > treat ezra r.
+    you stand Ezra R. a drink; they warm to you. (£16.0 left)
+[D01 07h] > chat jasper
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 07h] > chat ezra r.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 08h] > treat alden
+    you stand Alden a drink; they warm to you. (£14.0 left)
+[D01 08h] > chat barnaby a.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 08h] > chat opal m.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 08h] > treat jasper
+    you stand Jasper a drink; they warm to you. (£12.0 left)
+[D01 08h] > chat opal m.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 08h] > chat mabel
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 08h] > treat jasper
+    you stand Jasper a drink; they warm to you. (£10.0 left)
+[D01 08h] > chat barnaby a.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 08h] > chat mabel
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 09h] > treat jasper
+    you stand Jasper a drink; they warm to you. (£8.0 left)
+[D01 09h] > chat mabel
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 09h] > chat barnaby a.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 09h] > treat mabel
+    you stand Mabel a drink; they warm to you. (£6.0 left)
+[D01 09h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 09h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 09h] > treat barnaby l.
+    you stand Barnaby L. a drink; they warm to you. (£4.0 left)
+[D01 09h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 09h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 10h] > treat barnaby l.
+    you stand Barnaby L. a drink; they warm to you. (£2.0 left)
+[D01 10h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 10h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 10h] > treat barnaby l.
+    you stand Barnaby L. a drink; they warm to you. (£0.0 left)
+[D01 10h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 10h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 10h] > treat alden
+    a round costs £2 — you haven't got it.
+[D01 10h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 16h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 16h] > eat
+    no coin — you make do with scraps and charity. Hunger 43%.
+[D01 16h] > chat barnaby l.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 16h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 16h] > treat alden
+    a round costs £2 — you haven't got it.
+[D01 16h] > chat opal p.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D01 22h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 02h] > sleep
+    you sleep 4 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+[D02 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 18%.
+[D02 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 36%.
+[D02 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 54%.
+    ! word about town: Ezra Rooke has taken ill and keeps to bed.
+[D02 08h] > chat ambrose
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D02 08h] > treat opal m.
+    a round costs £2 — you haven't got it.
+[D02 08h] > chat ambrose
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D02 08h] > chat opal m.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D02 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D02 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 48%.
+[D02 14h] > chat opal p.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D02 14h] > treat cornelius
+    a round costs £2 — you haven't got it.
+[D02 14h] > chat opal p.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D02 14h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D02 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 22h] > work
+    you work the barkeep's shift (2h) and earn £2.4. £2.4 in your pocket.
+[D03 02h] > sleep
+    you sleep 4 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D03 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £0.9 left.
+[D03 07h] > go store
+    you make your way to the General Store.
+[D03 07h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 07h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 07h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 08h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 09h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > treat alden
+    the standing of drinks is done at the Tavern.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D03 09h] > chat alden
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > chat mabel
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > treat alden
+    the standing of drinks is done at the Tavern.
+[D03 09h] > chat mabel
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D03 09h] > treat mabel
+    the standing of drinks is done at the Tavern.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > go Tavern
+    you make your way to the Tavern.
+[D03 22h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.9 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Bad blood hardens: Barnaby L. and Mabel are enemies now.
+    ! word about town: Words were had between Barnaby L. and Mabel at the dance — the room went quiet.
+[D03 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 85%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £5.4 left.
+[D04 07h] > go mill
+    you make your way to the Mill.
+[D04 07h] > go store
+    you make your way to the General Store.
+[D04 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > treat ambrose
+    the standing of drinks is done at the Tavern.
+[D04 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > chat ambrose
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D04 07h] > chat ambrose
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > treat ambrose
+    the standing of drinks is done at the Tavern.
+[D04 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > chat ambrose
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D04 07h] > chat silas
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > treat silas
+    the standing of drinks is done at the Tavern.
+[D04 08h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > chat silas
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D04 08h] > chat silas
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > treat silas
+    the standing of drinks is done at the Tavern.
+[D04 08h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > chat silas
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D04 08h] > chat silas
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D04 08h] > treat silas
+    the standing of drinks is done at the Tavern.
+[D04 09h] > search
+    you poke around and find nothing of note.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > go Tavern
+    you make your way to the Tavern.
+[D04 22h] > work
+    you work the barkeep's shift (5h) and earn £6. £11.4 in your pocket.
+[D04 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra Rooke has died in the night.
+    ! word about town:   Ezra Rooke's estate (£41.2) passes to Edith.
+[D05 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £9.9 left.
+[D05 07h] > go mill
+    you make your way to the Mill.
+[D05 07h] > go store
+    you make your way to the General Store.
+[D05 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D05 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > chat barnaby t.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D05 07h] > chat barnaby t.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > treat barnaby t.
+    the standing of drinks is done at the Tavern.
+[D05 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > chat barnaby t.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D05 07h] > chat barnaby t.
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 07h] > chat cornelius
+    chat <name> about <life|work|family|friends|enemies|past|a name>
+[D05 08h] > treat barnaby t.
+    the standing of drinks is done at the Tavern.
+[D05 09h] > search
+    you poke around and find nothing of note.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 17h] > go Tavern
+    you make your way to the Tavern.
+[D05 22h] > work
+    you work the barkeep's shift (5h) and earn £6. £15.9 in your pocket.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Words were had between Jasper and Cornelius at cards night — the room went quiet.
+[D05 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Mabel asks a kindness: carry a parcel to Barnaby L. when you can. (deliver barnaby l.)
+[D06 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £14.4 left.
+[D06 07h] > go mill
+    you make your way to the Mill.
+[D06 07h] > go store
+    you make your way to the General Store.
+[D06 08h] > search
+    you poke around and find nothing of note.
+[D06 09h] > search
+    you poke around and find nothing of note.
+[D06 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Mabel betrayed a secret Opal M. had confided.
+[D06 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D06 17h] > go Tavern
+    you make your way to the Tavern.
+[D06 22h] > work
+    you work the barkeep's shift (5h) and earn £6. £20.4 in your pocket.
+      you are TRUSTED at the barkeep's work now — better wages, and doors open a little wider.
+[D06 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+[D07 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £18.9 left.
+[D07 07h] > go post
+    you make your way to the Post Office.
+[D07 08h] > search
+    you poke around and find nothing of note.
+[D07 09h] > search
+    you poke around and find nothing of note.
+[D07 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D07 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D07 17h] > go Tavern
+    you make your way to the Tavern.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £27.0 in your pocket.
+      overheard, from Opal P.: “Opal Marsh has a secret: a private shame near the churchyard, once”
+      overheard, from Amos: “Edith Rooke had a bitter quarrel with Ambrose near the mill, Sunday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D07 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 82%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £8 to the tavern keeper. £19.0 left.
+[D08 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £17.5 left.
+[D08 07h] > go mill
+    you make your way to the Mill.
+[D08 07h] > go store
+    you make your way to the General Store.
+[D08 08h] > search
+    you poke around and find nothing of note.
+[D08 09h] > search
+    you poke around and find nothing of note.
+[D08 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D08 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D08 17h] > go Tavern
+    you make your way to the Tavern.
+[D08 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £25.6 in your pocket.
+      overheard, from Amos: “Edith Rooke came to blows with Barnaby T. near the millpond, late one evening”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D08 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D09 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £24.1 left.
+[D09 06h] > go store
+    you make your way to the General Store.
+[D09 07h] > search
+    you poke around and find nothing of note.
+[D09 08h] > search
+    you poke around and find nothing of note.
+[D09 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D09 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D09 17h] > go Tavern
+    you make your way to the Tavern.
+[D09 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £32.2 in your pocket.
+      overheard, from Opal P.: “Mabel Marsh quarrelled with Barnaby Larch near the millpond, Monday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D09 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Mabel. It is remembered.
+[D10 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D10 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £30.7 left.
+[D10 07h] > go mill
+    you make your way to the Mill.
+[D10 07h] > go store
+    you make your way to the General Store.
+[D10 08h] > search
+    you poke around and find nothing of note.
+[D10 09h] > search
+    you poke around and find nothing of note.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D10 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D10 17h] > go Tavern
+    you make your way to the Tavern.
+[D10 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £38.8 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D11 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £37.3 left.
+[D11 07h] > go post
+    you make your way to the Post Office.
+[D11 08h] > search
+    you poke around and find nothing of note.
+[D11 09h] > search
+    you poke around and find nothing of note.
+[D11 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D11 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D11 17h] > go Tavern
+    you make your way to the Tavern.
+[D11 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £45.4 in your pocket.
+      overheard, from Silas: “Edith Rooke was heard threatening Ambrose near the tavern's back room, late one evening”
+    ! word about town: Ambrose betrayed a secret Susannah had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D11 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 82%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D12 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Susannah will not forgive Ambrose — and has begun to talk.
+    ! Barnaby L. asks a kindness: carry a parcel to Alden when you can. (deliver alden)
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+[D12 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D12 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Jasper Harrow was seen buying a length of chain at the store — an odd purchase, folk thought.
+[D12 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D12 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D12 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D12 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D12 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £43.9 left.
+[D12 07h] > go mill
+    you make your way to the Mill.
+[D12 07h] > go store
+    you make your way to the General Store.
+[D12 08h] > search
+    tucked away, you find it: “The store ledger shows Jasper bought a length of chain shortly before.”
+[D12 09h] > search
+    you poke around and find nothing of note.
+[D12 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D12 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D12 17h] > go Tavern
+    you make your way to the Tavern.
+[D12 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £52.0 in your pocket.
+      overheard, from Opal P.: “Jasper Harrow was heard threatening Ambrose near the churchyard, late one evening”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D12 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D13 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £50.5 left.
+[D13 07h] > accuse jasper
+    You name Jasper before it happens. The watch is set; the intended victim is warned.
+    Evidential support: 2/3 (motive:supported, means:supported, trace:none)
+[D13 07h] > go post
+    you make your way to the Post Office.
+[D13 08h] > search
+    you poke around and find nothing of note.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! uneasy talk: There is worried talk about Cornelius: hard words thrown in public, and those who wish them well are uneasy.
+[D13 09h] > search
+    tucked away, you find it: “A letter in the post reveals Jasper's reason to act to settle a feud with Cornelius that had festered for years.”
+[D13 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D13 17h] > go Tavern
+    you make your way to the Tavern.
+[D13 22h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £58.6 in your pocket.
+      you have MASTERED the barkeep's trade — the wage of it, and everything the work lets you see.
+[D13 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 82%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Jasper asks a kindness: carry a parcel to Ezra F. when you can. (deliver ezra f.)
+[D14 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D14 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £57.1 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D14 07h] > go post
+    you make your way to the Post Office.
+[D14 08h] > search
+    you poke around and find nothing of note.
+[D14 09h] > search
+    you poke around and find nothing of note.
+[D14 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D14 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D14 17h] > go Tavern
+    you make your way to the Tavern.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 22h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £67.3 in your pocket.
+      overheard, from Cornelius: “Opal Pike was seen arguing with Edith Rooke near the Fields, some while ago”
+      the slate never lies: “The tavern's books know: Susannah owes Ezra F. a debt of £47.”
+      the slate never lies: “The tavern's books know: Ambrose lent Susannah £10.6 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D14 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £8 to the tavern keeper. £59.3 left.
+[D15 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £57.8 left.
+[D15 07h] > report jasper
+    the constable is not here — find Barnaby A., or leave your account at the Watch House.
+[D15 07h] > go mill
+    you make your way to the Mill.
+[D15 07h] > go store
+    you make your way to the General Store.
+[D15 08h] > search
+    you poke around and find nothing of note.
+[D15 09h] > search
+    you poke around and find nothing of note.
+[D15 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D15 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D15 17h] > go Tavern
+    you make your way to the Tavern.
+[D15 22h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £68.0 in your pocket.
+      the slate never lies: “The tavern's books know: Opal M. lent Alden £13 in a hard week.”
+      overheard, from Opal P.: “Mabel Marsh was heard threatening Cornelius near the tavern's back room, after dark”
+      the slate never lies: “The tavern's books know: Opal M. lent Barnaby L. £10.3 in a hard week.”
+      the slate never lies: “The tavern's books know: Alden lent Amos £19 in a hard week.”
+      the slate never lies: “The tavern's books know: Amos lent Jasper £21.7 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D15 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Barnaby L.. It is remembered.
+    ! Alden asks a kindness: carry a parcel to Susannah when you can. (deliver susannah)
+[D16 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £66.5 left.
+[D16 07h] > go mill
+    you make your way to the Mill.
+[D16 07h] > go store
+    you make your way to the General Store.
+[D16 08h] > search
+    you poke around and find nothing of note.
+[D16 09h] > search
+    you poke around and find nothing of note.
+[D16 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D16 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D16 17h] > go Tavern
+    you make your way to the Tavern.
+[D16 22h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £76.7 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £75.2 left.
+[D17 07h] > go post
+    you make your way to the Post Office.
+[D17 08h] > search
+    you poke around and find nothing of note.
+[D17 09h] > search
+    you poke around and find nothing of note.
+[D17 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D17 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D17 17h] > go Tavern
+    you make your way to the Tavern.
+[D17 22h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £85.4 in your pocket.
+      overheard, from Silas: “Edith Rooke came to blows with Opal Pike near the tavern's back room, Monday night”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D17 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 82%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Jasper. It is remembered.
+[D18 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £83.9 left.
+[D18 07h] > go mill
+    you make your way to the Mill.
+[D18 07h] > go store
+    you make your way to the General Store.
+[D18 08h] > search
+    you poke around and find nothing of note.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D18 09h] > search
+    you poke around and find nothing of note.
+[D18 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D18 17h] > go Tavern
+    you make your way to the Tavern.
+[D18 22h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £94.1 in your pocket.
+[D18 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Whatever Jasper intended toward Cornelius, the chance for it has slipped away.
+    ! It comes out in the telling: Cornelius kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+    ! word about town: Barnaby A. takes Edith in hand over Opal P. — bound over and watched. The menace is checked before it could come to its worst.
+[D19 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D19 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £92.6 left.
+[D19 06h] > go store
+    you make your way to the General Store.
+[D19 07h] > search
+    you poke around and find nothing of note.
+[D19 08h] > search
+    you poke around and find nothing of note.
+[D19 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D19 17h] > go Tavern
+    you make your way to the Tavern.
+[D19 22h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £102.8 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 83%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Alden. It is remembered.
+[D20 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 06h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D20 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £101.3 left.
+[D20 07h] > go mill
+    you make your way to the Mill.
+[D20 07h] > go store
+    you make your way to the General Store.
+[D20 08h] > search
+    you poke around and find nothing of note.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D20 09h] > search
+    you poke around and find nothing of note.
+[D20 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D20 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ## OUTCOME: crime PREVENTED (player-named); clues=2; £101.3, standing 43, barkeep (rank 3)

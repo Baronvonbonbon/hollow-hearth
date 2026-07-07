@@ -1899,6 +1899,16 @@ class TestCaseProfiles(unittest.TestCase):
             sim = Sim(seed, 6, t, with_mystery=True)
             self.assertEqual(sim.mystery.profile.name, "textbook")
 
+    def test_departure_guard_beats_forced_profile(self):
+        # forcing a harm profile onto the false mystery must NOT build a
+        # harm-shaped (unsolvable) graph — departure wins (playtest finding G)
+        t = Tuning()
+        set_path(t, "templates.force", "departure")
+        set_path(t, "templates.force_profile", "hidden_opportunity")
+        sim = Sim(206, 6, t, with_mystery=True)
+        self.assertEqual(sim.mystery.profile.name, "textbook")
+        self.assertIn("identity", sim.mystery.discoverable)
+
     def test_every_profile_is_solvable(self):
         from engine import profiles
         for name in profiles._HARM_MENU:

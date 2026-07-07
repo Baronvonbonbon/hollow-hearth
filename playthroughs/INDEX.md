@@ -1,45 +1,40 @@
 # Playthrough Logs Index
 
-## Batch 10 Goal-Directed Played Sessions (2026-07-06)
+## Batch: 20 goal-directed played sessions (2026-07-06, post PHASE 1.1 + 1.2)
 
-Summary: [BATCH-PLAYED-10.md](BATCH-PLAYED-10.md)
+Summary: [BATCH-PLAYED-20.md](BATCH-PLAYED-20.md)
 
-10 live `--play` sessions, each driven toward a distinct player goal, played to a natural stopping point.
+20 live `--play` sessions driven through the real REPL verbs
+(`playthroughs/goalplay.py` + `run20.py`), each toward a distinct goal, played
+in endless/three-act mode to a natural stop or a day-26 cap. Seeds 201–220.
+This batch exercises the systems built since the last batch: mystery **discovery
+signals** (1.1a/M1), **player-causal prevention** (1.1b/M2), the six **case
+profiles** (1.2), **friend-tips/standing** (1.1a), and the **job-dismissal
+softening** (S1).
 
-| Game | Goal | Seed | Days | Outcome | Log | Summary |
-|------|------|------|------|---------|-----|---------|
-| G1 | Solve the mystery fastest | 101 | 21 | Failed — case never surfaced | [g1_investigator.log](g1_investigator.log) | [.md](g1_investigator-SUMMARY.md) |
-| G2 | Prevent the crime | 102 | 9 | Succeeded (via `--prevent` flag) | [g2_preventer.log](g2_preventer.log) | [.md](g2_preventer-SUMMARY.md) |
-| G3 | Get rich via farming | 103 | 20 | Succeeded — £20→£138.9 | [g3_richfarmer.log](g3_richfarmer.log) | [.md](g3_richfarmer-SUMMARY.md) |
-| G4 | Fastest marriage | 104 | 12 | Failed — courtship collapsed | [g4_romance.log](g4_romance.log) | [.md](g4_romance-SUMMARY.md) |
-| G5 | Job mastery | 105 | 12 | Succeeded — master by D12 | [g5_jobmaster.log](g5_jobmaster.log) | [.md](g5_jobmaster-SUMMARY.md) |
-| G6 | Social butterfly | 106 | 6 | Inconclusive — harness broke | [g6_social.log](g6_social.log) | [.md](g6_social-SUMMARY.md) |
-| G7 | Antagonist | 107 | 4 | Caught — arrested D4 | [g7_antagonist.log](g7_antagonist.log) | [.md](g7_antagonist-SUMMARY.md) |
-| G8 | Survive with no job | 108 | 16 | Failed — evicted D15 | [g8_survivor.log](g8_survivor.log) | [.md](g8_survivor-SUMMARY.md) |
-| G9 | Wrongly accused → clear name | 109 | 14 | Not achievable this build | [g9_falseaccused.log](g9_falseaccused.log) | [.md](g9_falseaccused-SUMMARY.md) |
-| G10 | Build the best home | 110 | 25 | Partial — cottage only | [g10_homebuilder.log](g10_homebuilder.log) | [.md](g10_homebuilder-SUMMARY.md) |
+| # | Goal | Seed | Template / Profile | Days | Outcome | Log |
+|---|------|------|--------------------|------|---------|-----|
+| p01 | solve textbook | 201 | theft / textbook | 19 | **Prevented** (named) | [log](p01_solve_textbook.log) |
+| p02 | solve a frame | 202 | theft / frame | 15 | Open (2 clues) | [log](p02_solve_frame.log) |
+| p03 | solve unreliable-witness | 203 | disappearance / unreliable | 19 | **Prevented** (named) | [log](p03_solve_unreliable.log) |
+| p04 | solve confession | 204 | theft / confession | 15 | Open (0 clues) | [log](p04_solve_confession.log) |
+| p05 | solve contested-motive | 205 | disappearance / contested | 20 | **Prevented** (named) | [log](p05_solve_contested.log) |
+| p06 | solve hidden-opportunity | 206 | departure / hidden* | 19 | Collapsed (*bug: see summary) | [log](p06_solve_hidden.log) |
+| p07 | prevent the crime | 207 | theft / textbook | 19 | **Prevented** (named) | [log](p07_prevent.log) |
+| p08 | get wrongly accused | 208 | disappearance / textbook | 12 | Open — suspicion never drawn | [log](p08_wrongly_accused.log) |
+| p09 | solve a personal case | 209 | poisoning / frame | 22 | **SOLVED 3/3** (frame broken) | [log](p09_personal_case.log) |
+| p10 | solve a theft case | 210 | theft / unreliable | 22 | **Prevented** (named) | [log](p10_theft_case.log) |
+| p11 | prevent a poisoning | 211 | poisoning / textbook | 20 | Collapsed | [log](p11_poison_prevent.log) |
+| p12 | get rich by farming | 212 | — | 21 | **Failed** — £18, demoted then fired | [log](p12_rich_farmer.log) |
+| p13 | master a trade | 213 | — | 26 | **Master, £138.7** | [log](p13_job_master.log) |
+| p14 | survive dismissal | 214 | — | 26 | **Master, £138.7** (bell kept it employed) | [log](p14_dismissal_recover.log) |
+| p15 | marry someone | 215 | — | 26 | Not married; master, £128.8 | [log](p15_marriage.log) |
+| p16 | social butterfly | 216 | disappearance / textbook | 26 | **Crime happened, unsolved** | [log](p16_social_butterfly.log) |
+| p17 | antagonist | 217 | disappearance / textbook | 26 | Standing untouched (£140.8, 38) | [log](p17_antagonist.log) |
+| p18 | build a home | 218 | — | 26 | Master, £138.7 | [log](p18_home_builder.log) |
+| p19 | survive with no job | 219 | — | 26 | Alive but broke (£0.5) | [log](p19_survive_nojob.log) |
+| p20 | live through a campaign | 220 | theft / textbook | 21 | Collapsed | [log](p20_campaign.log) |
 
-## Batch 10-Game Headless Runs (2026-07-06)
-
-Summary: [BATCH-RUNS-10.md](BATCH-RUNS-10.md)
-
-### Individual Game Logs
-
-| Game | Seed | Days | Flags | File |
-|------|------|------|-------|------|
-| 1 | 1 | 5 | — | [game1.log](game1.log) |
-| 2 | 2 | 5 | `--mystery` | [game2.log](game2.log) |
-| 3 | 3 | 7 | — | [game3.log](game3.log) |
-| 4 | 4 | 5 | `--mystery --prevent` | [game4.log](game4.log) |
-| 5 | 5 | 6 | — | [game5.log](game5.log) |
-| 6 | 6 | 5 | `--mystery` | [game6.log](game6.log) |
-| 7 | 7 | 8 | — | [game7.log](game7.log) |
-| 8 | 8 | 5 | — | [game8.log](game8.log) |
-| 9 | 9 | 5 | `--mystery --prevent` | [game9.log](game9.log) |
-| 10 | 10 | 6 | — | [game10.log](game10.log) |
-
-## Previous Playthroughs
-
-- [Casual life-sim playthrough (seed 777, 29 days, live play)](SUMMARY.md)
-  - Full transcript: [casual.log](casual.log)
-
+Harness: `goalplay.py` (driver + policies), `run20.py` (roster), `roster.json`
+(machine-readable results). `drive.py` / `launch.sh` are the older fifo tooling,
+kept.

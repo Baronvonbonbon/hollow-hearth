@@ -125,9 +125,14 @@ def choose(sim, template):
     gentler profiles to teach the shape; the harder ones enter as cases
     accumulate."""
     tt = sim.tuning.templates
+    # the false mystery has a bespoke trail; the harm profiles' clue graphs are
+    # gated on steps a departure never runs, so departure ALWAYS keeps textbook
+    # — even under force_profile (which is otherwise an override for tests).
+    if template == "departure":
+        return TEXTBOOK
     if getattr(tt, "force_profile", "") in REGISTRY:
         return REGISTRY[tt.force_profile]
-    if getattr(tt, "classic_clues", False) or template == "departure":
+    if getattr(tt, "classic_clues", False):
         return TEXTBOOK
     weights = {"textbook": tt.w_textbook, "hidden_opportunity": tt.w_hidden,
                "frame": tt.w_frame, "unreliable_witness": tt.w_unreliable,
