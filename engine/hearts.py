@@ -135,13 +135,21 @@ def _bustup(sim, af):
     strayer may creep back toward their spouse."""
     a, b = _members(sim, af)
     from .core import clampi
+    from . import drives
     if a and b:
+        ht = sim.tuning.hearts
         for x, y in ((a, b), (b, a)):
             r = x.rel(y.rid)
+            keep = r.attraction                 # how hard it will be to let go
             r.attraction = 0.0
             r.affinity = clampi(r.affinity - 25)
             if r.bond not in ("partner", "family"):
                 r.bond = "rival"
+            # a strong flame, snuffed, can curdle into fixation — "if I can't
+            # have you" — the classic spurned-lover threat (feeds the ladder)
+            if keep >= sim.tuning.hearts.elope_attraction_min:
+                ds = drives._ds(sim, x.rid, y.rid)
+                ds["obsession"] = clamp(ds["obsession"] + ht.bustup_obsession)
         sim.chron("feud", f"Whatever there was between {first(a)} and "
                           f"{first(b)} has curdled — they cannot bear the "
                           f"sight of one another now.")

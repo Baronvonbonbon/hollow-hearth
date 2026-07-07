@@ -608,6 +608,10 @@ class Sim:
                 jro.bond = "friend"
             # the sting: cool on r, and resent the rival who took them
             jro.affinity = clampi(jro.affinity - ht.jilt_affinity_hit)
+            # "if I can't have you" — a fixation on the one who wed another
+            # (obsession feeds the drives/threat ladder toward stalking)
+            dso = drives._ds(self, jilted.rid, r.rid)
+            dso["obsession"] = clamp(dso["obsession"] + ht.jilt_obsession)
             if winner is not None and winner is not jilted:
                 jilted.rel(winner.rid).affinity = clampi(
                     jilted.rel(winner.rid).affinity - ht.jilt_affinity_hit)
@@ -676,6 +680,11 @@ class Sim:
             wronged.rel(strayer.rid).trust - ht.jealousy_affinity_hit)
         moods.remember(self, wronged, "anger", 0.8,
                        f"the sight of {first(strayer)} and {first(rival)}")
+        # 1.4a(C): a public scandal costs the strayer standing (the lover, less)
+        strayer.reputation = clampi(strayer.reputation - ht.scandal_rep_hit,
+                                    -50, 50)
+        rival.reputation = clampi(rival.reputation - ht.scandal_rival_hit,
+                                  -50, 50)
         # a wronged spouse's kin cool on the strayer, too (full soap: kin sides)
         for oid, rel in wronged.rels.items():
             if rel.bond == "family":

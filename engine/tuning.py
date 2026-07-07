@@ -406,6 +406,12 @@ class HeartsTuning:
     part_affinity_floor: float = -25.0  # estranged partners land here
     confront_chance: float = 0.5        # player confront lands the blow / cools it
     forgive_relief: float = 0.4         # player forgive drains the jealousy grievance
+    # --- 1.4a: consequences that feed the crime engine ---
+    scandal_rep_hit: float = 6.0        # a discovered strayer's standing takes a hit
+    scandal_rival_hit: float = 3.0      # ...and the lover shares a little of it
+    jilt_obsession: float = 0.22        # a jilted suitor may fixate on the beloved
+    bustup_obsession: float = 0.30      # a dumped lover may fixate on the one who left
+    affair_is_leverage: bool = True     # a glimpsed affair becomes a blackmailable secret
 
 
 @dataclass

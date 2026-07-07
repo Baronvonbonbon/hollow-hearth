@@ -2326,6 +2326,50 @@ class TestHearts(unittest.TestCase):
         self.assertEqual(p.rel(o.rid).bond, "estranged")
         self.assertEqual(sim.player_dwelling, "tavern")
 
+    # --------------------------------------------------- 1.4a consequences
+    def test_glimpsed_affair_becomes_blackmail_leverage(self):
+        from engine import goals
+        from engine.core import Goal, Step
+        sim, p = self._game(360)
+        r, target, witness = self._two_npcs(sim, 3)
+        loc = r.location
+        target.location = witness.location = loc
+        witness.travel_until = 0; witness.action = "idle"
+        g = Goal("tryst", r.rid, target.rid, covert=True,
+                 steps=[Step("tryst", target=target.rid)])
+        before = len(sim.secret_lineages)
+        goals._do_tryst(sim, r, g, g.steps[0], target, [witness])
+        self.assertGreater(len(sim.secret_lineages), before,
+                           "a glimpsed affair should become a held secret")
+
+    def test_jilted_suitor_fixates_on_the_beloved(self):
+        sim, p = self._game(360)
+        jilted, beloved, rival = self._two_npcs(sim, 3)
+        jilted.rel(beloved.rid).bond = beloved.rel(jilted.rid).bond = "courting"
+        sim._wed(beloved, rival)
+        ds = sim.drives.get(jilted.rid, {}).get(beloved.rid, {})
+        self.assertGreater(ds.get("obsession", 0), 0)
+
+    def test_bustup_can_seed_obsession(self):
+        from engine import hearts
+        sim, p = self._game(360)
+        a, b = self._two_npcs(sim, 2)
+        af = hearts.start_affair(sim, a, b)
+        a.rel(b.rid).attraction = b.rel(a.rid).attraction = 90   # a strong flame
+        hearts._bustup(sim, af)
+        ds = sim.drives.get(a.rid, {}).get(b.rid, {})
+        self.assertGreater(ds.get("obsession", 0), 0)
+
+    def test_discovered_affair_costs_the_strayer_standing(self):
+        from engine import hearts
+        sim, p = self._game(360)
+        strayer, spouse, rival = self._two_npcs(sim, 3)
+        sim._wed(strayer, spouse)
+        rep0 = strayer.reputation
+        af = hearts.start_affair(sim, strayer, rival)
+        hearts._discover(sim, af)
+        self.assertLess(strayer.reputation, rep0)
+
     # --------------------------------------------------- snapshot
     def test_affairs_and_prev_homes_round_trip(self):
         from engine import hearts

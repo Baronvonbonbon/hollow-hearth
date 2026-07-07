@@ -513,9 +513,15 @@ def _do_tryst(sim, r, g, s, target, observers):
     if passersby or sim.rng.random() < 0.15:
         seen_by = passersby or [sim.rng.choice(
             [o for o in sim.residents if o.alive and o not in (r, target)])]
-        rumor.inject(sim, r.name, "was seen walking with", target.name,
-                     p.name, "after dark", seen_by, juiciness=0.9,
-                     subject_rid=r.rid, object_rid=target.rid)
+        f = rumor.inject(sim, r.name, "was seen walking with", target.name,
+                         p.name, "after dark", seen_by, juiciness=0.9,
+                         subject_rid=r.rid, object_rid=target.rid)
+        # 1.4a: a privately-glimpsed affair is LEVERAGE — a secret held over the
+        # strayer that a cunning or grasping witness can turn into blackmail
+        # (plots.check_escalations picks it up from secret_lineages).
+        if sim.tuning.hearts.affair_is_leverage and r.rel(target.rid).bond \
+                != "partner":
+            sim.secret_lineages.setdefault(f.lineage, r.rid)
         sim.chron("rumor", f"Someone glimpsed {first(r)} and {first(target)} "
                            f"together at {p.name}, after dark...")
         r.suspicion = clamp(r.suspicion + 0.2)
