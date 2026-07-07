@@ -126,7 +126,15 @@ def plant(sim, crop):
     d = day_of(sim.tick)
     plots.append({"crop": crop, "planted": d, "ready_day": d + grow,
                   "dead": False})
+    _mark_farmed(sim)
     return True, "ok"
+
+
+def _mark_farmed(sim):
+    """Record that the player did real farm labour today (a farmhand's own
+    fieldwork counts toward their trade — playtest finding F)."""
+    if hasattr(sim, "player_farmed"):
+        sim.player_farmed.add(day_of(sim.tick))
 
 
 def _plots(sim):
@@ -163,6 +171,8 @@ def harvest(sim):
         else:
             keep.append(p)
     sim.player_plots = keep
+    if got:
+        _mark_farmed(sim)
     return got
 
 
@@ -176,6 +186,8 @@ def feed_animals(sim):
     d = day_of(sim.tick)
     for a in _animals(sim):
         a["fed_day"] = d
+    if _animals(sim):
+        _mark_farmed(sim)
     return len(_animals(sim))
 
 

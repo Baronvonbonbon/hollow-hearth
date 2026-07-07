@@ -207,10 +207,14 @@ def to_state(sim):
         "player_crimes": sim.player_crimes,
         "crime_lineages": {str(k): v for k, v in sim.crime_lineages.items()},
         "player_framed": sim.player_framed,
+        "slander_exposed": sorted(sim.slander_exposed),
         "player_arrears": sim.player_arrears,
         "player_worked": sorted(sim.player_worked),
         "player_job_day": sim.player_job_day,
         "player_fired_days": dict(sim.player_fired_days),
+        "player_labored": sorted(sim.player_labored),
+        "player_relief_day": sim.player_relief_day,
+        "player_farmed": sorted(sim.player_farmed),
         "player_jailed": sim.player_jailed,
         "player_slain": sim.player_slain,
         "drives": {str(a): {str(b): dict(v) for b, v in tgts.items()}
@@ -293,10 +297,14 @@ def from_state(state, tuning=None):
     sim.crime_lineages = {int(k): v for k, v
                           in state.get("crime_lineages", {}).items()}
     sim.player_framed = state.get("player_framed", False)
+    sim.slander_exposed = set(state.get("slander_exposed", []))
     sim.player_arrears = state.get("player_arrears", 0.0)
     sim.player_worked = set(state.get("player_worked", []))
     sim.player_job_day = state.get("player_job_day", 1)
     sim.player_fired_days = dict(state.get("player_fired_days", {}))
+    sim.player_labored = set(state.get("player_labored", []))
+    sim.player_relief_day = state.get("player_relief_day", -99)
+    sim.player_farmed = set(state.get("player_farmed", []))
     sim.player_jailed = state.get("player_jailed")
     sim.player_slain = state.get("player_slain")
     sim.drives = {int(a): {int(b): dict(v) for b, v in tgts.items()}

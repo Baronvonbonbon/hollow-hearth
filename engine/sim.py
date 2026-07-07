@@ -65,10 +65,14 @@ class Sim:
         self.player_crimes = []          # ground truth of what the player did
         self.crime_lineages = {}         # fact lineage -> player_crimes index
         self.player_framed = False
+        self.slander_exposed = set()     # lineages of player lies already caught
         self.player_arrears = 0.0
         self.player_worked = set()       # days on which the player worked
         self.player_job_day = 1          # day the current trade was taken on
         self.player_fired_days = {}      # trade -> day dismissed (rehire clock)
+        self.player_labored = set()      # days the player did day-labour
+        self.player_relief_day = -99     # last day the parish helped them
+        self.player_farmed = set()       # days the player did real farm work
         self.player_jailed = None        # verdict dict once the town convicts
         self.player_slain = None         # set if a threat arc reaches the player
         # --- phase 1b: emergent threat ---

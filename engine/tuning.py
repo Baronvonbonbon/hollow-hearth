@@ -279,6 +279,14 @@ class LifeTuning:
     missed_shift_limit: int = 3        # consecutive missed workdays -> dismissed
                                        # (rank absorbs one round: demoted first)
     rehire_days: int = 7               # days before a dismissed trade will re-hire
+    # the survival floor (playtest finding E): no one starves in the gutter for
+    # want of a formal post. Day-labour is always there for a pittance, and the
+    # parish keeps the destitute off the ground.
+    day_labor_wage: float = 0.6        # per hour — about half a real trade
+    day_labor_hours: int = 4           # a stint of odd work
+    parish_relief: float = 5.0         # a charitable handout to the destitute
+    parish_wealth_max: float = 4.0     # ...only when truly down to nothing
+    parish_period_days: int = 4        # ...and no oftener than this
     treat_price: float = 2.0           # standing someone a drink
     treat_affinity: float = 6.0
     treat_trust: float = 4.0
@@ -450,6 +458,13 @@ class JusticeTuning:
     frame_chance: float = 0.25         # per day, once wary of you and pressed
     concealed_notice_chance: float = 0.35  # covert actor spots a lurking player
     low_spirits_garble: float = 0.1    # worn-down spirits blur memory further
+    # phase: player slander has consequences. A lie the player plants can be
+    # traced back — the more you tell and the lower your standing, the likelier
+    # the town catches you at it (and then your own name pays).
+    slander_expose_base: float = 0.16  # per-day chance, per open player lie
+    slander_spread_hit: float = 6.0    # reputation lost when a lie is exposed
+    slander_grudge: float = 12.0       # the wronged party's affinity hit
+    slander_grievance: float = 0.3     # ...and the drive that can grow from it
 
 
 @dataclass

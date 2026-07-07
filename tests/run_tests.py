@@ -2055,6 +2055,138 @@ class TestHardProfilesAndRamp(unittest.TestCase):
         self.assertNotIn("!!", out)                    # nothing unsolvable
 
 
+class TestPlaytestFindings(unittest.TestCase):
+    """2026-07-07 fixes for the 20-game batch findings: player slander costs
+    standing (D), a jobless survival floor (E), reachable wrongful suspicion
+    (A), and a farmhand's own fieldwork counting toward the trade (F)."""
+
+    def _game(self, seed=42, job="", mystery=False, **kw):
+        t = Tuning()
+        t.pacing.acts_enabled = mystery
+        sim = Sim(seed, 0, t, with_mystery=mystery, **kw)
+        return sim, player_mod.make_player(sim, job=job)
+
+    # ------------------------------------------------------------- D
+    def test_player_slander_is_exposed_and_costs_standing(self):
+        from engine import justice
+        sim, p = self._game(217, job="barkeep")
+        s0 = p.standing()
+        # plant a few ugly rumours with listeners guaranteed present
+        targets = [o for o in sim.residents if o.alive and not o.is_player][:3]
+        for o in targets:
+            for stander in [x for x in sim.residents
+                            if x.alive and not x.is_player][:2]:
+                stander.location = p.location
+                stander.travel_until = 0
+                stander.action = "idle"
+            player_mod.execute(sim, p, f"spread {first(o).lower()}")
+        self.assertTrue([x for x in sim.lies_told if x[1] == p.rid])
+        # the town traces them back over the following days
+        for d in range(2, 20):
+            sim.tick = d * TICKS_PER_DAY + 30
+            justice._slander_fallout(sim, p)
+        self.assertGreater(len(sim.slander_exposed), 0)
+        self.assertLess(p.standing(), s0)
+
+    # ------------------------------------------------------------- E
+    def test_day_labor_pays_the_jobless_once_a_day(self):
+        sim, p = self._game(219)
+        from engine.core import hour_of, TICKS_PER_HOUR
+        sim.tick = 8 * TICKS_PER_HOUR             # daytime
+        w0 = p.wealth
+        out = player_mod.execute(sim, p, "labor")
+        self.assertIn("in hand", out)
+        self.assertGreater(p.wealth, w0)
+        again = player_mod.execute(sim, p, "labor")
+        self.assertIn("already", again)
+
+    def test_day_labor_refused_to_the_employed(self):
+        sim, p = self._game(219, job="barkeep")
+        out = player_mod.execute(sim, p, "labor")
+        self.assertIn("trade", out)
+
+    def test_parish_relief_catches_the_destitute(self):
+        from engine import justice
+        sim, p = self._game(219)
+        p.wealth = 0.0
+        relieved = 0
+        for d in range(2, 20):
+            sim.tick = d * TICKS_PER_DAY + 30
+            before = p.wealth
+            justice._parish_relief(sim, p)
+            if p.wealth > before:
+                relieved += 1
+                p.wealth = 0.0                    # stay destitute
+        self.assertGreaterEqual(relieved, 2)
+
+    # ------------------------------------------------------------- A
+    def test_prowling_the_victim_draws_pre_crime_suspicion(self):
+        from engine.core import day_of
+        t = Tuning()
+        t.pacing.acts_enabled = True
+        set_path(t, "templates.force_profile", "textbook")
+        sim = Sim(205, 0, t, with_mystery=True)
+        p = player_mod.make_player(sim)
+        m = sim.mystery
+        V = m.cast["victim"]
+        while (sim.story_act < 3 or m.event_fired) and day_of(sim.tick) < 20:
+            for _ in range(24):
+                sim.step()
+        if m.event_fired or m.goal.state != "active":
+            self.skipTest("plot not in a live pre-crime act-3 state for seed")
+        p.location = V.home
+        p.travel_until = 0
+        player_mod.execute(sim, p, f"rummage {first(V).lower()}")
+        drew = False
+        for _ in range(2 * TICKS_PER_DAY):
+            sim.step()
+            if any("first the town will blame" in n or "prowling about" in n
+                   for n in sim.player_notices):
+                drew = True
+            sim.player_notices.clear()
+            if sim.player_jailed:
+                break
+        constable = next(r for r in sim.residents
+                         if r.role == "constable" and r.alive)
+        self.assertTrue(drew or p.rid in constable.wary_of
+                        or sim.player_jailed)
+
+    # ------------------------------------------------------------- F
+    def test_farmhand_fieldwork_counts_as_a_shift(self):
+        from engine import justice
+        sim, p = self._game(212, job="farmhand")
+        sim.player_job_day = 1
+        for d in range(2, 12):
+            sim.player_farmed.add(d)
+            sim.tick = d * TICKS_PER_DAY + 30     # day d+1; yesterday = d
+            justice._check_shifts(sim, p)
+        self.assertFalse(p.job_fired)
+        self.assertEqual(p.missed_shifts, 0)
+
+    def test_other_trades_get_no_farm_credit(self):
+        from engine import justice
+        sim, p = self._game(213, job="barkeep")
+        sim.player_job_day = 1
+        for d in range(2, 8):
+            sim.player_farmed.add(d)
+            sim.tick = d * TICKS_PER_DAY + 30
+            justice._check_shifts(sim, p)
+        self.assertTrue(p.job_fired)              # gardening isn't barkeeping
+
+    def test_new_survival_state_snapshots(self):
+        sim, p = self._game(219)
+        sim.player_labored.add(3)
+        sim.player_farmed.add(4)
+        sim.player_relief_day = 5
+        sim.slander_exposed.add(99)
+        st = snapshot.to_state(sim)
+        back = snapshot.from_state(st, Tuning())
+        self.assertEqual(back.player_labored, {3})
+        self.assertEqual(back.player_farmed, {4})
+        self.assertEqual(back.player_relief_day, 5)
+        self.assertEqual(back.slander_exposed, {99})
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:

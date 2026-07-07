@@ -87,6 +87,9 @@ def daily(sim):
     _check_shifts(sim, player)
     _favors_daily(sim, player)
     _friend_tips(sim, player)
+    _slander_fallout(sim, player)
+    _parish_relief(sim, player)
+    _prowl_suspicion(sim, player)
     _garden_daily(sim, player)
     _burgle_player(sim, player)
     _maybe_frame(sim, player)
@@ -271,6 +274,127 @@ def _favors_daily(sim, player):
             f"{first(target).lower()})")
 
 
+def _prowl_suspicion(sim, player):
+    """Wrongful suspicion, made reachable (playtest finding A). The M3 path in
+    mystery.aftermath needs a completed crime AND the player at the scene that
+    night — but plots usually collapse, so it rarely fired. Here the eye turns
+    BEFORE any deed: a newcomer who prowls the threatened victim (rummaging
+    their yard, or glimpsed near the site after dark) while a plot is live
+    draws the constable's questions — telegraphed, and a real step toward being
+    blamed for another's crime if it does come."""
+    m = sim.mystery
+    if (m is None or sim.player_jailed or not player.alive
+            or m.event_fired or sim.story_act < 3
+            or m.goal.state != "active"):
+        return
+    constable = _constable(sim)
+    victim = m.cast.get("victim")
+    if constable is None or victim is None or player.rid in constable.wary_of:
+        return
+    # the player has prowled the victim (caught or traced rummaging / breaking
+    # into their home), OR an honest soul saw them near the site after dark
+    suspicious = player.rid in victim.wary_of or any(
+        c["victim"] == victim.rid for c in sim.player_crimes)
+    seen_by = None
+    if not suspicious:
+        for o in sim.residents:
+            if o.is_player or not o.alive:
+                continue
+            for s in o.sightings:
+                if (s.who == player.rid and s.where in (m.site, victim.home)
+                        and phase_of(s.tick) == "night"
+                        and sim.tick - s.tick < 3 * TICKS_PER_DAY):
+                    seen_by = o
+                    break
+            if seen_by:
+                break
+        suspicious = seen_by is not None
+    if not suspicious:
+        return
+    constable.wary_of.add(player.rid)
+    constable.vigil = (player.rid, sim.tick + 2 * TICKS_PER_DAY)
+    where = m.site if seen_by else f"{first(victim)}'s place"
+    sim.chron("suspicion",
+              f"{first(constable)} has heard the newcomer keeps odd hours "
+              f"about {where} — and wonders what business a stranger has there "
+              f"with the valley so uneasy.")
+    sim.player_notices.append(
+        f"{first(constable)} stops you, hard-eyed: what takes you prowling "
+        f"about {where}, with everyone on edge? A stranger seen where trouble "
+        f"is brewing is the first the town will blame if it comes. Mind how "
+        f"it looks.")
+
+
+def _parish_relief(sim, player):
+    """The survival floor (playtest finding E): a resident down to nothing is
+    not left to starve. The parish presses a few coins on the destitute — not
+    a living, but a hand off the ground, so a run of bad luck need not spiral
+    into the gutter with no way back."""
+    lt = sim.tuning.life
+    if not player.alive or sim.player_jailed:
+        return
+    d = day_of(sim.tick)
+    if player.wealth > lt.parish_wealth_max:
+        return
+    if d - sim.player_relief_day < lt.parish_period_days:
+        return
+    sim.player_relief_day = d
+    player.wealth += lt.parish_relief
+    keeper = next((r for r in sim.residents
+                   if r.role in ("parson", "constable") and r.alive), None)
+    who = first(keeper) if keeper else "the parish"
+    sim.player_notices.append(
+        f"{who} presses £{lt.parish_relief:g} into your hand — parish relief "
+        f"for the hard-up. “No one goes without in this valley, not while "
+        f"there's a loaf to share.”")
+
+
+def _slander_fallout(sim, player):
+    """Player rumor-mongering is no longer free (playtest finding D). A lie the
+    player planted can be traced back to them — the more they've told and the
+    lower their standing, the likelier the town catches them. When it does, a
+    believed rumor forms ABOUT the player (so the ordinary reputation press
+    does the standing damage, symmetric with any slandered soul), their name
+    takes a direct hit, and the wronged party earns a grudge that can grow."""
+    jt = sim.tuning.justice
+    if not player.alive or sim.player_jailed:
+        return
+    open_lies = [v for (t, liar, mode, v) in sim.lies_told
+                 if liar == player.rid and mode == "player"
+                 and v.lineage not in sim.slander_exposed]
+    if not open_lies:
+        return
+    heat = jt.slander_expose_base * len(open_lies)
+    heat *= max(0.3, 1.0 - player.standing() / 150.0)   # a name buys some doubt
+    if sim.rng.random() > heat:
+        return
+    v = open_lies[0]
+    sim.slander_exposed.add(v.lineage)
+    target = sim.byid(v.subject_rid)
+    tname = first(target) if target else "a neighbour"
+    audience = [o for o in sim.residents
+                if o.alive and not o.is_player][:5]
+    rumor.inject(sim, player.name, "had a bitter quarrel with", tname,
+                 "the tavern", "of late", audience, juiciness=0.8,
+                 subject_rid=player.rid,
+                 note=f"{first(player)} was caught putting ugly, baseless "
+                      f"talk about {tname} about town — a spreader of poison.")
+    player.reputation = clampi(player.reputation - jt.slander_spread_hit,
+                               -50, 50)
+    if target and target.alive:
+        target.rel(player.rid).affinity = clampi(
+            target.rel(player.rid).affinity - jt.slander_grudge)
+        from . import drives
+        ds = drives._ds(sim, target.rid, player.rid)
+        ds["grievance"] = clamp(ds["grievance"] + jt.slander_grievance)
+    sim.chron("suspicion",
+              f"It comes out that {first(player)} has been spreading poison "
+              f"about {tname} — and the town marks them for it.")
+    sim.player_notices.append(
+        f"Word's got round that YOU started the ugly talk about {tname}. "
+        f"Folk look at you differently now — your own name pays for it.")
+
+
 def _friend_tips(sim, player):
     """Phase 1.1a: a friend who fears for the valley brings the player what
     they've seen — unbidden. The web of trust you build IS the way in: a
@@ -403,6 +527,11 @@ def _check_shifts(sim, player):
     if yesterday <= sim.player_job_day:
         return                           # the day you were taken on is free
     if yesterday in sim.player_worked:
+        player.missed_shifts = 0
+        return
+    # a farmhand who spent the day working their OWN land was still at farm
+    # labour — the trade doesn't dismiss them for it (playtest finding F)
+    if player.job == "farmhand" and yesterday in sim.player_farmed:
         player.missed_shifts = 0
         return
     player.missed_shifts += 1

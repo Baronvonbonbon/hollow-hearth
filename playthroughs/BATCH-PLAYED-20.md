@@ -179,3 +179,51 @@ or skip harm profiles when the template is departure.**
 5. **Smooth the farm ↔ wage-job combination** (finding F) so a part-time farmer
    isn't demoted for tending crops — or make the cash-crop loop lucrative enough
    to stand alone.
+
+---
+
+## FIXES APPLIED (2026-07-07)
+
+All the actionable findings above were tackled the next day. Every fix is
+player-gated, so the headless NPC event stream stays byte-identical and the
+validator baselines hold (coverage 12/12, sleuth beats bystander, mix 17:47:35,
+0 reconstructability violations, victim battery telegraphed 10/10). 8 new tests
+(151 total green).
+
+- **Finding D — player slander now costs standing.** A lie the player plants
+  (`spread`) can be traced back: the more you tell and the lower your standing,
+  the likelier the town catches you at it (`justice._slander_fallout`). When it
+  does, a *believed rumor forms about the player* — so the ordinary reputation
+  press does the damage, symmetric with any slandered soul — plus a direct
+  reputation hit and a grudge from the wronged party that can grow into an arc.
+  *Verified in play:* the antagonist re-run (seed 217) crashed from standing 38
+  to **0** with 21 lies exposed (was untouched at 38 before).
+- **Finding E — a jobless survival floor.** New `labor` verb: always-available
+  day-labour for a pittance, no post to be dismissed from, one stint a day. And
+  `justice._parish_relief`: the parish presses a few coins on the destitute
+  (broke, once every few days) so a run of bad luck can't spiral into the gutter
+  with no way back. *Verified in play:* the no-job survivor re-run ended alive at
+  £6.5 with 25 day-labour stints and parish relief (was £0.5, one bad week from
+  eviction the whole way).
+- **Finding A — wrongful suspicion made reachable.** `justice._prowl_suspicion`
+  turns the constable's eye on a player who prowls the threatened victim
+  (caught or traced rummaging their home) *during a live plot, before any deed*
+  — telegraphed, and a real step toward being blamed if the crime does come.
+  *Verified in play:* on seed 205 the prowling player drew the eye and was taken
+  in.
+- **Finding F — a farmhand's own fieldwork counts as their trade.** Tending your
+  own plots (`plant`/`harvest`/`garden`/`feed`) is farm labour, so a farmhand
+  isn't demoted for it (`justice._check_shifts`). Other trades get no such
+  credit — gardening isn't barkeeping.
+- **Findings B & C — confirmed firing in real play** (the coverage gap).
+  A new `befriend_deeply` harness policy weaves the player deep into the town
+  first; the 1.1b **personal-casting telegraph fired 5/5** in those runs (the
+  case lands on someone you love). And a targeted-homesteader battery confirmed
+  the tier-7/8 **household ravage fires 3/8** (larder ransacked / garden
+  trampled / coop killed), the rest de-escalating as the calibration intends —
+  0 slain, since the loss is telegraphed and survivable.
+
+Remaining as designed, not bugs: solving a mystery 3/3 stays *rare* (it needs
+the culprit's night-scout to complete, which the plot pacing often denies), with
+2/3 player-named **prevention** the reliable win — this is the intended shape of
+the emergent mystery, confirmed once more here.

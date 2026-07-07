@@ -458,10 +458,35 @@ def cmd_eat(sim, player, args):
            f"Hunger {player.needs['hunger']:.0%}.", 0
 
 
+def cmd_labor(sim, player, args):
+    """Day-labour: odd work for a pittance, always there for the jobless — the
+    survival floor. No post to be dismissed from, but poor pay, and only a
+    stint a day."""
+    lt = sim.tuning.life
+    if player.job and not player.job_fired:
+        return f"you have a trade — {player.job}'s work pays better than odd " \
+               f"jobs. (work)", 0
+    if day_of(sim.tick) in sim.player_labored:
+        return "you've done your day's labouring already — hands need a rest.", 0
+    h = hour_of(sim.tick)
+    if not (6 <= h < 19):
+        return "no one hires day-hands after dark — come back in the light.", 1
+    hours = lt.day_labor_hours
+    player.action = "work"
+    advance(sim, hours * TICKS_PER_HOUR, player)
+    player.action = "idle"
+    pay = round(lt.day_labor_wage * hours, 1)
+    player.wealth += pay
+    sim.player_labored.add(day_of(sim.tick))
+    return f"you take what work there is — hauling, mending, fetching — for " \
+           f"£{pay:g}. Honest, if meagre. £{player.wealth:.1f} in hand.", 0
+
+
 def cmd_work(sim, player, args):
     lt = sim.tuning.life
     if not player.job:
-        return "you have no trade. (One is chosen when you first arrive.)", 0
+        return "you have no trade — but there is always day-labour for the " \
+               "willing. (labor)", 0
     if player.job_fired:
         return f"you were dismissed from the {player.job}'s post. That door " \
                f"is closed.", 0
@@ -904,7 +929,8 @@ def cmd_spread(sim, player, args):
         deliberate=True, liar=player.rid)
     sim.lies_told.append((sim.tick, player.rid, "player", lie))
     return f"you murmur something ugly about {first(target)} to " \
-           f"{first(listeners[0])}. It will travel.", 2
+           f"{first(listeners[0])}. It will travel — but a lie has a way " \
+           f"of finding its way home to the one who started it.", 2
 
 
 # ------------------------------------------------------- the risky verbs
@@ -1161,6 +1187,7 @@ def cmd_garden(sim, player, args):
         return f"you turn the ground and set the rows. Tend it every day "\
                f"or two; in {ht.garden_grow_days} days it feeds you.", 4
     g["tended"] = d
+    sim.player_farmed.add(d)
     player.needs["fun"] = clamp(player.needs["fun"] + 0.1)
     state = "in full bearing" if g["mature"] else "coming along"
     return f"an hour on your knees in your own dirt — the garden is " \
@@ -2023,7 +2050,8 @@ COMMANDS = {
     "plant": cmd_plant, "harvest": cmd_harvest, "coop": cmd_coop,
     "feed": cmd_feed, "cook": cmd_cook, "craft": cmd_craft, "sell": cmd_sell,
     "larder": cmd_larder,
-    "apply": cmd_apply, "court": cmd_court, "propose": cmd_propose,
+    "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
+    "court": cmd_court, "propose": cmd_propose,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "status": cmd_status,
 }

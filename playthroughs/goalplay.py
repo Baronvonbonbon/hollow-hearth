@@ -226,29 +226,62 @@ def investigate(befriend=True, warn_victim=False, accuse=True):
     return policy
 
 
-def get_suspected():
-    """Behave suspiciously near the crime — draw the constable's eye (M3)."""
+def befriend_deeply():
+    """Weave deep into the town first — treat and chat many folk to close-friend
+    warmth — THEN investigate. The point: give the act-3 recast enough loved
+    faces that the case lands on someone you care about (1.1b personal casting),
+    and see the telegraph fire in real play (playtest finding B)."""
+    inv = investigate(befriend=False)
+
     def policy(sim, p, st, i):
-        if sim.tick > 22 * TICKS_PER_DAY:
+        if day_of(sim.tick) >= 25:
+            return None
+        h = hour_of(sim.tick)
+        if h >= 22 or h < 6:
+            return "sleep"
+        if p.needs["hunger"] < 0.4:
+            return "eat"
+        # first ~9 days: build broad, deep warmth (treat is the strongest lever)
+        if day_of(sim.tick) <= 9:
+            here = _present_names(sim, p)
+            if here:
+                o = here[i % len(here)]
+                return f"treat {first(o).lower()}" if i % 2 == 0 \
+                    else f"chat {first(o).lower()}"
+            return "go " + ["tavern", "square", "mill"][i % 3]
+        return inv(sim, p, st, i)
+    return policy
+
+
+def get_suspected():
+    """Behave suspiciously toward the threatened victim during a live plot —
+    prowl and rummage their home so the constable's eye turns on you (finding
+    A / M3 wrongful suspicion)."""
+    def policy(sim, p, st, i):
+        if day_of(sim.tick) >= 24:
             return None
         m = sim.mystery
-        if p.needs["hunger"] < 0.35:
-            return "eat"
-        if p.needs["energy"] < 0.3 and hour_of(sim.tick) > 20:
-            return None if False else "sleep"
-        site = m.site if m else "the millpond"
-        # loiter at the site at night, rummage a resident's yard
-        if hour_of(sim.tick) >= 21 or hour_of(sim.tick) < 4:
-            if p.location != site:
-                return f"go {site.split()[-1]}"
-            V = m.cast["victim"] if m else None
-            if V and st.get("rummaged", 0) < 3:
-                st["rummaged"] = st.get("rummaged", 0) + 1
-                return f"rummage {first(V).lower()}"
-            return "wait 3"
-        if p.needs["energy"] < 0.3:
+        h = hour_of(sim.tick)
+        if h >= 22 or h < 6:
             return "sleep"
-        return "go " + site.split()[-1] if p.location != site else "wait 2"
+        if p.needs["hunger"] < 0.4:
+            return "eat"
+        # once the plot is live (act 3, pre-crime), prowl the VICTIM'S home
+        if m and sim.story_act >= 3 and not m.event_fired \
+                and m.goal.state == "active":
+            V = m.cast["victim"]
+            if V.alive:
+                if p.location != V.home:
+                    return "go " + V.home
+                if st.get("rummaged", 0) < 4:
+                    st["rummaged"] = st.get("rummaged", 0) + 1
+                    return f"rummage {first(V).lower()}"
+                return "wait 4"
+        # before act 3: keep among folk, and lurk the site at night
+        site = m.site if m else "the millpond"
+        if (h >= 20 or h < 4) and m:
+            return "go " + site.split()[-1] if p.location != site else "wait 3"
+        return "wait 4"
     return policy
 
 
@@ -326,6 +359,10 @@ def subsist():
                 (sim.player_garden or {}).get("tended", 0) >= 1:
             if i % 5 == 0:
                 return "garden"
+        # day-labour for a pittance when there's light — the survival floor
+        if 6 <= hour_of(sim.tick) < 19 \
+                and day_of(sim.tick) not in sim.player_labored:
+            return "labor"
         if p.needs["hunger"] < 0.45:
             return "eat"
         if i % 12 == 6:
