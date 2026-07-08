@@ -84,6 +84,7 @@ class Sim:
         self.aspire_progress = {}        # phase 1.6: asp key -> [milestones ticked]
         self.aspire_done = []            # fulfilled aspiration keys
         self.aspire_focus = None         # the track you've set your heart on
+        self.aspire_offered = []         # keys the town has already suggested
         self.player_titles = []          # titles earned from fulfilled aspirations
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
@@ -478,6 +479,15 @@ class Sim:
             for k in ("confide", "flirt"):
                 if k in w:
                     w[k] *= vt.private_intimacy_mult
+        # phase 1.6b: an NPC's life-ambition gently amplifies its fitting urge —
+        # the lonely-hearted flirt more, the sociable seek company. Only bumps
+        # verbs already in play, so it colours tendencies without inventing them.
+        nudge = self.tuning.aspire.npc_nudge
+        if nudge:
+            from . import aspire
+            for v in aspire.AMBITION.get(aspire.ambition(a), ("", ()))[1]:
+                if v in w:
+                    w[v] *= 1.0 + nudge
         verbs, weights = zip(*w.items())
         return self.rng.choices(verbs, weights=weights)[0]
 
@@ -1174,6 +1184,10 @@ class Sim:
                   f"{r.rumor_rep:+.0f});  wealth £{r.wealth:.0f}")
             if r.institutions:
                 _o(f"  institutions: {', '.join(r.institutions)}")
+            from . import aspire
+            dream = aspire.ambition_blurb(r)
+            if dream and r.alive:
+                _o(f"  dreams of: {dream}")
             from . import moods
             for ln in moods.recall_lines(self, r):
                 _o(ln)

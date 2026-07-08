@@ -50,6 +50,7 @@ def classic():
     set_path(t, "world.n_idle", "4")
     set_path(t, "world.family_max", "2")
     set_path(t, "world.n_families", "0")
+    set_path(t, "aspire.npc_nudge", "0")
     return t
 
 
@@ -1152,6 +1153,7 @@ class TestW7toW13(unittest.TestCase):
         set_path(t, "world.n_working", "12")
         set_path(t, "world.n_idle", "4")
         set_path(t, "world.family_max", "2")
+        set_path(t, "aspire.npc_nudge", "0")
         return t
 
     def test_theft_leaves_victim_alive_and_fires(self):
@@ -1870,6 +1872,7 @@ class TestCaseProfiles(unittest.TestCase):
         set_path(t, "world.n_idle", "4")
         set_path(t, "world.family_max", "2")
         set_path(t, "world.n_families", "0")
+        set_path(t, "aspire.npc_nudge", "0")
         a = Sim(11, 6, t, with_mystery=True)
         a.run()
         self.assertTrue(a.events.stream_hash().startswith("b52f0fe9e03dbd34"))
@@ -2496,6 +2499,30 @@ class TestAspire(unittest.TestCase):
         a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
         b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
         self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_npcs_carry_varied_ambitions(self):
+        from engine import aspire
+        sim, _ = self._game()
+        keys = {aspire.ambition(r) for r in sim.residents
+                if not r.is_player and r.role != "child"}
+        self.assertTrue(keys.issubset(set(aspire.AMBITION)))
+        self.assertGreaterEqual(len(keys), 2)      # not all the same dream
+
+    def test_ambition_biases_npc_behaviour(self):
+        # the nudge actually shapes the stream (on vs off differ)
+        t0 = Tuning(); set_path(t0, "aspire.npc_nudge", "0")
+        a = Sim(3, 25, t0, with_mystery=True); a.run()
+        b = Sim(3, 25, Tuning(), with_mystery=True); b.run()  # nudge on (default)
+        self.assertNotEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_town_offers_a_stumbled_track(self):
+        from engine import aspire
+        sim, p = self._game(job="")
+        sim.aspire_progress["beloved"] = ["friend"]   # a step in, not focused
+        sim.player_notices.clear()
+        aspire.check(sim, p)
+        self.assertIn("beloved", sim.aspire_offered)
+        self.assertTrue(any("makings" in n for n in sim.player_notices))
 
     def test_aspire_state_round_trips(self):
         sim, p = self._game()

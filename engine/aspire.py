@@ -136,6 +136,37 @@ def by_key(key):
     return _BY_KEY.get(key)
 
 
+# ---- NPC ambitions (1.6b) ------------------------------------------------
+# Every soul carries a private dream. Derived from character (deterministic,
+# O(1)-ish) — never stored — used for bio/chat flavour AND to gently amplify the
+# fitting social urge in pick_verb. label + the verbs it leans on.
+AMBITION = {
+    "trade":   ("to make a name at their craft", ("serve",)),
+    "heart":   ("a family of their own", ("flirt",)),
+    "beloved": ("to be loved by the whole valley", ("chat", "help")),
+    "roots":   ("a quiet corner to call their own", ("help",)),
+}
+
+
+def ambition(r):
+    """The life-dream this resident carries, as an AMBITION key. Pure function
+    of character + situation, so it never perturbs an RNG stream."""
+    partnered = any(rel.bond == "partner" for rel in r.rels.values())
+    if not partnered and r.age < 34:
+        return "heart"                          # the young & unattached
+    if r.has("ambitious") or r.has("proud") or r.has("greedy"):
+        return "trade" if r.workplace else "beloved"
+    if r.has("solitary") or r.age >= 68:
+        return "roots"                          # the private, the old
+    if r.workplace and not (r.has("sociable") or r.has("gossipy")):
+        return "trade"                          # quiet pride in one's craft
+    return "beloved"                            # the warm & the sociable
+
+
+def ambition_blurb(r):
+    return AMBITION.get(ambition(r), ("", ()))[0]
+
+
 # ---- the engine ----------------------------------------------------------
 def check(sim, player):
     """Tick every track against current state; fire a notice + payoff for each
@@ -179,6 +210,40 @@ def check(sim, player):
                          f"The valley will remember it.")
             if sim.aspire_focus == a["key"]:
                 sim.aspire_focus = None
+    _offer(sim, player)
+
+
+def _offer(sim, player):
+    """The town notices where you're drifting and nudges you to commit (1.6b) —
+    an aspiration you've stumbled a step into, voiced (once) by a friendly face,
+    ideally one who shares the dream. Makes aspirations discoverable and social."""
+    for a in ASPIRATIONS:
+        k = a["key"]
+        if k in sim.aspire_done or k in sim.aspire_offered \
+                or k == sim.aspire_focus:
+            continue
+        prog = sim.aspire_progress.get(k, [])
+        if 1 <= len(prog) < len(a["milestones"]):
+            sim.aspire_offered.append(k)
+            voice = _friendly_face(sim, player, k)
+            who = f"{first(voice)} reckons" if voice else "Folk are saying"
+            _notice(sim, f"✦ {who} you've the makings of it — '{a['title']}'. "
+                         f"Set your heart on it? (aspire {k})")
+            return
+
+
+def _friendly_face(sim, player, key):
+    """A present, well-disposed soul to voice an offer — one who shares the
+    dream first, else any friend on hand."""
+    ft = sim.tuning.life.friend_trust
+    here = [o for o in sim.residents if o.alive and not o.is_player
+            and o.location == player.location and sim.tick >= o.travel_until
+            and o.action != "sleep" and o.rel(player.rid).trust >= ft // 2]
+    if not here:
+        return None
+    here.sort(key=lambda o: (ambition(o) == key, o.rel(player.rid).trust),
+              reverse=True)
+    return here[0]
 
 
 def adopt(sim, player, key):

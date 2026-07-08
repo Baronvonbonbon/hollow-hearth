@@ -723,11 +723,15 @@ def _chat_topic(sim, player, o, topic, tier):
     lt = sim.tuning.life
     name = first(o)
     if topic == "life":
+        from engine import aspire
         bits = [f"{o.name}, {o.age}, {o.faction.replace('_', ' ')}"]
         bits.append("by nature " + ", ".join(o.traits))
         if o.institutions:
             bits.append("keeps with the " + " and the ".join(o.institutions))
-        return f"{name} talks easily of themselves: " + "; ".join(bits) + ".", False
+        dream = aspire.ambition_blurb(o)
+        tail = f" What they want, if you ask: {dream}." if dream else ""
+        return f"{name} talks easily of themselves: " + "; ".join(bits) \
+               + f".{tail}", False
     if topic == "work":
         if not o.workplace:
             return f"{name} is {o.role} — the days keep themselves.", False

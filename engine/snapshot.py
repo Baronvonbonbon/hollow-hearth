@@ -226,6 +226,7 @@ def to_state(sim):
         "aspire_progress": {k: list(v) for k, v in sim.aspire_progress.items()},
         "aspire_done": list(sim.aspire_done),
         "aspire_focus": sim.aspire_focus,
+        "aspire_offered": list(sim.aspire_offered),
         "player_titles": list(sim.player_titles),
         "drama": sim.__dict__.get("_drama"),
         "threat_cd": [[a, b, d] for (a, b), d
@@ -325,6 +326,7 @@ def from_state(state, tuning=None):
                            for k, v in state.get("aspire_progress", {}).items()}
     sim.aspire_done = list(state.get("aspire_done", []) or [])
     sim.aspire_focus = state.get("aspire_focus")
+    sim.aspire_offered = list(state.get("aspire_offered", []) or [])
     sim.player_titles = list(state.get("player_titles", []) or [])
     if state.get("drama") is not None:
         sim._drama = state["drama"]

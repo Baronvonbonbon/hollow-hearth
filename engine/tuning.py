@@ -395,6 +395,8 @@ class AspireTuning:
     complete_reputation: float = 6.0    # ...a whole track, more
     milestone_cheer: float = 0.3        # and a warm memory
     complete_cheer: float = 0.7
+    npc_nudge: float = 0.4              # 1.6b: how hard an NPC's life-ambition
+                                       # amplifies its fitting social urge (0=off)
 
 
 @dataclass
