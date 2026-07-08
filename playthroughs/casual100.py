@@ -125,6 +125,17 @@ def casual():
                         and st.get("planted_day") != d and p.wealth >= 8:
                     st["planted_day"] = d
                     return f"plant {insea[0]}"
+                # cook a dish from the larder — to eat well, and to share
+                if st.get("cook_cd", 0) <= d \
+                        and not any(farm.have(sim, c) for c in farm.COOK):
+                    ld = farm.larder(sim)
+                    dish = next((c for c in farm.COOK
+                                 if all(ld.get(ing, 0) >= q
+                                        for ing, q in farm.COOK[c][0].items())),
+                                None)
+                    if dish:
+                        st["cook_cd"] = d + 1
+                        return f"cook {dish}"
                 # make the place snug, then homely
                 if sim.player_comfort < ht.furnish_max \
                         and p.wealth >= ht.furnish_price + 20 \
@@ -192,6 +203,72 @@ def casual():
                 here = _present(sim, p)
                 if here:
                     return f"ask {first(here[0]).lower()} about case"
+
+        # -- WARMTH: be the town's balm (react to folk's troubles) ------------
+        from engine import farm as _farm
+        fr_min = sim.tuning.life.friend_trust
+        here = _present(sim, p)
+        # seek out the ill and sit with them — they keep to bed, so go to them
+        ill = [o for o in sim.residents if o.alive and not o.is_player
+               and o.ill and o.location == o.home]
+        if ill and st.get("tend_day") != d:
+            sick = ill[0]
+            if p.location == sick.home:
+                st["tend_day"] = d
+                return f"tend {first(sick).lower()}"
+            if 7 <= h < 20:
+                return "go " + sick.home
+        if here:
+            # broker peace between two present folk who are at odds (high value)
+            if st.get("reconcile_cd", 0) <= d:
+                for a in here:
+                    for b in here:
+                        if a.rid < b.rid \
+                                and a.rel(b.rid).bond in ("enemy", "rival"):
+                            st["reconcile_cd"] = d + 2
+                            return f"reconcile {first(a).lower()} and " \
+                                   f"{first(b).lower()}"
+            # make amends with anyone nursing a grievance against us
+            for o in here:
+                ds = sim.drives.get(o.rid, {}).get(p.rid)
+                if ((ds and ds.get("grievance", 0) > 0.2)
+                        or o.rel(p.rid).affinity < -10) \
+                        and st.get(("sorry", o.rid), -9) <= d - 3:
+                    st[("sorry", o.rid)] = d
+                    return f"apologize to {first(o).lower()}"
+            # stand up for a friend under a cloud of talk
+            for o in here:
+                if o.rel(p.rid).trust >= fr_min and o.rumor_rep < 0 \
+                        and st.get(("defend", o.rid), -9) <= d - 2:
+                    st[("defend", o.rid)] = d
+                    return f"defend {first(o).lower()}"
+            # share your own cooking with a friend
+            if any(_farm.have(sim, dd) for dd in _farm.COOK) \
+                    and st.get("share_cd", 0) <= d:
+                pal = next((o for o in here if o.rel(p.rid).trust >= 15), None)
+                if pal:
+                    st["share_cd"] = d + 2
+                    return f"share with {first(pal).lower()}"
+            # draw a friend to a gathering
+            if av and st.get("invited") != d:
+                pal = next((o for o in here if o.rel(p.rid).trust >= 15), None)
+                if pal:
+                    st["invited"] = d
+                    return f"invite {first(pal).lower()}"
+            # a kind word for a friend, now and then
+            if st.get("praise_cd", 0) <= d:
+                pal = next((o for o in here if o.rel(p.rid).trust >= fr_min), None)
+                if pal:
+                    st["praise_cd"] = d + 3
+                    return f"praise {first(pal).lower()}"
+            # comfort the distressed — capped so it doesn't crowd everything out
+            if st.get("console_day") != d:
+                st["console_day"] = d
+                for o in here:
+                    md = o.mood or {}
+                    if max(md.get("gloom", 0), md.get("fear", 0),
+                           md.get("anger", 0)) > 0.45:
+                        return f"console {first(o).lower()}"
 
         # -- BE AMONG FOLK ----------------------------------------------------
         here = _present(sim, p)
