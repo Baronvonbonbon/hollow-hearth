@@ -389,6 +389,15 @@ class RomanceTuning:
 
 
 @dataclass
+class AspireTuning:
+    """Aspirations — soft-goal tracks (phase 1.6). Warm payoffs, never a fail."""
+    milestone_reputation: float = 2.0   # a step earns a little standing
+    complete_reputation: float = 6.0    # ...a whole track, more
+    milestone_cheer: float = 0.3        # and a warm memory
+    complete_cheer: float = 0.7
+
+
+@dataclass
 class WarmthTuning:
     """Player kindnesses that mend and deepen bonds (1.5) — comfort, care,
     amends, reconciliation, hospitality, and public good words. All player-only,
@@ -797,6 +806,7 @@ class Tuning:
     hearts: HeartsTuning = field(default_factory=HeartsTuning)
     family: FamilyTuning = field(default_factory=FamilyTuning)
     warmth: WarmthTuning = field(default_factory=WarmthTuning)
+    aspire: AspireTuning = field(default_factory=AspireTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

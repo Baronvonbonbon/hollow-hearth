@@ -1,0 +1,224 @@
+"""
+aspire.py — aspirations, the soft-goal spine (phase 1.6)
+========================================================
+The connective tissue that turns Hollow Hearth's loose systems into legible
+ARCS. An aspiration is a small track of milestones with a warm payoff and a
+title — never a fail. The town keeps living whether or not you chase them; they
+just give a life its shape (and the eventual UI its spine).
+
+Milestones are plain predicates over sim/player state, checked after each player
+action — so the framework reflects and rewards what you already do (put down
+roots, master a trade, win the valley's heart, see a case through) rather than
+sending you on fetch-quests. Each track's milestones are independent checkboxes
+(any order); the track completes when all are ticked, earning a title.
+
+PLAYER-ONLY: `check()` is invoked from the REPL, never from the headless engine,
+so the NPC stream stays byte-identical. (NPC aspirations that drive behaviour
+are a later milestone.) State lives on the sim and is snapshotted:
+  sim.aspire_progress = {key: [milestone_keys_ticked]}
+  sim.aspire_done     = [keys]
+  sim.aspire_focus    = key | None    (the one you've 'set your heart on')
+  player.titles       = [earned titles]
+"""
+from .core import first, clamp, clampi
+
+
+# ---- milestone predicates (sim, player) -> bool --------------------------
+def _friends(sim, p):
+    ft = sim.tuning.life.friend_trust
+    return sum(1 for o in sim.residents if o.alive and not o.is_player
+               and o.rel(p.rid).trust >= ft)
+
+
+def _has_clue(sim, p):
+    return any(f.kind == "clue" for f in p.knows.values())
+
+
+def _clues(sim, p):
+    return sum(1 for f in p.knows.values() if f.kind == "clue")
+
+
+def _courting_or_wed(sim, p):
+    return any(o.alive and o.rel(p.rid).bond in ("courting", "partner")
+               for o in sim.residents if not o.is_player)
+
+
+def _larder_has(sim, kinds):
+    from . import farm
+    ld = farm.larder(sim)
+    return any(ld.get(k, 0) > 0 for k in kinds)
+
+
+def _raw_crop(sim, p):
+    from . import farm
+    return _larder_has(sim, farm.CROPS) \
+        or any(farm.have(sim, c) for c in ("turnips", "barley", "pumpkins",
+                                           "herbs", "flax", "flowers"))
+
+
+def _cooked_dish(sim, p):
+    from . import farm
+    return any(farm.have(sim, c) for c in farm.COOK)
+
+
+# ---- the tracks ----------------------------------------------------------
+# Each: key, title, blurb, [(milestone_key, description, predicate), ...]
+ASPIRATIONS = [
+    {"key": "roots", "title": "A Roof of My Own",
+     "blurb": "Stop being a lodger; put down roots in the valley.",
+     "milestones": [
+         ("rent", "take a cottage of your own",
+          lambda s, p: s.player_dwelling in ("rented", "owned", "spouse")),
+         ("snug", "make it snug — a fire, a garden",
+          lambda s, p: s.player_comfort >= 1 or s.player_garden is not None),
+         ("own", "own it outright, no rent again",
+          lambda s, p: s.player_dwelling == "owned"),
+     ]},
+    {"key": "trade", "title": "Master of the Trade",
+     "blurb": "Learn a craft until the work has no more to teach you.",
+     "milestones": [
+         ("take", "take up a trade",
+          lambda s, p: bool(p.job) and not p.job_fired),
+         ("trusted", "be trusted at it",
+          lambda s, p: p.job_rank >= 2),
+         ("master", "master it",
+          lambda s, p: p.job_rank >= 3),
+     ]},
+    {"key": "beloved", "title": "Beloved of the Valley",
+     "blurb": "Become the soul the whole town is fond of.",
+     "milestones": [
+         ("friend", "make a true friend",
+          lambda s, p: _friends(s, p) >= 1),
+         ("liked", "be counted a friend by three",
+          lambda s, p: _friends(s, p) >= 3),
+         ("heart", "become the heart of the town",
+          lambda s, p: p.standing() >= 55 and _friends(s, p) >= 4),
+     ]},
+    {"key": "heart", "title": "A Heart to Come Home To",
+     "blurb": "Find someone to share the hearth with.",
+     "milestones": [
+         ("court", "win someone's affection",
+          lambda s, p: _courting_or_wed(s, p)),
+         ("wed", "be betrothed",
+          lambda s, p: s._partnered(p)),
+     ]},
+    {"key": "land", "title": "A Living off the Land",
+     "blurb": "Coax a living out of your own dirt.",
+     "milestones": [
+         ("soil", "turn your first soil",
+          lambda s, p: s.player_garden is not None or bool(s.player_plots)),
+         ("harvest", "bring in a harvest",
+          lambda s, p: _raw_crop(s, p)),
+         ("table", "set a table from your own larder",
+          lambda s, p: _cooked_dish(s, p)),
+         ("beast", "keep a beast in the coop",
+          lambda s, p: bool(s.player_animals)),
+     ]},
+    {"key": "case", "title": "The Case That Haunts Me",
+     "blurb": "There is something wrong in the valley. See it through.",
+     "milestones": [
+         ("touched", "a case touches you",
+          lambda s, p: s.mystery is not None
+          and (_has_clue(s, p) or getattr(s.mystery, "event_fired", False))),
+         ("gather", "gather what you can (three clues)",
+          lambda s, p: _clues(s, p) >= 3),
+         ("through", "see it through — name them, or stop it",
+          lambda s, p: s.mystery is not None
+          and (s.mystery.resolved
+               or getattr(s.mystery, "prevention_claimed", False))),
+     ]},
+]
+
+_BY_KEY = {a["key"]: a for a in ASPIRATIONS}
+
+
+def by_key(key):
+    return _BY_KEY.get(key)
+
+
+# ---- the engine ----------------------------------------------------------
+def check(sim, player):
+    """Tick every track against current state; fire a notice + payoff for each
+    newly-ticked milestone and a title for each newly-completed track. Called
+    from the REPL after each player action (player-only → headless untouched)."""
+    if player is None or not player.alive:
+        return
+    at = sim.tuning.aspire
+    prog = sim.aspire_progress
+    for a in ASPIRATIONS:
+        done_ms = prog.setdefault(a["key"], [])
+        newly = []
+        for mk, desc, pred in a["milestones"]:
+            if mk in done_ms:
+                continue
+            try:
+                ok = pred(sim, player)
+            except Exception:
+                ok = False
+            if ok:
+                done_ms.append(mk)
+                newly.append((mk, desc))
+        for mk, desc in newly:
+            player.reputation = clampi(
+                player.reputation + at.milestone_reputation, -50, 50)
+            _cheer(sim, player, at.milestone_cheer,
+                   f"a step toward '{a['title']}': {desc}")
+            _notice(sim, f"✦ '{a['title']}' — you {desc}.")
+        # a whole track fulfilled → a title, and a warm reward
+        if len(done_ms) >= len(a["milestones"]) and a["key"] not in sim.aspire_done:
+            sim.aspire_done.append(a["key"])
+            if a["title"] not in sim.player_titles:
+                sim.player_titles.append(a["title"])
+            player.reputation = clampi(
+                player.reputation + at.complete_reputation, -50, 50)
+            _cheer(sim, player, at.complete_cheer,
+                   f"you have become {a['title']}")
+            sim.chron("event",
+                      f"{first(player)} is spoken of now as {a['title']}.")
+            _notice(sim, f"★ ASPIRATION FULFILLED — you are {a['title']}. "
+                         f"The valley will remember it.")
+            if sim.aspire_focus == a["key"]:
+                sim.aspire_focus = None
+
+
+def adopt(sim, player, key):
+    """Set your heart on a track (focus). Not required for progress — the point
+    is intent, and it sorts the journal."""
+    a = by_key(key)
+    if a is None:
+        return None
+    sim.aspire_focus = key
+    return a
+
+
+def _cheer(sim, player, intensity, text):
+    from . import moods
+    moods.remember(sim, player, "cheer", intensity, text)
+
+
+def _notice(sim, text):
+    if len(sim.player_notices) < 12:
+        sim.player_notices.append(text)
+
+
+# ---- readout for the journal --------------------------------------------
+def journal_lines(sim, player):
+    prog = sim.aspire_progress
+    lines = []
+    if sim.player_titles:
+        lines.append("TITLES EARNED: " + ", ".join(sim.player_titles))
+        lines.append("")
+    lines.append("ASPIRATIONS  (✦ set your heart with 'aspire <name>')")
+    order = sorted(ASPIRATIONS,
+                   key=lambda a: (a["key"] in sim.aspire_done,
+                                  a["key"] != sim.aspire_focus))
+    for a in order:
+        done_ms = prog.get(a["key"], [])
+        n, tot = len(done_ms), len(a["milestones"])
+        star = "★" if a["key"] in sim.aspire_done \
+            else ("✦" if a["key"] == sim.aspire_focus else " ")
+        lines.append(f" {star} {a['title']}  ({n}/{tot})  — {a['blurb']}")
+        for mk, desc, _pred in a["milestones"]:
+            mark = "✔" if mk in done_ms else "·"
+            lines.append(f"      {mark} {desc}")
+    return lines

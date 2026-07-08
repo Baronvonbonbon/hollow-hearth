@@ -81,6 +81,10 @@ class Sim:
         self._drives_mark = 0            # ledger index processed for wound-spikes
         self.affairs = []                # phase 1.3: live affair arcs (hearts.py)
         self.prev_homes = {}             # rid -> home held before marrying in
+        self.aspire_progress = {}        # phase 1.6: asp key -> [milestones ticked]
+        self.aspire_done = []            # fulfilled aspiration keys
+        self.aspire_focus = None         # the track you've set your heart on
+        self.player_titles = []          # titles earned from fulfilled aspirations
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
         self.gathering = None            # (tick, place, text): funeral etc.

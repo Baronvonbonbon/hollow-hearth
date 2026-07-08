@@ -72,6 +72,8 @@ Commands:
   mail                       open letters at the Post Office (risky — unless
                              it is your counter)
   breakin <name>             enter their cottage uninvited (very risky)
+  aspirations                your journal of soft goals — the arcs of a life
+  aspire <name>              set your heart on one (roots, trade, beloved, …)
   casebook                   everything you hold, with sources & contradictions
   board                      claims per suspect: motive / means / opportunity
   accuse <name>              stake your name on it — before or after the crime
@@ -2331,6 +2333,26 @@ def cmd_accuse(sim, player, args):
     return "\n".join(lines), 2
 
 
+def cmd_aspirations(sim, player, args):
+    """Your journal of aspirations — the soft goals that give a life its shape."""
+    from engine import aspire
+    return "\n".join(aspire.journal_lines(sim, player)), 0
+
+
+def cmd_aspire(sim, player, args):
+    """Set your heart on an aspiration. Usage: aspire <name>. (No arg = journal.)"""
+    from engine import aspire
+    a = (args or "").strip().lower()
+    if not a:
+        return "\n".join(aspire.journal_lines(sim, player)), 0
+    match = next((asp for asp in aspire.ASPIRATIONS
+                  if asp["key"].startswith(a) or a in asp["title"].lower()), None)
+    if match is None:
+        return "no aspiration by that name. (type 'aspirations' to see them)", 0
+    aspire.adopt(sim, player, match["key"])
+    return f"you set your heart on it — {match['title']}: {match['blurb']}", 0
+
+
 def cmd_status(sim, player, args):
     from engine.core import season_of
     lt, ht = sim.tuning.life, sim.tuning.homes
@@ -2371,6 +2393,8 @@ def cmd_status(sim, player, args):
         + (f"; married to {spouse}" if spouse else ""),
         rent_line,
     ]
+    if sim.player_titles:
+        lines.append("  known as: " + ", ".join(sim.player_titles))
     return "\n".join(lines), 0
 
 
@@ -2455,6 +2479,8 @@ COMMANDS = {
     "apologise": cmd_apologize, "reconcile": cmd_reconcile, "invite": cmd_invite,
     "share": cmd_share, "praise": cmd_praise, "defend": cmd_defend,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
+    "aspirations": cmd_aspirations, "aspire": cmd_aspire,
+    "journal": cmd_aspirations, "goals": cmd_aspirations,
     "status": cmd_status,
 }
 
@@ -2473,6 +2499,8 @@ def execute(sim, player, line):
         return f"unknown command '{verb}' (try: help)"
     text, ticks = fn(sim, player, args.strip())
     advance(sim, ticks, player)
+    from engine import aspire            # soft-goals: reflect what you just did
+    aspire.check(sim, player)            # player-only → headless untouched
     return text
 
 

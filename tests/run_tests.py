@@ -2448,6 +2448,71 @@ class TestWarmth(unittest.TestCase):
         self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
 
 
+class TestAspire(unittest.TestCase):
+    """Phase 1.6: aspirations — the soft-goal spine. Player-only, no fail."""
+
+    def _game(self, job="barkeep"):
+        sim = Sim(360, 0, Tuning())
+        return sim, player_mod.make_player(sim, job=job)
+
+    def test_journal_lists_the_tracks(self):
+        sim, p = self._game()
+        out = player_mod.execute(sim, p, "aspirations")
+        self.assertIn("A Roof of My Own", out)
+        self.assertIn("The Case That Haunts Me", out)
+
+    def test_existing_state_auto_ticks(self):
+        # a barkeep has already 'taken up a trade' — first check should tick it
+        sim, p = self._game(job="barkeep")
+        player_mod.execute(sim, p, "status")
+        self.assertIn("take", sim.aspire_progress.get("trade", []))
+
+    def test_milestone_ticks_and_pays(self):
+        sim, p = self._game(job="")
+        p.wealth = 300.0
+        rep0 = p.reputation
+        sim.player_notices.clear()
+        player_mod.execute(sim, p, "home rent")
+        self.assertIn("rent", sim.aspire_progress.get("roots", []))
+        self.assertGreater(p.reputation, rep0)
+        self.assertTrue(any("Roof of My Own" in n for n in sim.player_notices))
+
+    def test_track_completes_and_awards_a_title(self):
+        sim, p = self._game(job="")
+        p.wealth = 300.0
+        player_mod.execute(sim, p, "home rent")
+        player_mod.execute(sim, p, f"go {p.home.split()[-1]}")
+        player_mod.execute(sim, p, "garden")
+        player_mod.execute(sim, p, "home buy")
+        self.assertIn("roots", sim.aspire_done)
+        self.assertIn("A Roof of My Own", sim.player_titles)
+
+    def test_aspire_sets_focus(self):
+        sim, p = self._game()
+        player_mod.execute(sim, p, "aspire beloved")
+        self.assertEqual(sim.aspire_focus, "beloved")
+
+    def test_aspirations_are_headless_byte_identical(self):
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_aspire_state_round_trips(self):
+        sim, p = self._game()
+        sim.aspire_progress = {"trade": ["take", "trusted"]}
+        sim.aspire_done = ["roots"]
+        sim.aspire_focus = "beloved"
+        sim.player_titles = ["A Roof of My Own"]
+        path = os.path.join(os.path.dirname(__file__), "_aspire_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.aspire_progress, sim.aspire_progress)
+        self.assertEqual(sim2.aspire_done, ["roots"])
+        self.assertEqual(sim2.aspire_focus, "beloved")
+        self.assertEqual(sim2.player_titles, ["A Roof of My Own"])
+
+
 class TestAging(unittest.TestCase):
     """Full aging (1.4g): ages advance a year each season, children come of age,
     elders sicken and die on an ongoing curve, and the player ages too."""
