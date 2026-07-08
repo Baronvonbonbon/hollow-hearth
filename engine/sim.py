@@ -815,12 +815,26 @@ class Sim:
             v = max((r for r in self.residents if r.alive), key=lambda r: r.age)
             v.ill = True
             self.chron("event", f"{v.name} has taken ill and keeps to bed.")
-        # rare death of the frail — reshapes inheritances and opens a role
+        # a year turns each season: everyone ages, children come of age, the old
+        # sicken (fires only on season boundaries → short runs byte-identical)
+        ft = self.tuning.family
+        if h == 6 and m == 0 and d > 1 and (d - 1) % ft.aging_period_days == 0:
+            from . import family
+            family.age_tick(self)
+        # death of the frail — reshapes inheritances and opens a role. Aging
+        # steadily feeds it: more elders, more sicken, more slip away.
         if h == 4 and m == 0:
             for r in list(self.residents):
                 if r.alive and r.ill and r.age >= dt.frail_age \
                         and self.rng.random() < dt.frail_death_chance:
-                    self._die(r)
+                    if r.is_player:
+                        self.player_slain = {
+                            "wrongful": False, "old_age": True,
+                            "text": f"{first(r)} slips away in the night, "
+                            f"{r.age} years old — a long life, gently ended. "
+                            f"The whole valley will come to the churchyard."}
+                    else:
+                        self._die(r)
         return storm
 
     def _die(self, r):

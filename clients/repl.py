@@ -2226,7 +2226,9 @@ def repl(sim, player):
         if sim.player_slain:
             print("\n" + "=" * 74)
             print(sim.player_slain["text"])
-            print("A LIFE CUT SHORT — GAME OVER")
+            print("A LONG LIFE, WELL LIVED — THE END"
+                  if sim.player_slain.get("old_age")
+                  else "A LIFE CUT SHORT — GAME OVER")
             print("=" * 74)
             print("\n".join(sim.report_lines()))
             return

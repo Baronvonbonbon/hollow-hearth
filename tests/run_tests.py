@@ -2332,6 +2332,61 @@ class TestFamily(unittest.TestCase):
                                          for rl in r.rels.values()))
 
 
+class TestAging(unittest.TestCase):
+    """Full aging (1.4g): ages advance a year each season, children come of age,
+    elders sicken and die on an ongoing curve, and the player ages too."""
+
+    def test_short_runs_do_not_age(self):
+        # aging fires only on season boundaries → runs under a season are
+        # byte-identical to the pre-aging engine (guards the whole suite)
+        a = Sim(7, 13, Tuning(), with_mystery=True); a.run()
+        before = {r.rid: r.age for r in Sim(7, 0, Tuning()).residents}
+        for r in a.residents:
+            if r.rid in before and r.alive:
+                self.assertEqual(r.age, before[r.rid])
+
+    def test_everyone_ages_each_season(self):
+        s0 = Sim(7, 0, Tuning())
+        a0 = {r.rid: r.age for r in s0.residents}
+        s = Sim(7, 16, Tuning()); s.run()      # past one season boundary
+        aged = [r for r in s.residents if r.rid in a0 and r.alive
+                and r.age == a0[r.rid] + 1]
+        self.assertTrue(aged, "no one aged after a season passed")
+
+    def test_child_comes_of_age(self):
+        from engine import family
+        sim = Sim(7, 0, Tuning())
+        mother = next(r for r in sim.residents if r.sex == "F" and r.role != "child")
+        father = next(r for r in sim.residents if r.sex == "M" and r.role != "child"
+                      and mother.rel(r.rid).bond != "family")
+        child = family._make_child(sim, sim.rng, mother, father, age=0)
+        child.age = sim.tuning.family.adult_age - 1
+        family.age_tick(sim)                    # ticks them over the threshold
+        self.assertNotEqual(child.role, "child")
+        self.assertFalse(sim._is_child(child))
+
+    def test_elders_die_on_an_ongoing_curve(self):
+        s = Sim(360, 120, Tuning(), with_mystery=True); s.run()
+        deaths = sum(1 for l in s.log if l[1] == "death" and "has died" in l[2])
+        self.assertGreater(deaths, 1)           # not just the one scripted illness
+
+    def test_player_ages_and_can_die_of_old_age(self):
+        sim = Sim(7, 16, Tuning())
+        p = player_mod.make_player(sim)
+        a0 = p.age
+        sim.run()                                # past one season boundary
+        self.assertGreater(p.age, a0)
+        # old + ill → the frail-death check ends the player's life gently
+        p.age = 82; p.ill = True; p.alive = True
+        sim.player_slain = None
+        sim.tuning.director.frail_death_chance = 1.0
+        for _ in range(TICKS_PER_DAY + 1):       # step through a 04:00 check
+            sim.step()
+            if sim.player_slain:
+                break
+        self.assertTrue(sim.player_slain and sim.player_slain.get("old_age"))
+
+
 class TestBots(unittest.TestCase):
     def test_every_policy_completes(self):
         for name in bots.POLICIES:

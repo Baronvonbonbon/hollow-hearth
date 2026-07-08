@@ -21,6 +21,59 @@ from .world import _make_child
 from . import rumor
 
 
+def age_tick(sim):
+    """A year turns (once a season): everyone grows a year older. Children come
+    of age into adult life; the old may sicken (a telegraphed decline the doctor
+    can still turn) or, being already ill, mend or worsen. Deaths themselves fall
+    at the daily frail-death check, which aging steadily feeds. Draws from a
+    dedicated stream so the town's day-to-day stays put."""
+    ft = sim.tuning.family
+    rng = sim.stream("aging")
+    # an active case shields its principals — they don't sicken of age mid-story
+    # (so an old-age death can't orphan the evidence chain)
+    cast = {c.rid for c in sim.mystery.cast.values() if c is not None} \
+        if sim.mystery and not sim.mystery.resolved else set()
+    for r in list(sim.residents):
+        if not r.alive:
+            continue
+        r.age += 1
+        if r.role == "child" and r.age >= ft.adult_age:
+            r.role = "homemaker"                    # steps into adult life
+            r.base_status = max(r.base_status, 30.0)
+            sim.chron("event", f"{first(r)} has come of age — a child of the "
+                               f"valley no longer.")
+            if r.is_player:
+                pass                                # (the player begins an adult)
+            continue
+        if r.ill:
+            # a younger ill soul may throw it off; the doctor's treat also mends
+            if r.age < sim.tuning.director.frail_age \
+                    and rng.random() < ft.recover_chance:
+                r.ill = False
+            continue
+        if r.age >= ft.sicken_age \
+                and rng.random() < ft.sicken_per_year * (r.age - ft.sicken_age + 1) \
+                and r.rid not in cast:
+            r.ill = True
+            if r.is_player:
+                sim.player_notices.append(
+                    f"You feel your {r.age} years — a sickness settles in your "
+                    f"chest that won't lift. See the doctor, or this may be your "
+                    f"last season.")
+            else:
+                sim.chron("event",
+                          f"{r.short}, {r.age} now, has taken ill and keeps to bed.")
+
+    # immigration keeps the valley from dwindling as its elders pass — new folk
+    # come to a town with empty cottages, so births needn't carry it alone.
+    target = sim.tuning.world.n_working + sim.tuning.world.n_idle
+    adults = sum(1 for r in sim.residents if r.alive and not r.is_player
+                 and not sim._is_child(r))
+    if adults < target and rng.random() < ft.immigration_chance:
+        from .world import spawn_newcomer
+        spawn_newcomer(sim)
+
+
 def _fertile_couples(sim):
     """Married pairs with a childbearing-age mother, each counted once."""
     ft = sim.tuning.family

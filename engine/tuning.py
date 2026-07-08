@@ -399,6 +399,14 @@ class FamilyTuning:
     child_ratio_cap: float = 0.6        # town-wide: kids <= this * adults
     paternity_affair_chance: float = 0.5  # a child of an affair may be the lover's
     paternity_secret_juiciness: float = 0.95
+    # --- aging & the ongoing mortality curve (fires only at season boundaries,
+    # so short runs stay byte-identical) ---
+    aging_period_days: int = 14         # everyone ages a year each season
+    sicken_age: int = 60                # below this, age brings no illness
+    sicken_per_year: float = 0.03       # yearly illness odds scale past sicken_age
+    recover_chance: float = 0.35        # an ill soul under frail_age may mend
+    immigration_chance: float = 0.8     # per season, IF the town has thinned below
+                                        # its working+idle count — new folk arrive
 
 
 @dataclass
