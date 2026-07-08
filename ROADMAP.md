@@ -150,6 +150,11 @@ of feuds.*
   seasonal activities, small daily surprises, the chronicle surfaced as a
   readable town newspaper/diary, letters and visits.
 
+*Cross-cutting enrichments (§2.12–2.17) deepen several arcs at once: folklore &
+the uncanny (Investigator + Collector), pets (Homemaker + anyone lonely),
+correspondence (Heart of the Town), travel (all), hobbies & performance
+(Socialite), and character background (a hook for every arc).*
+
 ---
 
 ## 2. The Systems (Have / Expand / New)
@@ -261,6 +266,76 @@ pillar a shape.
   *remembered* — the town references its own past); **heir hand-off** for
   generational play.
 
+### 2.12 Folklore & the uncanny — *NEW* (ratified 2026-07-08)
+*The gothic side of a "Hollow Hearth" — legends, superstition, and maybe a
+ghost.* The valley remembers its dead and half-believes its stories.
+- **Have:** nothing explicit (the chronicle holds the literal past).
+- **New:** a body of **folklore/legends** (the drowned girl of the millpond, the
+  curse on the old family), **superstitions** that colour behaviour (folk avoid
+  the crossroads at the dark of the moon), and — dialable — an **uncanny layer**:
+  hauntings, omens, a death that "won't lie quiet." Kept ambiguous (is it a
+  ghost, or a guilty conscience and a rumour?).
+- **Social hook (essential):** folklore and hauntings **double as clues and
+  gossip** — a legend is often a real old crime half-forgotten, and a "haunting"
+  is a lead. This is the collector's folklore set *and* the sleuth's cold case,
+  fused. Most on-brand expansion in the whole roadmap.
+
+### 2.13 Companions — *NEW*
+*A dog, a cat, a familiar — a bond that isn't a person.*
+- **New:** an adoptable **animal companion** with its own light needs (feed,
+  walk) and affection; part of the household, mourned when it goes.
+- **Social hook:** the companion **feeds the spine** — a dog that growls at a
+  loiterer near your door (a threat tell), a cat that drags home an odd token
+  (a found clue), a pet that draws neighbours into conversation. Pets are also
+  a gentle bond for the lonely and the child (§1.4).
+
+### 2.14 Correspondence — `mail`, *expanded*
+*Letters as a warm, slow social channel.*
+- **Have:** `mail` exists as the post-clerk's lens and a risky snooping verb.
+- **New:** **friendly correspondence** — NPCs write to you (thanks, condolences,
+  news, an invitation, a confession they couldn't say aloud); you write back or
+  send **care packages** (your cooking/keepsakes by post). An async bond for
+  folk you rarely see, and for distant kin once **travel** (§2.15) exists.
+- **Social hook:** letters carry **leads and secrets** (a letter names a witness,
+  or confesses); the correspondence net is a second, slower rumour net the
+  sleuth can read.
+
+### 2.15 Travel & neighbouring places — *NEW* (bigger scope)
+*A fair over the hill, a market town, seasonal trips.*
+- **New:** a few **neighbouring locations** reachable by a day's travel — a
+  larger market town, a seasonal fair, a coastal village — each with its own
+  faces, goods, and gatherings; **seasonal trips** as events.
+- **Social hook:** travel brings **newcomers and outside news** (immigration and
+  rumour), lets a fled culprit be *pursued* or *sighted elsewhere*, and gives kin
+  who moved away a place to be. **Guard the identity:** the home valley stays the
+  intimate centre — other places are visited, not lived; keep them thin enough
+  that the single-village closeness isn't diluted.
+
+### 2.16 Hobbies & performance — *NEW*
+*Music, storytelling, choir — an expressive life beyond work.*
+- **New:** non-work **hobbies/skills** (fiddle, song, tale-telling, whittling)
+  that improve with practice and can be **performed** at the tavern, festivals,
+  and the choir.
+- **Social hook:** a performance **draws and moves a crowd** — lifts moods,
+  sparks courtships, and gathers everyone in one room where the player can read
+  the town; a known performer earns standing. Folds into venues (§2.5) and
+  skills (§2.3).
+
+### 2.17 Identity & memory — *NEW* (creation, background, appearance, the memory book)
+*Who you are, and what you keep of it.*
+- **Character creation & background:** at the start, shape your newcomer —
+  temperament, a **past and a reason for coming** (fleeing something? seeking
+  someone?). **Social hook:** the background is a **hook the mystery casting and
+  drives can pull on** (your buried reason becomes a motive web, a secret, or a
+  target), and it seeds replayability.
+- **Appearance & self-expression:** clothing/style for player and NPCs — social
+  signalling and identity. *Mostly cosmetic until the Godot frontend, so low
+  engine value now; specced, deferred to the client track.*
+- **The memory book:** capture **moments** (a wedding, a solved case, the first
+  frost) into a keepsake diary. **Social hook:** it's the chronicle made
+  personal and readable — the Drifter's reason to look closely, and a warm
+  counterweight to the casebook.
+
 ### Deliberately out of scope (identity guardrails)
 - **Monster combat / dungeons.** Hollow Hearth's danger is *social* (the threat
   ladder), not a mine full of slimes. Keep it that way; "danger" = the mystery.
@@ -297,14 +372,31 @@ player-facing-safe where possible (headless byte-identical) and ends with tests
 6. **Phase 1.11 — Generational legacy (§2.11, §1.4).** Child-lifecycle depth,
    parenting verbs, heir hand-off, family/town memory — the Dynast arc and the
    chronicle-as-history.
-7. **Matchmaking & socialite depth (§1.2)** and **antagonist/notoriety depth
-   (§1.8)** fold in alongside the above as smaller adds.
+7. **Phase 1.12 — Folklore & the uncanny (§2.12).** The valley's legends,
+   superstitions, and a dialable haunting layer — folklore as cold cases and
+   collectibles. *Highest on-brand payoff; a natural companion to 1.7's
+   collection pillar (folklore is a set) and the Investigator's cold cases —
+   consider merging the two phases.*
+8. **Phase 1.13 — Companions & correspondence (§2.13, §2.14).** Pets that bond
+   and feed the spine (a dog's growl, a cat's found token); friendly letters and
+   care packages as a slow social/lead channel. Two small, warm adds.
+9. **Phase 1.14 — Hobbies & performance (§2.16).** Expressive skills performed at
+   venues/festivals — draw and move a crowd, earn standing. Folds into 1.8
+   skills and 1.9 festivals.
+10. **Phase 1.15 — Travel & neighbouring places (§2.15).** A fair, a market town,
+    seasonal trips — outside news, pursued culprits, distant kin. Bigger scope;
+    schedule after the home valley is deep, and keep the neighbours thin.
+11. **Phase 1.16 — Identity & the memory book (§2.17).** Character creation &
+    background (a hook for the mystery casting), and the memory book (the
+    chronicle made personal). Appearance/self-expression rides the Godot track.
+12. **Matchmaking & socialite depth (§1.2)** and **antagonist/notoriety depth
+    (§1.8)** fold in alongside the above as smaller adds.
 
 **Parallel track — the Godot frontend.** Everything above is engine systems on
 the deterministic event stream. The client that renders the valley, the
-casebook, the almanac, and the aspiration journal is the other half of a
-"complete game" and can proceed in parallel once the aspiration surface (1.6)
-gives the UI its spine.
+casebook, the almanac, the aspiration journal, the memory book, and character
+appearance is the other half of a "complete game" and can proceed in parallel
+once the aspiration surface (1.6) gives the UI its spine.
 
 ---
 
@@ -322,6 +414,12 @@ produce?*
 | Festivals | attend, compete | set-pieces where courtships spark, feuds flare, and everyone's in one place to observe |
 | Family | court, raise, inherit | the will is a motive; kin take sides; a beloved's death is grief the whole town carries |
 | Aspirations | pursue soft goals | the director offers them off live tensions, turning play into story |
+| Folklore | learn legends, lay ghosts | a legend is a half-forgotten crime; a haunting is a lead |
+| Pets | adopt, feed, walk | a dog growls at a prowler; a cat drags home a clue; a bond for the lonely |
+| Letters | write, send parcels | a second, slower rumour net — letters carry leads and confessions |
+| Travel | visit the fair & market town | outside news & newcomers; a fled culprit sighted or pursued elsewhere |
+| Hobbies | play, sing, tell tales | a performance gathers the town in one room for you to read |
+| Background | who you are & why you came | your buried reason is a hook the mystery casting pulls on |
 
 If a proposed feature can't fill the right-hand column, it belongs in a different
 game.
