@@ -151,7 +151,7 @@ class Sim:
         if kind in ("romance", "marriage", "feud", "betrayal", "death",
                     "debt", "reconcile", "repayment", "slight",
                     "disappearance", "blackmail", "sabotage", "theft",
-                    "poisoning", "flight", "arrival", "succession"):
+                    "poisoning", "flight", "arrival", "succession", "birth"):
             self.chron(kind, text)
         from . import moods
         moods.on_record(self, ev)        # the event lands as memory & mood
@@ -498,6 +498,11 @@ class Sim:
     def _n_courting(self, r):
         return sum(1 for rel in r.rels.values() if rel.bond == "courting")
 
+    def _is_child(self, r):
+        """A child (phase 1.4d) — out of adult life: no courting, scheming,
+        trade, or a role in a mystery."""
+        return r.role == "child" or r.age < self.tuning.family.adult_age
+
     def v_chat(self, a, b, p):
         d = self.rng.randint(2, 5)
         self._adj(a, b, aff=d, trust=1); self._adj(b, a, aff=d, trust=1)
@@ -698,6 +703,8 @@ class Sim:
 
     def _romance_progress(self, a, b):
         bt = self.tuning.bonds
+        if self._is_child(a) or self._is_child(b):
+            return                               # children do not court (1.4d)
         ra, rb = a.rel(b.rid), b.rel(a.rid)
         # a courtship whose member has since wed another is over — dissolve it,
         # so it can never ripen into a second, bigamous marriage.
@@ -932,6 +939,8 @@ class Sim:
                 director.daily(self)     # ...and the pacing hand keeps it lively
                 from . import hearts      # ...and the heart's own turmoil: affairs,
                 hearts.daily(self)        # jealousy, partings, the odd reconciliation
+                from . import family      # ...and the next generation: births,
+                family.daily(self)        # paternity secrets, a clan to fight over
                 from . import keepsakes   # ...a home of your own lifts the spirits
                 keepsakes.daily(self)
                 from . import farm        # ...crops ripen, the coop lays

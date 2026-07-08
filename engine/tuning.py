@@ -389,6 +389,19 @@ class RomanceTuning:
 
 
 @dataclass
+class FamilyTuning:
+    """Births, paternity, and the next generation (phase 1.4d/E)."""
+    adult_age: int = 16                 # below this, a child — out of adult life
+    fertile_min: int = 18
+    fertile_max: int = 44
+    birth_chance: float = 0.025         # daily, per fertile married couple
+    household_cap: int = 3              # children one couple will have
+    child_ratio_cap: float = 0.6        # town-wide: kids <= this * adults
+    paternity_affair_chance: float = 0.5  # a child of an affair may be the lover's
+    paternity_secret_juiciness: float = 0.95
+
+
+@dataclass
 class HeartsTuning:
     """Affairs, jealousy, and partings (phase 1.3). Kept 'occasional' by a
     town-wide cap and low daily chances — a rare, dramatic thread."""
@@ -700,6 +713,9 @@ class WorldTuning:
     n_debts: int = 2
     n_breakups: int = 2
     n_feuds: int = 2
+    n_families: int = 3                # 1.4d: young married couples seeded with
+                                       # a fertile wife (some already with kids),
+                                       # so the town has families from the off
     # 1.4e: keep a bigger town as RELATIONALLY dense as a small one. The seed
     # counts above are scaled by (population / density_baseline) * density, so a
     # larger town gets proportionally more rivalries/friendships/debts/etc.
@@ -735,6 +751,7 @@ class Tuning:
     calendar: CalendarTuning = field(default_factory=CalendarTuning)
     romance: RomanceTuning = field(default_factory=RomanceTuning)
     hearts: HeartsTuning = field(default_factory=HeartsTuning)
+    family: FamilyTuning = field(default_factory=FamilyTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

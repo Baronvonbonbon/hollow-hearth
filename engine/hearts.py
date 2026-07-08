@@ -48,7 +48,8 @@ def _affair_cap(sim):
     stays proportionally as scandalous (1.4e). At the baseline size this is just
     hearts.max_affairs."""
     ht = sim.tuning.hearts
-    n = sum(1 for r in sim.residents if r.alive and not r.is_player)
+    n = sum(1 for r in sim.residents if r.alive and not r.is_player
+            and not sim._is_child(r))          # children don't have affairs
     base = sim.tuning.world.density_baseline
     return max(ht.max_affairs, int(round(ht.max_affairs * n / max(1, base))))
 

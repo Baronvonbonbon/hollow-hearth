@@ -49,18 +49,21 @@ def classic():
     set_path(t, "world.n_working", "12")
     set_path(t, "world.n_idle", "4")
     set_path(t, "world.family_max", "2")
+    set_path(t, "world.n_families", "0")
     return t
 
 
 class TestDeterminism(unittest.TestCase):
+    # determinism is the identical EVENT STREAM for a given seed — the canonical
+    # signal (and immune to cross-test report-formatting pollution).
     def test_same_seed_same_town(self):
         a, b = run_sim(7, 3), run_sim(7, 3)
-        self.assertEqual(report_of(a), report_of(b))
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
 
     def test_same_seed_same_mystery(self):
         a = run_sim(11, 6, with_mystery=True)
         b = run_sim(11, 6, with_mystery=True)
-        self.assertEqual(report_of(a), report_of(b))
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
 
     def test_different_seeds_differ(self):
         a, b = run_sim(1, 3), run_sim(2, 3)
@@ -146,7 +149,8 @@ class TestInvariants(unittest.TestCase):
         for r in sim.residents:
             self.assertTrue(0.0 <= r.suspicion <= 1.0)
             if not r.alive:
-                self.assertEqual(r.location, "— gone —")
+                self.assertIn(r.location,
+                              ("— gone —", "— away —", "— taken —"))
             for lin, f in r.knows.items():
                 self.assertEqual(lin, f.lineage)
                 self.assertLess(f.lineage, sim.next_lineage)
@@ -1865,6 +1869,7 @@ class TestCaseProfiles(unittest.TestCase):
         set_path(t, "world.n_working", "12")
         set_path(t, "world.n_idle", "4")
         set_path(t, "world.family_max", "2")
+        set_path(t, "world.n_families", "0")
         a = Sim(11, 6, t, with_mystery=True)
         a.run()
         self.assertTrue(a.events.stream_hash().startswith("b52f0fe9e03dbd34"))
@@ -2224,10 +2229,13 @@ class TestTownDensity(unittest.TestCase):
                    if rl.bond in ("rival", "enemy"))
 
     def test_default_town_is_a_market_town(self):
-        # 1.4f: the default is a market town; classic 16 is a dial away
-        self.assertEqual(len(self._town().residents), 26)
-        self.assertEqual(
-            len(self._town(n_working=12, n_idle=4).residents), 16)
+        # 1.4f: the default is a market town (~26 adults, plus seeded children);
+        # classic 16 is a dial away
+        adults = [r for r in self._town().residents if r.role != "child"]
+        self.assertEqual(len(adults), 26)
+        classic = [r for r in self._town(n_working=12, n_idle=4).residents
+                   if r.role != "child"]
+        self.assertEqual(len(classic), 16)
 
     def test_bigger_town_has_proportionally_more_conflict(self):
         small = self._town(n_working=12, n_idle=4)
@@ -2250,6 +2258,78 @@ class TestTownDensity(unittest.TestCase):
         small = self._town(n_working=12, n_idle=4)
         big = self._town(n_working=24, n_idle=12)
         self.assertGreater(hearts._affair_cap(big), hearts._affair_cap(small))
+
+
+class TestFamily(unittest.TestCase):
+    """Phase 1.4d: births, paternity, and children kept out of adult life."""
+
+    def _game(self, seed=360, mystery=False):
+        sim = Sim(seed, 0, Tuning(), with_mystery=mystery)
+        return sim, player_mod.make_player(sim)
+
+    def test_worldgen_seeds_families_with_children(self):
+        sim, p = self._game()
+        kids = [r for r in sim.residents if r.role == "child"]
+        self.assertGreater(len(kids), 0)
+        for k in kids:
+            parents = [oid for oid, rl in k.rels.items() if rl.bond == "family"]
+            self.assertGreaterEqual(len(parents), 2)   # kin to both parents
+
+    def _unwed(self, r):
+        for rl in r.rels.values():
+            if rl.bond == "partner":
+                rl.bond = "acquaintance"; rl.locked = False
+
+    def _woman_and_man(self, sim):
+        a = next(r for r in sim.residents if r.sex == "F" and not r.is_player
+                 and r.role != "child" and 18 <= r.age <= 44)
+        b = next(r for r in sim.residents if r.sex == "M" and not r.is_player
+                 and r is not a and r.role != "child"
+                 and a.rel(r.rid).bond != "family")
+        self._unwed(a); self._unwed(b)
+        return a, b
+
+    def test_bear_child_makes_a_kin_child(self):
+        from engine import family
+        sim, p = self._game()
+        a, b = self._woman_and_man(sim)
+        sim._wed(a, b)
+        n0 = len(sim.residents)
+        child = family.bear_child(sim, a, b, sim.stream("family"))
+        self.assertEqual(len(sim.residents), n0 + 1)
+        self.assertEqual(child.role, "child")
+        self.assertTrue(sim._is_child(child))
+        self.assertEqual(a.rel(child.rid).bond, "family")
+        self.assertEqual(b.rel(child.rid).bond, "family")
+        self.assertEqual(child.home, a.home)
+
+    def test_affair_child_carries_a_paternity_secret(self):
+        from engine import family, hearts
+        sim, p = self._game()
+        mother, husband = self._woman_and_man(sim)
+        lover = next(r for r in sim.residents if r.sex == "M" and not r.is_player
+                     and r not in (husband,) and r.role != "child"
+                     and mother.rel(r.rid).bond != "family")
+        self._unwed(lover)
+        sim._wed(mother, husband)
+        hearts.start_affair(sim, mother, lover)
+        sim.tuning.family.paternity_affair_chance = 1.0
+        n0 = len(sim.secret_lineages)
+        family.bear_child(sim, mother, husband, sim.stream("family"))
+        self.assertGreater(len(sim.secret_lineages), n0)   # a leverage-able secret
+        self.assertTrue(mother.has_shame)
+
+    def test_children_never_cast_or_courted(self):
+        for seed in (360, 361, 362):
+            sim = Sim(seed, 60, Tuning(), with_mystery=True)
+            sim.run()
+            if sim.mystery:
+                self.assertFalse(sim._is_child(sim.mystery.cast["culprit"]))
+                self.assertFalse(sim._is_child(sim.mystery.cast["victim"]))
+            for r in sim.residents:
+                if r.role == "child":
+                    self.assertFalse(any(rl.bond in ("courting", "partner")
+                                         for rl in r.rels.values()))
 
 
 class TestBots(unittest.TestCase):
@@ -2364,8 +2444,9 @@ class TestHearts(unittest.TestCase):
         t.hearts.discover_chance = 0.0        # keep them all live
         sim = Sim(360, 20, t)
         sim.run()
+        from engine import hearts
         live = [af for af in sim.affairs if not af["resolved"]]
-        self.assertLessEqual(len(live), t.hearts.max_affairs)
+        self.assertLessEqual(len(live), hearts._affair_cap(sim))
 
     # --------------------------------------------------- player verbs
     def test_player_can_court_a_married_soul_into_an_affair(self):

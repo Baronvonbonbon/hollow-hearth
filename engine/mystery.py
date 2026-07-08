@@ -232,7 +232,8 @@ class Mystery:
         return r.affinity if r else 0
 
     def cast_roles(self, player=None, player_weight=0.0):
-        res = [r for r in self.sim.residents if r.alive and not r.is_player]
+        res = [r for r in self.sim.residents if r.alive and not r.is_player
+               and not self.sim._is_child(r)]      # children keep out of it (1.4d)
 
         # 1) Prefer a real motive-bearing tie from the LIVING-HISTORY LEDGER — a
         #    debt, a soured courtship, a feud. The culprit holds the grievance.
@@ -298,7 +299,8 @@ class Mystery:
 
     def _neutral(self, exclude, prefer_traits=()):
         cands = [r for r in self.sim.residents
-                 if r not in exclude and r.alive and not r.is_player]
+                 if r not in exclude and r.alive and not r.is_player
+                 and not self.sim._is_child(r)]
         for t in prefer_traits:
             pref = [r for r in cands if r.has(t)]
             if pref:

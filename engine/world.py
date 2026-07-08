@@ -208,6 +208,7 @@ def generate_world(sim):
     _assign_factions_institutions(sim, rng, wt)
     _seed_relationships(sim, rng, wt)
     _seed_histories(sim, rng, wt)
+    _seed_families(sim, rng, wt)         # 1.4d: a few established young families
     return residents
 
 
@@ -383,6 +384,87 @@ def _seed_relationships(sim, rng, wt):
     for a, b in free[n_riv:n_riv + n_fri]:
         _set(a, b, "close_friend", 62, 58, 40, 0,
              note=f"{a.short} and {b.short} are close")
+
+
+def _make_child(sim, rng, mother, father, age=0):
+    """Create a child resident kin to both (social) parents and their other
+    children, living in the family home. Shared by worldgen family-seeding and
+    mid-game births (family.py). Returns the child."""
+    sex = rng.choice("MF")
+    surname = father.name.split()[1]
+    pool = MALE if sex == "M" else FEMALE
+    used = {r.name for r in sim.residents}
+    name = f"{rng.choice(pool)} {surname}"
+    for _ in range(40):
+        if name not in used:
+            break
+        name = f"{rng.choice(pool)} {surname}"
+    rid = max(r.rid for r in sim.residents) + 1
+    traits = rng.sample(list(TRAITS), 2)
+    child = Resident(rid, name, sex, age, traits, "child", "", 0, 0,
+                     home=mother.home, base_status=10.0)
+    child.faction = father.faction
+    child.wealth = 0.0
+    child.needs = {k: 0.8 for k in ("energy", "hunger", "social", "fun")}
+    child.location = mother.home
+
+    def kids_of(r):
+        return [sim.byid(oid) for oid, rl in r.rels.items()
+                if rl.bond == "family" and sim.byid(oid)
+                and sim.byid(oid).role == "child"]
+    for parent in (mother, father):
+        _set(parent, child, "family", 60, 60, 50, 0, lock=True,
+             note=f"{first(parent)}'s child")
+    for sib in set(kids_of(mother) + kids_of(father)):
+        if sib and sib.rid != rid:
+            _set(sib, child, "family", 45, 45, 40, 0, lock=True, note="sibling")
+    for o in sim.residents:
+        if o is not child and o.rid not in child.rels and not o.is_player:
+            base = rng.randint(-3, 8)
+            _set(o, child, "acquaintance", base, base // 2, 0, 0, mutual=True)
+    counts = {}
+    for o in sim.residents:
+        counts[o.name.split()[0]] = counts.get(o.name.split()[0], 0) + 1
+    fn = name.split()[0]
+    child.short = fn if counts.get(fn, 0) == 0 else f"{fn} {surname[0]}."
+    sim.residents.append(child)
+    return child
+
+
+def _seed_families(sim, rng, wt):
+    """Start the town with a few established young families — a fertile married
+    couple, some already with children — so there is a next generation from the
+    off, and marriages that can still bear (1.4d)."""
+    ft = sim.tuning.family
+    res = list(sim.residents)
+    n = _dens(wt, res, wt.n_families)
+    if n <= 0:
+        return                          # no draws when off — baseline preserved
+
+    def unwed(r):
+        return not any(x.bond == "partner" for x in r.rels.values())
+    men = [r for r in res if r.sex == "M" and 22 <= r.age <= 52 and unwed(r)]
+    women = [r for r in res if r.sex == "F"
+             and ft.fertile_min <= r.age <= ft.fertile_max and unwed(r)]
+    rng.shuffle(men); rng.shuffle(women)
+    made = 0
+    for w in women:
+        if made >= n or not men:
+            break
+        # a husband who isn't already her kin
+        h = next((m for m in men if w.rel(m.rid).bond != "family"), None)
+        if h is None:
+            continue
+        men.remove(h)
+        _set(h, w, "partner", 70, 70, 60, 55, lock=True,
+             note=f"{h.short} and {w.short} are married")
+        w.home = h.home
+        if h.home in sim.town.places:
+            sim.town.places[h.home].capacity = 8
+        span = max(1, w.age - ft.fertile_min)
+        for _ in range(rng.choice([0, 1, 1, 2])):
+            _make_child(sim, rng, w, h, age=rng.randint(1, min(15, span)))
+        made += 1
 
 
 def _seed_histories(sim, rng, wt):
