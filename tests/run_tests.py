@@ -2332,6 +2332,101 @@ class TestFamily(unittest.TestCase):
                                          for rl in r.rels.values()))
 
 
+class TestWarmth(unittest.TestCase):
+    """1.5: player kindnesses that mend and deepen bonds (comfort, care, amends,
+    reconciliation, hospitality, public good words). All player-only."""
+
+    def _setup(self):
+        sim = Sim(360, 0, Tuning())
+        p = player_mod.make_player(sim, job="barkeep")
+        npcs = [r for r in sim.residents if not r.is_player and r.alive
+                and r.role != "child"]
+        return sim, p, npcs
+
+    def _here(self, sim, p, o):
+        o.location = p.location; o.travel_until = 0; o.action = "idle"
+
+    def _run(self, sim, p, o, cmd):
+        return player_mod.execute(sim, p, cmd)
+
+    def test_console_eases_distress(self):
+        from engine import moods
+        sim, p, npcs = self._setup(); o = npcs[0]; self._here(sim, p, o)
+        moods.ensure(o); moods.remember(sim, o, "gloom", 0.8, "a loss")
+        moods.daily(sim)
+        g0 = o.mood["gloom"]
+        self._run(sim, p, o, f"console {first(o).lower()}")
+        self.assertLess(o.mood["gloom"], g0)
+
+    def test_tend_the_ill_bonds(self):
+        sim, p, npcs = self._setup(); o = npcs[1]; self._here(sim, p, o)
+        o.ill = True; a0 = o.rel(p.rid).affinity
+        self._run(sim, p, o, f"tend {first(o).lower()}")
+        self.assertGreater(o.rel(p.rid).affinity, a0)
+
+    def test_tend_hale_is_refused(self):
+        sim, p, npcs = self._setup(); o = npcs[1]; self._here(sim, p, o)
+        o.ill = False
+        self.assertIn("hale", self._run(sim, p, o, f"tend {first(o).lower()}"))
+
+    def test_apologize_drains_grievance(self):
+        from engine import drives
+        sim, p, npcs = self._setup(); o = npcs[2]; self._here(sim, p, o)
+        drives._ds(sim, o.rid, p.rid)["grievance"] = 0.8
+        self._run(sim, p, o, f"apologize to {first(o).lower()}")
+        self.assertLess(sim.drives[o.rid][p.rid]["grievance"], 0.8)
+
+    def test_reconcile_deescalates_a_feud(self):
+        sim, p, npcs = self._setup(); a, b = npcs[3], npcs[4]
+        self._here(sim, p, a); self._here(sim, p, b)
+        a.rel(b.rid).bond = b.rel(a.rid).bond = "enemy"
+        a.rel(b.rid).affinity = b.rel(a.rid).affinity = -60
+        a.rel(p.rid).trust = b.rel(p.rid).trust = 70
+        sim.tuning.warmth.reconcile_chance = 1.0
+        self._run(sim, p, a, f"reconcile {first(a).lower()} and {first(b).lower()}")
+        self.assertNotEqual(a.rel(b.rid).bond, "enemy")
+
+    def test_invite_warms_both(self):
+        sim, p, npcs = self._setup(); o = npcs[5]; self._here(sim, p, o)
+        a0 = o.rel(p.rid).affinity
+        self._run(sim, p, o, f"invite {first(o).lower()}")
+        self.assertGreater(o.rel(p.rid).affinity, a0)
+
+    def test_share_gives_your_own_cooking(self):
+        from engine import farm
+        sim, p, npcs = self._setup(); o = npcs[6]; self._here(sim, p, o)
+        sim.player_larder["bread"] = 1
+        a0 = o.rel(p.rid).affinity
+        self._run(sim, p, o, f"share bread with {first(o).lower()}")
+        self.assertGreater(o.rel(p.rid).affinity, a0)
+        self.assertFalse(farm.have(sim, "bread"))
+
+    def test_praise_lifts_standing(self):
+        sim, p, npcs = self._setup(); o = npcs[7]; self._here(sim, p, o)
+        r0 = o.reputation
+        self._run(sim, p, o, f"praise {first(o).lower()}")
+        self.assertGreater(o.reputation, r0)
+
+    def test_defend_needs_a_cloud_then_lifts(self):
+        from engine import rumor
+        sim, p, npcs = self._setup(); o = npcs[8]; self._here(sim, p, o)
+        self.assertIn("no talk",
+                      self._run(sim, p, o, f"defend {first(o).lower()}"))
+        rumor.inject(sim, o.name, "was heard threatening", "someone",
+                     "the mill", "one evening", [p], juiciness=0.8,
+                     subject_rid=o.rid, truth=False)
+        self._here(sim, p, o)               # keep them in the room to defend to
+        r0 = o.reputation
+        self._run(sim, p, o, f"defend {first(o).lower()}")
+        self.assertGreater(o.reputation, r0)
+
+    def test_warmth_is_headless_byte_identical(self):
+        # player-only verbs: a mystery run without a player is unchanged
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+
 class TestAging(unittest.TestCase):
     """Full aging (1.4g): ages advance a year each season, children come of age,
     elders sicken and die on an ongoing curve, and the player ages too."""

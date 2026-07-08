@@ -28,6 +28,14 @@ Commands:
   chat <name> about <topic>  life, work, family, friends, enemies, the past,
                              or another name — learn who people really are
   treat <name>               stand them a drink at the Tavern (warms them to you)
+  console <name>             comfort someone low, grieving, or afraid
+  tend <name>                sit with the ill — a kindness, sometimes a mend
+  apologize to <name>        own your part; drain a grievance, repair a bond
+  reconcile <name> and <name>  broker peace between two who are at odds
+  invite <name>              draw them to a gathering or home — a shared evening
+  share [dish] with <name>   give them a meal of your own cooking
+  praise <name>              a good word about town lifts their standing
+  defend <name>              stand up for them against the talk
   ask <name> about <name>    pull what they know about someone (they can lie)
   ask <name> about case      press them on the disappearance
   follow <name>              shadow someone for a few hours (they may notice)
@@ -1643,6 +1651,262 @@ def cmd_forgive(sim, player, args):
     return f"you choose to forgive {first(o)}.{relief}", 2
 
 
+# --------------------------------------------------- warmth: the kindnesses (1.5)
+def _warm_cd(sim, o, verb, hours):
+    key = (o.rid, "warm:" + verb)
+    if sim.tick - sim.player_chats.get(key, -9999) < hours * TICKS_PER_HOUR:
+        return False
+    sim.player_chats[key] = sim.tick
+    return True
+
+
+def cmd_console(sim, player, args):
+    """Comfort someone low, grieving, or frightened — sit with them, let them
+    talk it out. Eases their darkest moods and binds them to you (cluster A)."""
+    from engine import moods
+    wt = sim.tuning.warmth
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to comfort.", 1
+    moods.ensure(o)
+    distress = max(o.mood.get("gloom", 0), o.mood.get("fear", 0),
+                   o.mood.get("anger", 0))
+    moods.soothe(sim, o, ("gloom", "fear", "anger"), wt.console_soothe)
+    moods.remember(sim, o, "cheer", wt.cheer_memory + distress * 0.4,
+                   f"{first(player)}'s kindness in a low hour", [player.rid])
+    scale = 1.0 + distress
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + wt.console_affinity * scale)
+    o.rel(player.rid).trust = clampi(
+        o.rel(player.rid).trust + wt.console_trust * scale)
+    sim._adj(player, o, aff=3)
+    o.needs["social"] = clamp(o.needs["social"] + 0.15)
+    player.needs["fun"] = clamp(player.needs["fun"] + 0.05)
+    moods.remember(sim, player, "cheer", 0.2, f"you sat a while with {first(o)}")
+    if distress > 0.3:
+        return f"you sit with {first(o)} and let them talk it out. The weight " \
+               f"on them eases; they will not forget the kindness.", \
+            2 * TICKS_PER_HOUR
+    return f"you pass a gentle word with {first(o)} — a small warmth between " \
+           f"you.", TICKS_PER_HOUR
+
+
+def cmd_tend(sim, player, args):
+    """Sit with the ill — broth, a cool cloth, a voice in the room. No cure, but
+    a real kindness, and sometimes the fever breaks (cluster A)."""
+    from engine import moods
+    wt = sim.tuning.warmth
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to tend.", 1
+    if not o.ill:
+        return f"{first(o)} is hale enough — no tending needed.", 1
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + wt.tend_affinity)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + wt.tend_trust)
+    sim._adj(player, o, aff=3)
+    moods.soothe(sim, o, ("fear", "gloom"), 0.5)
+    recovered = sim.rng.random() < wt.tend_recover_chance
+    if recovered:
+        o.ill = False
+    sim.record("care", player, o,
+               f"{first(player)} sat with {first(o)} through their sickness.")
+    tail = f" By evening the fever breaks — {first(o)} is on the mend." \
+        if recovered else \
+        f" It is no cure, but {first(o)} is the easier for the company."
+    return f"you tend {first(o)}, ill abed.{tail}", 3 * TICKS_PER_HOUR
+
+
+def cmd_apologize(sim, player, args):
+    """Own your part and ask their pardon — the amends that drains a grievance
+    you earned and mends a bond you damaged (cluster B)."""
+    from engine import moods
+    wt = sim.tuning.warmth
+    a = args.strip()
+    if a.startswith("to "):
+        a = a[3:]
+    o = _find(sim, a)
+    if not _reachable(sim, player, o):
+        return "they are not here to make amends with.", 1
+    if not _warm_cd(sim, o, "apologize", wt.cooldown_hours):
+        return f"you have made your peace with {first(o)} for now — give it " \
+               f"time.", 1
+    ds = sim.drives.get(o.rid, {}).get(player.rid)
+    wronged = (ds and ds.get("grievance", 0) > 0) \
+        or o.rel(player.rid).affinity < 0
+    if ds:
+        ds["grievance"] = clamp(ds["grievance"] - wt.apologize_grievance_drain,
+                                0, 1)
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + wt.apologize_affinity)
+    o.rel(player.rid).trust = clampi(
+        o.rel(player.rid).trust + wt.apologize_trust)
+    ro = o.rel(player.rid)
+    if ro.bond in ("rival", "enemy") \
+            and ro.affinity > sim.tuning.bonds.rival_affinity:
+        ro.bond = "acquaintance"
+        player.rel(o.rid).bond = "acquaintance"
+    moods.soothe(sim, o, ("anger",), 0.5)
+    if wronged:
+        return f"you own your part to {first(o)} plainly, and ask their " \
+               f"pardon. Something in them unclenches.", 2 * TICKS_PER_HOUR
+    return f"you offer {first(o)} a kind word; there was little to forgive, " \
+           f"but it is warmly taken.", TICKS_PER_HOUR
+
+
+def cmd_reconcile(sim, player, args):
+    """Broker peace between two who are at odds. Usage: reconcile <name> and
+    <name>. Success turns on your standing and their trust in you (cluster B)."""
+    from engine import drives
+    wt = sim.tuning.warmth
+    if " and " not in args:
+        return "reconcile <name> and <name> — bring two at odds together.", 0
+    na, nb = args.split(" and ", 1)
+    a, b = _find(sim, na), _find(sim, nb)
+    if not a or not b or a is b:
+        return "you need two different people to reconcile.", 0
+    if not _reachable(sim, player, a) and not _reachable(sim, player, b):
+        return "neither is here to broker peace between.", 1
+    ra, rb = a.rel(b.rid), b.rel(a.rid)
+    at_odds = ra.bond in ("rival", "enemy") or ra.affinity < -15 \
+        or rb.affinity < -15
+    if not at_odds:
+        return f"{first(a)} and {first(b)} bear each other no grudge to mend.", 1
+    trust = (a.rel(player.rid).trust + b.rel(player.rid).trust) / 2
+    chance = wt.reconcile_chance + trust / 200 + (player.standing() - 40) / 200
+    if sim.rng.random() > chance:
+        return f"you try to bring {first(a)} and {first(b)} together, but old " \
+               f"wounds don't close so easily. Not today.", 2 * TICKS_PER_HOUR
+    for x, y in ((a, b), (b, a)):
+        r = x.rel(y.rid)
+        r.affinity = clampi(r.affinity + wt.reconcile_affinity)
+        # a brokered peace de-escalates the bond a step (enemy -> rival ->
+        # acquaintance), even if the old hurt still shows in the numbers
+        if r.bond == "enemy":
+            r.bond = "rival"
+        elif r.bond == "rival":
+            r.bond = "acquaintance"
+        d = drives._ds(sim, x.rid, y.rid)
+        d["grievance"] = clamp(d["grievance"] - wt.reconcile_grievance_drain,
+                               0, 1)
+    sim.record("reconcile", a, b,
+               f"{first(a)} and {first(b)} have made their peace — "
+               f"{first(player)} between them.")
+    player.reputation = clampi(player.reputation + 3, -50, 50)
+    return f"patient words, a hand on each shoulder — {first(a)} and " \
+           f"{first(b)} shake on it at last. The valley thinks the better of " \
+           f"you for it.", 3 * TICKS_PER_HOUR
+
+
+def cmd_invite(sim, player, args):
+    """Draw someone along to a gathering, or home for the evening — a shared
+    good time that warms you both (cluster C)."""
+    from engine import moods, venues
+    wt = sim.tuning.warmth
+    o = _find(sim, args)
+    if not _reachable(sim, player, o):
+        return "they are not here to invite.", 1
+    av = venues.active(sim)
+    where = av["name"] if av else \
+        ("your home" if sim.player_dwelling in ("rented", "owned", "spouse")
+         else "a turn about the square")
+    warm = wt.invite_affinity * (1.3 if o.has("sociable") else 1.0)
+    o.rel(player.rid).affinity = clampi(o.rel(player.rid).affinity + warm)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 3)
+    sim._adj(player, o, aff=3, trust=1)
+    for r in (o, player):
+        r.needs["fun"] = clamp(r.needs["fun"] + wt.invite_fun)
+        r.needs["social"] = clamp(r.needs["social"] + wt.invite_fun)
+    moods.remember(sim, o, "cheer", wt.cheer_memory,
+                   f"a good evening with {first(player)}", [player.rid])
+    moods.remember(sim, player, "cheer", 0.3,
+                   f"a good evening with {first(o)}", [o.rid])
+    return f"you draw {first(o)} along to {where}; the hours pass easy, and " \
+           f"you're the warmer to each other for them.", 3 * TICKS_PER_HOUR
+
+
+def cmd_share(sim, player, args):
+    """Break out your own cooking and share it. Usage: share [dish] with <name>.
+    Nothing warms folk like a meal made by hand (cluster C)."""
+    from engine import farm, moods
+    wt = sim.tuning.warmth
+    who, dish = args, None
+    if " with " in args:
+        dish, who = args.split(" with ", 1)
+        dish = dish.strip() or None
+    o = _find(sim, who)
+    if not _reachable(sim, player, o):
+        return "they are not here to share a meal with.", 1
+    have = [d for d in farm.COOK if farm.have(sim, d)]
+    if not have:
+        return "you've nothing cooked to share — try 'cook' first.", 0
+    pick = next((d for d in have if dish and d.startswith(dish.lower())), have[0])
+    farm.take_item(sim, pick)
+    o.needs["hunger"] = clamp(o.needs["hunger"] + farm.dish_recovery(pick))
+    o.needs["social"] = clamp(o.needs["social"] + 0.1)
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + wt.share_affinity)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 5)
+    sim._adj(player, o, aff=3)
+    moods.remember(sim, o, "cheer", wt.cheer_memory + 0.1,
+                   f"{first(player)}'s own {pick}, shared", [player.rid])
+    return f"you break out your own {pick} and share it with {first(o)} — " \
+           f"a meal made by hand is worth ten bought ones.", 3 * TICKS_PER_HOUR
+
+
+def cmd_praise(sim, player, args):
+    """Put in a good word for someone where it will be heard — their standing
+    rises, and they know whom to thank (cluster D)."""
+    from engine import moods
+    wt = sim.tuning.warmth
+    o = _find(sim, args)
+    if not o:
+        return "praise whom?", 0
+    if not _present(sim, player) and not _reachable(sim, player, o):
+        return "no one here to praise them to.", 1
+    o.reputation = clampi(o.reputation + wt.praise_reputation, -50, 50)
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + wt.praise_affinity)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 3)
+    moods.remember(sim, o, "cheer", wt.cheer_memory,
+                   f"{first(player)} spoke well of them", [player.rid])
+    sim.chron("care", f"{first(player)} speaks warmly of {first(o)} about "
+                      f"the town.")
+    return f"you put in a good word for {first(o)} where it will be heard. " \
+           f"Their standing rises, and they know whom to thank.", \
+        2 * TICKS_PER_HOUR
+
+
+def cmd_defend(sim, player, args):
+    """Stand up for someone against the talk — rebut an ugly rumour, lift them
+    out from under the cloud, and earn a friend for life (cluster D)."""
+    from engine import moods
+    wt = sim.tuning.warmth
+    o = _find(sim, args)
+    if not o:
+        return "defend whom?", 0
+    lies = [f for f in player.knows.values() if f.subject_rid == o.rid
+            and (drama(f) >= 3 or f.juiciness >= 0.6)]
+    under_cloud = bool(lies) or o.rumor_rep < 0 or o.reputation < 0
+    if not under_cloud:
+        return f"there's no talk against {first(o)} that needs answering " \
+               f"just now.", 1
+    if not _present(sim, player):
+        return "no one here to set right.", 1
+    for f in lies[:1]:
+        f.juiciness = max(0.0, f.juiciness - 0.4)
+    o.reputation = clampi(o.reputation + wt.defend_reputation, -50, 50)
+    o.rel(player.rid).affinity = clampi(
+        o.rel(player.rid).affinity + wt.defend_affinity)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 6)
+    moods.remember(sim, o, "cheer", wt.cheer_memory + 0.1,
+                   f"{first(player)} stood up for them", [player.rid])
+    sim.chron("care", f"{first(player)} spoke up for {first(o)} against the "
+                      f"talk going round.")
+    return f"you stand up for {first(o)} and put the whisperers in their " \
+           f"place. They won't forget who took their side.", 2 * TICKS_PER_HOUR
+
+
 def cmd_propose(sim, player, args):
     rt = sim.tuning.romance
     o = _find(sim, args)
@@ -2163,6 +2427,9 @@ COMMANDS = {
     "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
     "court": cmd_court, "propose": cmd_propose,
     "leave": cmd_leave, "confront": cmd_confront, "forgive": cmd_forgive,
+    "console": cmd_console, "tend": cmd_tend, "apologize": cmd_apologize,
+    "apologise": cmd_apologize, "reconcile": cmd_reconcile, "invite": cmd_invite,
+    "share": cmd_share, "praise": cmd_praise, "defend": cmd_defend,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "status": cmd_status,
 }

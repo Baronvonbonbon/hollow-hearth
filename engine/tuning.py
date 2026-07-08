@@ -389,6 +389,38 @@ class RomanceTuning:
 
 
 @dataclass
+class WarmthTuning:
+    """Player kindnesses that mend and deepen bonds (1.5) — comfort, care,
+    amends, reconciliation, hospitality, and public good words. All player-only,
+    so the headless NPC stream is untouched."""
+    cooldown_hours: int = 6             # per-person, for the repair verbs
+    cheer_memory: float = 0.5           # intensity of the warm memory laid down
+    # A — comfort & care
+    console_affinity: float = 6.0
+    console_trust: float = 5.0
+    console_soothe: float = 0.5         # factor on their gloom/fear/anger memories
+    tend_affinity: float = 9.0
+    tend_trust: float = 9.0
+    tend_recover_chance: float = 0.4    # a layman's care is no sure cure
+    # B — repair & reconciliation
+    apologize_affinity: float = 8.0
+    apologize_trust: float = 5.0
+    apologize_grievance_drain: float = 0.5
+    reconcile_chance: float = 0.5
+    reconcile_affinity: float = 14.0
+    reconcile_grievance_drain: float = 0.5
+    # C — hospitality & sharing
+    invite_affinity: float = 6.0
+    invite_fun: float = 0.15
+    share_affinity: float = 10.0
+    # D — public affirmation
+    praise_reputation: float = 4.0
+    praise_affinity: float = 6.0
+    defend_reputation: float = 6.0
+    defend_affinity: float = 8.0
+
+
+@dataclass
 class FamilyTuning:
     """Births, paternity, and the next generation (phase 1.4d/E)."""
     adult_age: int = 16                 # below this, a child — out of adult life
@@ -760,6 +792,7 @@ class Tuning:
     romance: RomanceTuning = field(default_factory=RomanceTuning)
     hearts: HeartsTuning = field(default_factory=HeartsTuning)
     family: FamilyTuning = field(default_factory=FamilyTuning)
+    warmth: WarmthTuning = field(default_factory=WarmthTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

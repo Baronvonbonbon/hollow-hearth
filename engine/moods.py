@@ -74,6 +74,19 @@ def remember(sim, r, valence, intensity, text, about=()):
         del r.memories[0]
 
 
+def soothe(sim, r, vals=("gloom", "fear"), factor=0.5):
+    """Ease r's painful memories of the given valences — the balm of comfort or
+    tending. Their mood recomputes the lower for the soothed substrate; the live
+    mood is eased at once, too, for same-day feedback."""
+    ensure(r)
+    for m in r.memories:
+        if m["val"] in vals:
+            m["intensity"] = round(m["intensity"] * factor, 3)
+    for v in vals:
+        if v in r.mood:
+            r.mood[v] = clamp(r.mood[v] * factor)
+
+
 def on_record(sim, ev):
     """Called from sim.record(): turn a life-event into memories for the
     people it touched (and witnesses to a death)."""
