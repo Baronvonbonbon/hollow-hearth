@@ -395,6 +395,10 @@ class WarmthTuning:
     so the headless NPC stream is untouched."""
     cooldown_hours: int = 6             # per-person, for the repair verbs
     cheer_memory: float = 0.5           # intensity of the warm memory laid down
+    # diminishing returns: the same gesture to the same soul, too soon, lands
+    # softer — so spamming one kindness can't stand in for a rounded warmth.
+    repeat_floor: float = 0.3           # a spammed kindness keeps this fraction
+    repeat_recover_hours: int = 48      # ...and fully recovers over this long
     # A — comfort & care
     console_affinity: float = 6.0
     console_trust: float = 5.0

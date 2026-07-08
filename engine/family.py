@@ -21,6 +21,19 @@ from .world import _make_child
 from . import rumor
 
 
+def notify_illness(sim, r):
+    """Let a player who knows them hear that r has taken ill, and WHERE — the
+    ill keep to bed, out of the lanes, so a kindness like tending would never be
+    stumbled on otherwise (1.5 playtest finding). Player-only; no engine change."""
+    player = next((x for x in sim.residents if x.is_player), None)
+    if player is None or not player.alive or sim.player_jailed:
+        return
+    if player.rel(r.rid).affinity > 5 and len(sim.player_notices) < 12:
+        sim.player_notices.append(
+            f"Word reaches you that {first(r)} has taken ill and keeps to bed "
+            f"at {r.home}. You could look in on them. (tend {first(r).lower()})")
+
+
 def age_tick(sim):
     """A year turns (once a season): everyone grows a year older. Children come
     of age into adult life; the old may sicken (a telegraphed decline the doctor
@@ -63,6 +76,7 @@ def age_tick(sim):
             else:
                 sim.chron("event",
                           f"{r.short}, {r.age} now, has taken ill and keeps to bed.")
+                notify_illness(sim, r)
 
     # immigration keeps the valley from dwindling as its elders pass — new folk
     # come to a town with empty cottages, so births needn't carry it alone.

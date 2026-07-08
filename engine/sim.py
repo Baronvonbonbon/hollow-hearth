@@ -815,6 +815,8 @@ class Sim:
             v = max((r for r in self.residents if r.alive), key=lambda r: r.age)
             v.ill = True
             self.chron("event", f"{v.name} has taken ill and keeps to bed.")
+            from . import family
+            family.notify_illness(self, v)
         # a year turns each season: everyone ages, children come of age, the old
         # sicken (fires only on season boundaries → short runs byte-identical)
         ft = self.tuning.family

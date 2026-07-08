@@ -2420,6 +2420,27 @@ class TestWarmth(unittest.TestCase):
         self._run(sim, p, o, f"defend {first(o).lower()}")
         self.assertGreater(o.reputation, r0)
 
+    def test_repeated_kindness_diminishes(self):
+        sim, p, npcs = self._setup(); o = npcs[0]; self._here(sim, p, o)
+        a0 = o.rel(p.rid).affinity
+        self._run(sim, p, o, f"praise {first(o).lower()}")
+        gain1 = o.rel(p.rid).affinity - a0
+        self._here(sim, p, o)
+        a1 = o.rel(p.rid).affinity
+        self._run(sim, p, o, f"praise {first(o).lower()}")
+        gain2 = o.rel(p.rid).affinity - a1
+        self.assertGreater(gain1, gain2)   # the second, too soon, lands softer
+
+    def test_illness_notice_reaches_a_known_player(self):
+        from engine import family
+        sim = Sim(360, 0, Tuning())
+        p = player_mod.make_player(sim)
+        o = next(r for r in sim.residents if not r.is_player and r.role != "child")
+        p.rel(o.rid).affinity = 40         # the player knows and likes them
+        sim.player_notices.clear()
+        family.notify_illness(sim, o)
+        self.assertTrue(any("taken ill" in n for n in sim.player_notices))
+
     def test_warmth_is_headless_byte_identical(self):
         # player-only verbs: a mystery run without a player is unchanged
         a = Sim(11, 20, Tuning(), with_mystery=True); a.run()

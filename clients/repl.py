@@ -803,10 +803,12 @@ def cmd_treat(sim, player, args):
     player.wealth -= lt.treat_price
     if keeper:
         keeper.wealth += lt.treat_price
+    # the twentieth drink means less than the first — spacing them out matters
+    f = _freshness(sim, "treat", o.rid)
     o.rel(player.rid).affinity = clampi(
-        o.rel(player.rid).affinity + lt.treat_affinity)
+        o.rel(player.rid).affinity + lt.treat_affinity * f)
     o.rel(player.rid).trust = clampi(
-        o.rel(player.rid).trust + lt.treat_trust)
+        o.rel(player.rid).trust + lt.treat_trust * f)
     sim._adj(player, o, aff=2)
     o.needs["fun"] = clamp(o.needs["fun"] + 0.1)
     o.needs["social"] = clamp(o.needs["social"] + 0.1)
@@ -1652,6 +1654,19 @@ def cmd_forgive(sim, player, args):
 
 
 # --------------------------------------------------- warmth: the kindnesses (1.5)
+def _freshness(sim, verb, rid):
+    """Diminishing returns for repeated kindness (and drinks): the same gesture
+    to the same person, too soon, lands softer — recovering fully over
+    warmth.repeat_recover_hours. Returns a multiplier in [repeat_floor, 1]."""
+    wt = sim.tuning.warmth
+    key = (rid, "fresh:" + verb)
+    last = sim.player_chats.get(key, -10 ** 9)
+    sim.player_chats[key] = sim.tick
+    span = max(1, wt.repeat_recover_hours * TICKS_PER_HOUR)
+    frac = min(1.0, max(0.0, (sim.tick - last) / span))
+    return wt.repeat_floor + (1.0 - wt.repeat_floor) * frac
+
+
 def _warm_cd(sim, o, verb, hours):
     key = (o.rid, "warm:" + verb)
     if sim.tick - sim.player_chats.get(key, -9999) < hours * TICKS_PER_HOUR:
@@ -1669,12 +1684,14 @@ def cmd_console(sim, player, args):
     if not _reachable(sim, player, o):
         return "they are not here to comfort.", 1
     moods.ensure(o)
+    f = _freshness(sim, "console", o.rid)
     distress = max(o.mood.get("gloom", 0), o.mood.get("fear", 0),
                    o.mood.get("anger", 0))
-    moods.soothe(sim, o, ("gloom", "fear", "anger"), wt.console_soothe)
-    moods.remember(sim, o, "cheer", wt.cheer_memory + distress * 0.4,
+    moods.soothe(sim, o, ("gloom", "fear", "anger"),
+                 1.0 - (1.0 - wt.console_soothe) * f)
+    moods.remember(sim, o, "cheer", (wt.cheer_memory + distress * 0.4) * f,
                    f"{first(player)}'s kindness in a low hour", [player.rid])
-    scale = 1.0 + distress
+    scale = (1.0 + distress) * f
     o.rel(player.rid).affinity = clampi(
         o.rel(player.rid).affinity + wt.console_affinity * scale)
     o.rel(player.rid).trust = clampi(
@@ -1701,9 +1718,10 @@ def cmd_tend(sim, player, args):
         return "they are not here to tend.", 1
     if not o.ill:
         return f"{first(o)} is hale enough — no tending needed.", 1
+    f = _freshness(sim, "tend", o.rid)
     o.rel(player.rid).affinity = clampi(
-        o.rel(player.rid).affinity + wt.tend_affinity)
-    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + wt.tend_trust)
+        o.rel(player.rid).affinity + wt.tend_affinity * f)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + wt.tend_trust * f)
     sim._adj(player, o, aff=3)
     moods.soothe(sim, o, ("fear", "gloom"), 0.5)
     recovered = sim.rng.random() < wt.tend_recover_chance
@@ -1731,16 +1749,17 @@ def cmd_apologize(sim, player, args):
     if not _warm_cd(sim, o, "apologize", wt.cooldown_hours):
         return f"you have made your peace with {first(o)} for now — give it " \
                f"time.", 1
+    f = _freshness(sim, "apologize", o.rid)
     ds = sim.drives.get(o.rid, {}).get(player.rid)
     wronged = (ds and ds.get("grievance", 0) > 0) \
         or o.rel(player.rid).affinity < 0
     if ds:
-        ds["grievance"] = clamp(ds["grievance"] - wt.apologize_grievance_drain,
-                                0, 1)
+        ds["grievance"] = clamp(
+            ds["grievance"] - wt.apologize_grievance_drain * f, 0, 1)
     o.rel(player.rid).affinity = clampi(
-        o.rel(player.rid).affinity + wt.apologize_affinity)
+        o.rel(player.rid).affinity + wt.apologize_affinity * f)
     o.rel(player.rid).trust = clampi(
-        o.rel(player.rid).trust + wt.apologize_trust)
+        o.rel(player.rid).trust + wt.apologize_trust * f)
     ro = o.rel(player.rid)
     if ro.bond in ("rival", "enemy") \
             and ro.affinity > sim.tuning.bonds.rival_affinity:
@@ -1777,9 +1796,10 @@ def cmd_reconcile(sim, player, args):
     if sim.rng.random() > chance:
         return f"you try to bring {first(a)} and {first(b)} together, but old " \
                f"wounds don't close so easily. Not today.", 2 * TICKS_PER_HOUR
+    f = _freshness(sim, "reconcile", min(a.rid, b.rid) * 1000 + max(a.rid, b.rid))
     for x, y in ((a, b), (b, a)):
         r = x.rel(y.rid)
-        r.affinity = clampi(r.affinity + wt.reconcile_affinity)
+        r.affinity = clampi(r.affinity + wt.reconcile_affinity * f)
         # a brokered peace de-escalates the bond a step (enemy -> rival ->
         # acquaintance), even if the old hurt still shows in the numbers
         if r.bond == "enemy":
@@ -1787,8 +1807,8 @@ def cmd_reconcile(sim, player, args):
         elif r.bond == "rival":
             r.bond = "acquaintance"
         d = drives._ds(sim, x.rid, y.rid)
-        d["grievance"] = clamp(d["grievance"] - wt.reconcile_grievance_drain,
-                               0, 1)
+        d["grievance"] = clamp(
+            d["grievance"] - wt.reconcile_grievance_drain * f, 0, 1)
     sim.record("reconcile", a, b,
                f"{first(a)} and {first(b)} have made their peace — "
                f"{first(player)} between them.")
@@ -1810,9 +1830,10 @@ def cmd_invite(sim, player, args):
     where = av["name"] if av else \
         ("your home" if sim.player_dwelling in ("rented", "owned", "spouse")
          else "a turn about the square")
-    warm = wt.invite_affinity * (1.3 if o.has("sociable") else 1.0)
+    f = _freshness(sim, "invite", o.rid)
+    warm = wt.invite_affinity * (1.3 if o.has("sociable") else 1.0) * f
     o.rel(player.rid).affinity = clampi(o.rel(player.rid).affinity + warm)
-    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 3)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 3 * f)
     sim._adj(player, o, aff=3, trust=1)
     for r in (o, player):
         r.needs["fun"] = clamp(r.needs["fun"] + wt.invite_fun)
@@ -1842,11 +1863,12 @@ def cmd_share(sim, player, args):
         return "you've nothing cooked to share — try 'cook' first.", 0
     pick = next((d for d in have if dish and d.startswith(dish.lower())), have[0])
     farm.take_item(sim, pick)
+    f = _freshness(sim, "share", o.rid)
     o.needs["hunger"] = clamp(o.needs["hunger"] + farm.dish_recovery(pick))
     o.needs["social"] = clamp(o.needs["social"] + 0.1)
     o.rel(player.rid).affinity = clampi(
-        o.rel(player.rid).affinity + wt.share_affinity)
-    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 5)
+        o.rel(player.rid).affinity + wt.share_affinity * f)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 5 * f)
     sim._adj(player, o, aff=3)
     moods.remember(sim, o, "cheer", wt.cheer_memory + 0.1,
                    f"{first(player)}'s own {pick}, shared", [player.rid])
@@ -1864,11 +1886,12 @@ def cmd_praise(sim, player, args):
         return "praise whom?", 0
     if not _present(sim, player) and not _reachable(sim, player, o):
         return "no one here to praise them to.", 1
-    o.reputation = clampi(o.reputation + wt.praise_reputation, -50, 50)
+    f = _freshness(sim, "praise", o.rid)
+    o.reputation = clampi(o.reputation + wt.praise_reputation * f, -50, 50)
     o.rel(player.rid).affinity = clampi(
-        o.rel(player.rid).affinity + wt.praise_affinity)
-    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 3)
-    moods.remember(sim, o, "cheer", wt.cheer_memory,
+        o.rel(player.rid).affinity + wt.praise_affinity * f)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 3 * f)
+    moods.remember(sim, o, "cheer", wt.cheer_memory * f,
                    f"{first(player)} spoke well of them", [player.rid])
     sim.chron("care", f"{first(player)} speaks warmly of {first(o)} about "
                       f"the town.")
@@ -1893,12 +1916,13 @@ def cmd_defend(sim, player, args):
                f"just now.", 1
     if not _present(sim, player):
         return "no one here to set right.", 1
-    for f in lies[:1]:
-        f.juiciness = max(0.0, f.juiciness - 0.4)
-    o.reputation = clampi(o.reputation + wt.defend_reputation, -50, 50)
+    for lf in lies[:1]:
+        lf.juiciness = max(0.0, lf.juiciness - 0.4)
+    fr = _freshness(sim, "defend", o.rid)
+    o.reputation = clampi(o.reputation + wt.defend_reputation * fr, -50, 50)
     o.rel(player.rid).affinity = clampi(
-        o.rel(player.rid).affinity + wt.defend_affinity)
-    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 6)
+        o.rel(player.rid).affinity + wt.defend_affinity * fr)
+    o.rel(player.rid).trust = clampi(o.rel(player.rid).trust + 6 * fr)
     moods.remember(sim, o, "cheer", wt.cheer_memory + 0.1,
                    f"{first(player)} stood up for them", [player.rid])
     sim.chron("care", f"{first(player)} spoke up for {first(o)} against the "
