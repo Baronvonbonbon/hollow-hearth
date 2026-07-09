@@ -98,6 +98,21 @@ def _has_hosted(sim):
     return sim.__dict__.get("_host_cd", None) is not None
 
 
+def _has_child(sim, p):
+    from . import legacy
+    return bool(legacy.player_children(sim, p))
+
+
+def _taught_child(sim, p):
+    return any(u.get("lessons") or u.get("play")
+               for u in (getattr(sim, "upbringing", {}) or {}).values())
+
+
+def _child_grown(sim, p):
+    from . import legacy
+    return bool(legacy.heirs(sim, p))
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -174,6 +189,16 @@ ASPIRATIONS = [
           _season_foraged),
          ("give", "give a specimen to the town's cabinet",
           lambda s, p: bool(s.town_collection)),
+     ]},
+    {"key": "line", "title": "A Family Line",
+     "blurb": "Raise up children, and a name the valley will remember.",
+     "milestones": [
+         ("child", "welcome a child into your household",
+          _has_child),
+         ("raise", "raise them — teach, and play",
+          _taught_child),
+         ("grown", "see a child come of age",
+          _child_grown),
      ]},
     {"key": "showpiece", "title": "A Home to Be Proud Of",
      "blurb": "Make a place that is handsomely, unmistakably yours.",
@@ -283,6 +308,8 @@ def check(sim, player):
             sim.aspire_done.append(a["key"])
             if a["title"] not in sim.player_titles:
                 sim.player_titles.append(a["title"])
+            from . import legacy          # a title is the family's forever (1.11)
+            legacy.note_title(sim, player, a["title"])
             player.reputation = clampi(
                 player.reputation + at.complete_reputation, -50, 50)
             _cheer(sim, player, at.complete_cheer,

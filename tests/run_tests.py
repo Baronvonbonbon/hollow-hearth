@@ -2784,6 +2784,139 @@ class TestCivic(unittest.TestCase):
         self.assertTrue(sim2.revel_revived)
 
 
+class TestLegacy(unittest.TestCase):
+    """Phase 1.11: generational legacy — children, parenting, the family line,
+    and the heir hand-off. All player-only → byte-identical headless."""
+
+    def _married(self, seed=42):
+        sim = Sim(seed, 300, Tuning())
+        p = player_mod.make_player(sim)
+        player_mod.advance(sim, 60, p)
+        sp = next(o for o in sim.residents if o.alive and not o.is_player
+                  and not sim._is_child(o) and not sim._partnered(o))
+        p.rel(sp.rid).bond = "partner"; p.rel(sp.rid).locked = True
+        sp.rel(p.rid).bond = "partner"; sp.rel(p.rid).locked = True
+        p.home = sp.home
+        sim.player_dwelling = "spouse"
+        return sim, p, sp
+
+    def test_child_needs_a_spouse(self):
+        sim = Sim(42, 0, Tuning())
+        p = player_mod.make_player(sim)
+        out = player_mod.execute(sim, p, "child")
+        self.assertIn("spouse", out)
+
+    def test_welcome_a_child(self):
+        from engine import legacy
+        sim, p, sp = self._married()
+        player_mod.execute(sim, p, "child")
+        kids = legacy.player_children(sim, p)
+        self.assertEqual(len(kids), 1)
+        self.assertIn(kids[0].rid, sim.upbringing)
+
+    def test_parenting_builds_upbringing(self):
+        from engine import legacy
+        sim, p, sp = self._married()
+        player_mod.execute(sim, p, "child")
+        c = legacy.player_children(sim, p)[0]
+        fn = c.name.split()[0]
+        player_mod.execute(sim, p, f"teach {fn} kindness")
+        player_mod.execute(sim, p, f"play {fn}")
+        u = sim.upbringing[c.rid]
+        self.assertEqual(u["lessons"].get("kindness"), 1)
+        self.assertEqual(u["play"], 1)
+        self.assertGreater(c.rel(p.rid).affinity, 0)
+
+    def test_come_of_age_shapes_a_raised_child(self):
+        from engine import legacy, family
+        sim, p, sp = self._married()
+        player_mod.execute(sim, p, "child")
+        c = legacy.player_children(sim, p)[0]
+        fn = c.name.split()[0]
+        for _ in range(3):
+            player_mod.execute(sim, p, f"teach {fn} kindness")
+        st0 = c.base_status
+        c.age = sim.tuning.family.adult_age
+        c.role = "child"
+        family.age_tick(sim)                       # trips the come-of-age branch
+        self.assertEqual(c.role, "homemaker")
+        self.assertIn("warm", c.traits)            # the formed virtue
+        self.assertGreater(c.base_status, st0)
+
+    def test_heir_hand_off_continues_the_line(self):
+        from engine import legacy, family
+        sim, p, sp = self._married()
+        player_mod.execute(sim, p, "child")
+        c = legacy.player_children(sim, p)[0]
+        fn = c.name.split()[0]
+        player_mod.execute(sim, p, f"teach {fn} work")
+        player_mod.execute(sim, p, f"play {fn}")
+        c.age = sim.tuning.family.adult_age
+        c.role = "child"
+        family.age_tick(sim)
+        self.assertTrue(legacy.heirs(sim, p))
+        heir = legacy.heirs(sim, p)[0]
+        old_wealth = p.wealth = 40.0
+        newp = legacy.hand_off(sim, p, heir)
+        self.assertTrue(newp.is_player)
+        self.assertFalse(p.is_player)
+        self.assertFalse(p.alive)                  # the ancestor is buried
+        self.assertEqual(sim.family_legacy["generations"], 1)
+        self.assertIsNone(sim.player_slain)
+        self.assertGreaterEqual(newp.wealth, old_wealth)  # inherited the estate
+        # personal progress begins anew; the home is inherited
+        self.assertEqual(sim.aspire_done, [])
+        self.assertEqual(sim.player_dwelling, "owned")
+
+    def test_adoption_open_to_any_player(self):
+        """A player who cannot bear (unknown/again sex) still gets a family."""
+        from engine import legacy
+        sim, p, sp = self._married()
+        p.sex = "?"; sp.sex = "M"                   # no childbearing mother
+        ok, why = legacy.can_bear(sim, p)
+        self.assertTrue(ok)
+        child, msg = legacy.bear_child(sim, p)
+        self.assertGreater(child.age, 0)           # an older child, taken in
+
+    def test_title_feeds_the_family_line(self):
+        from engine import legacy
+        sim, p, sp = self._married()
+        legacy.note_title(sim, p, "the Bridge-Mender")
+        self.assertIn("the Bridge-Mender", sim.family_legacy["titles"])
+
+    def test_line_aspiration_ticks(self):
+        from engine import legacy, aspire
+        sim, p, sp = self._married()
+        player_mod.execute(sim, p, "child")
+        c = legacy.player_children(sim, p)[0]
+        player_mod.execute(sim, p, f"teach {c.name.split()[0]} kindness")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("line", [])
+        self.assertIn("child", prog)
+        self.assertIn("raise", prog)
+
+    def test_legacy_headless_byte_identical(self):
+        a = Sim(11, 60, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 60, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.upbringing, {})
+
+    def test_legacy_round_trip(self):
+        from engine import legacy
+        sim, p, sp = self._married()
+        player_mod.execute(sim, p, "child")
+        c = legacy.player_children(sim, p)[0]
+        player_mod.execute(sim, p, f"teach {c.name.split()[0]} work")
+        legacy.note_title(sim, p, "Master of the Revels")
+        path = os.path.join(os.path.dirname(__file__), "_legacy_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertIn(c.rid, sim2.upbringing)
+        self.assertEqual(sim2.upbringing[c.rid]["lessons"].get("work"), 1)
+        self.assertIn("Master of the Revels", sim2.family_legacy["titles"])
+
+
 class TestDecor(unittest.TestCase):
     """Phase 1.10: item-level furnishing — named pieces, styles, rooms, an
     aesthetic that reads socially (rest, spirits, and hosting)."""

@@ -105,6 +105,9 @@ class Sim:
         self.player_comfort = 0          # furnishings in your own place
         self.player_decor = []           # phase 1e: decorative pieces (home charm)
         self.home_items = []             # phase 1.10: named furniture, styled & placed
+        self.upbringing = {}             # phase 1.11: child_rid -> how you raised them
+        self.family_legacy = None        # phase 1.11: the family line's name & renown
+        self._last_child_day = -999      # spacing between the player's children
         self.player_garden = None        # {"planted","tended","mature","withered"}
         self.player_plots = []           # phase 1f: growing crop rows
         self.player_animals = []         # phase 1f: the coop

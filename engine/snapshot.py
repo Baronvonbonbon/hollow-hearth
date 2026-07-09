@@ -252,6 +252,9 @@ def to_state(sim):
         "player_decor": list(sim.player_decor),
         "home_items": [dict(it) for it in sim.home_items],
         "host_cd": sim.__dict__.get("_host_cd"),
+        "upbringing": {str(rid): u for rid, u in sim.upbringing.items()},
+        "family_legacy": sim.family_legacy,
+        "last_child_day": sim.__dict__.get("_last_child_day", -999),
         "player_garden": sim.player_garden,
         "player_plots": [dict(p) for p in sim.player_plots],
         "player_animals": [dict(a) for a in sim.player_animals],
@@ -366,6 +369,10 @@ def from_state(state, tuning=None):
     sim.home_items = [dict(it) for it in state.get("home_items", []) or []]
     if state.get("host_cd") is not None:
         sim._host_cd = state["host_cd"]
+    sim.upbringing = {int(rid): u
+                      for rid, u in (state.get("upbringing") or {}).items()}
+    sim.family_legacy = state.get("family_legacy")
+    sim._last_child_day = state.get("last_child_day", -999)
     sim.player_garden = state.get("player_garden")
     sim.player_plots = [dict(p) for p in state.get("player_plots", []) or []]
     sim.player_animals = [dict(a) for a in state.get("player_animals", []) or []]

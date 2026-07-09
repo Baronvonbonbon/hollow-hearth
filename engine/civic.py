@@ -210,6 +210,8 @@ def _complete(sim, player, proj):
     player.reputation = clampi(player.reputation + cv.complete_reputation, -50, 50)
     if proj["title"] not in sim.player_titles:
         sim.player_titles.append(proj["title"])
+    from . import legacy                     # the line remembers a civic honour
+    legacy.note_title(sim, player, proj["title"])
     from . import moods
     moods.remember(sim, player, "pride", 0.8, f"seeing {proj['name']} finished")
     tail = proj["on_done"](sim, player, proj)

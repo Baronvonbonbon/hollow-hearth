@@ -53,10 +53,12 @@ def age_tick(sim):
         if r.role == "child" and r.age >= ft.adult_age:
             r.role = "homemaker"                    # steps into adult life
             r.base_status = max(r.base_status, 30.0)
-            sim.chron("event", f"{first(r)} has come of age — a child of the "
-                               f"valley no longer.")
-            if r.is_player:
-                pass                                # (the player begins an adult)
+            from . import legacy                     # a raised child is shaped by
+            if r.rid in getattr(sim, "upbringing", {}):  # their upbringing (1.11);
+                legacy.on_come_of_age(sim, r)        # no-op for NPC children →
+            else:                                    # byte-identical headless
+                sim.chron("event", f"{first(r)} has come of age — a child of the "
+                                   f"valley no longer.")
             continue
         if r.ill:
             # a younger ill soul may throw it off; the doctor's treat also mends

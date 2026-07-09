@@ -49,6 +49,11 @@ Commands:
   rooms                      your home room by room, its character & how it reads
   host                       friends round for the evening (warmth & standing
                              scale with how handsome your home is)
+  family                     your household — spouse, children, how they're raised
+  child                      you and your spouse welcome a child
+  teach <child> <subject>    raise a child in a virtue (shapes who they become)
+  play [child]               play with a child — a happy childhood, a lasting bond
+  legacy                     your family line — its name, renown, and generations
   garden                     plant and tend your patch (free meals, quiet head)
   give <name> a <thing>      press a token on someone dear (suit it to their nature)
   treasures                  what you hold dear (and what a night-thief could take)
@@ -1373,6 +1378,76 @@ def cmd_host(sim, player, args):
     return decor.host(sim, player)
 
 
+def cmd_family(sim, player, args):
+    """Your household — spouse, children, how you're raising them."""
+    from engine import legacy
+    return "\n".join(legacy.household_lines(sim, player)), 0
+
+
+def cmd_child(sim, player, args):
+    """You and your spouse welcome a child into the household."""
+    from engine import legacy
+    ok, why = legacy.can_bear(sim, player)
+    if not ok:
+        return why, 0
+    child, msg = legacy.bear_child(sim, player)
+    return msg, 4
+
+
+def _find_child(sim, player, q):
+    from engine import legacy
+    kids = legacy.player_children(sim, player)
+    q = (q or "").strip().lower()
+    if not kids:
+        return None, "you've no children to raise yet (see 'family')."
+    if not q:
+        if len(kids) == 1:
+            return kids[0], None
+        return None, "which child? " + ", ".join(first(c) for c in kids)
+    match = next((c for c in kids if q in c.name.lower()
+                  or q in first(c).lower()), None)
+    if match is None:
+        return None, f"you've no child called '{q}'."
+    return match, None
+
+
+def cmd_teach(sim, player, args):
+    """Teach one of your children a virtue. Usage: teach <child> <letters|kindness|
+    work|craft|cooking|honesty|faith>."""
+    from engine import legacy
+    words = (args or "").split()
+    subj = next((w.lower() for w in reversed(words)
+                 if w.lower() in legacy.SUBJECTS), None)
+    who = " ".join(w for w in words if w.lower() != subj)
+    child, err = _find_child(sim, player, who)
+    if err:
+        return err, 0
+    if not sim._is_child(child):
+        return f"{first(child)} is grown now — past lessons at the hearth.", 0
+    if subj is None:
+        return "teach them what? (" + ", ".join(legacy.SUBJECTS) + ")", 0
+    return legacy.teach(sim, player, child, subj), 2
+
+
+def cmd_play(sim, player, args):
+    """Play with one of your children — a happy childhood, a lasting bond.
+    Usage: play [child]."""
+    from engine import legacy
+    child, err = _find_child(sim, player, args)
+    if err:
+        return err, 0
+    if not sim._is_child(child):
+        return f"{first(child)} is grown now — those days are past.", 0
+    return legacy.play(sim, player, child), 3
+
+
+def cmd_legacy(sim, player, args):
+    """Your family line — its name, renown, titles, and how many generations
+    have carried it."""
+    from engine import legacy
+    return "\n".join(legacy.legacy_lines(sim, player)), 0
+
+
 def cmd_treasures(sim, player, args):
     """What you hold dear — and, once you're targeted, what a night-thief could take."""
     from engine import keepsakes
@@ -2682,6 +2757,8 @@ COMMANDS = {
     "give": cmd_give, "decorate": cmd_decorate, "treasures": cmd_treasures,
     "place": cmd_place, "furniture": cmd_furniture, "rooms": cmd_rooms,
     "host": cmd_host,
+    "family": cmd_family, "child": cmd_child, "teach": cmd_teach,
+    "play": cmd_play, "legacy": cmd_legacy,
     "plant": cmd_plant, "harvest": cmd_harvest, "coop": cmd_coop,
     "feed": cmd_feed, "cook": cmd_cook, "craft": cmd_craft, "sell": cmd_sell,
     "larder": cmd_larder,
@@ -2753,6 +2830,31 @@ def _drain_notices(sim):
     sim.player_notices.clear()
 
 
+def _choose_heir(sim, player, successors):
+    """Offer to continue the campaign through a grown child. Returns the chosen
+    heir, or None to end the run."""
+    from engine.core import first
+    print("\nBut the line need not end here. Grown, and of your blood:")
+    for i, h in enumerate(successors, 1):
+        job = f", {h.job}" if h.job else ""
+        print(f"  {i}. {h.name} ({h.age}{job})")
+    print("  0. let the story end here")
+    while True:
+        try:
+            pick = input("Continue through whom? > ").strip()
+        except (EOFError, KeyboardInterrupt):
+            return None
+        if pick in ("0", "", "no", "end"):
+            return None
+        if pick.isdigit() and 1 <= int(pick) <= len(successors):
+            return successors[int(pick) - 1]
+        match = next((h for h in successors
+                      if pick.lower() in h.name.lower()), None)
+        if match:
+            return match
+        print("  (a number, a name, or 0 to end)")
+
+
 def repl(sim, player):
     print(f"\nYou are {player.name}, newly lodged at the Tavern.")
     print("Something in this town is wrong. Type 'help' for commands.\n")
@@ -2763,6 +2865,17 @@ def repl(sim, player):
         if sim.player_slain:
             print("\n" + "=" * 74)
             print(sim.player_slain["text"])
+            # the Dynast's continuation: die full of years with a grown child,
+            # and the line may go on through them (1.11)
+            from engine import legacy
+            successors = legacy.heirs(sim, player) \
+                if sim.player_slain.get("old_age") else []
+            if successors:
+                heir = _choose_heir(sim, player, successors)
+                if heir is not None:
+                    player = legacy.hand_off(sim, player, heir)
+                    print("=" * 74)
+                    continue
             print("A LONG LIFE, WELL LIVED — THE END"
                   if sim.player_slain.get("old_age")
                   else "A LIFE CUT SHORT — GAME OVER")

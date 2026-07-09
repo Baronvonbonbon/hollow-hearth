@@ -410,6 +410,31 @@ class CollectTuning:
 
 
 @dataclass
+class LegacyTuning:
+    """Generational legacy (phase 1.11) — children, parenting, the family line,
+    and the heir hand-off. All player-driven → byte-identical headless."""
+    child_spacing_days: int = 10        # between welcoming the player's children
+    adopt_age_min: int = 5              # a taken-in child comes already part-grown
+    adopt_age_max: int = 11
+    teach_bond: int = 2                 # upbringing bond a lesson builds
+    teach_affinity: float = 5.0         # ...and how the child warms to you
+    play_bond: int = 3
+    play_affinity: float = 6.0
+    bond_cap: int = 30
+    status_per_upbringing: float = 0.8  # a grown child's standing per upbringing pt
+    upbringing_status_cap: float = 20.0
+    well_raised_min: int = 8            # upbringing quality that reads as "happy"
+    # the family line
+    renown_per_child: float = 2.0
+    renown_per_title: float = 4.0
+    renown_per_civic: float = 3.0
+    carry_fraction: float = 0.6         # of a life's renown banked into the line
+    status_per_renown: float = 0.25     # heir's standing bump per carried renown
+    heir_status_cap: float = 25.0
+    heir_skill_levels: int = 2          # head-start levels in each gifted skill
+
+
+@dataclass
 class DecorTuning:
     """Home & decoration depth (phase 1.10) — item-level furnishing, styles,
     rooms, and a home that reads socially. All player-driven → byte-identical
@@ -871,6 +896,7 @@ class Tuning:
     skills: SkillsTuning = field(default_factory=SkillsTuning)
     civic: CivicTuning = field(default_factory=CivicTuning)
     decor: DecorTuning = field(default_factory=DecorTuning)
+    legacy: LegacyTuning = field(default_factory=LegacyTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)
