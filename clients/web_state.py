@@ -238,6 +238,8 @@ def view(intro=False):
             "home_pieces": len(getattr(sim, "home_items", []) or []),
             "home_tier": decor.tier(sim),
             "travelled": len(set(getattr(sim, "travel_log", []) or [])),
+            "matches": len(getattr(sim, "matches_made", []) or []),
+            "notoriety": round(getattr(sim, "notoriety", 0.0) or 0.0, 1),
         },
         "here": {
             "place": player.location,

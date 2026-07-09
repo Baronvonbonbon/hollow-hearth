@@ -116,6 +116,12 @@ class Sim:
         self.player_background = None    # phase 1.16: who you are & why you came
         self.memoir = []                 # phase 1.16: the memory book (player moments)
         self.memoir_marks = set()        # moments already kept (dedup tags)
+        self.friend_milestones = {}      # phase 1.17: rid -> highest friendship rung announced
+        self.matches_made = []           # phase 1.17: pairs the player sparked
+        self._last_overture_day = -999   # spacing between NPC overtures to the player
+        self.notoriety = 0.0             # phase 1.18: the town's darkening regard for you
+        self.did_wrong = False           # phase 1.18: you've done a genuine covert wrong
+        self.notoriety_marks = set()     # heat-band notices already given
         self.upbringing = {}             # phase 1.11: child_rid -> how you raised them
         self.family_legacy = None        # phase 1.11: the family line's name & renown
         self._last_child_day = -999      # spacing between the player's children
@@ -1020,6 +1026,10 @@ class Sim:
                 companions.daily(self)     # the slow warmth of the post
                 from . import letters
                 letters.daily(self)
+                from . import social       # ...and the town reaches out to you
+                social.daily(self)         # (player-only: no player → returns at once)
+                from . import notoriety    # ...and a quiet day cools the talk of you
+                notoriety.daily(self)      # (player-only, byte-identical headless)
                 from . import farm        # ...crops ripen, the coop lays
                 farm.daily(self)
                 from . import justice

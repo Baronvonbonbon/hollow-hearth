@@ -110,6 +110,8 @@ Commands:
   aspirations                your journal of soft goals — the arcs of a life
   aspire <name>              set your heart on one (roots, trade, beloved, …)
   memoir / note <text>       your memory book — moments of a life, kept & jotted
+  bonds                      your circle by friendship tier (acquaintance→bosom)
+  match <name> and <name>    introduce two unattached souls — spark a courtship
   casebook                   everything you hold, with sources & contradictions
   board                      claims per suspect: motive / means / opportunity
   accuse <name>              stake your name on it — before or after the crime
@@ -1015,6 +1017,9 @@ def cmd_spread(sim, player, args):
         listeners[:2], juiciness=0.7, subject_rid=target.rid, truth=False,
         deliberate=True, liar=player.rid)
     sim.lies_told.append((sim.tick, player.rid, "player", lie))
+    from engine import notoriety
+    notoriety.heat(sim, sim.tuning.notoriety.spread_heat,
+                   "a lie you started", wrong=True)
     return f"you murmur something ugly about {first(target)} to " \
            f"{first(listeners[0])}. It will travel — but a lie has a way " \
            f"of finding its way home to the one who started it.", 2
@@ -1041,6 +1046,10 @@ def cmd_rummage(sim, player, args):
     watchers = _witnesses_here(sim, player, target.home)
     crime = justice.record_crime(sim, player, "rummage", target,
                                  target.home, watchers)
+    from engine import notoriety
+    notoriety.heat(sim, sim.tuning.notoriety.rummage_heat
+                   * (2.0 if crime["seen"] else 1.0),
+                   "rifling a midden", wrong=True)
     if crime["seen"]:
         return f"{first(watchers[0])} catches you elbow-deep in " \
                f"{first(target)}'s midden. There is no explaining this.", \
@@ -1092,6 +1101,10 @@ def cmd_mail(sim, player, args):
         watchers = _witnesses_here(sim, player, "the Post Office")
         crime = justice.record_crime(sim, player, "mail", postman,
                                      "the Post Office", watchers)
+        from engine import notoriety
+        notoriety.heat(sim, sim.tuning.notoriety.mail_heat
+                       * (2.0 if crime["seen"] else 1.0),
+                       "reading another's post", wrong=True)
         if crime["seen"]:
             return f"{first(watchers[0])} finds you with a letter open in " \
                    f"your hands. There is no explaining this.", jt.mail_ticks
@@ -1141,6 +1154,10 @@ def cmd_breakin(sim, player, args):
         watchers = [sim.rng.choice(asleep)]
     crime = justice.record_crime(sim, player, "break_in", target,
                                  target.home, watchers)
+    from engine import notoriety
+    notoriety.heat(sim, sim.tuning.notoriety.breakin_heat
+                   * (2.0 if crime["seen"] else 1.0),
+                   "breaking into a home", wrong=True)
     if crime["seen"]:
         return f"a floorboard betrays you — {first(watchers[0])} is awake, " \
                f"and screaming the house down.", jt.breakin_ticks
@@ -2228,6 +2245,27 @@ def cmd_reconcile(sim, player, args):
            f"you for it.", 3 * TICKS_PER_HOUR
 
 
+def cmd_bonds(sim, player, args):
+    """Your circle — who stands where on your friendship ladder (acquaintance →
+    friend → confidant → bosom friend), and the matches you've sparked."""
+    from engine import social
+    social.observe(sim, player)
+    return "\n".join(social.circle_lines(sim, player)), 0
+
+
+def cmd_match(sim, player, args):
+    """Introduce two unattached souls and see if it kindles. Usage: match <name>
+    and <name>. Your standing, your social hand, and their trust decide it."""
+    from engine import social
+    if " and " not in args:
+        return "match <name> and <name> — put two hearts in each other's way.", 0
+    na, nb = args.split(" and ", 1)
+    a, b = _find(sim, na), _find(sim, nb)
+    if a is None or b is None:
+        return "match whom and whom? (two names, joined by 'and')", 0
+    return social.make_match(sim, player, a, b)
+
+
 def cmd_invite(sim, player, args):
     """Draw someone along to a gathering, or home for the evening — a shared
     good time that warms you both (cluster C)."""
@@ -2869,6 +2907,10 @@ def cmd_status(sim, player, args):
     bl = background.background_line(sim)
     if bl:
         lines.append(bl)
+    from engine import notoriety
+    nl = notoriety.status_line(sim)
+    if nl:
+        lines.append(nl)
     return "\n".join(lines), 0
 
 
@@ -2972,6 +3014,7 @@ COMMANDS = {
     "hobbies": cmd_hobbies, "hobby": cmd_hobbies, "perform": cmd_perform,
     "travel": cmd_travel, "trip": cmd_travel, "journey": cmd_travel,
     "memoir": cmd_memoir, "diary": cmd_memoir, "note": cmd_note,
+    "bonds": cmd_bonds, "circle": cmd_bonds, "match": cmd_match,
     "status": cmd_status,
 }
 
@@ -2994,6 +3037,8 @@ def execute(sim, player, line):
     aspire.check(sim, player)            # player-only → headless untouched
     from engine import memoir            # ...and keep the moments worth keeping
     memoir.observe(sim, player)          # player-only → headless untouched
+    from engine import social            # ...and mark who's climbed your ladder
+    social.observe(sim, player)          # player-only → headless untouched
     return text
 
 

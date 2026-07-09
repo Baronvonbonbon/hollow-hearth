@@ -429,6 +429,41 @@ class HobbiesTuning:
 
 
 @dataclass
+class NotorietyTuning:
+    """Heat & the villain's win (phase 1.18). Player-only → byte-identical
+    headless (heat rises only from the player's REPL verbs; daily() no-ops with
+    no player)."""
+    spread_heat: float = 12.0          # whisper an ugly lie
+    rummage_heat: float = 6.0          # go through a midden
+    mail_heat: float = 8.0             # read another's post
+    breakin_heat: float = 18.0         # break into a cottage
+    cool_per_day: float = 3.0          # a quiet day lets the talk die down
+    clean_band: float = 20.0           # 'the talk is nothing' — under 'whispered'
+    respect_min: float = 45.0          # standing to pass for a pillar while doing it
+
+
+@dataclass
+class SocialTuning:
+    """Friendship tiers, matchmaking & overtures (phase 1.17). Player-only →
+    byte-identical headless (daily() returns before RNG when no player exists)."""
+    milestone_reputation: float = 2.0   # a rung earned lifts your standing a little
+    milestone_cheer: float = 0.3
+    # matchmaking
+    match_min_affinity: float = -5.0    # below this, no spark to fan
+    match_base: float = 0.35
+    match_per_skill: float = 0.06       # your social hand improves the odds
+    match_attraction: float = 30.0      # the spark you seed
+    match_affinity: float = 10.0
+    match_reputation: float = 4.0
+    # overtures (the town reaches out first)
+    overture_chance: float = 0.3        # daily odds a friend makes the first move
+    overture_spacing_days: int = 2
+    overture_affinity: float = 4.0
+    overture_trust: float = 3.0
+    overture_heat_floor: float = 60.0   # notoriety at which overtures dry up (1.18)
+
+
+@dataclass
 class BackgroundTuning:
     """Character creation & background (phase 1.16). Player-only → byte-identical
     headless (create() is never called there). Seeds the background's thread."""
@@ -998,6 +1033,8 @@ class Tuning:
     hobbies: HobbiesTuning = field(default_factory=HobbiesTuning)
     travel: TravelTuning = field(default_factory=TravelTuning)
     background: BackgroundTuning = field(default_factory=BackgroundTuning)
+    social: SocialTuning = field(default_factory=SocialTuning)
+    notoriety: NotorietyTuning = field(default_factory=NotorietyTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

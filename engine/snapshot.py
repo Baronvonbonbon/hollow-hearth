@@ -263,6 +263,12 @@ def to_state(sim):
         "player_background": sim.player_background,
         "memoir": [dict(e) for e in sim.memoir],
         "memoir_marks": sorted(sim.memoir_marks),
+        "friend_milestones": {str(k): v for k, v in sim.friend_milestones.items()},
+        "matches_made": [list(m) for m in sim.matches_made],
+        "last_overture_day": sim.__dict__.get("_last_overture_day", -999),
+        "notoriety": sim.notoriety,
+        "did_wrong": sim.did_wrong,
+        "notoriety_marks": sorted(sim.notoriety_marks),
         "pet": sim.pet,
         "mailbox": [dict(m) for m in sim.mailbox],
         "last_letter_day": sim.__dict__.get("_last_letter_day", -999),
@@ -392,6 +398,13 @@ def from_state(state, tuning=None):
     sim.player_background = state.get("player_background")
     sim.memoir = [dict(e) for e in state.get("memoir", []) or []]
     sim.memoir_marks = set(state.get("memoir_marks", []) or [])
+    sim.friend_milestones = {int(k): v for k, v
+                             in (state.get("friend_milestones") or {}).items()}
+    sim.matches_made = [list(m) for m in state.get("matches_made", []) or []]
+    sim._last_overture_day = state.get("last_overture_day", -999)
+    sim.notoriety = float(state.get("notoriety", 0.0) or 0.0)
+    sim.did_wrong = bool(state.get("did_wrong", False))
+    sim.notoriety_marks = set(state.get("notoriety_marks", []) or [])
     sim.pet = state.get("pet")
     sim.mailbox = [dict(m) for m in state.get("mailbox", []) or []]
     sim._last_letter_day = state.get("last_letter_day", -999)

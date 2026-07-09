@@ -3085,6 +3085,172 @@ class TestIdentity(unittest.TestCase):
         self.assertEqual(sim2.memoir_marks, sim.memoir_marks)
 
 
+class TestSocial(unittest.TestCase):
+    """Phase 1.17: friendship tiers, matchmaking & NPC overtures — player-only
+    (daily() no-ops with no player) → byte-identical headless."""
+
+    def _game(self, seed=360):
+        sim = Sim(seed, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def _adults(self, sim):
+        return [o for o in sim.residents if o.alive and not o.is_player
+                and not sim._is_child(o)]
+
+    def test_tiers_climb_with_trust(self):
+        from engine import social
+        sim, p = self._game()
+        o = self._adults(sim)[0]
+        self.assertEqual(social.tier_index(sim, o, p), 0)
+        o.rel(p.rid).trust, o.rel(p.rid).affinity = 30, 25
+        self.assertEqual(social.tier_index(sim, o, p), 2)     # a friend
+        o.rel(p.rid).trust, o.rel(p.rid).affinity = 60, 60
+        self.assertEqual(social.tier_index(sim, o, p), 4)     # a bosom friend
+
+    def test_milestone_announced_once(self):
+        from engine import social
+        sim, p = self._game()
+        o = self._adults(sim)[0]
+        o.rel(p.rid).trust, o.rel(p.rid).affinity = 45, 42
+        social.observe(sim, p)
+        n1 = len(sim.player_notices)
+        social.observe(sim, p)                                # no new milestone
+        self.assertEqual(len(sim.player_notices), n1)
+        self.assertEqual(sim.friend_milestones.get(o.rid), 3)  # a confidant
+
+    def test_matchmaking_sparks_a_courtship(self):
+        import random
+        from engine import social
+        sim, p = self._game()
+        a, b = self._adults(sim)[0], self._adults(sim)[1]
+        for o in (a, b):
+            o.rel(p.rid).trust = 100
+        a.rel(b.rid).affinity = b.rel(a.rid).affinity = 10
+        # ensure both are free to be courted
+        for o in (a, b):
+            for rl in o.rels.values():
+                if rl.bond in ("partner", "courting"):
+                    rl.bond = "acquaintance"
+        p.reputation = 50
+        sim.rng = random.Random(1)                            # a low first roll → success
+        out, _ = social.make_match(sim, p, a, b)
+        self.assertGreater(a.rel(b.rid).attraction, 0)
+        self.assertEqual(sim.matches_made, [[a.rid, b.rid]])
+
+    def test_matchmaking_refuses_the_attached(self):
+        from engine import social
+        sim, p = self._game()
+        a, b = self._adults(sim)[0], self._adults(sim)[1]
+        a.rels[b.rid].bond = "partner" if b.rid in a.rels else "acquaintance"
+        a.rel(b.rid).bond = "partner"
+        ok, why = social.can_match(sim, p, a, b)
+        self.assertFalse(ok)
+
+    def test_overture_fires_and_is_a_gift(self):
+        import random
+        from engine import social
+        sim, p = self._game()
+        o = self._adults(sim)[0]
+        o.rel(p.rid).trust, o.rel(p.rid).affinity = 55, 50
+        sim.tick = 5 * TICKS_PER_DAY
+        fired = False
+        for s in range(12):
+            sim._streams["social"] = random.Random(s)
+            sim._last_overture_day = -999
+            social.daily(sim)
+            if any("bonds" in n for n in sim.player_notices):
+                fired = True
+                break
+        self.assertTrue(fired)
+
+    def test_social_headless_byte_identical(self):
+        a = Sim(11, 25, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 25, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.friend_milestones, {})
+        self.assertEqual(a.matches_made, [])
+
+    def test_social_round_trips(self):
+        sim, p = self._game()
+        sim.friend_milestones = {3: 2}
+        sim.matches_made = [[1, 2]]
+        path = os.path.join(os.path.dirname(__file__), "_social_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.friend_milestones, {3: 2})
+        self.assertEqual(sim2.matches_made, [[1, 2]])
+
+
+class TestNotoriety(unittest.TestCase):
+    """Phase 1.18: the heat meter & the villain's win — player-only (heat rises
+    only from REPL verbs; daily() no-ops with no player) → byte-identical."""
+
+    def _game(self, seed=360):
+        sim = Sim(seed, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def test_heat_rises_and_marks_a_wrong(self):
+        from engine import notoriety
+        sim, p = self._game()
+        notoriety.heat(sim, 30, "a deed", wrong=True)
+        self.assertEqual(sim.notoriety, 30)
+        self.assertTrue(sim.did_wrong)
+        self.assertEqual(notoriety.band(sim), "whispered about")
+
+    def test_heat_cools_daily(self):
+        from engine import notoriety
+        sim, p = self._game()
+        sim.notoriety = 30
+        notoriety.daily(sim)
+        self.assertLess(sim.notoriety, 30)
+
+    def test_spread_verb_raises_heat(self):
+        sim, p = self._game()
+        # someone to whisper to, and about
+        for o in sim.residents:
+            if o.alive and not o.is_player and not sim._is_child(o):
+                o.location = p.location; o.travel_until = 0; o.action = "idle"
+        player_mod.execute(sim, p, "spread " + next(
+            o.short for o in sim.residents if o.alive and not o.is_player
+            and not sim._is_child(o)))
+        self.assertGreater(sim.notoriety, 0)
+        self.assertTrue(sim.did_wrong)
+
+    def test_villain_aspiration_ticks(self):
+        from engine import notoriety, aspire
+        sim, p = self._game()
+        notoriety.heat(sim, 15, "a deed", wrong=True)       # under clean_band already
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("unsuspected", [])
+        self.assertIn("deed", prog)
+        self.assertIn("cool", prog)
+
+    def test_heat_is_player_only(self):
+        from engine import notoriety
+        sim = Sim(360, 0, Tuning())                          # no player
+        notoriety.heat(sim, 50, "nobody")
+        self.assertEqual(sim.notoriety, 0.0)
+
+    def test_notoriety_headless_byte_identical(self):
+        a = Sim(11, 25, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 25, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.notoriety, 0.0)
+        self.assertFalse(a.did_wrong)
+
+    def test_notoriety_round_trips(self):
+        sim, p = self._game()
+        sim.notoriety = 33.0
+        sim.did_wrong = True
+        path = os.path.join(os.path.dirname(__file__), "_noto_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.notoriety, 33.0)
+        self.assertTrue(sim2.did_wrong)
+
+
 class TestCompanions(unittest.TestCase):
     """Phase 1.13: an animal companion — a bond that feeds the spine, all
     player-only → byte-identical headless."""

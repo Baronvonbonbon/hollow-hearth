@@ -151,6 +151,25 @@ def _traded_abroad(sim):
     return bool(getattr(sim, "traded_abroad", False))
 
 
+def _confidants(sim, player, n):
+    from . import social
+    return len(social.confidants(sim, player)) >= n
+
+
+def _made_match(sim, n):
+    from . import social
+    return len(social.matches(sim)) >= n
+
+
+def _did_wrong(sim):
+    return bool(getattr(sim, "did_wrong", False))
+
+
+def _heat_clean(sim):
+    from . import notoriety
+    return _did_wrong(sim) and notoriety.level(sim) <= sim.tuning.notoriety.clean_band
+
+
 def _has_background(sim):
     from . import background
     return background.of(sim) is not None
@@ -267,6 +286,30 @@ ASPIRATIONS = [
           lambda s, p: _traded_abroad(s)),
          ("world", "see all the neighbouring places",
           lambda s, p: _travelled(s, 3)),
+     ]},
+    {"key": "unsuspected", "title": "The One They Never Suspected",
+     "blurb": "There is a darker way to be remembered — or rather, not. Do a "
+              "wrong the valley would damn, cool the talk to nothing, and stand a "
+              "pillar all the while.",
+     "milestones": [
+         ("deed", "do a wrong the valley would damn you for",
+          lambda s, p: _did_wrong(s)),
+         ("cool", "let the talk of it die back to nothing",
+          lambda s, p: _heat_clean(s)),
+         ("pillar", "and stand respected all the while — the last soul they'd suspect",
+          lambda s, p: _heat_clean(s) and p.standing() >= s.tuning.notoriety.respect_min
+          and not s.player_jailed),
+     ]},
+    {"key": "matchmaker", "title": "The Heart of the Town",
+     "blurb": "Be the one the valley confides in — and the one who brings hearts "
+              "together.",
+     "milestones": [
+         ("confide", "become someone's confidant",
+          lambda s, p: _confidants(s, p, 1)),
+         ("match", "spark a courtship between two souls",
+          lambda s, p: _made_match(s, 1)),
+         ("pillar", "hold three confidants at once",
+          lambda s, p: _confidants(s, p, 3)),
      ]},
     {"key": "self", "title": "A Life Worth Remembering",
      "blurb": "Know who you are and why you came — and keep the moments that "
