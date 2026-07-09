@@ -389,6 +389,16 @@ class RomanceTuning:
 
 
 @dataclass
+class CollectTuning:
+    """The collection pillar (phase 1.7) — foraging, fishing, relics."""
+    forage_hours: int = 2
+    fish_hours: int = 3
+    search_relic_chance: float = 0.4    # a fruitless search of old ground may
+                                        # still turn up a relic
+    donate_standing: float = 3.0        # giving to the cabinet earns regard
+
+
+@dataclass
 class AspireTuning:
     """Aspirations — soft-goal tracks (phase 1.6). Warm payoffs, never a fail."""
     milestone_reputation: float = 2.0   # a step earns a little standing
@@ -809,6 +819,7 @@ class Tuning:
     family: FamilyTuning = field(default_factory=FamilyTuning)
     warmth: WarmthTuning = field(default_factory=WarmthTuning)
     aspire: AspireTuning = field(default_factory=AspireTuning)
+    collect: CollectTuning = field(default_factory=CollectTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

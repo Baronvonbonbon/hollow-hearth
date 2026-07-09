@@ -47,6 +47,10 @@ Commands:
   garden                     plant and tend your patch (free meals, quiet head)
   give <name> a <thing>      press a token on someone dear (suit it to their nature)
   treasures                  what you hold dear (and what a night-thief could take)
+  forage                     gather wild plants & mushrooms (open ground, in season)
+  fish                       cast a line at the millpond or the old bridge
+  catalogue                  what you've found of the valley — flora, fauna, relics
+  donate <name>              give a specimen to the town's cabinet
   plant <crop> / harvest     work seasonal rows (turnips, herbs, flax, pumpkins…)
   coop <hen|goat> / feed     keep beasts that give if fed daily
   cook <dish> / craft <good> the larder into meals & goods (some giftable)
@@ -883,18 +887,35 @@ def cmd_follow(sim, player, args):
     return f"you shadow {first(target)}:\n" + "\n".join(seen), 0
 
 
+def _maybe_relic(sim, player, place):
+    """Searching old ground may turn up a relic for the catalogue — and some
+    relics carry a scrap of folklore that is really a cold lead (1.7)."""
+    from engine import collect
+    if place not in collect.RELIC_PLACES \
+            or sim.rng.random() >= sim.tuning.collect.search_relic_chance:
+        return None
+    key, new, lore = collect.unearth_relic(sim)
+    tag = " — new for the catalogue!" if new else " (you have one already)"
+    line = f"in the old ground, you turn up {key}{tag}"
+    if lore:
+        line += f"\n  an old story clings to it: {lore}"
+    return line
+
+
 def cmd_search(sim, player, args):
     place = _find_place(sim, args) if args else player.location
     if place != player.location:
         return "you must be there to search it.", 0
-    if not sim.mystery:
-        return "you poke around and find dust.", sim.tuning.player.search_ticks
-    c = sim.mystery.search(sim, player, place)
-    if c:
-        return f"tucked away, you find it: “{c.text}”", \
-            sim.tuning.player.search_ticks
-    return "you poke around and find nothing of note.", \
-        sim.tuning.player.search_ticks
+    st = sim.tuning.player.search_ticks
+    if sim.mystery:
+        c = sim.mystery.search(sim, player, place)
+        if c:
+            return f"tucked away, you find it: “{c.text}”", st
+    relic = _maybe_relic(sim, player, place)
+    if relic:
+        return relic, st
+    return ("you poke around and find nothing of note." if sim.mystery
+            else "you poke around and find dust."), st
 
 
 def cmd_routine(sim, player, args):
@@ -1484,6 +1505,60 @@ def cmd_larder(sim, player, args):
             kinds[a["kind"]] = kinds.get(a["kind"], 0) + 1
         lines.append("  coop: " + ", ".join(f"{n} {k}" for k, n in kinds.items()))
     return "\n".join(lines), 0
+
+
+# --------------------------------------------------- the collection pillar (1.7)
+def cmd_forage(sim, player, args):
+    """Gather a wild thing — plants, berries, mushrooms — from open ground, in
+    season. It goes to your catalogue."""
+    from engine import collect
+    ct = sim.tuning.collect
+    p = sim.town.places[player.location]
+    got, res = collect.forage(sim, p.kind)
+    if got is None:
+        return res, 0
+    tail = " — a new find for the catalogue!" if res \
+        else " (you've one of those already)"
+    return f"you work the hedgerows and the wild ground: {got}{tail}", \
+        ct.forage_hours * TICKS_PER_HOUR
+
+
+def cmd_fish(sim, player, args):
+    """Cast a line where there's water — the millpond or the old bridge."""
+    from engine import collect
+    ct = sim.tuning.collect
+    if player.location not in collect.WATER:
+        return "you'd want water for that — the millpond, or the old bridge.", 1
+    got, new = collect.fish(sim)
+    tail = " — new for the catalogue!" if new else " (you've one already)"
+    return f"you cast a line, and after a while land a {got}{tail}", \
+        ct.fish_hours * TICKS_PER_HOUR
+
+
+def cmd_catalogue(sim, player, args):
+    """What you've found of the valley — flora, fauna, and old relics."""
+    from engine import collect
+    return "\n".join(collect.catalogue_lines(sim)), 0
+
+
+def cmd_donate(sim, player, args):
+    """Give a specimen from your catalogue to the town's cabinet. Usage:
+    donate <name>."""
+    from engine import collect
+    ct = sim.tuning.collect
+    q = (args or "").strip().lower()
+    if not q:
+        return "donate what? (see your 'catalogue')", 0
+    found = set().union(*sim.player_collection.values())
+    match = next((k for k in sorted(found) if q in k.lower()), None)
+    if match is None:
+        return f"you've nothing like '{args}' in your catalogue to give.", 0
+    if match in sim.town_collection:
+        return f"the town's cabinet already has {match}.", 0
+    collect.donate(sim, match)
+    player.reputation = clampi(player.reputation + ct.donate_standing, -50, 50)
+    return f"you give {match} to the town's cabinet — folk will come to see " \
+           f"it, and think the better of you for it.", 2
 
 
 def cmd_apply(sim, player, args):
@@ -2476,6 +2551,9 @@ COMMANDS = {
     "plant": cmd_plant, "harvest": cmd_harvest, "coop": cmd_coop,
     "feed": cmd_feed, "cook": cmd_cook, "craft": cmd_craft, "sell": cmd_sell,
     "larder": cmd_larder,
+    "forage": cmd_forage, "fish": cmd_fish, "donate": cmd_donate,
+    "catalogue": cmd_catalogue, "catalog": cmd_catalogue,
+    "collection": cmd_catalogue,
     "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
     "court": cmd_court, "propose": cmd_propose,
     "leave": cmd_leave, "confront": cmd_confront, "forgive": cmd_forgive,

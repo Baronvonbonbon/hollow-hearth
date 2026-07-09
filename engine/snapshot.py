@@ -228,6 +228,9 @@ def to_state(sim):
         "aspire_focus": sim.aspire_focus,
         "aspire_offered": list(sim.aspire_offered),
         "player_titles": list(sim.player_titles),
+        "player_collection": {k: sorted(v)
+                              for k, v in sim.player_collection.items()},
+        "town_collection": sorted(sim.town_collection),
         "drama": sim.__dict__.get("_drama"),
         "threat_cd": [[a, b, d] for (a, b), d
                       in sim.__dict__.get("_threat_cd", {}).items()],
@@ -328,6 +331,10 @@ def from_state(state, tuning=None):
     sim.aspire_focus = state.get("aspire_focus")
     sim.aspire_offered = list(state.get("aspire_offered", []) or [])
     sim.player_titles = list(state.get("player_titles", []) or [])
+    pc = state.get("player_collection") or {}
+    sim.player_collection = {k: set(pc.get(k, []))
+                             for k in ("forage", "fish", "relic")}
+    sim.town_collection = set(state.get("town_collection", []) or [])
     if state.get("drama") is not None:
         sim._drama = state["drama"]
     sim._threat_cd = {(a, b): d for a, b, d in state.get("threat_cd", [])}

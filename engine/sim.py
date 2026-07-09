@@ -86,6 +86,9 @@ class Sim:
         self.aspire_focus = None         # the track you've set your heart on
         self.aspire_offered = []         # keys the town has already suggested
         self.player_titles = []          # titles earned from fulfilled aspirations
+        self.player_collection = {"forage": set(), "fish": set(),
+                                  "relic": set()}   # phase 1.7: what you've found
+        self.town_collection = set()     # specimens given to the town's cabinet
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
         self.gathering = None            # (tick, place, text): funeral etc.

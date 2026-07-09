@@ -2540,6 +2540,76 @@ class TestAspire(unittest.TestCase):
         self.assertEqual(sim2.player_titles, ["A Roof of My Own"])
 
 
+class TestCollect(unittest.TestCase):
+    """Phase 1.7: the collection pillar — forage, fish, relics, catalogue."""
+
+    def _game(self):
+        sim = Sim(360, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def test_forage_adds_to_catalogue(self):
+        sim, p = self._game()
+        p.location = "the Fields"
+        out = player_mod.execute(sim, p, "forage")
+        self.assertIn("catalogue", out)
+        self.assertTrue(sim.player_collection["forage"])
+
+    def test_forage_refused_indoors(self):
+        sim, p = self._game()
+        p.location = "the Tavern"
+        out = player_mod.execute(sim, p, "forage")
+        self.assertIn("nothing to forage", out)
+
+    def test_fish_needs_water(self):
+        sim, p = self._game()
+        p.location = "the Fields"
+        self.assertIn("water", player_mod.execute(sim, p, "fish"))
+        p.location = "the millpond"
+        player_mod.execute(sim, p, "fish")
+        self.assertTrue(sim.player_collection["fish"])
+
+    def test_search_can_unearth_a_relic(self):
+        sim, p = self._game()
+        p.location = "the Churchyard"
+        sim.tuning.collect.search_relic_chance = 1.0   # force it
+        out = player_mod.execute(sim, p, "search")
+        self.assertIn("turn up", out)
+        self.assertTrue(sim.player_collection["relic"])
+
+    def test_donate_gives_to_the_town_and_pays(self):
+        from engine import collect
+        sim, p = self._game()
+        sim.player_collection["relic"].add("a Roman coin")
+        rep0 = p.reputation
+        player_mod.execute(sim, p, "donate roman")
+        self.assertIn("a Roman coin", sim.town_collection)
+        self.assertGreater(p.reputation, rep0)
+
+    def test_cabinet_aspiration_ticks(self):
+        sim, p = self._game()
+        p.location = "the Fields"
+        player_mod.execute(sim, p, "forage")
+        self.assertIn("wild", sim.aspire_progress.get("cabinet", []))
+
+    def test_collection_is_headless_byte_identical(self):
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_collection_round_trips(self):
+        sim, p = self._game()
+        sim.player_collection["forage"].add("morels")
+        sim.player_collection["fish"].add("pike")
+        sim.town_collection.add("a clay pipe")
+        path = os.path.join(os.path.dirname(__file__), "_collect_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertIn("morels", sim2.player_collection["forage"])
+        self.assertIn("pike", sim2.player_collection["fish"])
+        self.assertIn("a clay pipe", sim2.town_collection)
+
+
 class TestAging(unittest.TestCase):
     """Full aging (1.4g): ages advance a year each season, children come of age,
     elders sicken and die on an ongoing curve, and the player ages too."""

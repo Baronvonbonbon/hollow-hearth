@@ -61,6 +61,15 @@ def _cooked_dish(sim, p):
     return any(farm.have(sim, c) for c in farm.COOK)
 
 
+def _col_has(sim, cat):
+    return len(sim.player_collection.get(cat, ())) >= 1
+
+
+def _season_foraged(sim, p):
+    from . import collect
+    return collect.season_complete(sim)
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -113,6 +122,20 @@ ASPIRATIONS = [
           lambda s, p: _cooked_dish(s, p)),
          ("beast", "keep a beast in the coop",
           lambda s, p: bool(s.player_animals)),
+     ]},
+    {"key": "cabinet", "title": "The Full Cabinet",
+     "blurb": "Know the valley completely — every wild thing, fish, and relic.",
+     "milestones": [
+         ("wild", "spot your first wild thing",
+          lambda s, p: _col_has(s, "forage")),
+         ("fish", "land a fish",
+          lambda s, p: _col_has(s, "fish")),
+         ("relic", "unearth a relic from the old ground",
+          lambda s, p: _col_has(s, "relic")),
+         ("season", "forage a whole season through",
+          _season_foraged),
+         ("give", "give a specimen to the town's cabinet",
+          lambda s, p: bool(s.town_collection)),
      ]},
     {"key": "case", "title": "The Case That Haunts Me",
      "blurb": "There is something wrong in the valley. See it through.",
