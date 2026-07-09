@@ -410,6 +410,25 @@ class CollectTuning:
 
 
 @dataclass
+class HobbiesTuning:
+    """Expressive hobbies & performance (phase 1.14). Player-only → byte-identical
+    headless. XP rides the 1.8 skill curve (SkillsTuning)."""
+    perform_hours: int = 2
+    base_lift: float = 0.3             # a room's spirits-lift at level 1
+    lift_per_level: float = 0.08
+    affinity: float = 3.0              # how each listener warms to you
+    standing_base: float = 1.0
+    standing_per_head: float = 0.8     # standing per soul in the audience
+    head_cap: int = 6                  # ...counted up to here
+    venue_bonus: float = 0.15          # performing at any live gathering
+    venue_match_bonus: float = 0.35    # ...at the gathering that suits the turn
+    festival_bonus: float = 0.4        # ...amid a festival in the square
+    carve_level: int = 3               # whittling yields a keepsake from here up
+    encore_cooldown_hours: int = 8     # a room soon tires of an encore...
+    encore_floor: float = 0.2          # ...and a too-soon repeat earns little standing
+
+
+@dataclass
 class CompanionsTuning:
     """An animal companion (phase 1.13). Player-only → byte-identical headless."""
     adopt_affection: float = 0.3
@@ -946,6 +965,7 @@ class Tuning:
     uncanny: UncannyTuning = field(default_factory=UncannyTuning)
     companions: CompanionsTuning = field(default_factory=CompanionsTuning)
     letters: LettersTuning = field(default_factory=LettersTuning)
+    hobbies: HobbiesTuning = field(default_factory=HobbiesTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

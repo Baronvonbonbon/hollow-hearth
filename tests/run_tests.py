@@ -2784,6 +2784,97 @@ class TestCivic(unittest.TestCase):
         self.assertTrue(sim2.revel_revived)
 
 
+class TestHobbies(unittest.TestCase):
+    """Phase 1.14: expressive hobbies performed to a room — player-only, no daily
+    hook → byte-identical headless."""
+
+    def _crowd(self, seed=42, n=4):
+        sim = Sim(seed, 40, Tuning())
+        p = player_mod.make_player(sim)
+        player_mod.advance(sim, 60, p)
+        p.location = "the Tavern"
+        got = []
+        for o in sim.residents:
+            if o.alive and not o.is_player and not sim._is_child(o):
+                o.location = "the Tavern"; o.travel_until = 0; o.action = "idle"
+                o.rel(p.rid).affinity = 20
+                got.append(o)
+                if len(got) >= n:
+                    break
+        return sim, p, got
+
+    def test_perform_moves_the_room_and_earns_standing(self):
+        from engine import hobbies
+        sim, p, crowd = self._crowd()
+        rep0 = p.reputation
+        aff0 = crowd[0].rel(p.rid).affinity
+        out, _ = hobbies.perform(sim, p, "fiddle")
+        self.assertGreater(p.reputation, rep0)
+        self.assertGreater(crowd[0].rel(p.rid).affinity, aff0)
+
+    def test_performing_trains_the_hobby(self):
+        from engine import hobbies, skills
+        sim, p, crowd = self._crowd()
+        xp0 = sim.player_skills.get("song", 0.0)
+        hobbies.perform(sim, p, "song")
+        self.assertGreater(sim.player_skills.get("song", 0.0), xp0)
+
+    def test_empty_room_is_just_practice(self):
+        from engine import hobbies
+        sim = Sim(42, 40, Tuning())
+        p = player_mod.make_player(sim)
+        player_mod.advance(sim, 60, p)
+        # a place with no one else about
+        for pl in sim.town.places:
+            if not any(o.location == pl and not o.is_player and o.alive
+                       for o in sim.residents):
+                p.location = pl
+                break
+        rep0 = p.reputation
+        out, _ = hobbies.perform(sim, p, "tale")
+        self.assertIn("practice", out)
+        self.assertEqual(p.reputation, rep0)             # no crowd, no standing
+
+    def test_encore_earns_little(self):
+        from engine import hobbies
+        sim, p, crowd = self._crowd()
+        hobbies.perform(sim, p, "fiddle")
+        r1 = p.reputation
+        hobbies.perform(sim, p, "fiddle")               # immediate encore
+        r2 = p.reputation
+        self.assertLess(r2 - r1, 2.0)
+
+    def test_whittling_yields_a_carving(self):
+        from engine import hobbies
+        sim, p, crowd = self._crowd()
+        sim.player_skills["whittling"] = sim.tuning.skills.xp_per_level * 3  # lvl 4
+        ks0 = len(getattr(p, "keepsakes", []))
+        out, _ = hobbies.perform(sim, p, "whittling")
+        self.assertGreater(len(p.keepsakes), ks0)
+
+    def test_entertainer_aspiration_ticks(self):
+        from engine import hobbies, aspire
+        sim, p, crowd = self._crowd()
+        hobbies.perform(sim, p, "fiddle")
+        aspire.check(sim, p)
+        self.assertIn("perform", sim.aspire_progress.get("entertainer", []))
+
+    def test_hobbies_headless_byte_identical(self):
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_hobby_xp_round_trips(self):
+        sim = Sim(42, 0, Tuning())
+        p = player_mod.make_player(sim)
+        sim.player_skills["fiddle"] = 9.0
+        path = os.path.join(os.path.dirname(__file__), "_hobby_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.player_skills.get("fiddle"), 9.0)
+
+
 class TestCompanions(unittest.TestCase):
     """Phase 1.13: an animal companion — a bond that feeds the spine, all
     player-only → byte-identical headless."""

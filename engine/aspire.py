@@ -113,6 +113,11 @@ def _child_grown(sim, p):
     return bool(legacy.heirs(sim, p))
 
 
+def _hobby_at(sim, lvl):
+    from . import skills, hobbies
+    return any(skills.level(sim, k) >= lvl for k in hobbies.HOBBIES)
+
+
 def _has_companion(sim):
     from . import companions
     return companions.has_pet(sim)
@@ -213,6 +218,16 @@ ASPIRATIONS = [
           _season_foraged),
          ("give", "give a specimen to the town's cabinet",
           lambda s, p: bool(s.town_collection)),
+     ]},
+    {"key": "entertainer", "title": "The Village Entertainer",
+     "blurb": "Take up a turn — the fiddle, a song, a tale — and move a room.",
+     "milestones": [
+         ("take", "grow skilled at a hobby (level 2)",
+          lambda s, p: _hobby_at(s, 2)),
+         ("perform", "perform to a room",
+          lambda s, p: bool(s.__dict__.get("_performed"))),
+         ("known", "become a known performer (level 4)",
+          lambda s, p: _hobby_at(s, 4)),
      ]},
     {"key": "kinship", "title": "A Bond Beyond Words",
      "blurb": "Gather the quiet companionships — a faithful beast, warm letters.",

@@ -77,6 +77,9 @@ Commands:
   walk / companion           walk your companion, or see how it fares
   letters / reply <name>     read friendly post; write back (a slow, warm bond)
   send <name> <thing>        post a care package — your cooking or a keepsake
+  hobbies / perform <hobby>  the fiddle, a song, a tale, whittling — play them to
+                             a room to move it and earn standing (best at a
+                             fitting gathering, or a festival)
   cook <dish> / craft <good> the larder into meals & goods (some giftable)
   sell <item> [n]            sell produce & wares at market (a living of your own)
   larder                     your holding: larder, rows, coop
@@ -2740,6 +2743,28 @@ def cmd_skills(sim, player, args):
     return "\n".join(skills.skills_lines(sim)), 0
 
 
+def cmd_hobbies(sim, player, args):
+    """Your hobbies — the fiddle, a song, a tale, the whittling knife. They grow
+    with practice, and can be 'perform'ed to a room."""
+    from engine import hobbies
+    return "\n".join(hobbies.hobbies_lines(sim)), 0
+
+
+def cmd_perform(sim, player, args):
+    """Perform a hobby to whoever's in the room — it lifts spirits, warms folk to
+    you, and earns standing (most at the venue that suits it, or a festival).
+    Usage: perform <fiddle|song|tale|whittling>."""
+    from engine import hobbies
+    q = (args or "").strip()
+    if not q:
+        return ("perform what? " + ", ".join(hobbies.HOBBIES) +
+                "  (see 'hobbies')", 0)
+    key = hobbies.match(q)
+    if key is None:
+        return f"you don't take up '{args}'. (fiddle, song, tale, whittling)", 0
+    return hobbies.perform(sim, player, key)
+
+
 def cmd_aspirations(sim, player, args):
     """Your journal of aspirations — the soft goals that give a life its shape."""
     from engine import aspire
@@ -2902,6 +2927,7 @@ COMMANDS = {
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "aspirations": cmd_aspirations, "aspire": cmd_aspire,
     "journal": cmd_aspirations, "goals": cmd_aspirations, "skills": cmd_skills,
+    "hobbies": cmd_hobbies, "hobby": cmd_hobbies, "perform": cmd_perform,
     "status": cmd_status,
 }
 
