@@ -61,6 +61,11 @@ Commands:
   fish                       cast a line at the millpond or the old bridge
   catalogue                  what you've found of the valley — flora, fauna, relics
   donate <name>              give a specimen to the town's cabinet
+  folklore                   the valley's legends — tales heard, and cold cases
+  hear                       hear a legend from an elder (or sense one on haunted
+                             ground) — some are old crimes half-forgotten
+  lay <legend>               lay a cold case to rest (know it, hold its token,
+                             stand where it lies)
   projects                   the town's works — what's afoot, and how far along
   contribute <name>          lead a civic work (who helps you IS the town's regard;
                              a finished work heals the valley's darker weather)
@@ -921,6 +926,10 @@ def _maybe_relic(sim, player, place):
     line = f"in the old ground, you turn up {key}{tag}"
     if lore:
         line += f"\n  an old story clings to it: {lore}"
+        from engine import folklore                # the relic is a legend's token
+        lg = folklore.legend_for_token(key)        # — you come to know the tale
+        if lg and folklore.learn(sim, lg["key"]):
+            line += f"\n  (you now know the legend: {lg['name']} — see 'folklore')"
     return line
 
 
@@ -1731,6 +1740,43 @@ def cmd_donate(sim, player, args):
     player.reputation = clampi(player.reputation + ct.donate_standing, -50, 50)
     return f"you give {match} to the town's cabinet — folk will come to see " \
            f"it, and think the better of you for it.", 2
+
+
+def cmd_folklore(sim, player, args):
+    """The valley's legends — the tales you've heard, and which are old cold
+    cases you might lay to rest."""
+    from engine import folklore
+    return "\n".join(folklore.folklore_lines(sim)), 0
+
+
+def cmd_hear(sim, player, args):
+    """Hear a local legend from an elder on hand (the Tavern, the churchyard
+    bench). Standing on haunted ground, you may sense one unaided."""
+    from engine import folklore
+    # on haunted ground, the place itself may tell you
+    sensed = folklore.sense(sim, player) if not args else None
+    if sensed is not None:
+        return (f"Standing here, you feel the story that clings to the place: "
+                f"{sensed['name']}. \"{sensed['tell']}\"", 2)
+    return folklore.hear(sim, player)
+
+
+def cmd_lay(sim, player, args):
+    """Lay a cold legend to rest — you must know it, hold the token the ground
+    kept of it, and stand where it lies. Usage: lay <legend>."""
+    from engine import folklore
+    q = (args or "").strip()
+    if not q:
+        cold = [lg for lg in folklore.LEGENDS if lg["cold"]
+                and lg["key"] in folklore.known(sim)
+                and lg["key"] not in folklore.laid(sim)]
+        if not cold:
+            return "no cold case you know is ready to be laid to rest.", 0
+        return "lay which? " + ", ".join(lg["name"] for lg in cold), 0
+    lg = folklore.match(sim, q)
+    if lg is None:
+        return f"no legend like '{args}' (see 'folklore').", 0
+    return folklore.lay(sim, player, lg["key"])
 
 
 def cmd_projects(sim, player, args):
@@ -2767,6 +2813,8 @@ COMMANDS = {
     "collection": cmd_catalogue,
     "projects": cmd_projects, "project": cmd_projects,
     "contribute": cmd_contribute, "compete": cmd_compete,
+    "folklore": cmd_folklore, "legends": cmd_folklore, "hear": cmd_hear,
+    "lay": cmd_lay,
     "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
     "court": cmd_court, "propose": cmd_propose,
     "leave": cmd_leave, "confront": cmd_confront, "forgive": cmd_forgive,

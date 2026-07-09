@@ -255,6 +255,8 @@ def to_state(sim):
         "upbringing": {str(rid): u for rid, u in sim.upbringing.items()},
         "family_legacy": sim.family_legacy,
         "last_child_day": sim.__dict__.get("_last_child_day", -999),
+        "legends_known": sorted(sim.legends_known),
+        "legends_laid": sorted(sim.legends_laid),
         "player_garden": sim.player_garden,
         "player_plots": [dict(p) for p in sim.player_plots],
         "player_animals": [dict(a) for a in sim.player_animals],
@@ -373,6 +375,8 @@ def from_state(state, tuning=None):
                       for rid, u in (state.get("upbringing") or {}).items()}
     sim.family_legacy = state.get("family_legacy")
     sim._last_child_day = state.get("last_child_day", -999)
+    sim.legends_known = set(state.get("legends_known", []) or [])
+    sim.legends_laid = set(state.get("legends_laid", []) or [])
     sim.player_garden = state.get("player_garden")
     sim.player_plots = [dict(p) for p in state.get("player_plots", []) or []]
     sim.player_animals = [dict(a) for a in state.get("player_animals", []) or []]

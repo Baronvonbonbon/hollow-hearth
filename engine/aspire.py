@@ -113,6 +113,15 @@ def _child_grown(sim, p):
     return bool(legacy.heirs(sim, p))
 
 
+def _legends_known(sim, n):
+    from . import folklore
+    return len(folklore.known(sim)) >= n
+
+
+def _ghost_laid(sim):
+    return bool(getattr(sim, "legends_laid", None))
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -189,6 +198,16 @@ ASPIRATIONS = [
           _season_foraged),
          ("give", "give a specimen to the town's cabinet",
           lambda s, p: bool(s.town_collection)),
+     ]},
+    {"key": "memory", "title": "Keeper of the Valley's Memory",
+     "blurb": "Learn the old tales — and lay to rest the griefs beneath them.",
+     "milestones": [
+         ("heard", "hear a legend of the valley",
+          lambda s, p: _legends_known(s, 1)),
+         ("versed", "come to know half its tales",
+          lambda s, p: _legends_known(s, 3)),
+         ("laid", "lay an old grief to rest",
+          lambda s, p: _ghost_laid(s)),
      ]},
     {"key": "line", "title": "A Family Line",
      "blurb": "Raise up children, and a name the valley will remember.",

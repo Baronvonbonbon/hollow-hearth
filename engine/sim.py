@@ -105,6 +105,8 @@ class Sim:
         self.player_comfort = 0          # furnishings in your own place
         self.player_decor = []           # phase 1e: decorative pieces (home charm)
         self.home_items = []             # phase 1.10: named furniture, styled & placed
+        self.legends_known = set()       # phase 1.12: folklore the player has heard
+        self.legends_laid = set()        # cold legends the player has laid to rest
         self.upbringing = {}             # phase 1.11: child_rid -> how you raised them
         self.family_legacy = None        # phase 1.11: the family line's name & renown
         self._last_child_day = -999      # spacing between the player's children
@@ -289,6 +291,10 @@ class Sim:
         cur = r.location
         r.pursuing = None
         r.watching = -1
+        # superstition (1.12) colours behaviour ONLY when dialled up; the guard
+        # short-circuits to False by default, so a classic town is byte-identical
+        ut = self.tuning.uncanny
+        superstitious = ut.superstition > 0
 
         def add(score, action, place):
             if place not in self.town.places:
@@ -300,6 +306,11 @@ class Sim:
             if (r.warned and is_night(t) and "isolated" in p.tags
                     and action in ("socialize", "relax")):
                 return
+            # ...and, at the dark of the moon, so do the timid and devout
+            if superstitious:
+                from . import folklore
+                if folklore.superstitious_avoidance(self, r, place, action):
+                    return
             score -= tn.travel_cost * self.town.travel_ticks(cur, place)
             cands.append((score, action, place))
 
@@ -874,6 +885,8 @@ class Sim:
         r.alive = False
         r.location = "— gone —"
         self.record("death", r, None, f"{r.name} has died in the night.")
+        from . import folklore                # fresh ground for the haunting layer
+        folklore.mark_unquiet(self, r.home)   # (a harmless note unless dialled on)
         heirs = [o for o in self.residents if o.alive
                  and o.rel(r.rid).bond in ("partner", "family")]
         if heirs and r.wealth > 0:
@@ -992,6 +1005,8 @@ class Sim:
                 keepsakes.daily(self)
                 from . import decor        # ...and a handsome, well-made one more
                 decor.daily(self)
+                from . import folklore     # ...and the valley's unquiet ground,
+                folklore.uncanny_daily(self)  # if the uncanny is dialled on (else off)
                 from . import farm        # ...crops ripen, the coop lays
                 farm.daily(self)
                 from . import justice

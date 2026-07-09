@@ -2784,6 +2784,99 @@ class TestCivic(unittest.TestCase):
         self.assertTrue(sim2.revel_revived)
 
 
+class TestFolklore(unittest.TestCase):
+    """Phase 1.12: the valley's legends (a set + cold cases) and the uncanny
+    (dial-off → byte-identical when off)."""
+
+    def _game(self):
+        sim = Sim(360, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def test_sense_a_legend_on_haunted_ground(self):
+        from engine import folklore
+        sim, p = self._game()
+        p.location = "the millpond"
+        player_mod.execute(sim, p, "hear")
+        self.assertIn("drowned", sim.legends_known)
+
+    def test_hear_from_an_elder(self):
+        from engine import folklore
+        sim, p = self._game()
+        p.location = "the Schoolhouse"          # no legend clings here
+        elder = max((o for o in sim.residents if o.alive and not o.is_player),
+                    key=lambda o: o.age)
+        elder.location = "the Schoolhouse"; elder.travel_until = 0
+        elder.action = "idle"; elder.age = max(elder.age, 60)
+        n0 = len(sim.legends_known)
+        player_mod.execute(sim, p, "hear")
+        self.assertGreater(len(sim.legends_known), n0)
+
+    def test_relic_teaches_its_legend(self):
+        from engine import folklore
+        sim, p = self._game()
+        folklore.learn  # exists
+        lg = folklore.legend_for_token("a child's shoe")
+        self.assertIsNotNone(lg)
+        folklore.learn(sim, lg["key"])
+        self.assertIn(lg["key"], sim.legends_known)
+
+    def test_lay_a_cold_case_to_rest(self):
+        from engine import folklore
+        sim, p = self._game()
+        folklore.learn(sim, "crossroads")
+        sim.player_collection["relic"].add("a bone comb")
+        p.location = "the crossroads"
+        rep0 = p.reputation
+        out, _ = folklore.lay(sim, p, "crossroads")
+        self.assertIn("crossroads", sim.legends_laid)
+        self.assertGreater(p.reputation, rep0)
+
+    def test_lay_needs_token_and_place(self):
+        from engine import folklore
+        sim, p = self._game()
+        folklore.learn(sim, "crossroads")
+        ok, why = folklore.can_lay(sim, p, "crossroads")   # no token, wrong place
+        self.assertFalse(ok)
+        self.assertIn("a bone comb", why)                   # wants the token first
+
+    def test_memory_aspiration_ticks(self):
+        from engine import folklore, aspire
+        sim, p = self._game()
+        folklore.learn(sim, "drowned")
+        sim.player_collection["relic"].add("a child's shoe")
+        p.location = "the millpond"
+        folklore.lay(sim, p, "drowned")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("memory", [])
+        self.assertIn("heard", prog)
+        self.assertIn("laid", prog)
+
+    def test_uncanny_off_is_byte_identical(self):
+        a = Sim(11, 60, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 60, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.legends_known, set())
+
+    def test_uncanny_on_manifests_omens(self):
+        t = Tuning()
+        t.uncanny.haunt_chance = 0.9
+        c = Sim(11, 25, t, with_mystery=True); c.run()
+        d = Sim(11, 25, Tuning(), with_mystery=True); d.run()
+        # dialling it up changes the stream (omens in the chronicle)
+        self.assertNotEqual(c.events.stream_hash(), d.events.stream_hash())
+
+    def test_folklore_round_trip(self):
+        sim, p = self._game()
+        sim.legends_known = {"drowned", "mill-light"}
+        sim.legends_laid = {"drowned"}
+        path = os.path.join(os.path.dirname(__file__), "_folk_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.legends_known, {"drowned", "mill-light"})
+        self.assertEqual(sim2.legends_laid, {"drowned"})
+
+
 class TestLegacy(unittest.TestCase):
     """Phase 1.11: generational legacy — children, parenting, the family line,
     and the heir hand-off. All player-only → byte-identical headless."""

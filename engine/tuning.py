@@ -410,6 +410,22 @@ class CollectTuning:
 
 
 @dataclass
+class UncannyTuning:
+    """Folklore & the uncanny (phase 1.12). The FOLKLORE set (learning/laying
+    legends) is player-only. The uncanny ENGINE layer is DEFAULT OFF — both
+    superstition and haunt_chance at 0 → a classic town is byte-identical; dial
+    them up for the gothic register."""
+    lay_standing: float = 5.0           # regard for laying a cold case to rest
+    elder_age: int = 58                 # who's old enough to tell the old tales
+    # --- the uncanny engine layer (OFF by default) ---
+    superstition: float = 0.0           # >0: the timid/devout shun lonely ground
+    haunt_chance: float = 0.0           # >0: daily odds an omen manifests
+    moon_days: int = 28                 # the lunar cycle
+    dark_nights: int = 2                # nights per cycle counted as the dark moon
+    unquiet_days: int = 21              # how long fresh ground stays troubled
+
+
+@dataclass
 class LegacyTuning:
     """Generational legacy (phase 1.11) — children, parenting, the family line,
     and the heir hand-off. All player-driven → byte-identical headless."""
@@ -897,6 +913,7 @@ class Tuning:
     civic: CivicTuning = field(default_factory=CivicTuning)
     decor: DecorTuning = field(default_factory=DecorTuning)
     legacy: LegacyTuning = field(default_factory=LegacyTuning)
+    uncanny: UncannyTuning = field(default_factory=UncannyTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)
