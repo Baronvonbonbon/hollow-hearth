@@ -410,6 +410,36 @@ class CollectTuning:
 
 
 @dataclass
+class CompanionsTuning:
+    """An animal companion (phase 1.13). Player-only → byte-identical headless."""
+    adopt_affection: float = 0.3
+    feed_affection: float = 0.08
+    walk_affection: float = 0.12
+    walk_hours: int = 1
+    content_affection: float = 0.5     # above this, a daily comfort at home
+    company_cheer: float = 0.25
+    company_social: float = 0.06
+    neglect_decay: float = 0.15        # affection lost a day when neglected
+    stray_days: int = 4                # days unfed at 0 affection before it drifts off
+    cat_find_chance: float = 0.35      # odds a walk turns up a token
+    cat_relic_chance: float = 0.4      # of those, odds it's a catalogue relic
+
+
+@dataclass
+class LettersTuning:
+    """Friendly correspondence (phase 1.13). Player-only → byte-identical."""
+    letter_chance: float = 0.25        # daily odds a friend writes
+    letter_spacing_days: int = 3
+    inbox_cap: int = 6                 # unread letters that pile up before folk pause
+    confession_chance: float = 0.2     # of letters, odds it carries a lead
+    reply_affinity: float = 5.0
+    reply_trust: float = 4.0
+    package_affinity: float = 9.0
+    package_trust: float = 6.0
+    package_price: float = 6.0
+
+
+@dataclass
 class UncannyTuning:
     """Folklore & the uncanny (phase 1.12). The FOLKLORE set (learning/laying
     legends) is player-only. The uncanny ENGINE layer is DEFAULT OFF — both
@@ -914,6 +944,8 @@ class Tuning:
     decor: DecorTuning = field(default_factory=DecorTuning)
     legacy: LegacyTuning = field(default_factory=LegacyTuning)
     uncanny: UncannyTuning = field(default_factory=UncannyTuning)
+    companions: CompanionsTuning = field(default_factory=CompanionsTuning)
+    letters: LettersTuning = field(default_factory=LettersTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

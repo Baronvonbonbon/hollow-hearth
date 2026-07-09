@@ -72,6 +72,11 @@ Commands:
   compete                    join the seasonal contest while a festival's on
   plant <crop> / harvest     work seasonal rows (turnips, herbs, flax, pumpkins…)
   coop <hen|goat> / feed     keep beasts that give if fed daily
+  adopt <dog|cat> [name]     take in a companion (feed / walk it; a dog guards,
+                             a cat brings home odd finds)
+  walk / companion           walk your companion, or see how it fares
+  letters / reply <name>     read friendly post; write back (a slow, warm bond)
+  send <name> <thing>        post a care package — your cooking or a keepsake
   cook <dish> / craft <good> the larder into meals & goods (some giftable)
   sell <item> [n]            sell produce & wares at market (a living of your own)
   larder                     your holding: larder, rows, coop
@@ -1572,16 +1577,24 @@ def cmd_coop(sim, player, args):
 
 
 def cmd_feed(sim, player, args):
-    """Feed the coop — a day's feed keeps it laying."""
-    from engine import farm
+    """Feed the coop, and your companion if you keep one."""
+    from engine import farm, companions
+    parts = []
+    pet_msg = companions.feed(sim, player)          # the dog/cat, anywhere
+    if pet_msg:
+        parts.append(pet_msg)
     ground = _has_ground(sim, player)
-    if ground is not True:
-        return ground, 0
-    if not farm._animals(sim):
-        return "you keep no beasts. (buy one: coop <hen|goat>)", 0
-    n = farm.feed_animals(sim)
-    return f"you feed the coop — {n} beast{'s' if n != 1 else ''} see to. " \
-           f"They'll give tomorrow.", 2
+    if ground is True and farm._animals(sim):
+        n = farm.feed_animals(sim)
+        parts.append(f"you feed the coop — {n} beast{'s' if n != 1 else ''} "
+                     f"see to. They'll give tomorrow.")
+    if not parts:
+        if companions.pet(sim) is None and not farm._animals(sim):
+            return ("you keep nothing to feed. (a coop beast: coop <hen|goat>; "
+                    "a companion: adopt <dog|cat>)", 0)
+        return (ground if ground is not True
+                else "nothing to feed just now.", 0)
+    return " ".join(parts), 2
 
 
 def cmd_cook(sim, player, args):
@@ -1740,6 +1753,68 @@ def cmd_donate(sim, player, args):
     player.reputation = clampi(player.reputation + ct.donate_standing, -50, 50)
     return f"you give {match} to the town's cabinet — folk will come to see " \
            f"it, and think the better of you for it.", 2
+
+
+def cmd_adopt(sim, player, args):
+    """Take in an animal companion — a dog or a cat. Usage: adopt <dog|cat> [name]."""
+    from engine import companions
+    words = (args or "").split()
+    kind = next((w.lower() for w in words if w.lower() in companions.KINDS), None)
+    if kind is None:
+        return "adopt <dog|cat> [name] — which will you take in?", 0
+    name = " ".join(w for w in words if w.lower() != kind).strip() or None
+    p, msg = companions.adopt(sim, player, kind, name)
+    return msg, 3 if p else 0
+
+
+def cmd_walk(sim, player, args):
+    """Walk your companion — it clears your head and wins its heart (and a dog
+    may catch a scent of trouble)."""
+    from engine import companions
+    return companions.walk(sim, player)
+
+
+def cmd_companion(sim, player, args):
+    """How your companion fares."""
+    from engine import companions
+    return companions.status_line(sim), 0
+
+
+def cmd_letters(sim, player, args):
+    """Read the friendly post — letters folk have written to you. Reply with
+    'reply <name>'; send a care package with 'send <name> <dish|keepsake>'."""
+    from engine import letters
+    if not letters.unread(sim):
+        return "\n".join(letters.letters_lines(sim, player)), 0
+    return letters.read_all(sim, player), 1
+
+
+def cmd_reply(sim, player, args):
+    """Write back to someone who's written to you. Usage: reply <name>."""
+    from engine import letters
+    o = _find(sim, args)
+    if o is None:
+        who = [sim.byid(m["from"]) for m in letters.mailbox(sim)]
+        names = ", ".join(sorted({first(x) for x in who if x}))
+        return f"reply to whom? ({names})" if names else "no letters to answer.", 0
+    return letters.reply(sim, player, o), 2
+
+
+def cmd_send(sim, player, args):
+    """Send a care package by post — your cooking or a keepsake. Usage:
+    send <name> <dish|keepsake>."""
+    from engine import letters, keepsakes, farm
+    words = (args or "").split()
+    item = next((w.lower() for w in reversed(words)
+                 if w.lower() in keepsakes.KINDS or farm.have(sim, w.lower())), None)
+    who = " ".join(w for w in words if w.lower() != item).strip()
+    o = _find(sim, who)
+    if o is None:
+        return "send <name> <dish|keepsake> — to whom?", 0
+    if item is None:
+        return "send them what? (something from your larder, or a keepsake)", 0
+    msg, ok = letters.send_package(sim, player, o, item)
+    return msg, 2 if ok else 0
 
 
 def cmd_folklore(sim, player, args):
@@ -2815,6 +2890,9 @@ COMMANDS = {
     "contribute": cmd_contribute, "compete": cmd_compete,
     "folklore": cmd_folklore, "legends": cmd_folklore, "hear": cmd_hear,
     "lay": cmd_lay,
+    "adopt": cmd_adopt, "walk": cmd_walk, "companion": cmd_companion,
+    "pet": cmd_companion, "letters": cmd_letters, "reply": cmd_reply,
+    "send": cmd_send,
     "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
     "court": cmd_court, "propose": cmd_propose,
     "leave": cmd_leave, "confront": cmd_confront, "forgive": cmd_forgive,

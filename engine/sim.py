@@ -105,6 +105,9 @@ class Sim:
         self.player_comfort = 0          # furnishings in your own place
         self.player_decor = []           # phase 1e: decorative pieces (home charm)
         self.home_items = []             # phase 1.10: named furniture, styled & placed
+        self.pet = None                  # phase 1.13: the player's animal companion
+        self.mailbox = []                # phase 1.13: friendly letters to the player
+        self._last_letter_day = -999
         self.legends_known = set()       # phase 1.12: folklore the player has heard
         self.legends_laid = set()        # cold legends the player has laid to rest
         self.upbringing = {}             # phase 1.11: child_rid -> how you raised them
@@ -1007,6 +1010,10 @@ class Sim:
                 decor.daily(self)
                 from . import folklore     # ...and the valley's unquiet ground,
                 folklore.uncanny_daily(self)  # if the uncanny is dialled on (else off)
+                from . import companions   # ...a companion's day (player-only), and
+                companions.daily(self)     # the slow warmth of the post
+                from . import letters
+                letters.daily(self)
                 from . import farm        # ...crops ripen, the coop lays
                 farm.daily(self)
                 from . import justice

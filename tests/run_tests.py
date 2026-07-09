@@ -2784,6 +2784,170 @@ class TestCivic(unittest.TestCase):
         self.assertTrue(sim2.revel_revived)
 
 
+class TestCompanions(unittest.TestCase):
+    """Phase 1.13: an animal companion — a bond that feeds the spine, all
+    player-only → byte-identical headless."""
+
+    def _game(self):
+        sim = Sim(360, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def test_adopt_and_feed(self):
+        from engine import companions
+        sim, p = self._game()
+        pet, msg = companions.adopt(sim, p, "dog", "Shep")
+        self.assertIsNotNone(pet)
+        self.assertTrue(companions.has_pet(sim))
+        sim.pet["fed_day"] = -1
+        aff0 = sim.pet["affection"]
+        companions.feed(sim, p)
+        self.assertGreater(sim.pet["affection"], aff0)
+
+    def test_one_companion_at_a_time(self):
+        from engine import companions
+        sim, p = self._game()
+        companions.adopt(sim, p, "dog")
+        pet, msg = companions.adopt(sim, p, "cat")
+        self.assertIsNone(pet)
+
+    def test_walk_wins_affection(self):
+        from engine import companions
+        sim, p = self._game()
+        companions.adopt(sim, p, "dog")
+        sim.pet["walked_day"] = -1
+        aff0 = sim.pet["affection"]
+        companions.walk(sim, p)
+        self.assertGreater(sim.pet["affection"], aff0)
+
+    def test_dog_growls_at_a_threat(self):
+        from engine import companions
+        from engine.core import Goal
+        sim, p = self._game()
+        companions.adopt(sim, p, "dog")
+        sim.pet["walked_day"] = -1
+        a = next(o for o in sim.residents if o.alive and not o.is_player
+                 and not sim._is_child(o))
+        a.goals.append(Goal("threat", a.rid, p.rid, covert=False, urgency=0.8,
+                            data={"tier": 2}))
+        a.goals[-1].state = "active"
+        out, _ = companions.walk(sim, p)
+        self.assertIn("growl", out)
+
+    def test_neglect_costs_affection(self):
+        from engine import companions
+        sim, p = self._game()
+        companions.adopt(sim, p, "cat")
+        sim.pet["fed_day"] = -5
+        sim.pet["walked_day"] = -5
+        aff0 = sim.pet["affection"]
+        player_mod.advance(sim, TICKS_PER_DAY, p)  # a day passes → companions.daily
+        self.assertLessEqual(sim.pet["affection"], aff0)
+
+    def test_companions_headless_byte_identical(self):
+        a = Sim(11, 30, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 30, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertIsNone(a.pet)
+
+    def test_companion_round_trip(self):
+        from engine import companions
+        sim, p = self._game()
+        companions.adopt(sim, p, "cat", "Tibs")
+        path = os.path.join(os.path.dirname(__file__), "_pet_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.pet["name"], "Tibs")
+        self.assertEqual(sim2.pet["kind"], "cat")
+
+
+class TestLetters(unittest.TestCase):
+    """Phase 1.13: friendly correspondence — a slow, warm bond and a second
+    rumour net; player-only → byte-identical headless."""
+
+    def _game(self):
+        sim = Sim(360, 0, Tuning())
+        p = player_mod.make_player(sim)
+        return sim, p
+
+    def _befriend(self, sim, p):
+        ft = sim.tuning.life.friend_trust
+        o = next(x for x in sim.residents if x.alive and not x.is_player
+                 and not sim._is_child(x))
+        o.rel(p.rid).trust = ft + 5
+        o.rel(p.rid).affinity = 30
+        return o
+
+    def test_read_marks_letters_read(self):
+        from engine import letters
+        sim, p = self._game()
+        o = self._befriend(sim, p)
+        letters._compose(sim, p, o, "thanks")
+        self.assertEqual(len(letters.unread(sim)), 1)
+        letters.read_all(sim, p)
+        self.assertEqual(len(letters.unread(sim)), 0)
+
+    def test_reply_warms_the_bond(self):
+        from engine import letters
+        sim, p = self._game()
+        o = self._befriend(sim, p)
+        aff0 = o.rel(p.rid).affinity
+        letters.reply(sim, p, o)
+        self.assertGreater(o.rel(p.rid).affinity, aff0)
+
+    def test_care_package_warms_and_costs(self):
+        from engine import letters
+        sim, p = self._game()
+        o = self._befriend(sim, p)
+        p.wealth = 50.0
+        aff0 = o.rel(p.rid).affinity
+        msg, ok = letters.send_package(sim, p, o, "posy")
+        self.assertTrue(ok)
+        self.assertGreater(o.rel(p.rid).affinity, aff0)
+        self.assertLess(p.wealth, 50.0)
+
+    def test_confession_letter_grants_a_lead(self):
+        from engine import letters, rumor
+        sim, p = self._game()
+        o = self._befriend(sim, p)
+        f = rumor.inject(sim, o.name, "saw", "someone", "the lane", "at night",
+                         [o], juiciness=0.6, subject_rid=o.rid, object_rid=o.rid,
+                         kind="sighting", note="a real lead")
+        letters._compose(sim, p, o, "confession", f)
+        self.assertNotIn(f.lineage, p.knows)
+        letters.read_all(sim, p)
+        self.assertIn(f.lineage, p.knows)
+
+    def test_letters_headless_byte_identical(self):
+        a = Sim(11, 30, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 30, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.mailbox, [])
+
+    def test_kinship_aspiration_ticks(self):
+        from engine import companions, letters, aspire
+        sim, p = self._game()
+        companions.adopt(sim, p, "dog")
+        o = self._befriend(sim, p)
+        letters._compose(sim, p, o, "thanks")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("kinship", [])
+        self.assertIn("adopt", prog)
+        self.assertIn("letter", prog)
+
+    def test_letters_round_trip(self):
+        from engine import letters
+        sim, p = self._game()
+        o = self._befriend(sim, p)
+        letters._compose(sim, p, o, "news")
+        path = os.path.join(os.path.dirname(__file__), "_letters_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(len(sim2.mailbox), 1)
+        self.assertEqual(sim2.mailbox[0]["kind"], "news")
+
+
 class TestFolklore(unittest.TestCase):
     """Phase 1.12: the valley's legends (a set + cold cases) and the uncanny
     (dial-off → byte-identical when off)."""

@@ -113,6 +113,21 @@ def _child_grown(sim, p):
     return bool(legacy.heirs(sim, p))
 
 
+def _has_companion(sim):
+    from . import companions
+    return companions.has_pet(sim)
+
+
+def _companion_devoted(sim):
+    from . import companions
+    p = companions.pet(sim)
+    return p is not None and p.get("alive", True) and p.get("affection", 0) >= 0.8
+
+
+def _got_letter(sim):
+    return bool(getattr(sim, "mailbox", None))
+
+
 def _legends_known(sim, n):
     from . import folklore
     return len(folklore.known(sim)) >= n
@@ -198,6 +213,16 @@ ASPIRATIONS = [
           _season_foraged),
          ("give", "give a specimen to the town's cabinet",
           lambda s, p: bool(s.town_collection)),
+     ]},
+    {"key": "kinship", "title": "A Bond Beyond Words",
+     "blurb": "Gather the quiet companionships — a faithful beast, warm letters.",
+     "milestones": [
+         ("adopt", "take in an animal companion",
+          lambda s, p: _has_companion(s)),
+         ("devoted", "win its whole heart",
+          lambda s, p: _companion_devoted(s)),
+         ("letter", "become someone folk write to",
+          lambda s, p: _got_letter(s)),
      ]},
     {"key": "memory", "title": "Keeper of the Valley's Memory",
      "blurb": "Learn the old tales — and lay to rest the griefs beneath them.",

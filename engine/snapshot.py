@@ -257,6 +257,9 @@ def to_state(sim):
         "last_child_day": sim.__dict__.get("_last_child_day", -999),
         "legends_known": sorted(sim.legends_known),
         "legends_laid": sorted(sim.legends_laid),
+        "pet": sim.pet,
+        "mailbox": [dict(m) for m in sim.mailbox],
+        "last_letter_day": sim.__dict__.get("_last_letter_day", -999),
         "player_garden": sim.player_garden,
         "player_plots": [dict(p) for p in sim.player_plots],
         "player_animals": [dict(a) for a in sim.player_animals],
@@ -377,6 +380,9 @@ def from_state(state, tuning=None):
     sim._last_child_day = state.get("last_child_day", -999)
     sim.legends_known = set(state.get("legends_known", []) or [])
     sim.legends_laid = set(state.get("legends_laid", []) or [])
+    sim.pet = state.get("pet")
+    sim.mailbox = [dict(m) for m in state.get("mailbox", []) or []]
+    sim._last_letter_day = state.get("last_letter_day", -999)
     sim.player_garden = state.get("player_garden")
     sim.player_plots = [dict(p) for p in state.get("player_plots", []) or []]
     sim.player_animals = [dict(a) for a in state.get("player_animals", []) or []]
