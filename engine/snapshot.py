@@ -260,6 +260,9 @@ def to_state(sim):
         "travel_log": list(sim.travel_log),
         "traded_abroad": sim.traded_abroad,
         "last_trip_day": sim.__dict__.get("_last_trip_day", -999),
+        "player_background": sim.player_background,
+        "memoir": [dict(e) for e in sim.memoir],
+        "memoir_marks": sorted(sim.memoir_marks),
         "pet": sim.pet,
         "mailbox": [dict(m) for m in sim.mailbox],
         "last_letter_day": sim.__dict__.get("_last_letter_day", -999),
@@ -386,6 +389,9 @@ def from_state(state, tuning=None):
     sim.travel_log = list(state.get("travel_log", []) or [])
     sim.traded_abroad = bool(state.get("traded_abroad", False))
     sim._last_trip_day = state.get("last_trip_day", -999)
+    sim.player_background = state.get("player_background")
+    sim.memoir = [dict(e) for e in state.get("memoir", []) or []]
+    sim.memoir_marks = set(state.get("memoir_marks", []) or [])
     sim.pet = state.get("pet")
     sim.mailbox = [dict(m) for m in state.get("mailbox", []) or []]
     sim._last_letter_day = state.get("last_letter_day", -999)

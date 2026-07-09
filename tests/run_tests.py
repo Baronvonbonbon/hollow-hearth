@@ -2974,6 +2974,117 @@ class TestTravel(unittest.TestCase):
         self.assertTrue(sim2.traded_abroad)
 
 
+class TestIdentity(unittest.TestCase):
+    """Phase 1.16: character creation & background + the memory book. Creation
+    is applied only to the player, only in the REPL → byte-identical headless."""
+
+    def _game(self, seed=360, mystery=True):
+        sim = Sim(seed, 0, Tuning(), with_mystery=mystery)
+        return sim, player_mod.make_player(sim)
+
+    def test_creation_sets_temperament_and_past(self):
+        from engine import background
+        sim, p = self._game()
+        background.create(sim, p, "fresh_start")
+        self.assertEqual(p.traits, ["warm", "diligent"])
+        self.assertEqual(sim.player_background["key"], "fresh_start")
+        self.assertIn("A Fresh Start", background.background_line(sim))
+
+    def test_drifter_leaves_a_blank_slate(self):
+        from engine import background
+        sim, p = self._game()
+        self.assertIsNone(background.of(sim))
+        self.assertEqual(background.background_line(sim), "")
+
+    def test_secret_past_registers_a_secret(self):
+        from engine import background
+        sim, p = self._game()
+        background.create(sim, p, "runaway")
+        # a real held fact ABOUT the player, registered as a secret the spine
+        # can pull on, and known to at least the player
+        mine = [lin for lin, subj in sim.secret_lineages.items()
+                if subj == p.rid]
+        self.assertTrue(mine, "the past should register as a secret about you")
+        holders = [o for o in sim.residents
+                   if any(l in o.knows for l in mine)]
+        self.assertTrue(holders)
+
+    def test_seeker_seeds_a_bond(self):
+        from engine import background
+        sim, p = self._game()
+        background.create(sim, p, "seeker")
+        rid = sim.player_background["seeds_rid"]
+        self.assertGreaterEqual(rid, 0)
+        self.assertGreater(p.rel(rid).affinity, 0)     # a latent warmth toward them
+
+    def test_old_flame_seeds_attraction(self):
+        from engine import background
+        sim, p = self._game()
+        background.create(sim, p, "old_flame")
+        rid = sim.player_background["seeds_rid"]
+        self.assertGreater(p.rel(rid).attraction, 20)
+
+    def test_watcher_warms_the_law(self):
+        from engine import background
+        sim, p = self._game()
+        con = next((o for o in sim.residents if o.role == "constable"), None)
+        t0 = con.rel(p.rid).trust
+        background.create(sim, p, "watcher")
+        self.assertGreater(con.rel(p.rid).trust, t0)
+
+    def test_memoir_keeps_a_tagged_moment_once(self):
+        from engine import memoir
+        sim, p = self._game()
+        self.assertTrue(memoir.capture(sim, "a moment", tag="x"))
+        self.assertFalse(memoir.capture(sim, "again", tag="x"))
+        self.assertEqual(len(sim.memoir), 1)
+
+    def test_memoir_observes_a_title(self):
+        from engine import memoir
+        sim, p = self._game()
+        sim.player_titles.append("Beloved of the Valley")
+        memoir.observe(sim, p)
+        self.assertTrue(any("title:Beloved of the Valley" == e["tag"]
+                            for e in sim.memoir))
+
+    def test_note_verb_writes_an_entry(self):
+        sim, p = self._game()
+        n0 = len(sim.memoir)
+        player_mod.execute(sim, p, "note the first frost came early")
+        self.assertEqual(len(sim.memoir) - n0
+                         - sum(1 for e in sim.memoir if e["tag"].startswith("season")),
+                         1)
+
+    def test_self_aspiration_ticks(self):
+        from engine import background, aspire
+        sim, p = self._game()
+        background.create(sim, p, "seeker")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("self", [])
+        self.assertIn("who", prog)
+        self.assertIn("keep", prog)                    # the opening entry counts
+
+    def test_identity_headless_byte_identical(self):
+        a = Sim(11, 25, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 25, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertIsNone(a.player_background)
+        self.assertEqual(a.memoir, [])
+
+    def test_identity_round_trips(self):
+        from engine import background, memoir
+        sim, p = self._game()
+        background.create(sim, p, "old_flame")
+        memoir.capture(sim, "a jotted line")
+        path = os.path.join(os.path.dirname(__file__), "_ident_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.player_background["key"], "old_flame")
+        self.assertEqual(len(sim2.memoir), len(sim.memoir))
+        self.assertEqual(sim2.memoir_marks, sim.memoir_marks)
+
+
 class TestCompanions(unittest.TestCase):
     """Phase 1.13: an animal companion — a bond that feeds the spine, all
     player-only → byte-identical headless."""

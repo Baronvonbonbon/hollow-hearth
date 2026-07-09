@@ -113,6 +113,9 @@ class Sim:
         self.travel_log = []             # phase 1.15: neighbouring places visited, in order
         self.traded_abroad = False       # phase 1.15: carried wares to a wider market
         self._last_trip_day = -999       # spacing between journeys
+        self.player_background = None    # phase 1.16: who you are & why you came
+        self.memoir = []                 # phase 1.16: the memory book (player moments)
+        self.memoir_marks = set()        # moments already kept (dedup tags)
         self.upbringing = {}             # phase 1.11: child_rid -> how you raised them
         self.family_legacy = None        # phase 1.11: the family line's name & renown
         self._last_child_day = -999      # spacing between the player's children

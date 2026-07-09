@@ -109,6 +109,7 @@ Commands:
   skills                     your practised skills — they grow with the doing
   aspirations                your journal of soft goals — the arcs of a life
   aspire <name>              set your heart on one (roots, trade, beloved, …)
+  memoir / note <text>       your memory book — moments of a life, kept & jotted
   casebook                   everything you hold, with sources & contradictions
   board                      claims per suspect: motive / means / opportunity
   accuse <name>              stake your name on it — before or after the crime
@@ -2784,6 +2785,24 @@ def cmd_travel(sim, player, args):
     return travel.trip(sim, player, key)
 
 
+def cmd_memoir(sim, player, args):
+    """Your memory book — the moments of a life kept for their own sake (a
+    wedding, a case seen through, the first frost). Jot your own with 'note'."""
+    from engine import memoir
+    memoir.observe(sim, player)
+    return "\n".join(memoir.memoir_lines(sim)), 0
+
+
+def cmd_note(sim, player, args):
+    """Jot a moment of your own into the memory book. Usage: note <something>."""
+    from engine import memoir
+    text = (args or "").strip()
+    if not text:
+        return "note what? (a line for the memory book — 'note ...')", 0
+    memoir.capture(sim, f"“{text}”")
+    return "You set it down in the memory book.", 0
+
+
 def cmd_aspirations(sim, player, args):
     """Your journal of aspirations — the soft goals that give a life its shape."""
     from engine import aspire
@@ -2846,6 +2865,10 @@ def cmd_status(sim, player, args):
     ]
     if sim.player_titles:
         lines.append("  known as: " + ", ".join(sim.player_titles))
+    from engine import background
+    bl = background.background_line(sim)
+    if bl:
+        lines.append(bl)
     return "\n".join(lines), 0
 
 
@@ -2948,6 +2971,7 @@ COMMANDS = {
     "journal": cmd_aspirations, "goals": cmd_aspirations, "skills": cmd_skills,
     "hobbies": cmd_hobbies, "hobby": cmd_hobbies, "perform": cmd_perform,
     "travel": cmd_travel, "trip": cmd_travel, "journey": cmd_travel,
+    "memoir": cmd_memoir, "diary": cmd_memoir, "note": cmd_note,
     "status": cmd_status,
 }
 
@@ -2968,7 +2992,30 @@ def execute(sim, player, line):
     advance(sim, ticks, player)
     from engine import aspire            # soft-goals: reflect what you just did
     aspire.check(sim, player)            # player-only → headless untouched
+    from engine import memoir            # ...and keep the moments worth keeping
+    memoir.observe(sim, player)          # player-only → headless untouched
     return text
+
+
+def choose_background(sim, player):
+    """At the start, shape who the newcomer is and why they came (1.16). The
+    background seeds a real thread into the town — a secret, a sought soul, an
+    old flame. Skipped as a 'drifter' leaves the classic blank-slate player."""
+    from engine import background
+    print("\n".join(background.creation_lines()))
+    while True:
+        try:
+            line = input("your past> ").strip().lower()
+        except EOFError:
+            line = ""
+        if line in ("", "drifter", "none", "blank"):
+            print("A drifter, then — no past worth the telling.\n")
+            return
+        key = background.match(line)
+        if key:
+            print(background.create(sim, player, key) + "\n")
+            return
+        print("  (a past by name, or 'drifter' for a blank slate)")
 
 
 def choose_job(sim, player):
@@ -3030,6 +3077,8 @@ def _choose_heir(sim, player, successors):
 def repl(sim, player):
     print(f"\nYou are {player.name}, newly lodged at the Tavern.")
     print("Something in this town is wrong. Type 'help' for commands.\n")
+    if sim.player_background is None and sim.tick == 0:
+        choose_background(sim, player)
     if not player.job:
         choose_job(sim, player)
     total = sim.days * TICKS_PER_DAY if sim.days > 0 else None

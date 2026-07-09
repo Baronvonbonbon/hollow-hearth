@@ -151,6 +151,15 @@ def _traded_abroad(sim):
     return bool(getattr(sim, "traded_abroad", False))
 
 
+def _has_background(sim):
+    from . import background
+    return background.of(sim) is not None
+
+
+def _memoir_entries(sim, n):
+    return len(getattr(sim, "memoir", []) or []) >= n
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -258,6 +267,17 @@ ASPIRATIONS = [
           lambda s, p: _traded_abroad(s)),
          ("world", "see all the neighbouring places",
           lambda s, p: _travelled(s, 3)),
+     ]},
+    {"key": "self", "title": "A Life Worth Remembering",
+     "blurb": "Know who you are and why you came — and keep the moments that "
+              "make a life more than the wrongs done in it.",
+     "milestones": [
+         ("who", "come to the valley with a past of your own",
+          lambda s, p: _has_background(s)),
+         ("keep", "keep the memory book (record a moment)",
+          lambda s, p: _memoir_entries(s, 1)),
+         ("full", "fill it with a life's moments",
+          lambda s, p: _memoir_entries(s, 8)),
      ]},
     {"key": "memory", "title": "Keeper of the Valley's Memory",
      "blurb": "Learn the old tales — and lay to rest the griefs beneath them.",

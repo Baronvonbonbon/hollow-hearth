@@ -429,6 +429,19 @@ class HobbiesTuning:
 
 
 @dataclass
+class BackgroundTuning:
+    """Character creation & background (phase 1.16). Player-only → byte-identical
+    headless (create() is never called there). Seeds the background's thread."""
+    grief_intensity: float = 0.4       # 'A Fresh Start' — the loss you carry
+    shadow_intensity: float = 0.35     # 'A Long Shadow' — the debt at your back
+    seek_affinity: float = 18.0        # 'Looking for Someone' — the sought kin
+    seek_trust: float = 12.0
+    flame_attraction: float = 40.0     # 'An Old Flame' — the face you never got over
+    flame_affinity: float = 15.0
+    watch_trust: float = 15.0          # 'Sent Ahead' — the law's ear, warmed to you
+
+
+@dataclass
 class TravelTuning:
     """Travel & neighbouring places (phase 1.15). Player-only → byte-identical
     headless (no hook runs headless; a trip just advances the ordinary sim)."""
@@ -984,6 +997,7 @@ class Tuning:
     letters: LettersTuning = field(default_factory=LettersTuning)
     hobbies: HobbiesTuning = field(default_factory=HobbiesTuning)
     travel: TravelTuning = field(default_factory=TravelTuning)
+    background: BackgroundTuning = field(default_factory=BackgroundTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)
