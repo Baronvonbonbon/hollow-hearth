@@ -51,6 +51,10 @@ Commands:
   fish                       cast a line at the millpond or the old bridge
   catalogue                  what you've found of the valley — flora, fauna, relics
   donate <name>              give a specimen to the town's cabinet
+  projects                   the town's works — what's afoot, and how far along
+  contribute <name>          lead a civic work (who helps you IS the town's regard;
+                             a finished work heals the valley's darker weather)
+  compete                    join the seasonal contest while a festival's on
   plant <crop> / harvest     work seasonal rows (turnips, herbs, flax, pumpkins…)
   coop <hen|goat> / feed     keep beasts that give if fed daily
   cook <dish> / craft <good> the larder into meals & goods (some giftable)
@@ -1596,6 +1600,35 @@ def cmd_donate(sim, player, args):
            f"it, and think the better of you for it.", 2
 
 
+def cmd_projects(sim, player, args):
+    """The town's works — what's afoot, and how far along. Lead one with
+    'contribute <name>'."""
+    from engine import civic
+    return "\n".join(civic.journal_lines(sim, player)), 0
+
+
+def cmd_contribute(sim, player, args):
+    """Put a shift into a civic project — green the square, mend the bridge,
+    endow the cabinet, revive the revel, raise the watch. Who lends a hand is
+    the town's feeling toward you. Usage: contribute <name>."""
+    from engine import civic
+    q = (args or "").strip().lower()
+    if not q:
+        return "contribute to what? (see 'projects')", 0
+    match = next((p["key"] for p in civic.PROJECTS
+                  if q in p["key"] or q in p["name"].lower()), None)
+    if match is None:
+        return f"no town work like '{args}' — see 'projects'.", 0
+    return civic.contribute(sim, player, match)
+
+
+def cmd_compete(sim, player, args):
+    """Join the seasonal contest while a festival is on in the square — for
+    standing, and maybe a spark under the lanterns."""
+    from engine import civic
+    return civic.compete(sim, player)
+
+
 def cmd_apply(sim, player, args):
     mt = sim.tuning.mastery
     name = (args or "").strip().lower()
@@ -2595,6 +2628,8 @@ COMMANDS = {
     "forage": cmd_forage, "fish": cmd_fish, "donate": cmd_donate,
     "catalogue": cmd_catalogue, "catalog": cmd_catalogue,
     "collection": cmd_catalogue,
+    "projects": cmd_projects, "project": cmd_projects,
+    "contribute": cmd_contribute, "compete": cmd_compete,
     "apply": cmd_apply, "labor": cmd_labor, "labour": cmd_labor,
     "court": cmd_court, "propose": cmd_propose,
     "leave": cmd_leave, "confront": cmd_confront, "forgive": cmd_forgive,

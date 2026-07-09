@@ -2666,6 +2666,124 @@ class TestCollect(unittest.TestCase):
         self.assertIn("a clay pipe", sim2.town_collection)
 
 
+class TestCivic(unittest.TestCase):
+    """Phase 1.9: civic projects (the social graph does the work, a finished
+    work cools the threat weather) and festival depth (the seasonal contest)."""
+
+    def _game(self):
+        sim = Sim(360, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def test_contribute_advances_and_completes(self):
+        from engine import civic
+        sim, p = self._game()
+        for _ in range(8):
+            player_mod.execute(sim, p, "contribute green")
+            if "green" in sim.civic_done:
+                break
+        self.assertIn("green", sim.civic_done)
+        self.assertIn("Warden of the Green", sim.player_titles)
+
+    def test_completion_cools_threat_weather(self):
+        from engine import civic
+        sim, p = self._game()
+        self.assertEqual(sim.civic_calm, 0.0)
+        while "green" not in sim.civic_done:
+            player_mod.execute(sim, p, "contribute green")
+        self.assertGreater(sim.civic_calm, 0.0)
+
+    def test_helpers_speed_the_work(self):
+        """A town that likes you finishes the work faster than a cold one."""
+        from engine import civic
+        # cold town: nobody fond
+        cold, pc = self._game()
+        c0 = civic.contribute(cold, pc, "green")
+        cold_gain = cold.civic_progress["green"]
+        # warm town: make several present souls fond of the player
+        warm, pw = self._game()
+        ft = warm.tuning.life.friend_trust
+        for o in list(warm.residents)[:6]:
+            if not o.is_player and not warm._is_child(o):
+                o.rel(pw.rid).trust = ft + 5
+        civic.contribute(warm, pw, "green")
+        self.assertGreater(warm.civic_progress["green"], cold_gain)
+
+    def test_cabinet_gate_needs_specimen(self):
+        from engine import civic
+        sim, p = self._game()
+        out, _ = civic.contribute(sim, p, "cabinet")
+        self.assertIn("specimen", out)
+        # give one, then it takes
+        sim.player_collection["forage"].add("sorrel")
+        civic.contribute(sim, p, "cabinet")
+        self.assertIn("sorrel", sim.town_collection)
+
+    def test_watch_needs_friends(self):
+        from engine import civic
+        sim, p = self._game()
+        out, _ = civic.contribute(sim, p, "watch")
+        self.assertIn("friends", out)
+
+    def test_compete_needs_a_festival(self):
+        from engine import civic
+        sim, p = self._game()
+        p.location = "the Market Square"
+        out, _ = civic.compete(sim, p)
+        self.assertIn("no festival", out)
+
+    def test_compete_win_can_spark_courtship(self):
+        from engine import civic
+        sim, p = self._game()
+        p.location = "the Market Square"
+        sim.festival_until = sim.tick + 10000
+        sim.player_skills["social"] = 999          # a sure edge
+        admirer = None
+        for o in sim.residents:
+            if o.alive and not o.is_player and not sim._is_child(o) \
+                    and not sim._partnered(o):
+                o.location = "the Market Square"; o.travel_until = 0
+                o.rel(p.rid).affinity = 40
+                admirer = o
+                break
+        before = admirer.rel(p.rid).affinity
+        out, _ = civic.compete(sim, p)
+        self.assertIn("win", out)
+        self.assertGreater(admirer.rel(p.rid).affinity, before)
+
+    def test_civic_aspiration_ticks(self):
+        from engine import civic, aspire
+        sim, p = self._game()
+        while "green" not in sim.civic_done:
+            player_mod.execute(sim, p, "contribute green")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("civic", [])
+        self.assertIn("start", prog)
+        self.assertIn("one", prog)
+
+    def test_civic_headless_byte_identical(self):
+        """No player, no civic works → sim.civic_calm stays 0.0 and the NPC
+        stream is untouched. This is the load-bearing invariant."""
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.civic_calm, 0.0)
+
+    def test_civic_round_trip(self):
+        sim, p = self._game()
+        sim.civic_progress = {"bridge": 7.0}
+        sim.civic_done = ["green"]
+        sim.civic_calm = 0.11
+        sim.revel_revived = True
+        path = os.path.join(os.path.dirname(__file__), "_civic_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.civic_progress.get("bridge"), 7.0)
+        self.assertEqual(sim2.civic_done, ["green"])
+        self.assertAlmostEqual(sim2.civic_calm, 0.11)
+        self.assertTrue(sim2.revel_revived)
+
+
 class TestAging(unittest.TestCase):
     """Full aging (1.4g): ages advance a year each season, children come of age,
     elders sicken and die on an ongoing curve, and the player ages too."""

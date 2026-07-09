@@ -90,6 +90,10 @@ class Sim:
                                   "relic": set()}   # phase 1.7: what you've found
         self.town_collection = set()     # specimens given to the town's cabinet
         self.player_skills = {}          # phase 1.8: skill -> xp (grows with use)
+        self.civic_progress = {}         # phase 1.9: project key -> effort so far
+        self.civic_done = []             # finished civic projects
+        self.civic_calm = 0.0            # threat-weather cooling (player-only)
+        self.revel_revived = False       # phase 1.9: festival-depth unlock
         self.player_notices = []         # queued messages for the REPL
         self.player_chats = {}           # (rid, topic) bookkeeping for chat
         self.gathering = None            # (tick, place, text): funeral etc.
@@ -320,7 +324,10 @@ class Sim:
         for place in SOCIAL_PLACES:
             add(sc + self.rng.uniform(-0.3, 0.3), "socialize", place)
         if self.tick < self.festival_until:      # the whole town turns out
-            add(sc + self.tuning.calendar.festival_social_pull,
+            # a revived revel (1.9, player-only → False headless) pulls harder
+            revel = self.tuning.calendar.revel_pull_bonus \
+                if getattr(self, "revel_revived", False) else 0.0
+            add(sc + self.tuning.calendar.festival_social_pull + revel,
                 "socialize", "the Market Square")
         from . import venues                      # a gathering pulls its folk
         vp = venues.attendance_pull(self, r)

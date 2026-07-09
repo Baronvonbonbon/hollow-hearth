@@ -75,6 +75,14 @@ def _skills_at(sim, lvl, n):
     return sum(1 for s in skills.SKILLS if skills.level(sim, s) >= lvl) >= n
 
 
+def _civic_started(sim, p):
+    return bool(sim.civic_done) or any(v > 0 for v in sim.civic_progress.values())
+
+
+def _civic_done(sim, n):
+    return len(sim.civic_done) >= n
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -151,6 +159,16 @@ ASPIRATIONS = [
           _season_foraged),
          ("give", "give a specimen to the town's cabinet",
           lambda s, p: bool(s.town_collection)),
+     ]},
+    {"key": "civic", "title": "Pillar of the Community",
+     "blurb": "Leave the valley better than you found it — build, mend, endow.",
+     "milestones": [
+         ("start", "take up a town work",
+          _civic_started),
+         ("one", "see a civic project through",
+          lambda s, p: _civic_done(s, 1)),
+         ("three", "finish three — reshape the town",
+          lambda s, p: _civic_done(s, 3)),
      ]},
     {"key": "case", "title": "The Case That Haunts Me",
      "blurb": "There is something wrong in the valley. See it through.",

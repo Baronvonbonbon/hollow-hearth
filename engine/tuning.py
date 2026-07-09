@@ -375,6 +375,7 @@ class CalendarTuning:
     festival_start_hour: int = 12
     festival_hours: int = 6
     festival_social_pull: float = 2.2   # the whole town heads for the square
+    revel_pull_bonus: float = 1.0       # 1.9: extra pull once the revel's revived
     winter_storm_bonus: float = 0.25
 
 
@@ -406,6 +407,25 @@ class CollectTuning:
     search_relic_chance: float = 0.4    # a fruitless search of old ground may
                                         # still turn up a relic
     donate_standing: float = 3.0        # giving to the cabinet earns regard
+
+
+@dataclass
+class CivicTuning:
+    """Civic projects & festival depth (phase 1.9). All player-driven — a
+    finished work cools the threat weather (sim.civic_calm), which is 0.0
+    headless, so the NPC stream is byte-identical."""
+    contribute_base: float = 3.0        # effort a lone shift of labour adds
+    helper_effort: float = 1.2          # ...per well-disposed soul who pitches in
+    blocker_drag: float = 1.5           # ...docked per feud that drags its feet
+    min_gain: float = 1.0               # a shift always moves the needle a little
+    contribute_hours: int = 3
+    contribute_reputation: float = 1.0  # standing for the doing
+    complete_reputation: float = 6.0    # ...and more for the finishing
+    calm_mult: float = 1.0              # scale on a project's threat-cooling
+    watch_friends_needed: int = 3       # a neighbours' watch takes real trust
+    # festival depth
+    compete_reputation: float = 4.0     # winning the seasonal contest
+    compete_hours: int = 2
 
 
 @dataclass
@@ -831,6 +851,7 @@ class Tuning:
     aspire: AspireTuning = field(default_factory=AspireTuning)
     collect: CollectTuning = field(default_factory=CollectTuning)
     skills: SkillsTuning = field(default_factory=SkillsTuning)
+    civic: CivicTuning = field(default_factory=CivicTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

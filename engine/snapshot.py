@@ -232,6 +232,10 @@ def to_state(sim):
                               for k, v in sim.player_collection.items()},
         "town_collection": sorted(sim.town_collection),
         "player_skills": dict(sim.player_skills),
+        "civic_progress": dict(sim.civic_progress),
+        "civic_done": list(sim.civic_done),
+        "civic_calm": sim.civic_calm,
+        "revel_revived": sim.revel_revived,
         "drama": sim.__dict__.get("_drama"),
         "threat_cd": [[a, b, d] for (a, b), d
                       in sim.__dict__.get("_threat_cd", {}).items()],
@@ -337,6 +341,10 @@ def from_state(state, tuning=None):
                              for k in ("forage", "fish", "relic")}
     sim.town_collection = set(state.get("town_collection", []) or [])
     sim.player_skills = dict(state.get("player_skills", {}) or {})
+    sim.civic_progress = dict(state.get("civic_progress", {}) or {})
+    sim.civic_done = list(state.get("civic_done", []) or [])
+    sim.civic_calm = float(state.get("civic_calm", 0.0) or 0.0)
+    sim.revel_revived = bool(state.get("revel_revived", False))
     if state.get("drama") is not None:
         sim._drama = state["drama"]
     sim._threat_cd = {(a, b): d for a, b, d in state.get("threat_cd", [])}

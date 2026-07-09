@@ -94,7 +94,10 @@ def daily(sim):
         if not a.alive or a.is_player:
             continue
         arc = _arc(a)
-        inh = drives.inhibition(sim, a)
+        # a cared-for valley breeds fewer fixations: finished civic works raise
+        # everyone's restraint. Player-only (sim.civic_calm is 0.0 headless), so
+        # the NPC stream stays byte-identical.
+        inh = drives.inhibition(sim, a) + getattr(sim, "civic_calm", 0.0)
 
         if arc is None:
             tops = [(drives.pressure(sim, a.rid, bid)
