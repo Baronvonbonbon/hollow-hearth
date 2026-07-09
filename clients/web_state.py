@@ -16,7 +16,7 @@ from engine.sim import Sim
 from engine.tuning import Tuning
 from engine.core import (first, stamp, season_of, day_of, hour_of, phase_of,
                          FESTIVALS)
-from engine import snapshot, keepsakes, farm, venues
+from engine import snapshot, keepsakes, farm, venues, decor
 from .repl import (make_player, execute, _present, _passersby, _pos, _dist,
                    JOBS)
 
@@ -235,6 +235,8 @@ def view(intro=False):
             "dwelling": sim.player_dwelling,
             "comfort": sim.player_comfort,
             "decor": len(getattr(sim, "player_decor", []) or []),
+            "home_pieces": len(getattr(sim, "home_items", []) or []),
+            "home_tier": decor.tier(sim),
         },
         "here": {
             "place": player.location,

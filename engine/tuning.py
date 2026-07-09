@@ -410,6 +410,24 @@ class CollectTuning:
 
 
 @dataclass
+class DecorTuning:
+    """Home & decoration depth (phase 1.10) — item-level furnishing, styles,
+    rooms, and a home that reads socially. All player-driven → byte-identical
+    headless (there is no NPC home to furnish)."""
+    rest_per_tier: float = 0.006        # sleep recovery a handsome home adds/tier
+    home_cheer: float = 0.05            # morning spirits-lift per aesthetic tier
+    # hosting a gathering
+    host_cooldown_days: int = 4
+    host_hours: int = 3
+    max_guests: int = 5
+    guest_cheer_base: float = 0.3       # a guest's warm memory of the evening
+    guest_cheer_per_tier: float = 0.15  # ...more in a handsomer home
+    guest_affinity: float = 4.0         # and they warm to you
+    host_reputation_base: float = 2.0   # standing for hosting
+    host_reputation_per_tier: float = 2.0
+
+
+@dataclass
 class CivicTuning:
     """Civic projects & festival depth (phase 1.9). All player-driven — a
     finished work cools the threat weather (sim.civic_calm), which is 0.0
@@ -852,6 +870,7 @@ class Tuning:
     collect: CollectTuning = field(default_factory=CollectTuning)
     skills: SkillsTuning = field(default_factory=SkillsTuning)
     civic: CivicTuning = field(default_factory=CivicTuning)
+    decor: DecorTuning = field(default_factory=DecorTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

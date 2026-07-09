@@ -104,6 +104,7 @@ class Sim:
         self.player_dwelling = "tavern"  # tavern | rented | owned | spouse
         self.player_comfort = 0          # furnishings in your own place
         self.player_decor = []           # phase 1e: decorative pieces (home charm)
+        self.home_items = []             # phase 1.10: named furniture, styled & placed
         self.player_garden = None        # {"planted","tended","mature","withered"}
         self.player_plots = []           # phase 1f: growing crop rows
         self.player_animals = []         # phase 1f: the coop
@@ -259,6 +260,8 @@ class Sim:
             elif self.player_dwelling in ("rented", "owned"):
                 rec += self.player_comfort \
                     * self.tuning.homes.furnish_sleep_bonus
+                from . import decor        # a handsome home rests you better
+                rec += decor.rest_bonus(self)
         n["energy"] = clamp(n["energy"]
                             - tn.energy_decay * lt.energy_decay_mult + rec)
         n["hunger"] = clamp(n["hunger"]
@@ -984,6 +987,8 @@ class Sim:
                 family.daily(self)        # paternity secrets, a clan to fight over
                 from . import keepsakes   # ...a home of your own lifts the spirits
                 keepsakes.daily(self)
+                from . import decor        # ...and a handsome, well-made one more
+                decor.daily(self)
                 from . import farm        # ...crops ripen, the coop lays
                 farm.daily(self)
                 from . import justice

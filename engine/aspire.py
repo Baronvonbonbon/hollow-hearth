@@ -83,6 +83,21 @@ def _civic_done(sim, n):
     return len(sim.civic_done) >= n
 
 
+def _home_tier_at(sim, name):
+    from . import decor
+    order = ["bare", "snug", "handsome", "a showpiece"]
+    return order.index(decor.tier(sim)) >= order.index(name)
+
+
+def _coherent_room(sim):
+    from . import decor
+    return decor.coherent_rooms(sim) >= 1
+
+
+def _has_hosted(sim):
+    return sim.__dict__.get("_host_cd", None) is not None
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -159,6 +174,18 @@ ASPIRATIONS = [
           _season_foraged),
          ("give", "give a specimen to the town's cabinet",
           lambda s, p: bool(s.town_collection)),
+     ]},
+    {"key": "showpiece", "title": "A Home to Be Proud Of",
+     "blurb": "Make a place that is handsomely, unmistakably yours.",
+     "milestones": [
+         ("piece", "set your first proper piece",
+          lambda s, p: bool(s.home_items)),
+         ("room", "furnish a room all of a piece",
+          lambda s, p: _coherent_room(s)),
+         ("handsome", "make the whole home handsome",
+          lambda s, p: _home_tier_at(s, "handsome")),
+         ("host", "have friends round to see it",
+          lambda s, p: _has_hosted(s)),
      ]},
     {"key": "civic", "title": "Pillar of the Community",
      "blurb": "Leave the valley better than you found it — build, mend, endow.",

@@ -250,6 +250,8 @@ def to_state(sim):
         "player_dwelling": sim.player_dwelling,
         "player_comfort": sim.player_comfort,
         "player_decor": list(sim.player_decor),
+        "home_items": [dict(it) for it in sim.home_items],
+        "host_cd": sim.__dict__.get("_host_cd"),
         "player_garden": sim.player_garden,
         "player_plots": [dict(p) for p in sim.player_plots],
         "player_animals": [dict(a) for a in sim.player_animals],
@@ -361,6 +363,9 @@ def from_state(state, tuning=None):
     sim.player_dwelling = state.get("player_dwelling", "tavern")
     sim.player_comfort = state.get("player_comfort", 0)
     sim.player_decor = state.get("player_decor", []) or []
+    sim.home_items = [dict(it) for it in state.get("home_items", []) or []]
+    if state.get("host_cd") is not None:
+        sim._host_cd = state["host_cd"]
     sim.player_garden = state.get("player_garden")
     sim.player_plots = [dict(p) for p in state.get("player_plots", []) or []]
     sim.player_animals = [dict(a) for a in state.get("player_animals", []) or []]

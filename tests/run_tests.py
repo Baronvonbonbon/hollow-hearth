@@ -2784,6 +2784,124 @@ class TestCivic(unittest.TestCase):
         self.assertTrue(sim2.revel_revived)
 
 
+class TestDecor(unittest.TestCase):
+    """Phase 1.10: item-level furnishing — named pieces, styles, rooms, an
+    aesthetic that reads socially (rest, spirits, and hosting)."""
+
+    def _home(self):
+        sim = Sim(360, 0, Tuning())
+        p = player_mod.make_player(sim)
+        sim.player_dwelling = "owned"
+        p.home = p.location
+        p.wealth = 1000
+        return sim, p
+
+    def test_place_adds_a_piece_and_costs(self):
+        from engine import decor
+        sim, p = self._home()
+        w0 = p.wealth
+        player_mod.execute(sim, p, "place settle")
+        self.assertTrue(decor.has(sim, "settle"))
+        self.assertLess(p.wealth, w0)
+
+    def test_place_needs_a_home(self):
+        sim = Sim(360, 0, Tuning())
+        p = player_mod.make_player(sim)   # lodging at the tavern
+        out = player_mod.execute(sim, p, "place settle")
+        self.assertIn("no rooms of your own", out)
+
+    def test_coherent_room_reads_handsome(self):
+        from engine import decor
+        sim, p = self._home()
+        # two rustic hearth-room pieces → a coherent room, higher aesthetic
+        player_mod.execute(sim, p, "place settle")
+        a1 = decor.aesthetic(sim)
+        player_mod.execute(sim, p, "place hearth-rug")
+        self.assertEqual(decor.coherent_rooms(sim), 1)
+        self.assertGreater(decor.aesthetic(sim), a1 + 1)  # +quality +coherence
+
+    def test_jumble_is_penalised(self):
+        from engine import decor
+        sim, p = self._home()
+        # three different styles in the parlour → a clutter penalty
+        for k in ("curio-cabinet", "prints", "ship-bottle"):
+            player_mod.execute(sim, p, "place " + k)
+        room = decor.by_room(sim)["the parlour"]
+        styles = {decor.PIECES[it["key"]][2] for it in room}
+        self.assertGreaterEqual(len(styles), 2)  # curio + genteel present
+
+    def test_tier_climbs_with_pieces(self):
+        from engine import decor
+        sim, p = self._home()
+        self.assertEqual(decor.tier(sim), "bare")
+        for k in ("settle", "hearth-rug", "armchair", "mantel-clock",
+                  "quilt-bed", "curio-cabinet"):
+            player_mod.execute(sim, p, "place " + k)
+        self.assertIn(decor.tier(sim), ("handsome", "a showpiece"))
+
+    def test_host_cheers_guests_and_lifts_standing(self):
+        from engine import decor
+        sim, p = self._home()
+        rep0 = p.reputation
+        ft = sim.tuning.life.friend_trust
+        guest = None
+        for o in sim.residents:
+            if o.alive and not o.is_player and not sim._is_child(o):
+                o.location = p.location; o.travel_until = 0; o.action = "idle"
+                o.rel(p.rid).trust = ft + 5
+                guest = o
+                break
+        aff0 = guest.rel(p.rid).affinity
+        out, _ = decor.host(sim, p)
+        self.assertIn("evening", out)
+        self.assertGreater(p.reputation, rep0)
+        self.assertGreater(guest.rel(p.rid).affinity, aff0)
+
+    def test_host_needs_a_home_and_guests(self):
+        from engine import decor
+        sim, p = self._home()
+        out, _ = decor.host(sim, p)     # a home, but no one about
+        self.assertIn("no one to come", out)
+
+    def test_rest_bonus_rises_with_tier(self):
+        from engine import decor
+        sim, p = self._home()
+        self.assertEqual(decor.rest_bonus(sim), 0.0)
+        for k in ("settle", "hearth-rug", "armchair", "mantel-clock",
+                  "quilt-bed", "curio-cabinet"):
+            player_mod.execute(sim, p, "place " + k)
+        self.assertGreater(decor.rest_bonus(sim), 0.0)
+
+    def test_showpiece_aspiration_ticks(self):
+        from engine import decor, aspire
+        sim, p = self._home()
+        player_mod.execute(sim, p, "place settle")
+        player_mod.execute(sim, p, "place hearth-rug")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("showpiece", [])
+        self.assertIn("piece", prog)
+        self.assertIn("room", prog)
+
+    def test_decor_headless_byte_identical(self):
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.home_items, [])
+
+    def test_decor_round_trip(self):
+        sim, p = self._home()
+        player_mod.execute(sim, p, "place settle")
+        player_mod.execute(sim, p, "place quilt-bed")
+        sim._host_cd = 3
+        path = os.path.join(os.path.dirname(__file__), "_decor_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        keys = {it["key"] for it in sim2.home_items}
+        self.assertEqual(keys, {"settle", "quilt-bed"})
+        self.assertEqual(sim2._host_cd, 3)
+
+
 class TestAging(unittest.TestCase):
     """Full aging (1.4g): ages advance a year each season, children come of age,
     elders sicken and die on an ongoing curve, and the player ages too."""

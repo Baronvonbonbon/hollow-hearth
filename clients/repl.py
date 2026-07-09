@@ -44,6 +44,11 @@ Commands:
   home [rent|buy]            the dwelling ladder: room -> cottage -> your own
   furnish                    make the cottage yours (sleep better)
   decorate                   charm beyond comfort — a homely place lifts the heart
+  furniture / place <name>   the catalogue of named pieces; set one in its room
+                             (styles — a room all of a piece reads handsome)
+  rooms                      your home room by room, its character & how it reads
+  host                       friends round for the evening (warmth & standing
+                             scale with how handsome your home is)
   garden                     plant and tend your patch (free meals, quiet head)
   give <name> a <thing>      press a token on someone dear (suit it to their nature)
   treasures                  what you hold dear (and what a night-thief could take)
@@ -1313,6 +1318,59 @@ def cmd_decorate(sim, player, args):
     n = keepsakes.home_charm(sim)
     return f"you set it just so — charm {n}/{kt.decor_max}. The place feels " \
            f"more like yours every day. (£{player.wealth:.1f} left)", 3
+
+
+def cmd_place(sim, player, args):
+    """Buy a named piece of furniture or decor and set it in its room. Each has
+    a STYLE — furnish a room all of a piece and it reads handsome. Usage:
+    place <name>  (see 'furniture' for the catalogue)."""
+    from engine import decor
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "you've no rooms of your own to furnish.", 0
+    if player.location != player.home:
+        return f"you'd want to be home to set it (go {player.home}).", 0
+    q = (args or "").strip()
+    if not q:
+        return "place what? (see 'furniture')", 0
+    key = decor.match(q)
+    if key is None:
+        return f"no such piece as '{args}' — see 'furniture'.", 0
+    p = decor.piece(key)
+    if decor.has(sim, key):
+        return f"you've already a {p['name']} in {p['room']}.", 0
+    if player.wealth < p["price"]:
+        return f"{p['name']} would cost £{p['price']:g} — you haven't got it.", 0
+    player.wealth -= p["price"]
+    decor.place(sim, key)
+    room_items = decor.by_room(sim).get(p["room"], [])
+    room_styles = {decor.PIECES[it["key"]][2] for it in room_items}
+    tail = f" {p['room'].capitalize()} is all of a piece now." \
+        if len(room_items) >= 2 and len(room_styles) == 1 else ""
+    return (f"you set {p['name']} in {p['room']} — {p['style']}. The home is "
+            f"{decor.tier(sim)} now (aesthetic {decor.aesthetic(sim):.0f})."
+            f"{tail} (£{player.wealth:.1f} left)", 2)
+
+
+def cmd_furniture(sim, player, args):
+    """The catalogue of pieces to be had for the home, by room and style."""
+    from engine import decor
+    return "\n".join(decor.catalogue_lines(sim)), 0
+
+
+def cmd_rooms(sim, player, args):
+    """Your home, room by room — what's in each, its character, and how handsome
+    the whole reads."""
+    from engine import decor
+    if sim.player_dwelling not in ("rented", "owned"):
+        return "you lodge at the Tavern — no rooms of your own yet.", 0
+    return "\n".join(decor.rooms_lines(sim)), 0
+
+
+def cmd_host(sim, player, args):
+    """Have friends round for the evening. The warmth of it — and the standing
+    you earn — scales with how handsome your home is."""
+    from engine import decor
+    return decor.host(sim, player)
 
 
 def cmd_treasures(sim, player, args):
@@ -2622,6 +2680,8 @@ COMMANDS = {
     "whereabouts": cmd_whereabouts, "report": cmd_report,
     "home": cmd_home, "furnish": cmd_furnish, "garden": cmd_garden,
     "give": cmd_give, "decorate": cmd_decorate, "treasures": cmd_treasures,
+    "place": cmd_place, "furniture": cmd_furniture, "rooms": cmd_rooms,
+    "host": cmd_host,
     "plant": cmd_plant, "harvest": cmd_harvest, "coop": cmd_coop,
     "feed": cmd_feed, "cook": cmd_cook, "craft": cmd_craft, "sell": cmd_sell,
     "larder": cmd_larder,
