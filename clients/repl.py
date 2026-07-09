@@ -80,6 +80,9 @@ Commands:
   hobbies / perform <hobby>  the fiddle, a song, a tale, whittling — play them to
                              a room to move it and earn standing (best at a
                              fitting gathering, or a festival)
+  travel [place]             a day's journey beyond the valley — a market town,
+                             the autumn fair, the coast. Sell your wares dearer,
+                             and hear the wider world (a fled culprit, sighted)
   cook <dish> / craft <good> the larder into meals & goods (some giftable)
   sell <item> [n]            sell produce & wares at market (a living of your own)
   larder                     your holding: larder, rows, coop
@@ -2765,6 +2768,22 @@ def cmd_perform(sim, player, args):
     return hobbies.perform(sim, player, key)
 
 
+def cmd_travel(sim, player, args):
+    """Take a day's journey to a neighbouring place — a market town, the autumn
+    fair, the coast. Carry your wares to a wider market, and bring home the news
+    of the world (a fled culprit may be sighted elsewhere). Usage: travel
+    <place>. (No arg = where you can go.)"""
+    from engine import travel
+    q = (args or "").strip()
+    if not q:
+        return "\n".join(travel.where_lines(sim)), 0
+    key = travel.match(q)
+    if key is None:
+        names = ", ".join(pl["name"] for pl in travel.PLACES.values())
+        return f"there's no '{args}' within a day's reach. ({names})", 0
+    return travel.trip(sim, player, key)
+
+
 def cmd_aspirations(sim, player, args):
     """Your journal of aspirations — the soft goals that give a life its shape."""
     from engine import aspire
@@ -2928,6 +2947,7 @@ COMMANDS = {
     "aspirations": cmd_aspirations, "aspire": cmd_aspire,
     "journal": cmd_aspirations, "goals": cmd_aspirations, "skills": cmd_skills,
     "hobbies": cmd_hobbies, "hobby": cmd_hobbies, "perform": cmd_perform,
+    "travel": cmd_travel, "trip": cmd_travel, "journey": cmd_travel,
     "status": cmd_status,
 }
 

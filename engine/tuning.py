@@ -429,6 +429,23 @@ class HobbiesTuning:
 
 
 @dataclass
+class TravelTuning:
+    """Travel & neighbouring places (phase 1.15). Player-only → byte-identical
+    headless (no hook runs headless; a trip just advances the ordinary sim)."""
+    trip_spacing_days: int = 2          # rest between journeys — trade wants minding
+    market_premium: float = 1.35        # wares fetch this much of home value abroad
+    rested_to: float = 0.7              # a bed on the road brings energy up to here
+    fed_to: float = 0.6                 # ...and board, hunger
+    trip_lift: float = 0.2              # a change of scene lifts fun/social
+    fair_lift: float = 0.35             # ...the fair most of all
+    fair_perform_level: int = 3         # a hand this skilled earns standing at the fair
+    fair_standing_base: float = 2.0
+    fair_standing_per_level: float = 1.0
+    memento_comfort_chance: float = 0.3  # odds a memento is a comfort for the house
+    newcomer_chance: float = 0.15       # odds a trip brings a settler home (immigration)
+
+
+@dataclass
 class CompanionsTuning:
     """An animal companion (phase 1.13). Player-only → byte-identical headless."""
     adopt_affection: float = 0.3
@@ -966,6 +983,7 @@ class Tuning:
     companions: CompanionsTuning = field(default_factory=CompanionsTuning)
     letters: LettersTuning = field(default_factory=LettersTuning)
     hobbies: HobbiesTuning = field(default_factory=HobbiesTuning)
+    travel: TravelTuning = field(default_factory=TravelTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

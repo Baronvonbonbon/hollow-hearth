@@ -110,6 +110,9 @@ class Sim:
         self._last_letter_day = -999
         self.legends_known = set()       # phase 1.12: folklore the player has heard
         self.legends_laid = set()        # cold legends the player has laid to rest
+        self.travel_log = []             # phase 1.15: neighbouring places visited, in order
+        self.traded_abroad = False       # phase 1.15: carried wares to a wider market
+        self._last_trip_day = -999       # spacing between journeys
         self.upbringing = {}             # phase 1.11: child_rid -> how you raised them
         self.family_legacy = None        # phase 1.11: the family line's name & renown
         self._last_child_day = -999      # spacing between the player's children

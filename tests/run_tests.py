@@ -2875,6 +2875,105 @@ class TestHobbies(unittest.TestCase):
         self.assertEqual(sim2.player_skills.get("fiddle"), 9.0)
 
 
+class TestTravel(unittest.TestCase):
+    """Phase 1.15: travel & neighbouring places — visited, not lived; every hook
+    is player-only (a trip just runs the ordinary sim forward while you're away),
+    so the headless NPC stream is byte-identical."""
+
+    def _game(self, seed=42, mystery=False):
+        sim = Sim(seed, 0, Tuning(), with_mystery=mystery)
+        return sim, player_mod.make_player(sim)
+
+    def test_where_lists_the_neighbours(self):
+        from engine import travel
+        sim, p = self._game()
+        text = "\n".join(travel.where_lines(sim))
+        for nm in ("Harrowgate", "Michaelmas", "Saltmarsh"):
+            self.assertIn(nm, text)
+
+    def test_fair_is_season_gated(self):
+        from engine import travel
+        sim, p = self._game()
+        sim.tick = 19 * TICKS_PER_DAY                # summer
+        self.assertNotIn("fair", dict(travel.reachable(sim)))
+        ok, _ = travel.can_go(sim, p, "fair")
+        self.assertFalse(ok)
+        sim.tick = 30 * TICKS_PER_DAY                # autumn
+        self.assertIn("fair", dict(travel.reachable(sim)))
+
+    def test_trip_advances_time_and_logs(self):
+        from engine import travel
+        sim, p = self._game()
+        d0, t0 = sim.tick, len(travel.log(sim))
+        out, ticks = travel.trip(sim, p, "harrowgate")
+        self.assertEqual(ticks, 0)                   # time is spent inside
+        self.assertEqual(sim.tick - d0, TICKS_PER_DAY)
+        self.assertEqual(travel.log(sim), ["harrowgate"])
+        self.assertGreaterEqual(p.needs["energy"], 0.7)
+
+    def test_trip_sells_wares_at_a_premium(self):
+        from engine import travel, farm
+        sim, p = self._game()
+        farm.add_item(sim, "cheese", 2)              # a ware worth £10 at home
+        w0 = p.wealth
+        travel.trip(sim, p, "harrowgate")
+        premium = sim.tuning.travel.market_premium
+        self.assertAlmostEqual(p.wealth - w0, farm.COOK["cheese"][3] * 2 * premium,
+                               places=5)
+        self.assertTrue(sim.traded_abroad)
+        self.assertFalse(farm.have(sim, "cheese"))   # wares carried off and sold
+
+    def test_fled_culprit_is_sighted_elsewhere(self):
+        from engine import travel
+        sim, p = self._game(seed=7, mystery=True)
+        m = sim.mystery
+        C = m.cast["culprit"]
+        m.fled, m.event_fired = True, True
+        m.moves = set()
+        out = travel._outside_news(sim, p, "harrowgate")
+        self.assertIn("SEEN", out)
+        self.assertIn("sighted_away", m.moves)
+        held = [f for f in p.knows.values()
+                if f.kind == "sighting" and f.subject_rid == C.rid]
+        self.assertTrue(held, "the sighting should be a real held fact")
+
+    def test_spacing_blocks_an_immediate_second_trip(self):
+        from engine import travel
+        sim, p = self._game()
+        travel.trip(sim, p, "harrowgate")
+        ok, why = travel.can_go(sim, p, "saltmarsh")
+        self.assertFalse(ok)
+
+    def test_wider_aspiration_ticks(self):
+        from engine import travel, aspire
+        sim, p = self._game()
+        farm_import = __import__("engine.farm", fromlist=["add_item"])
+        farm_import.add_item(sim, "bread", 1)
+        travel.trip(sim, p, "harrowgate")
+        aspire.check(sim, p)
+        prog = sim.aspire_progress.get("wider", [])
+        self.assertIn("go", prog)
+        self.assertIn("trade", prog)
+
+    def test_travel_headless_byte_identical(self):
+        a = Sim(11, 25, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 25, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+        self.assertEqual(a.travel_log, [])           # no player, no travel headless
+
+    def test_travel_state_round_trips(self):
+        from engine import travel
+        sim, p = self._game()
+        travel.log(sim).extend(["harrowgate", "saltmarsh"])
+        sim.traded_abroad = True
+        path = os.path.join(os.path.dirname(__file__), "_travel_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.travel_log, ["harrowgate", "saltmarsh"])
+        self.assertTrue(sim2.traded_abroad)
+
+
 class TestCompanions(unittest.TestCase):
     """Phase 1.13: an animal companion — a bond that feeds the spine, all
     player-only → byte-identical headless."""

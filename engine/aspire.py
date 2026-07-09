@@ -142,6 +142,15 @@ def _ghost_laid(sim):
     return bool(getattr(sim, "legends_laid", None))
 
 
+def _travelled(sim, n):
+    from . import travel
+    return len(travel.visited(sim)) >= n
+
+
+def _traded_abroad(sim):
+    return bool(getattr(sim, "traded_abroad", False))
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -238,6 +247,17 @@ ASPIRATIONS = [
           lambda s, p: _companion_devoted(s)),
          ("letter", "become someone folk write to",
           lambda s, p: _got_letter(s)),
+     ]},
+    {"key": "wider", "title": "Seen the Wider World",
+     "blurb": "There's a world beyond the valley — a market town, a fair, the "
+              "sea. Go and see it, and carry the valley's trade to it.",
+     "milestones": [
+         ("go", "journey beyond the valley",
+          lambda s, p: _travelled(s, 1)),
+         ("trade", "carry your wares to a wider market",
+          lambda s, p: _traded_abroad(s)),
+         ("world", "see all the neighbouring places",
+          lambda s, p: _travelled(s, 3)),
      ]},
     {"key": "memory", "title": "Keeper of the Valley's Memory",
      "blurb": "Learn the old tales — and lay to rest the griefs beneath them.",

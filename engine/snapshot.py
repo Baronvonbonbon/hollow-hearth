@@ -257,6 +257,9 @@ def to_state(sim):
         "last_child_day": sim.__dict__.get("_last_child_day", -999),
         "legends_known": sorted(sim.legends_known),
         "legends_laid": sorted(sim.legends_laid),
+        "travel_log": list(sim.travel_log),
+        "traded_abroad": sim.traded_abroad,
+        "last_trip_day": sim.__dict__.get("_last_trip_day", -999),
         "pet": sim.pet,
         "mailbox": [dict(m) for m in sim.mailbox],
         "last_letter_day": sim.__dict__.get("_last_letter_day", -999),
@@ -380,6 +383,9 @@ def from_state(state, tuning=None):
     sim._last_child_day = state.get("last_child_day", -999)
     sim.legends_known = set(state.get("legends_known", []) or [])
     sim.legends_laid = set(state.get("legends_laid", []) or [])
+    sim.travel_log = list(state.get("travel_log", []) or [])
+    sim.traded_abroad = bool(state.get("traded_abroad", False))
+    sim._last_trip_day = state.get("last_trip_day", -999)
     sim.pet = state.get("pet")
     sim.mailbox = [dict(m) for m in state.get("mailbox", []) or []]
     sim._last_letter_day = state.get("last_letter_day", -999)
