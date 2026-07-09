@@ -131,7 +131,7 @@ function render(v) {
   renderHeader(v);
   renderMap(v.map);
   renderHere(v.here);
-  renderStatus(v.player);
+  renderStatus(v.player, v.life);
   renderHold(v.holdings);
   v.notices.forEach((n) => { addLine(n, "note"); readSigns.push(n); });
   if (readSigns.length > 24) readSigns.splice(0, readSigns.length - 24);
@@ -297,6 +297,24 @@ function personSections(name) {
       { label: "court", hint: "romance", cmd: `court ${name}` },
       { label: "propose", cmd: `propose ${name}` },
     ]},
+    { title: "mend & tend", items: [
+      { label: "console", hint: "comfort the low", cmd: `console ${name}` },
+      { label: "tend", hint: "sit with the ill", cmd: `tend ${name}` },
+      { label: "praise", hint: "lift their name", cmd: `praise ${name}` },
+      { label: "defend", hint: "rebut a rumor", cmd: `defend ${name}` },
+      { label: "apologize", hint: "make amends", cmd: `apologize to ${name}` },
+      { label: "invite along", hint: "a shared evening", cmd: `invite ${name}` },
+      { label: "reconcile with…", sub: () => [{
+        back: () => personSections(name), title: `reconcile ${name} and…`,
+        items: here.filter((n) => n !== name).map((n) =>
+          ({ label: n, cmd: `reconcile ${name} and ${n}` })),
+        empty: "no one else here" }] },
+      { label: "match with…", sub: () => [{
+        back: () => personSections(name), title: `match ${name} with…`,
+        items: here.filter((n) => n !== name).map((n) =>
+          ({ label: n, cmd: `match ${name} and ${n}` })),
+        empty: "no one else here" }] },
+    ]},
     { title: "watch", items: [
       { label: "follow after dark", cmd: `follow ${name}` },
       { label: "take a statement", hint: "whereabouts", cmd: `whereabouts ${name}` },
@@ -310,6 +328,49 @@ function personSections(name) {
       { label: "accuse publicly", hint: "stake your name", cmd: `accuse ${name}` },
       { label: "make good a loan", hint: "lend", cmd: `lend ${name}` },
       { label: "deliver a parcel", cmd: `deliver ${name}` },
+    ]},
+  ];
+}
+
+function lifeSections() {
+  const travelSub = () => [{ back: lifeSections, title: "a day's journey", items: [
+    { label: "Harrowgate", hint: "market town", cmd: "travel harrowgate" },
+    { label: "the Michaelmas Fair", hint: "autumn only", cmd: "travel fair" },
+    { label: "Saltmarsh", hint: "the coast, 2 days", cmd: "travel saltmarsh" },
+  ]}];
+  const performSub = () => [{ back: lifeSections, title: "perform to the room", items: [
+    { label: "the fiddle", cmd: "perform fiddle" }, { label: "a song", cmd: "perform song" },
+    { label: "a tale", cmd: "perform tale" }, { label: "whittle", cmd: "perform whittling" },
+  ]}];
+  const petSub = () => [{ back: lifeSections, title: "take in a companion", items: [
+    { label: "a dog", hint: "it guards", cmd: "adopt dog" },
+    { label: "a cat", hint: "it forages", cmd: "adopt cat" },
+  ]}];
+  return [
+    { title: "your life", items: [
+      { label: "aspirations", hint: "soft goals", cmd: "aspirations" },
+      { label: "the memory book", hint: "memoir", cmd: "memoir" },
+      { label: "your circle", hint: "friendship tiers", cmd: "bonds" },
+      { label: "practised skills", cmd: "skills" },
+      { label: "the family line", hint: "legacy", cmd: "legacy" },
+      { label: "your household", hint: "family", cmd: "family" },
+    ]},
+    { title: "pastimes & the town", items: [
+      { label: "the catalogue", hint: "forage/fish/relics", cmd: "catalogue" },
+      { label: "the valley's legends", hint: "folklore", cmd: "folklore" },
+      { label: "your hobbies", cmd: "hobbies" },
+      { label: "perform…", sub: performSub },
+      { label: "town projects", hint: "civic", cmd: "projects" },
+      { label: "join the contest", hint: "compete", cmd: "compete" },
+    ]},
+    { title: "bonds & the wider world", items: [
+      { label: "read your letters", cmd: "letters" },
+      { label: "your companion", hint: "pet", cmd: "companion" },
+      { label: "take in a pet…", sub: petSub },
+      { label: "where you can go", hint: "travel", cmd: "travel" },
+      { label: "take a journey…", sub: travelSub },
+      { label: "your rooms", hint: "decor", cmd: "rooms" },
+      { label: "host friends", hint: "a gathering at home", cmd: "host" },
     ]},
   ];
 }
@@ -369,7 +430,7 @@ function placeSections() {
   return sections;
 }
 
-function renderStatus(p) {
+function renderStatus(p, life) {
   const need = (k) => {
     const v = p.needs[k], pct = Math.round(v * 100);
     const cls = v < 0.25 ? "low" : v < 0.5 ? "mid" : "";
@@ -383,12 +444,38 @@ function renderStatus(p) {
   html += stat("coin", "£" + p.wealth);
   html += stat("trade", p.job ? `${rankName}${p.job}` : "none");
   html += stat("standing", p.standing);
-  html += stat("home", `${p.dwelling}${p.comfort ? " · comfort " + p.comfort : ""}`
-    + `${p.decor ? " · charm " + p.decor : ""}`);
+  html += stat("home", `${p.dwelling}${p.home_tier ? " · " + p.home_tier : ""}`
+    + `${p.comfort ? " · comfort " + p.comfort : ""}`);
+  if (life) html += renderLife(life);
   if (p.place_tags.length)
     html += `<div class="sub">this place</div><div>${p.place_privacy} — `
       + p.place_tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("") + `</div>`;
   $("status").innerHTML = html;
+  const la = $("status").querySelector(".life-act");
+  if (la) la.onclick = (e) => popover(e.currentTarget, lifeSections());
+}
+function renderLife(l) {
+  let h = `<div class="sub life-act" title="your goals, bonds & pastimes">`
+    + `▸ your life</div>`;
+  if (l.background) h += stat("who", l.background);
+  h += stat("aspirations", `${l.aspirations.done}/${l.aspirations.total}`
+    + (l.aspirations.focus ? ` · ${l.aspirations.focus}` : ""));
+  if (l.titles.length)
+    h += `<div class="stat"><span class="k">titles</span><span>`
+      + l.titles.map((t) => `<span class="chip heart">${esc(t)}</span>`).join(" ")
+      + `</span></div>`;
+  h += stat("circle", `${l.circle.friends} friends · ${l.circle.confidants} confidants`
+    + (l.matches ? ` · ${l.matches} matched` : ""));
+  const extras = [];
+  if (l.companion) extras.push(`companion ${l.companion}`);
+  if (l.travelled) extras.push(`${l.travelled}/3 places seen`);
+  if (l.legends_known) extras.push(`${l.legends_known} legends`);
+  if (l.memoir) extras.push(`${l.memoir} memories`);
+  if (extras.length) h += stat("also", extras.join(" · "));
+  if (l.notoriety.band !== "clear")
+    h += `<div class="stat"><span class="k">notoriety</span>`
+      + `<span class="chip low">${esc(l.notoriety.band)} (${l.notoriety.level})</span></div>`;
+  return h;
 }
 function stat(k, v) {
   return `<div class="stat"><span class="k">${k}</span><span>${esc(String(v))}</span></div>`;

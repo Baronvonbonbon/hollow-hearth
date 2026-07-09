@@ -4106,5 +4106,32 @@ class TestHearts(unittest.TestCase):
         self.assertEqual(sim2.prev_homes.get(b.rid), sim.prev_homes.get(b.rid))
 
 
+class TestWebSurface(unittest.TestCase):
+    """The web bridge must surface the depth features: every verb typeable, and
+    view() must carry the life block the panels render."""
+
+    def test_all_verbs_reachable_in_console(self):
+        import json
+        from clients import web_state as ws
+        ws.new_game(2, 45)
+        verbs = set(json.loads(ws.api_vocab())["verbs"])
+        for v in ("travel", "memoir", "note", "bonds", "match", "hobbies",
+                  "perform", "folklore", "companion", "letters", "projects",
+                  "legacy", "catalogue", "aspirations", "skills"):
+            self.assertIn(v, verbs, f"{v} not tab-completable in the web console")
+
+    def test_view_carries_the_life_block(self):
+        import json
+        from clients import web_state as ws
+        ws.new_game(2, 45)
+        life = json.loads(ws.api_do("status"))["view"]["life"]
+        for k in ("aspirations", "titles", "circle", "home_tier", "travelled",
+                  "matches", "notoriety", "companion", "legends_known", "memoir"):
+            self.assertIn(k, life)
+        pl = json.loads(ws.api_do("status"))["view"]["player"]
+        for k in ("travelled", "matches", "notoriety", "home_tier"):
+            self.assertIn(k, pl)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

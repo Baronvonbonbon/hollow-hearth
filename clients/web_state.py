@@ -16,7 +16,8 @@ from engine.sim import Sim
 from engine.tuning import Tuning
 from engine.core import (first, stamp, season_of, day_of, hour_of, phase_of,
                          FESTIVALS)
-from engine import snapshot, keepsakes, farm, venues, decor
+from engine import (snapshot, keepsakes, farm, venues, decor, aspire, social,
+                    notoriety, background)
 from .repl import (make_player, execute, _present, _passersby, _pos, _dist,
                    JOBS)
 
@@ -241,6 +242,7 @@ def view(intro=False):
             "matches": len(getattr(sim, "matches_made", []) or []),
             "notoriety": round(getattr(sim, "notoriety", 0.0) or 0.0, 1),
         },
+        "life": _life(sim, player),
         "here": {
             "place": player.location,
             "present": present, "passersby": passers,
@@ -288,6 +290,35 @@ def _menus(sim, player):
         "harvest_ready": bool(farm.ripe_plots(sim)),
         "has_animals": bool(getattr(sim, "player_animals", []) or []),
         "has_case": sim.mystery is not None,
+    }
+
+
+def _life(sim, player):
+    """The soft-goal / self surfaces the depth panels read — titles, aspiration
+    progress, the friendship circle, home tier, the wider world, notoriety."""
+    bg = background.of(sim)
+    confidants = len(social.confidants(sim, player))
+    friends = sum(1 for o in sim.residents if o.alive and not o.is_player
+                  and not sim._is_child(o) and social.tier_index(sim, o, player) >= 2)
+    return {
+        "background": bg["name"] if bg else "",
+        "titles": list(getattr(sim, "player_titles", []) or []),
+        "aspirations": {
+            "done": len(getattr(sim, "aspire_done", []) or []),
+            "total": len(aspire.ASPIRATIONS),
+            "focus": (aspire.by_key(sim.aspire_focus) or {}).get("title", "")
+            if getattr(sim, "aspire_focus", None) else "",
+        },
+        "circle": {"friends": friends, "confidants": confidants},
+        "home_tier": decor.tier(sim),
+        "travelled": len(set(getattr(sim, "travel_log", []) or [])),
+        "matches": len(getattr(sim, "matches_made", []) or []),
+        "notoriety": {"level": round(notoriety.level(sim), 1),
+                      "band": notoriety.band(sim)},
+        "companion": getattr(sim, "pet", None)["name"]
+        if getattr(sim, "pet", None) and sim.pet.get("alive", True) else "",
+        "legends_known": len(getattr(sim, "legends_known", set()) or set()),
+        "memoir": len(getattr(sim, "memoir", []) or []),
     }
 
 
