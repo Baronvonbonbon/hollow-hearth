@@ -2149,6 +2149,38 @@ class TestPlaytestFindings(unittest.TestCase):
                 p.wealth = 0.0                    # stay destitute
         self.assertGreaterEqual(relieved, 2)
 
+    # --- 2026-07-09: the arrears -> rent trap must never be a dead end ---
+    def test_rent_can_be_paid_down_a_little_at_a_time(self):
+        sim, p = self._game(219)
+        sim.player_arrears = 24.0
+        p.wealth = 10.0
+        out = player_mod.execute(sim, p, "pay rent")
+        self.assertAlmostEqual(sim.player_arrears, 14.0, places=5)
+        self.assertAlmostEqual(p.wealth, 0.0, places=5)
+        self.assertIn("still to find", out)
+
+    def test_home_rent_blocked_by_arrears_is_actionable(self):
+        sim, p = self._game(219)
+        sim.player_arrears = 14.0
+        out = player_mod.execute(sim, p, "home rent")
+        self.assertEqual(sim.player_dwelling, "tavern")
+        self.assertIn("owe", out.lower())        # names the debt & the way out
+
+    def test_runaway_arrears_are_written_off_reopening_roots(self):
+        from engine import justice
+        sim, p = self._game(219)
+        sim.player_dwelling = "tavern"
+        p.homeless = True
+        sim.player_arrears = 28.0                 # + 8 base = 36 >= writeoff 30
+        p.wealth = 0.0
+        sim.tick = 7 * TICKS_PER_DAY               # a rent day: (8-1) % 7 == 0
+        rep0 = p.reputation
+        justice._collect_rent(sim, p)
+        self.assertEqual(sim.player_arrears, 0.0)  # the keeper gives up on the debt
+        self.assertLess(p.reputation, rep0)        # ...but the town marks it
+        out = player_mod.execute(sim, p, "home rent")
+        self.assertEqual(sim.player_dwelling, "rented")   # the roots path reopens
+
     # ------------------------------------------------------------- A
     def test_prowling_the_victim_draws_pre_crime_suspicion(self):
         from engine.core import day_of

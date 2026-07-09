@@ -693,20 +693,30 @@ def cmd_pay(sim, player, args):
         return "pay rent — that is the only bill you carry.", 0
     if sim.player_arrears <= 0:
         return "you owe nothing at present. Rent falls due weekly.", 0
-    if player.wealth < sim.player_arrears:
-        return f"you owe £{sim.player_arrears:g} and hold " \
-               f"£{player.wealth:.1f}. Not yet.", 0
+    if player.wealth <= 0:
+        return f"you owe £{sim.player_arrears:g} and haven't a penny to put "\
+               f"against it. (earn with 'work' or day-'labor'; the parish helps "\
+               f"the destitute)", 0
+    # pay down what you can — a debt need never be all-or-nothing, so a hard-up
+    # lodger can chip away at the arrears rather than being trapped by them.
     keeper = next((r for r in sim.residents
                    if r.role == "tavern keeper" and r.alive), None)
-    player.wealth -= sim.player_arrears
+    owed = sim.player_arrears
+    paid = min(player.wealth, owed)
+    player.wealth -= paid
+    sim.player_arrears = round(owed - paid, 2)
     if keeper:
-        keeper.wealth += sim.player_arrears
+        keeper.wealth += paid
         keeper.rel(player.rid).affinity = clampi(
-            keeper.rel(player.rid).affinity + 6)
-    paid = sim.player_arrears
-    sim.player_arrears = 0.0
-    player.homeless = False
-    return f"you settle £{paid:g} in arrears. Your room is yours again.", 2
+            keeper.rel(player.rid).affinity + (6 if sim.player_arrears <= 0 else 3))
+    if sim.player_arrears <= 0:
+        sim.player_arrears = 0.0
+        player.homeless = False
+        return f"you settle the last of it — £{paid:g}. Your room is yours " \
+               f"again.", 2
+    return f"you put £{paid:g} toward the £{owed:g} you owed; £" \
+           f"{sim.player_arrears:g} still to find, but the keeper nods — you're " \
+           f"trying. (keep at it)", 2
 
 
 def cmd_talk(sim, player, args):
@@ -1205,7 +1215,10 @@ def cmd_home(sim, player, args):
         if sim.player_dwelling in ("rented", "owned"):
             return "you already have a cottage of your own.", 0
         if sim.player_arrears > 0:
-            return "settle your arrears first (pay rent).", 0
+            return (f"the tavern keeper won't hear of a new lease while you owe "
+                    f"them £{sim.player_arrears:g}. Pay it down first ('pay rent' "
+                    f"— a little at a time is fine), or earn it with 'work' / "
+                    f"'labor'.", 0)
         name = f"{player.name}'s cottage"
         if name not in sim.town.places:
             import math

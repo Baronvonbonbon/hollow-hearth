@@ -278,6 +278,12 @@ class LifeTuning:
     collapse_hours: int = 6
     rent: float = 8.0                  # due to the tavern keeper
     rent_period_days: int = 7
+    # arrears must never become a permanent trap (playtest finding): rent can be
+    # paid down a little at a time, and once the debt runs past this the keeper
+    # writes it off and lets the room for good — you owe nothing, but the town
+    # knows you skipped it, and a cottage is the only roof left to seek.
+    arrears_writeoff: float = 30.0     # debt at which the keeper gives up & evicts
+    arrears_standing_hit: float = 4.0  # the mark on your name for skipping the debt
     wage_per_hour: float = 1.2
     missed_shift_limit: int = 3        # consecutive missed workdays -> dismissed
                                        # (rank absorbs one round: demoted first)

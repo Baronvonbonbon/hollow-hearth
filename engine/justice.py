@@ -503,6 +503,22 @@ def _collect_rent(sim, player):
         else:
             sim.player_notices.append(f"Rent day: £{due:g} to the tavern "
                                       f"keeper. £{player.wealth:.1f} left.")
+    elif on_tavern and player.homeless and due >= lt.arrears_writeoff:
+        # the debt has run past what the keeper will carry: they let the room for
+        # good and write off what's owed. A hard exit from the arrears spiral —
+        # you owe nothing now (so the roots path reopens: home rent), but the town
+        # marks you the lodger who skipped a debt.
+        sim.player_arrears = 0.0
+        player.reputation = clampi(
+            player.reputation - lt.arrears_standing_hit, -50, 50)
+        sim.chron("event", f"{first(player)}'s room at the Tavern is let for "
+                           f"good — the keeper writes off the debt, and mutters "
+                           f"about it to whoever will listen.")
+        sim.player_notices.append(
+            f"The tavern keeper has given up on you as a lodger and written off "
+            f"the £{due:g} — you owe nothing now, though the town knows you "
+            f"skipped it. A cottage of your own is the only roof left to seek "
+            f"('home rent').")
     else:
         sim.player_arrears = due
         if not player.homeless:
@@ -514,7 +530,8 @@ def _collect_rent(sim, player):
                                f"{dwelling_noun} is let to another.")
             sim.player_notices.append(
                 f"You cannot make the rent (£{due:g} owed). No room tonight — "
-                f"you sleep where you can, and folk notice who walks late.")
+                f"you sleep where you can, and folk notice who walks late. "
+                f"(pay what you can with 'pay rent'; 'labor' for day-work)")
 
 
 def _check_shifts(sim, player):
