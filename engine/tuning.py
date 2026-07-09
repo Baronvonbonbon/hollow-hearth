@@ -389,6 +389,16 @@ class RomanceTuning:
 
 
 @dataclass
+class SkillsTuning:
+    """Practice-based skills (phase 1.8) — grow with the doing."""
+    xp_per_use: float = 1.0
+    xp_per_level: int = 6               # uses to gain a level
+    max_level: int = 5
+    perk_per_level: float = 0.12        # +12% per level to the fitting reward
+    new_bias: float = 0.18              # per level, odds a forage/fish is unfound
+
+
+@dataclass
 class CollectTuning:
     """The collection pillar (phase 1.7) — foraging, fishing, relics."""
     forage_hours: int = 2
@@ -820,6 +830,7 @@ class Tuning:
     warmth: WarmthTuning = field(default_factory=WarmthTuning)
     aspire: AspireTuning = field(default_factory=AspireTuning)
     collect: CollectTuning = field(default_factory=CollectTuning)
+    skills: SkillsTuning = field(default_factory=SkillsTuning)
     templates: TemplatesTuning = field(default_factory=TemplatesTuning)
     endgame: EndgameTuning = field(default_factory=EndgameTuning)
     campaign: CampaignTuning = field(default_factory=CampaignTuning)

@@ -63,7 +63,16 @@ def forageables_here(sim, place_kind):
     return list(FORAGE.get(season_now(sim), []))
 
 
-def forage(sim, place_kind):
+def _pick(sim, pool, found, prefer_new):
+    """A skilled hand (prefer_new>0) is likelier to turn up something UNFOUND."""
+    if prefer_new and sim.rng.random() < prefer_new:
+        unseen = [k for k in pool if k not in found]
+        if unseen:
+            pool = unseen
+    return sim.rng.choice(pool)
+
+
+def forage(sim, place_kind, prefer_new=0.0):
     """Find an in-season wild thing. Returns (key, is_new) or (None, reason)."""
     here = forageables_here(sim, place_kind)
     if not here:
@@ -71,17 +80,17 @@ def forage(sim, place_kind):
             return None, "there's nothing to forage here — try the fields, the "\
                          "lanes, the churchyard."
         return None, "nothing is in season to forage just now."
-    got = sim.rng.choice(here)
+    got = _pick(sim, here, _col(sim)["forage"], prefer_new)
     new = got not in _col(sim)["forage"]
     _col(sim)["forage"].add(got)
     return got, new
 
 
-def fish(sim):
+def fish(sim, prefer_new=0.0):
     """Land an in-season fish. Returns (key, is_new)."""
     s = season_now(sim)
     run = [k for k, seas in FISH.items() if s in seas]
-    got = sim.rng.choice(run)
+    got = _pick(sim, run, _col(sim)["fish"], prefer_new)
     new = got not in _col(sim)["fish"]
     _col(sim)["fish"].add(got)
     return got, new

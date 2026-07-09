@@ -2540,6 +2540,62 @@ class TestAspire(unittest.TestCase):
         self.assertEqual(sim2.player_titles, ["A Roof of My Own"])
 
 
+class TestSkills(unittest.TestCase):
+    """Phase 1.8: practice-based skills that grow with use and grant perks."""
+
+    def _game(self):
+        sim = Sim(360, 0, Tuning())
+        return sim, player_mod.make_player(sim)
+
+    def test_practice_levels_a_skill(self):
+        from engine import skills
+        sim, p = self._game()
+        self.assertEqual(skills.level(sim, "social"), 1)
+        for _ in range(sim.tuning.skills.xp_per_level):
+            skills.grant(sim, "social", p)
+        self.assertEqual(skills.level(sim, "social"), 2)
+
+    def test_perk_mult_rises_with_level(self):
+        from engine import skills
+        sim, p = self._game()
+        self.assertAlmostEqual(skills.mult(sim, "farming"), 1.0)
+        sim.player_skills["farming"] = sim.tuning.skills.xp_per_level * 4
+        self.assertGreater(skills.mult(sim, "farming"), 1.0)
+
+    def test_forage_trains_foraging(self):
+        sim, p = self._game()
+        p.location = "the Fields"
+        player_mod.execute(sim, p, "forage")
+        self.assertGreater(sim.player_skills.get("foraging", 0), 0)
+
+    def test_skills_verb_lists_them(self):
+        sim, p = self._game()
+        out = player_mod.execute(sim, p, "skills")
+        for s in ("farming", "fishing", "social"):
+            self.assertIn(s, out)
+
+    def test_handy_aspiration_ticks(self):
+        from engine import skills, aspire
+        sim, p = self._game()
+        sim.player_skills["cooking"] = sim.tuning.skills.xp_per_level  # -> lvl 2
+        aspire.check(sim, p)
+        self.assertIn("first", sim.aspire_progress.get("handy", []))
+
+    def test_skills_headless_byte_identical(self):
+        a = Sim(11, 20, Tuning(), with_mystery=True); a.run()
+        b = Sim(11, 20, Tuning(), with_mystery=True); b.run()
+        self.assertEqual(a.events.stream_hash(), b.events.stream_hash())
+
+    def test_skills_round_trip(self):
+        sim, p = self._game()
+        sim.player_skills = {"fishing": 14.0, "social": 3.0}
+        path = os.path.join(os.path.dirname(__file__), "_skills_snap.json")
+        snapshot.save(sim, path)
+        sim2 = snapshot.load(path, Tuning())
+        os.remove(path)
+        self.assertEqual(sim2.player_skills.get("fishing"), 14.0)
+
+
 class TestCollect(unittest.TestCase):
     """Phase 1.7: the collection pillar — forage, fish, relics, catalogue."""
 

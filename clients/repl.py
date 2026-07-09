@@ -76,6 +76,7 @@ Commands:
   mail                       open letters at the Post Office (risky — unless
                              it is your counter)
   breakin <name>             enter their cottage uninvited (very risky)
+  skills                     your practised skills — they grow with the doing
   aspirations                your journal of soft goals — the arcs of a life
   aspire <name>              set your heart on one (roots, trade, beloved, …)
   casebook                   everything you hold, with sources & contradictions
@@ -426,9 +427,11 @@ def cmd_eat(sim, player, args):
     dish = next((d for d in sorted(farm.COOK, key=lambda x: -farm.COOK[x][1])
                  if farm.have(sim, d)), None)
     if dish and (not args or args.strip().lower() in ("larder", dish, "cooking")):
+        from engine import skills
         farm.take_item(sim, dish)
         player.needs["hunger"] = clamp(player.needs["hunger"]
-                                       + farm.dish_recovery(dish))
+                                       + farm.dish_recovery(dish)
+                                       * skills.mult(sim, "cooking"))
         player.needs["fun"] = clamp(player.needs["fun"] + 0.08)
         player.action = "eat"; advance(sim, 3, player); player.action = "idle"
         return f"you sit to your own {dish} — nothing store-bought tastes so " \
@@ -714,6 +717,8 @@ def cmd_chat(sim, player, args):
             o.rel(player.rid).affinity - lt.sore_topic_hit)
         return text, sim.tuning.player.talk_ticks
     if fresh:
+        from engine import skills
+        skills.grant(sim, "social", player)
         sim.player_chats[key] = sim.tick
         sim._adj(player, o, aff=lt.chat_affinity, trust=lt.chat_trust)
         sim._adj(o, player, aff=lt.chat_affinity, trust=lt.chat_trust)
@@ -813,8 +818,11 @@ def cmd_treat(sim, player, args):
     player.wealth -= lt.treat_price
     if keeper:
         keeper.wealth += lt.treat_price
-    # the twentieth drink means less than the first — spacing them out matters
-    f = _freshness(sim, "treat", o.rid)
+    # the twentieth drink means less than the first — spacing them out matters;
+    # a practised social hand makes each round land the warmer (1.8)
+    from engine import skills
+    skills.grant(sim, "social", player)
+    f = _freshness(sim, "treat", o.rid) * skills.mult(sim, "social")
     o.rel(player.rid).affinity = clampi(
         o.rel(player.rid).affinity + lt.treat_affinity * f)
     o.rel(player.rid).trust = clampi(
@@ -1232,6 +1240,8 @@ def cmd_garden(sim, player, args):
                f"or two; in {ht.garden_grow_days} days it feeds you.", 4
     g["tended"] = d
     sim.player_farmed.add(d)
+    from engine import skills
+    skills.grant(sim, "farming", player)
     player.needs["fun"] = clamp(player.needs["fun"] + 0.1)
     state = "in full bearing" if g["mature"] else "coming along"
     return f"an hour on your knees in your own dirt — the garden is " \
@@ -1357,6 +1367,8 @@ def cmd_plant(sim, player, args):
         return f"{match} won't take now — that's a {season} crop, and it is " \
                f"{farm.season_now(sim)}.", 0
     player.wealth -= seed
+    from engine import skills
+    skills.grant(sim, "farming", player)
     return f"you turn a row and sow {match} — {grow} days to ripen if the " \
            f"season holds. (£{player.wealth:.1f} left)", 4
 
@@ -1367,14 +1379,26 @@ def cmd_harvest(sim, player, args):
     ground = _has_ground(sim, player)
     if ground is not True:
         return ground, 0
+    from engine import skills
     got = farm.harvest(sim)
     if not got:
         rows = len(farm._plots(sim))
         if rows:
             return "nothing is ripe yet — give the rows time.", 1
         return "no rows are planted. (plant <crop>)", 0
+    skills.grant(sim, "farming", player)
+    m = skills.mult(sim, "farming")
+    bonus_line = ""
+    if m > 1.0:
+        crop = max(got, key=got.get)
+        bonus = int(sum(got.values()) * (m - 1.0) + 0.5)
+        if bonus > 0:
+            sim.player_larder[crop] = sim.player_larder.get(crop, 0) + bonus
+            got[crop] += bonus
+            bonus_line = f"  A skilled hand brings in {bonus} extra {crop}."
     yield_str = ", ".join(f"{q} {c}" for c, q in got.items())
-    return f"you bring in the harvest: {yield_str}. It goes to the larder.", 5
+    return f"you bring in the harvest: {yield_str}. It goes to the larder." \
+           f"{bonus_line}", 5
 
 
 def cmd_coop(sim, player, args):
@@ -1431,6 +1455,8 @@ def cmd_cook(sim, player, args):
     if not ok:
         need = ", ".join(f"{q} {i}" for i, q in farm.COOK[match][0].items())
         return f"you haven't the makings for {match} (needs {need}).", 0
+    from engine import skills
+    skills.grant(sim, "cooking", player)
     extra = " — a jar to keep or to give" if farm.keepsake_kind(match) else ""
     return f"you cook up {match}{extra}. It's in the larder.", 4
 
@@ -1451,8 +1477,14 @@ def cmd_craft(sim, player, args):
     if not ok:
         need = ", ".join(f"{q} {i}" for i, q in farm.CRAFT[match][0].items())
         return f"you haven't the makings for {match} (needs {need}).", 0
+    from engine import skills
+    skills.grant(sim, "crafting", player)
+    fine = ""
+    if sim.rng.random() < skills.mult(sim, "crafting") - 1.0:
+        sim.player_larder[match] = sim.player_larder.get(match, 0) + 1
+        fine = "  Your practised hand turns out a second, finer piece."
     extra = " — something to give" if farm.keepsake_kind(match) else ""
-    return f"you make {match}{extra}. It's in the larder.", 4
+    return f"you make {match}{extra}. It's in the larder.{fine}", 4
 
 
 def cmd_sell(sim, player, args):
@@ -1511,12 +1543,14 @@ def cmd_larder(sim, player, args):
 def cmd_forage(sim, player, args):
     """Gather a wild thing — plants, berries, mushrooms — from open ground, in
     season. It goes to your catalogue."""
-    from engine import collect
+    from engine import collect, skills
     ct = sim.tuning.collect
     p = sim.town.places[player.location]
-    got, res = collect.forage(sim, p.kind)
+    got, res = collect.forage(sim, p.kind,
+                              prefer_new=skills.prefer_new_chance(sim, "foraging"))
     if got is None:
         return res, 0
+    skills.grant(sim, "foraging", player)
     tail = " — a new find for the catalogue!" if res \
         else " (you've one of those already)"
     return f"you work the hedgerows and the wild ground: {got}{tail}", \
@@ -1525,11 +1559,12 @@ def cmd_forage(sim, player, args):
 
 def cmd_fish(sim, player, args):
     """Cast a line where there's water — the millpond or the old bridge."""
-    from engine import collect
+    from engine import collect, skills
     ct = sim.tuning.collect
     if player.location not in collect.WATER:
         return "you'd want water for that — the millpond, or the old bridge.", 1
-    got, new = collect.fish(sim)
+    got, new = collect.fish(sim, prefer_new=skills.prefer_new_chance(sim, "fishing"))
+    skills.grant(sim, "fishing", player)
     tail = " — new for the catalogue!" if new else " (you've one already)"
     return f"you cast a line, and after a while land a {got}{tail}", \
         ct.fish_hours * TICKS_PER_HOUR
@@ -2412,6 +2447,12 @@ def cmd_accuse(sim, player, args):
     return "\n".join(lines), 2
 
 
+def cmd_skills(sim, player, args):
+    """Your skills — they grow with the doing, and higher levels pay off."""
+    from engine import skills
+    return "\n".join(skills.skills_lines(sim)), 0
+
+
 def cmd_aspirations(sim, player, args):
     """Your journal of aspirations — the soft goals that give a life its shape."""
     from engine import aspire
@@ -2562,7 +2603,7 @@ COMMANDS = {
     "share": cmd_share, "praise": cmd_praise, "defend": cmd_defend,
     "casebook": cmd_casebook, "board": cmd_board, "accuse": cmd_accuse,
     "aspirations": cmd_aspirations, "aspire": cmd_aspire,
-    "journal": cmd_aspirations, "goals": cmd_aspirations,
+    "journal": cmd_aspirations, "goals": cmd_aspirations, "skills": cmd_skills,
     "status": cmd_status,
 }
 

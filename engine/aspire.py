@@ -70,6 +70,11 @@ def _season_foraged(sim, p):
     return collect.season_complete(sim)
 
 
+def _skills_at(sim, lvl, n):
+    from . import skills
+    return sum(1 for s in skills.SKILLS if skills.level(sim, s) >= lvl) >= n
+
+
 # ---- the tracks ----------------------------------------------------------
 # Each: key, title, blurb, [(milestone_key, description, predicate), ...]
 ASPIRATIONS = [
@@ -122,6 +127,16 @@ ASPIRATIONS = [
           lambda s, p: _cooked_dish(s, p)),
          ("beast", "keep a beast in the coop",
           lambda s, p: bool(s.player_animals)),
+     ]},
+    {"key": "handy", "title": "A Practised Hand",
+     "blurb": "Grow skilled at the work of a life.",
+     "milestones": [
+         ("first", "reach level 2 in a skill",
+          lambda s, p: _skills_at(s, 2, 1)),
+         ("broad", "reach level 3 in three skills",
+          lambda s, p: _skills_at(s, 3, 3)),
+         ("master", "master a skill (level 5)",
+          lambda s, p: _skills_at(s, 5, 1)),
      ]},
     {"key": "cabinet", "title": "The Full Cabinet",
      "blurb": "Know the valley completely — every wild thing, fish, and relic.",
