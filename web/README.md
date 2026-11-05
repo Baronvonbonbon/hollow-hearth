@@ -64,7 +64,18 @@ Both run the same engine through the same three calls (`new_game`, `do`,
 - **Controls:** P plays/pauses time, Q/E rotate 90°, WASD/arrows or drag to pan, wheel to zoom,
   Space finds you, Esc closes things, and `` ` `` opens a command line (with
   tab-completion and history) for typing any command directly.
-- **Day and night** follow the game clock. Storms darken the sky.
+- **Day and night** follow the game clock to the minute.
+- **Lantern light.** Lanterns stand by each public door and halfway along the
+  longer lanes. From dusk, their flames glow (a GlowLayer limited to the flames
+  and hearth fires) and throw warm pools on the ground. The pools are additive
+  discs rather than real lights, so a lit valley stays cheap. Lamplit cottages
+  spill a dimmer pool at the door until bedtime, and you carry a little light
+  of your own. A storm lights the lamps early.
+- **Rain and snow** follow the engine's storms exactly (`clock.storm`; there's
+  no client-side weather). Rain falls as stretched streaks with lightning now
+  and then, and the ground darkens with a wet sheen. In winter it falls as snow
+  and whitens the grass. The weather follows the camera and is sized to the
+  view. No drops fall inside a room you're in.
 
 ## Files
 

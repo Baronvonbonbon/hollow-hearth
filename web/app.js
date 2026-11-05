@@ -312,7 +312,8 @@ function renderHeader(v) {
   $("h-clock").textContent = v.clock.stamp;
   $("h-season").textContent = v.clock.festival
     ? `${v.clock.season} · ${v.clock.festival}` : v.clock.season;
-  $("h-weather").textContent = v.clock.storm ? "⛆ storm" : "";
+  $("h-weather").textContent = !v.clock.storm ? ""
+    : v.clock.season === "winter" ? "❄ snowstorm" : "⛆ storm";
   $("h-where").textContent = v.player.location;
   const s = v.player.standing;
   const st = $("h-standing");

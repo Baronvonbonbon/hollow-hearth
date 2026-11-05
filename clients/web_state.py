@@ -20,7 +20,7 @@ from engine import (snapshot, keepsakes, farm, venues, decor, aspire, social,
                     notoriety, background)
 from .repl import (make_player, execute, advance, _present, _passersby, _pos,
                    _dist, JOBS)
-from engine.core import TICKS_PER_HOUR
+from engine.core import TICKS_PER_HOUR, minute_of
 from engine import memoir
 
 # one running game, held here so JS stays stateless
@@ -301,7 +301,8 @@ def view(intro=False):
         "over": over,
         "clock": {
             "stamp": stamp(sim.tick), "day": day_of(sim.tick),
-            "hour": hour_of(sim.tick), "phase": phase_of(sim.tick),
+            "hour": hour_of(sim.tick), "minute": minute_of(sim.tick),
+            "phase": phase_of(sim.tick),
             "season": season, "festival": FESTIVALS.get(season, ""),
             "storm": storm, "days_total": sim.days,
         },

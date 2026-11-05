@@ -95,6 +95,9 @@
     sg.bias = 0.002; sg.normalBias = 0.02;
     sg.darkness = 0.35;
     T.shadow = sg;
+    T.glow = new B.GlowLayer("glow", scene, { mainTextureSamples: 1, blurKernelSize: 32 });
+    T.glow.intensity = 0;
+    makePrecip();
 
     engine.runRenderLoop(() => { tick(engine.getDeltaTime() / 1000); scene.render(); });
     window.addEventListener("resize", () => { engine.resize(); fitOrtho(); });
@@ -320,6 +323,7 @@
 
     sc.places.forEach(dressPlace);
     scatterNature(sc, cx, cz);
+    lightTheValley(sc);
     T.built = true;
   }
 
@@ -349,6 +353,206 @@
       T.nature.push({ node: spawn(k, x, z, { size: sz, rot: r() * Math.PI * 2 }), x, z });
       placed++;
     }
+  }
+
+  /* ------------------------------------------------- lanterns & weather */
+  // Lanterns at the public doors and along the longer lanes; at dusk their
+  // flames glow and throw warm pools on the ground (cheap additive discs, not
+  // real lights — a valley of real point lights would swamp the GPU).
+  // Lamplit cottages spill a dimmer pool at the door until bedtime.
+  function glowTex() {
+    if (T.glowTexture) return T.glowTexture;
+    const t = new B.DynamicTexture("glowtex", { width: 128, height: 128 }, T.scene, false);
+    const c = t.getContext(), g = c.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,190,110,1)"); g.addColorStop(0.35, "rgba(255,160,80,0.55)");
+    g.addColorStop(1, "rgba(255,140,60,0)");
+    c.fillStyle = g; c.fillRect(0, 0, 128, 128); t.hasAlpha = true; t.update();
+    T.glowTexture = t;
+    return t;
+  }
+  function lightMats() {
+    if (T.poolMat) return;
+    const pm = new B.StandardMaterial("pool", T.scene);
+    pm.diffuseTexture = glowTex(); pm.opacityTexture = glowTex();
+    pm.emissiveColor = new B.Color3(1, 0.75, 0.45); pm.disableLighting = true;
+    pm.alphaMode = B.Engine.ALPHA_ADD; pm.backFaceCulling = false; pm.alpha = 0;
+    T.poolMat = pm;
+    const hm = pm.clone("homepool"); hm.alpha = 0; T.homePoolMat = hm;
+    const fm = new B.StandardMaterial("flame", T.scene);
+    fm.disableLighting = true; fm.emissiveColor = new B.Color3(0.25, 0.2, 0.15);
+    T.flameMat = fm;
+  }
+  function pool(x, z, r, mat) {
+    const d = B.MeshBuilder.CreateDisc("pool", { radius: r, tessellation: 20 }, T.scene);
+    d.rotation.x = Math.PI / 2; d.position.set(x, 0.05, z);
+    d.material = mat; d.isPickable = false; d.parent = T.townRoot;
+    return d;
+  }
+  function addLantern(x, z, rot, kind) {
+    lightMats();
+    const post = kind !== "standing";
+    const h = spawn(post ? "hw_post_lantern" : "hw_lantern_standing", x, z,
+      { size: post ? 1.6 : 0.9, rot: rot || 0 });
+    if (!h) return;
+    h.computeWorldMatrix(true);
+    let at = null;
+    const lamp = h.getChildMeshes(false).find((m) => /lantern_lantern/.test(m.name));
+    if (lamp) { lamp.computeWorldMatrix(true); at = lamp.getBoundingInfo().boundingBox.centerWorld.clone(); }
+    if (!at) {
+      const { min, max } = h.getHierarchyBoundingVectors(true);
+      at = new B.Vector3((min.x + max.x) / 2, min.y + (max.y - min.y) * 0.45, (min.z + max.z) / 2);
+    }
+    const flame = B.MeshBuilder.CreateSphere("flame", { diameter: post ? 0.42 : 0.3, segments: 6 }, T.scene);
+    flame.position.copyFrom(at); flame.material = T.flameMat; flame.isPickable = false; flame.parent = T.townRoot;
+    T.glow.addIncludedOnlyMesh(flame);
+    T.lamps.push({ node: h, flame, pool: pool(at.x, at.z, post ? 4.6 : 3.2, T.poolMat), x, z });
+  }
+  function lightTheValley(sc) {
+    T.lamps = []; T.homePools = [];
+    // a lantern by each public door (the lane side, off to the right)
+    sc.places.forEach((pl) => {
+      const p = T.places[pl.name];
+      if (!p || pl.kind === "home" || pl.name === "the crossroads") return;
+      const rot = p.face || 0, r = (p.radius || 3) + 1.4;
+      const dx = 2.2, dz = r;
+      addLantern(p.x + dx * Math.cos(rot) + dz * Math.sin(rot), p.z - dx * Math.sin(rot) + dz * Math.cos(rot),
+        rot + Math.PI / 2);
+    });
+    // and one at the crossroads (its own post is part of the dressing) …
+    const cr = T.places["the crossroads"];
+    if (cr) { lightMats(); T.lamps.push({ pool: pool(cr.x + 1, cr.z + 1, 4.6, T.poolMat), x: cr.x, z: cr.z }); }
+    // … and halfway along any long lane
+    T.roads.forEach(([a, b]) => {
+      const pa = T.places[a], pb = T.places[b];
+      const dx = pb.x - pa.x, dz = pb.z - pa.z, L = Math.hypot(dx, dz);
+      if (L < 26) return;
+      const nx = -dz / L, nz = dx / L;
+      addLantern((pa.x + pb.x) / 2 + nx * 1.9, (pa.z + pb.z) / 2 + nz * 1.9, Math.atan2(-nx, -nz) + Math.PI / 2);
+    });
+    sc.places.forEach((pl) => { if (pl.kind === "home") homePool(pl.name); });
+  }
+  function homePool(name) {
+    const p = T.places[name];
+    if (!p) return;
+    lightMats();
+    const r = (p.radius || 2.8) + 0.4, rot = p.face || 0;
+    T.homePools.push(pool(p.x + Math.sin(rot) * r, p.z + Math.cos(rot) * r, 3.2, T.homePoolMat));
+  }
+
+  // 0 by day, 1 by full dark — eased in from late afternoon
+  function lampLevel(clock) {
+    const h = clock.hour + (clock.minute || 0) / 60;
+    if (h >= 21 || h < 5) return 1;
+    if (h >= 18) return (h - 18) / 3;
+    if (h < 7) return 1 - (h - 5) / 2;
+    return 0;
+  }
+  function setLamps(clock) {
+    if (!T.poolMat) return;
+    let k = lampLevel(clock);
+    if (clock.storm) k = Math.max(k, 0.45);        // a dark afternoon lights the lamps early
+    T.poolMat.alpha = 0.6 * k;
+    // cottages are lamplit till bedtime, then go dark
+    const h = clock.hour, home = (h >= 17 && h < 23) || (h >= 5 && h < 7) ? 1 : 0.0;
+    T.homePoolMat.alpha = 0.5 * k * home;
+    T.flameMat.emissiveColor = B.Color3.Lerp(new B.Color3(0.25, 0.2, 0.15), new B.Color3(1, 0.68, 0.3), k);
+    T.glow.intensity = 0.9 * k;
+    if (T.myPool) T.myPool.material.alpha = 0.55 * k;
+    T.lampK = k;
+  }
+
+  // ---- rain (and snow in winter): follows the engine's storms exactly
+  function makePrecip() {
+    const scene = T.scene;
+    const streak = new B.DynamicTexture("raintex", { width: 8, height: 64 }, scene, false);
+    let c = streak.getContext(), g = c.createLinearGradient(0, 0, 0, 64);
+    g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,1)");
+    c.fillStyle = g; c.fillRect(2, 0, 4, 64); streak.hasAlpha = true; streak.update();
+    const flake = new B.DynamicTexture("snowtex", { width: 32, height: 32 }, scene, false);
+    c = flake.getContext(); g = c.createRadialGradient(16, 16, 1, 16, 16, 15);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = g; c.fillRect(0, 0, 32, 32); flake.hasAlpha = true; flake.update();
+
+    const rain = new B.ParticleSystem("rain", 9000, scene);
+    rain.particleTexture = streak;
+    rain.billboardMode = B.ParticleSystem.BILLBOARDMODE_STRETCHED;
+    rain.emitter = new B.Vector3(0, 0, 0);
+    rain.direction1 = new B.Vector3(-0.05, -1, -0.02); rain.direction2 = new B.Vector3(-0.03, -1, -0.01);
+    rain.minEmitPower = 52; rain.maxEmitPower = 60;
+    rain.minLifeTime = rain.maxLifeTime = 0.62;
+    rain.minSize = 0.07; rain.maxSize = 0.1; rain.minScaleY = 9; rain.maxScaleY = 13;
+    rain.color1 = new B.Color4(0.78, 0.84, 0.95, 0.55); rain.color2 = new B.Color4(0.7, 0.76, 0.88, 0.4);
+    rain.colorDead = new B.Color4(0.7, 0.76, 0.88, 0.3);
+    rain.blendMode = B.ParticleSystem.BLENDMODE_STANDARD;
+    rain.updateSpeed = 0.016;
+
+    const snow = new B.ParticleSystem("snow", 6000, scene);
+    snow.particleTexture = flake;
+    snow.emitter = new B.Vector3(0, 0, 0);
+    snow.direction1 = new B.Vector3(-0.5, -1, -0.3); snow.direction2 = new B.Vector3(0.4, -1, 0.3);
+    snow.minEmitPower = 5; snow.maxEmitPower = 8;
+    snow.minLifeTime = snow.maxLifeTime = 5.5;
+    snow.minSize = 0.18; snow.maxSize = 0.34;
+    snow.color1 = new B.Color4(1, 1, 1, 0.95); snow.color2 = new B.Color4(0.9, 0.93, 1, 0.8);
+    snow.colorDead = new B.Color4(1, 1, 1, 0.6);
+    snow.blendMode = B.ParticleSystem.BLENDMODE_STANDARD;
+    // drops are born over open ground only: none fall through a room's ceiling
+    [rain, snow].forEach((ps) => {
+      ps.startPositionFunction = (wm, pos) => {
+        const mn = ps.minEmitBox, mx = ps.maxEmitBox, e = ps.emitter;
+        pos.set(e.x + mn.x + Math.random() * (mx.x - mn.x), mn.y, e.z + mn.z + Math.random() * (mx.z - mn.z));
+        const r = T.room;
+        if (r) {
+          const c = T.places[r.name], dx = pos.x - c.x, dz = pos.z - c.z;
+          const cs = Math.cos(r.rot), sn = Math.sin(r.rot);
+          const lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;           // into the room's frame
+          if (Math.abs(lx) < r.def.w / 2 + 0.6 && Math.abs(lz) < r.def.d / 2 + 0.6) pos.y = -500;
+        }
+      };
+    });
+    T.rain = rain; T.snow = snow; T.precip = null;
+  }
+  function setWeather(clock) {
+    const want = clock.storm ? (clock.season === "winter" ? "snow" : "rain") : null;
+    T.weather = want;
+    if (want === T.precip) return;
+    if (T.precip) T[T.precip].stop();
+    if (want) { T[want].reset(); T[want].start(); }
+    T.precip = want;
+    // wet ground darkens and takes a sheen; snow pales it
+    const wet = want === "rain", snowy = want === "snow";
+    if (T.grassMat) {
+      T.grassMat.diffuseColor = snowy ? new B.Color3(0.62, 0.66, 0.6) : wet ? new B.Color3(0.26, 0.42, 0.2) : new B.Color3(0.33, 0.5, 0.24);
+      T.laneMat.diffuseColor = snowy ? new B.Color3(0.66, 0.62, 0.56) : wet ? new B.Color3(0.42, 0.34, 0.24) : new B.Color3(0.58, 0.48, 0.34);
+      const sp = wet ? 0.28 : 0.04;
+      if (!T.yardBase) T.yardBase = T.yardMat.diffuseColor.clone();
+      T.yardMat.diffuseColor = snowy ? new B.Color3(0.7, 0.74, 0.7) : T.yardBase;
+      [T.grassMat, T.laneMat, T.dirtMat].forEach((m) => { m.specularColor = new B.Color3(sp, sp, sp); m.specularPower = 24; });
+    }
+  }
+  // the weather box rides with the camera, sized to what's on screen
+  function stepWeather(dt) {
+    if (!T.precip) return;
+    const ps = T[T.precip], t = T.camera.target;
+    const half = T.zoom * 2.1 + 10;
+    // inside, the sky is shorter: high drops in front of the room would
+    // streak across the cut-away and read as rain on the floor
+    const top = (T.precip === "rain" ? 32 : 24) * (T.room ? 0.3 : 1);
+    ps.minLifeTime = ps.maxLifeTime = T.precip === "rain" ? top / 56 : top / 4.4;
+    ps.emitter.set(t.x, 0, t.z);
+    ps.minEmitBox = new B.Vector3(-half, top, -half); ps.maxEmitBox = new B.Vector3(half, top, half);
+    const area = (2 * half) * (2 * half);
+    ps.emitRate = T.precip === "rain" ? Math.min(8500, area * 0.85) : Math.min(1000, area * 0.075);
+    // a storm's lightning, now and then
+    if (T.precip === "rain") {
+      T.boltIn = (T.boltIn === undefined ? 4 : T.boltIn) - dt;
+      if (T.boltIn <= 0) { T.bolt = 0.35; T.boltIn = 6 + Math.random() * 10; }
+    }
+    if (T.bolt > 0) {
+      T.bolt -= dt;
+      const on = (T.bolt > 0.27) || (T.bolt > 0.1 && T.bolt < 0.17);
+      T.hemi.intensity = T.baseHemi + (on ? 1.4 : 0);
+    } else if (T.baseHemi !== undefined) T.hemi.intensity = T.baseHemi;
   }
 
   /* ---------------------------------------------------------- interiors */
@@ -503,7 +707,7 @@
       room.walls[0].breast = box("hearth", 2.6, H, 1.0, T.stoneMat, hx, hz);
       box("mouth", 1.6, 1.2, 0.2, T.sootMat, hx, hz + 0.45);
       const fire = box("fire", 0.9, 0.45, 0.3, T.fireMat, hx, hz + 0.5, 0.05);
-      fire.receiveShadows = false;
+      fire.receiveShadows = false; T.glow.addIncludedOnlyMesh(fire);
       room.fire = fire; room.fireAt = f.at(hx, hz + 1.6, 1.0);
     }
     // a warm room light (the hearth's, or candles where there is none)
@@ -550,6 +754,9 @@
       if (Math.hypot(o.x - p.x, o.z - p.z) < R + (o.radius || 3)) (o.parts || []).forEach(hide);
     }
     (T.nature || []).forEach((t) => { if (Math.hypot(t.x - p.x, t.z - p.z) < R + 1.5) hide(t.node); });
+    (T.lamps || []).forEach((l) => {
+      if (Math.hypot(l.x - p.x, l.z - p.z) < R + 1) [l.node, l.flame, l.pool].forEach(hide);
+    });
     room.prevZoom = T.zoom;
     T.zoom = Math.min(T.zoom, 13); fitOrtho();
     T.room = room;
@@ -726,7 +933,10 @@
   T.reset = function () {
     closeRoom();
     Object.values(T.folk).forEach(removeActor); T.folk = {};
-    if (T.me) { removeActor(T.me); T.me = null; }
+    if (T.me) { removeActor(T.me); T.me = null; T.myPool = null; }
+    T.lamps = []; T.homePools = [];
+    if (T.precip) T[T.precip].stop();
+    T.precip = null; T.yardBase = null;               // the new valley's ground starts dry
     if (T.townRoot) { T.townRoot.dispose(false, false); T.townRoot = null; }
     T.placeNodes = {}; T.places = {}; T.adj = {}; T.roads = []; T.built = false;
   };
@@ -743,6 +953,7 @@
           T.places[p.name] = { x: wx(p.x), z: wz(p.y), kind: p.kind, raw: p };
           T.adj[p.name] = T.adj[p.name] || [];
           dressPlace(p);
+          if (p.kind === "home") homePool(p.name);
         }
       });
     }
@@ -773,6 +984,13 @@
       const ring = B.MeshBuilder.CreateTorus("me-ring", { diameter: 1.9, thickness: 0.16, tessellation: 32 }, T.scene);
       ring.material = T.markMat; ring.parent = T.me.root; ring.position.y = 0.05; ring.isPickable = false;
       ring.scaling.setAll(1 / T.me.root.scaling.x); ring.renderingGroupId = 1;
+      // after dark you carry a little light of your own
+      lightMats();
+      const mp = B.MeshBuilder.CreateDisc("mypool", { radius: 3.4, tessellation: 20 }, T.scene);
+      mp.rotation.x = Math.PI / 2; mp.position.y = 0.06; mp.parent = T.me.root; mp.isPickable = false;
+      mp.scaling.setAll(1 / T.me.root.scaling.x);
+      mp.material = T.poolMat.clone("mypool"); mp.material.alpha = 0;
+      T.myPool = mp;
       settle(T.me);
       snapCamera();
     } else if (wasAt !== myAt) {
@@ -830,7 +1048,7 @@
 
   /* --------------------------------------------------- day, night, storm */
   function setTimeOfDay(clock) {
-    const h = clock.hour + 0;
+    const h = clock.hour + (clock.minute || 0) / 60;
     const storm = !!clock.storm;
     // daylight 0..1: dawn 5-7, dusk 18-20
     let day = 1;
@@ -850,6 +1068,9 @@
     T.shadow.darkness = lerp(0.85, 0.35, day);
     T.night = day < 0.3;
     T.roomGlow = lerp(1.7, 0.75, day);
+    T.baseHemi = T.hemi.intensity;
+    setLamps(clock);
+    setWeather(clock);
   }
 
   /* ------------------------------------------------------------- camera */
@@ -882,6 +1103,7 @@
     c.target = B.Vector3.Lerp(c.target, T.camTarget, Math.min(1, dt * 8));
     T.yaw += (T.yawGoal - T.yaw) * Math.min(1, dt * 7);
     c.alpha = T.yaw;
+    stepWeather(dt);
     if (T.room) {
       cutWalls(false, dt);
       const L = T.room.light;
@@ -977,5 +1199,5 @@
   T.debug = () => ({ places: Object.keys(T.places).length, folk: Object.keys(T.folk).length,
     room: T.room && T.room.name, roomAt: T.room && T.places[T.room.name] && [T.places[T.room.name].x, T.places[T.room.name].z],
     door: T.room && T.room.door.pos.asArray(), seated: Object.values(T.folk).filter((a) => a.spot).map((a) => a.cur),
-    me: T.me && T.me.pos.asArray(), meshes: T.scene.meshes.length });
+    me: T.me && T.me.pos.asArray(), weather: T.weather, lamps: (T.lamps || []).length, lampK: T.lampK, meshes: T.scene.meshes.length });
 })();
