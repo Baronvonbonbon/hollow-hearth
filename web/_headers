@@ -1,10 +1,18 @@
 # Cloudflare Pages headers.
 # The engine bundle and the app source must always revalidate so a redeploy is
-# never masked by a stale browser cache. (Pyodide itself loads from the jsDelivr
-# CDN and is immutable-versioned there.)
+# never masked by a stale browser cache. (Pyodide and Babylon.js load from the
+# jsDelivr CDN and are immutable-versioned there.)
 /game.zip
   Cache-Control: no-cache
 /app.js
   Cache-Control: no-cache
+/town3d.js
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/classic/*
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=86400

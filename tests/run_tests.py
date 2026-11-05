@@ -4164,6 +4164,31 @@ class TestWebSurface(unittest.TestCase):
         for k in ("travelled", "matches", "notoriety", "home_tier"):
             self.assertIn(k, pl)
 
+    def test_scene_geometry_for_the_iso_client(self):
+        """The 3-D client needs every place, the lanes, and only the folk the
+        player can see (same fog-of-war as the ASCII map)."""
+        import json
+        from clients import web_state as ws
+        ws.new_game(2, 45)
+        v = json.loads(ws.api_do("wait 1"))["view"]
+        sc = v["scene"]
+        names = {p["name"] for p in sc["places"]}
+        self.assertIn("the Tavern", names)
+        self.assertTrue(sc["roads"])
+        for a, b in sc["roads"]:
+            self.assertIn(a, names)
+            self.assertIn(b, names)
+        sim, player = ws.GAME["sim"], ws.GAME["player"]
+        seen = {f["rid"] for f in sc["folk"]}
+        here = {o.rid for o in ws._present(sim, player)}
+        self.assertTrue(here <= seen, "everyone present must be visible")
+        far = [o for o in sim.residents if not o.is_player and o.alive
+               and o.location != player.location and sim.tick >= o.travel_until
+               and ws._dist(ws._pos(sim, o), ws._pos(sim, player))
+               > sim.tuning.spatial.sight_radius]
+        for o in far:
+            self.assertNotIn(o.rid, seen, f"{o.name} leaked through the fog")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

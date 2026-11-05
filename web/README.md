@@ -1,4 +1,4 @@
-# Hollow Hearth — web client
+# Hollow Hearth — web clients
 
 The whole game runs **in the browser**. There is no server and no backend: the
 real Python engine (`engine/` + `clients/`) is loaded into
@@ -9,17 +9,63 @@ comes from `clients/web_state.py`, which serializes the live sim to JSON.
 It works cleanly because the engine is **pure Python stdlib** — no third-party
 or C-extension dependencies — which is the ideal case for Pyodide.
 
+## Two clients, one engine
+
+| URL | Client | Look |
+|---|---|---|
+| `/` | **isometric** (`index.html`, `app.js`, `town3d.js`, `style.css`) | a 3-D valley under a fixed isometric camera, point-and-click, Baldur's Gate-style panels |
+| `/classic/` | the original text client | Dwarf-Fortress ASCII map, typed commands |
+
+Both run the same engine through the same three calls (`new_game`, `do`,
+`view`) and share saves (the same `localStorage` keys).
+
+### The isometric client
+
+- **The town is built at runtime** from `view().scene`, a geometry block
+  `web_state.py` emits: every place with its engine `(x, y)`, the lane
+  network, and the villagers you can **see**. Fog of war is applied in Python
+  with the same rule as the ASCII map, so the 3-D view never shows anything the
+  text game hides. Each place is dressed from a CC0 model kit (`DRESS` in
+  `town3d.js`; cottages pick a style by name hash), lanes are laid along the
+  roads, and trees are scattered by a seeded RNG. So every seed is a different
+  valley, and the same seed always looks the same.
+- **Clicks become commands.** Click a building to `go` there, or click the one
+  you're at for the place menu (work, search, wait, cook, plant, sell…). Click a
+  face for the full person menu (talk, ask, court, console, follow, warn,
+  accuse…). Click yourself for your own doings. The menu builders are shared
+  verbatim with the classic client, so every verb is still reachable.
+- **Animation is interpolation.** The engine is turn-based: a command advances
+  the clock. The client tweens you and the folk between the before and after
+  views, along the real lanes.
+- **Panels:** the narration log and the action bar sit at the bottom. Your
+  portrait card shows your needs. "Here & about" lists who is present and who
+  is passing on the lanes. Person-verbs answer in a dialogue window. Long
+  answers (casebook, board, aspirations, memoir, catalogue…) open in a
+  parchment *book* window, which also has Character / Your life / Holdings /
+  Chronicle tabs.
+- **Controls:** Q/E rotate 90°, WASD/arrows or drag to pan, wheel to zoom,
+  Space finds you, Esc closes things, and `` ` `` opens a command line (with
+  tab-completion and history) for typing any command directly.
+- **Day and night** follow the game clock. Storms darken the sky.
+
 ## Files
 
 ```
 web/
-  index.html   panel layout (map · console · here · condition · holdings · signs)
-  style.css    the Dwarf-Fortress terminal skin
-  app.js       boots Pyodide, unpacks game.zip, drives execute(), paints panels
-  build.sh     bundles engine/ + clients/ -> game.zip
-  game.zip     the Python source Pyodide loads (generated; commit it so deploys
-               work with no build step — rerun build.sh after engine changes)
+  index.html     isometric client: canvas + HUD
+  app.js         boots Pyodide + the 3-D view, drives execute(), paints the HUD
+  town3d.js      Babylon.js scene: builds the valley, animates folk, picking
+  style.css      the carved-wood & parchment skin
+  assets/        CC0 KayKit models (town.glb, chars/*.glb) + CREDITS.md + licences
+  classic/       the original ASCII client (index.html, app.js, style.css)
+  build.sh       bundles engine/ + clients/ -> game.zip
+  game.zip       the Python source Pyodide loads (generated; commit it so deploys
+                 work with no build step — rerun build.sh after engine changes)
 ```
+
+Libraries load from jsDelivr at pinned versions: Pyodide 0.26.2, Babylon.js
+9.30.0 (Apache-2.0) and its glTF loader. Asset rebuild instructions are in
+`../tools/assets/README.md`.
 
 ## Run locally
 
@@ -33,8 +79,9 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-First load pulls Pyodide (~6–10 MB) from the jsDelivr CDN and takes a few
-seconds; it's cached afterwards.
+First load pulls Pyodide (~6–10 MB) and Babylon.js from the jsDelivr CDN, plus
+about 11 MB of models (roughly 5 MB compressed). Pyodide and the models load in
+parallel, and everything is cached afterwards.
 
 ## Deploy to Cloudflare Pages
 

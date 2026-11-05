@@ -1,7 +1,11 @@
-/* Hollow Hearth — browser client.
+/* Hollow Hearth — isometric browser client.
    Boots Pyodide, unpacks the real Python engine, and drives it through the same
-   execute() the terminal REPL uses. All game state lives in Python; this file
-   only sends commands and paints the panels from the JSON view it gets back. */
+   execute() the terminal REPL uses. All game state lives in Python. This file
+   sends commands (from clicks on the 3-D town, menus and the action bar) and
+   paints the HUD from the JSON view it gets back; town3d.js draws the valley.
+
+   The menu builders (personSections / lifeSections / placeSections), popover
+   and tab-completion code are shared verbatim with classic/app.js. */
 
 const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/";
 let api = null;           // clients.web_state module proxy
@@ -16,15 +20,24 @@ function setBoot(msg, pct) {
 
 async function boot() {
   try {
-    setBoot("summoning the interpreter…", 12);
-    const pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
-    window._py = pyodide;
-    setBoot("unpacking the town…", 45);
-    const buf = await (await fetch("game.zip")).arrayBuffer();
-    pyodide.unpackArchive(buf, "zip");
-    pyodide.runPython("import sys; sys.path.insert(0, '/home/pyodide')");
-    setBoot("reading the rolls…", 78);
-    api = pyodide.pyimport("clients.web_state");
+    setBoot("raising the valley…", 4);
+    Town3D.init($("world"), {
+      place: onPlaceClick, person: onPersonClick, self: onSelfClick, hover: onHover,
+    });
+    let artPct = 0, pyPct = 0;
+    const bump = () => setBoot(artPct < 1 ? "raising the valley…" : "summoning the interpreter…",
+      Math.round(8 + 45 * artPct + 40 * pyPct));
+    const art = Town3D.load((f) => { artPct = f; bump(); });
+    const py = (async () => {
+      const pyodide = await loadPyodide({ indexURL: PYODIDE_URL });
+      window._py = pyodide; pyPct = 0.6; bump();
+      const buf = await (await fetch("game.zip")).arrayBuffer();
+      pyodide.unpackArchive(buf, "zip");
+      pyodide.runPython("import sys; sys.path.insert(0, '/home/pyodide')");
+      api = pyodide.pyimport("clients.web_state");
+      pyPct = 1; bump();
+    })();
+    await Promise.all([art, py]);
     try { VOCAB = JSON.parse(api.api_vocab()); } catch (e) { /* keep defaults */ }
     loadHistory();
     setBoot("ready", 100);
@@ -42,7 +55,7 @@ function showStart() {
   const mk = (name, blurb, hrs) => {
     const b = document.createElement("button");
     b.className = "job";
-    b.innerHTML = `${name}<small>${hrs} · ${blurb}</small>`;
+    b.innerHTML = `${esc(name)}<small>${esc(hrs)} · ${esc(blurb)}</small>`;
     b.onclick = () => {
       job = (name === "no trade") ? "" : name;
       [...list.children].forEach((c) => c.classList.remove("sel"));
@@ -60,8 +73,7 @@ function showStart() {
   $("start").classList.remove("hidden");
   $("begin").onclick = begin;
 
-  // offer to resume the last autosaved game
-  const auto = localStorage.getItem(AUTO);
+  const auto = lsGet(AUTO);
   const cont = $("continue");
   if (auto) {
     let m = null; try { m = JSON.parse(auto).meta; } catch (e) { /* ignore */ }
@@ -71,55 +83,163 @@ function showStart() {
   }
 }
 
+function enterGame() {
+  ["saves", "start", "boot", "over"].forEach((id) => $(id).classList.add("hidden"));
+  $("hud").classList.remove("hidden");
+  buildActions();
+}
+
 function begin() {
   const seed = parseInt($("f-seed").value || "2", 10);
   const days = parseInt($("f-days").value || "45", 10);
   const res = JSON.parse(api.api_new_game(seed, days, job));
-  $("start").classList.add("hidden");
-  $("game").classList.remove("hidden");
-  buildQuick();
+  enterGame();
   echoSystem(`You are ${res.view.player.name}, newly lodged at the Tavern. `
-    + `Something here is wrong. Type 'help', or click the town.`);
+    + `Something here is wrong. Click a building to walk there, a face to speak to them; `
+    + `Q/E turn the view, WASD or right-drag pans, the wheel zooms. (\` opens the command line.)`);
   render(res.view);
-  $("cmd").focus();
 }
 
 /* ------------------------------------------------------------- commands */
+// verbs whose answer is a page to read, not a line of narration
+const BOOK_VERBS = new Set(["casebook", "board", "aspirations", "memoir", "bonds", "skills",
+  "legacy", "family", "catalogue", "folklore", "hobbies", "projects", "letters", "companion",
+  "rooms", "status", "larder", "treasures", "routine", "map", "help", "notes", "mail",
+  "jobs", "journal", "almanac", "travel"]);
+// verbs spoken to someone — the answer shows in the dialogue window
+const TALK_VERBS = new Set(["talk", "chat", "ask", "treat", "court", "propose", "console",
+  "tend", "praise", "apologize", "whereabouts", "invite", "give", "warn", "lend", "deliver",
+  "defend", "reconcile", "match"]);
+
 function send(cmd) {
   cmd = (cmd || "").trim();
   if (!cmd) return;
+  closePop();
   echo(cmd);
   const res = JSON.parse(api.api_do(cmd));
-  if (cmd === "help") { echoHelp(); }
-  else if (res.out) { echoOut(res.out); }
+  const verb = cmd.split(/\s+/)[0].toLowerCase();
+  const arg = cmd.split(/\s+/).slice(1).join(" ");
+  let out = res.out || "";
+  if (cmd === "help") out = JSON.parse(api.api_help()).trim();
+  const lines = out.split("\n").length;
+  if (out && (BOOK_VERBS.has(verb) && (lines > 2 || verb === "help")) && !(verb === "travel" && arg)) {
+    addLine(firstLine(out) + "  (see the open page)", "");
+    openReading(cmd, out);
+  } else if (out && TALK_VERBS.has(verb)) {
+    echoOut(out);
+    const who = (arg.split(/\s+(?:about|and|a|an)\s+/)[0] || arg).replace(/^to\s+/, "");
+    showDialogue(who, out);
+  } else if (out) {
+    echoOut(out);
+  }
   render(res.view);
 }
+function firstLine(t) { const l = t.trim().split("\n")[0]; return l.length > 90 ? l.slice(0, 88) + "…" : l; }
 
 function echo(t) { addLine(t, "echo"); }
 function echoSystem(t) { addLine(t, "sys"); }
 function echoOut(t) { addLine(t, ""); }
-function echoHelp() { addLine(JSON.parse(api.api_help()).trim(), "sys"); }
 function addLine(text, cls) {
   const d = document.createElement("div");
   d.className = "line " + cls;
   d.textContent = text;
   const out = $("out");
   out.appendChild(d);
+  while (out.children.length > 400) out.removeChild(out.firstChild);
   out.scrollTop = out.scrollHeight;
 }
 
-const QUICK = ["look", "wait 1", "sleep 7", "eat", "work", "status",
-               "larder", "treasures", "casebook", "map"];
-function buildQuick() {
-  const q = $("quick");
-  if (q.dataset.built) return;
-  q.dataset.built = "1";
-  QUICK.forEach((v) => {
+/* -------------------------------------------------- dialogue window ---- */
+function showDialogue(who, text) {
+  const nm = (who || "").trim();
+  $("dlg-who").textContent = nm ? nm.charAt(0).toUpperCase() + nm.slice(1) : "";
+  $("dlg-text").textContent = text;
+  $("dialogue").classList.remove("hidden");
+}
+function hideDialogue() { $("dialogue").classList.add("hidden"); }
+
+/* -------------------------------------------------------- action bar --- */
+const ACTIONS = [
+  { k: "look", i: "👁", label: "look", cmd: "look" },
+  { k: "wait", i: "⌛", label: "wait…", pop: () => placeSections()[0].items.find((x) => x.sub).sub() },
+  { k: "sleep", i: "☾", label: "sleep", cmd: "sleep 7" },
+  { k: "eat", i: "🍞", label: "eat", cmd: "eat" },
+  { k: "work", i: "⚒", label: "work", cmd: "work" },
+  { k: "here", i: "⌂", label: "here…", pop: () => placeSections() },
+  { k: "case", i: "✎", label: "casebook", cmd: "casebook" },
+  { k: "board", i: "⚖", label: "board", cmd: "board" },
+  { k: "life", i: "❦", label: "your life", win: "life" },
+  { k: "char", i: "☺", label: "character", win: "char" },
+  { k: "hold", i: "⚱", label: "holdings", win: "hold" },
+  { k: "chron", i: "☰", label: "chronicle", win: "chron" },
+];
+function buildActions() {
+  const box = $("actions");
+  if (box.dataset.built) return;
+  box.dataset.built = "1";
+  ACTIONS.forEach((a) => {
     const b = document.createElement("button");
-    b.className = "qv"; b.textContent = v;
-    b.onclick = () => { send(v); $("cmd").focus(); };
-    q.appendChild(b);
+    b.className = "act"; b.title = a.label;
+    b.innerHTML = `<b>${a.i}</b>${esc(a.label)}`;
+    b.onclick = (e) => {
+      if (a.cmd) send(a.cmd);
+      else if (a.pop) popover(b, a.pop());
+      else if (a.win) openWin(a.win);
+      e.stopPropagation();
+    };
+    box.appendChild(b);
   });
+}
+
+/* ------------------------------------------------------ the 3-D clicks --- */
+function pointAnchor(e) {
+  const x = e.clientX, y = e.clientY;
+  return { getBoundingClientRect: () => ({ left: x, right: x, top: y, bottom: y }) };
+}
+function onPlaceClick(name, e) {
+  if (!V) return;
+  if (name === V.player.location) { popover(pointAnchor(e), placeSections()); return; }
+  send("go " + name);
+}
+function onPersonClick(name, e, meta) {
+  if (!V) return;
+  const h = V.here || {};
+  const near = [...(h.present || []), ...(h.passersby || [])].some((o) => o.name === name);
+  let secs = personSections(name);
+  if (!near) {
+    // out of earshot: offer to walk over first (the engine needs you beside them)
+    const go = meta && meta.at ? [{ label: `walk to ${meta.at}`, hint: "to reach them", cmd: `go ${meta.at}` }] : [];
+    secs = [{ title: `${name} — out of earshot`, items: go.concat([
+      { label: "their routine", hint: "habits", cmd: `routine ${name}` }]) }];
+  }
+  popover(pointAnchor(e), secs);
+}
+function onSelfClick(e) {
+  if (!V) return;
+  popover(pointAnchor(e), [{ title: "you", items: [
+    { label: "your condition", cmd: "status" },
+    { label: "what you carry", cmd: "larder" },
+    { label: "eat something", cmd: "eat" },
+    { label: "sleep the night", cmd: "sleep 7" },
+    { label: "go home", cmd: "go home" },
+  ]}].concat(placeSections()));
+}
+function onHover(meta, e) {
+  const tip = $("tip");
+  if (!meta || meta.kind === "ground" || popEl) { tip.classList.add("hidden"); return; }
+  let html = "";
+  if (meta.kind === "place") {
+    const here = V && meta.name === V.player.location;
+    html = `${esc(meta.name)}<br><small>${here ? "you are here — click to act" : "click to walk here"}</small>`;
+  } else if (meta.kind === "person") {
+    html = `${esc(meta.full || meta.name)}<br><small>${esc(meta.role || "")}</small>`;
+  } else if (meta.kind === "me") {
+    html = `you<br><small>click for your own doings</small>`;
+  }
+  tip.innerHTML = html;
+  tip.style.left = (e.clientX + 14) + "px";
+  tip.style.top = (e.clientY + 12) + "px";
+  tip.classList.remove("hidden");
 }
 
 /* ----------------------------------------------------------- rendering */
@@ -129,13 +249,12 @@ function render(v) {
   if (!v || !v.clock) return;
   V = v;
   renderHeader(v);
-  renderMap(v.map);
   renderHere(v.here);
-  renderStatus(v.player, v.life);
-  renderHold(v.holdings);
+  renderMe(v.player);
   v.notices.forEach((n) => { addLine(n, "note"); readSigns.push(n); });
   if (readSigns.length > 24) readSigns.splice(0, readSigns.length - 24);
-  renderSigns(v);
+  try { Town3D.update(v); } catch (e) { console.error(e); }
+  if (!$("win").classList.contains("hidden") && WIN.tab !== "read") paintWin();
   autosave();
   if (v.over) gameOver(v.over);
 }
@@ -152,58 +271,36 @@ function renderHeader(v) {
   st.classList.toggle("warn", s < 30);
 }
 
-function renderMap(m) {
-  const codeCls = { r: "c-r", h: "c-h", s: "c-s", c: "c-c", w: "c-w",
-                    o: "c-o", p: "c-p", m: "c-m", "@": "c-at" };
-  let html = "";
-  for (let y = 0; y < m.rows.length; y++) {
-    const row = m.rows[y], codes = m.codes[y];
-    let i = 0;
-    while (i < row.length) {
-      const code = codes[i];
-      let j = i;
-      while (j < row.length && codes[j] === code) j++;
-      const seg = esc(row.slice(i, j));
-      const cls = codeCls[code];
-      html += cls ? `<span class="${cls}">${seg}</span>` : seg;
-      i = j;
-    }
-    html += "\n";
-  }
-  $("map").innerHTML = html;
-
-  const leg = $("legend");
-  leg.innerHTML = "";
-  m.legend.forEach((L) => {
-    const s = document.createElement("span");
-    s.className = "leg c-" + kindCode(L.kind) + (L.here ? " here" : "");
-    s.innerHTML = `<span class="m c-${kindCode(L.kind)}">${L.mark}</span>${esc(L.name)}`;
-    s.title = L.here ? "act here" : "go " + L.name;
-    s.onclick = (e) => L.here
-      ? popover(e.currentTarget, placeSections())
-      : send("go " + L.name.replace(/^the /, ""));
-    leg.appendChild(s);
-  });
+function needBar(p, k) {
+  const v = p.needs[k], pct = Math.round(v * 100);
+  const cls = v < 0.25 ? "low" : v < 0.5 ? "mid" : "";
+  return `<div class="need"><span class="lbl">${k}</span>`
+    + `<span class="bar ${cls}"><i style="width:${pct}%"></i></span>`
+    + `<span class="v">${pct}%</span></div>`;
 }
-function kindCode(k) {
-  return { home: "h", social: "s", civic: "c", work: "w", outdoor: "o" }[k] || "p";
+function renderMe(p) {
+  const rankName = ["", "", "seasoned ", "master "][p.job_rank] || "";
+  $("me-name").textContent = p.name;
+  $("me-sub").textContent = p.job ? `${rankName}${p.job}` : "no trade";
+  $("me-needs").innerHTML = ["energy", "hunger", "social", "fun"].map((k) => needBar(p, k)).join("");
+  $("me-purse").textContent = `£${p.wealth} · ${p.dwelling}`;
 }
 
 function renderHere(h) {
   const el = $("here");
-  let html = `<div class="sub place-act" title="what you can do here">`
-    + `▸ at ${esc(h.place)}</div>`;
+  $("here-title").textContent = "at " + h.place;
+  let html = `<div class="sub place-act" title="what you can do here">▸ act here</div>`;
   if (h.present.length) {
     h.present.forEach((o) => {
       html += `<div class="who" data-n="${esc(o.name)}">${esc(o.name)} `
-        + `<span class="r">${esc(o.role)}</span> — <span class="a">${esc(o.action)}</span></div>`;
+        + `<span class="r">${esc(o.role)}</span><br><span class="a">${esc(o.action)}</span></div>`;
     });
   } else html += `<div class="none">no one about</div>`;
   if (h.passersby.length) {
     html += `<div class="sub">on the lanes</div>`;
     h.passersby.forEach((o) => {
       html += `<div class="who pass" data-n="${esc(o.name)}">~ ${esc(o.name)} `
-        + `<span class="r">${esc(o.role)}</span>, bound for ${esc(o.to)}</div>`;
+        + `<span class="r">${esc(o.role)}</span><br><span class="a">bound for ${esc(o.to)}</span></div>`;
     });
   }
   el.innerHTML = html;
@@ -211,6 +308,122 @@ function renderHere(h) {
   el.querySelectorAll(".who").forEach((w) => {
     w.onclick = () => popover(w, personSections(w.dataset.n));
   });
+}
+
+/* ------------------------------------------------------ book windows --- */
+const WIN = { tab: "char", read: null };
+const TABS = [["char", "Character"], ["life", "Your life"], ["hold", "Holdings"],
+  ["chron", "Chronicle"], ["read", "Reading"]];
+function openWin(tab) { WIN.tab = tab; $("win").classList.remove("hidden"); paintWin(); }
+function closeWin() { $("win").classList.add("hidden"); }
+function openReading(cmd, text) { WIN.read = { cmd, text }; openWin("read"); }
+function paintWin() {
+  const tabs = $("win-tabs"); tabs.innerHTML = "";
+  TABS.forEach(([k, label]) => {
+    if (k === "read" && !WIN.read) return;
+    const b = document.createElement("button");
+    b.textContent = k === "read" && WIN.read ? WIN.read.cmd : label;
+    b.className = WIN.tab === k ? "on" : "";
+    b.onclick = () => { WIN.tab = k; paintWin(); };
+    tabs.appendChild(b);
+  });
+  const body = $("win-body");
+  if (!V) return;
+  if (WIN.tab === "char") body.innerHTML = charHTML(V.player, V.life);
+  else if (WIN.tab === "life") { body.innerHTML = ""; body.appendChild(menuBook(lifeSections())); }
+  else if (WIN.tab === "hold") body.innerHTML = holdHTML(V.holdings);
+  else if (WIN.tab === "chron") body.innerHTML = chronHTML(V);
+  else if (WIN.tab === "read" && WIN.read) {
+    body.innerHTML = `<pre></pre>`;
+    body.firstChild.textContent = WIN.read.text;
+  }
+  body.scrollTop = 0;
+}
+// the life menus as a page of buttons; submenus open as popovers
+function menuBook(sections) {
+  const wrap = document.createElement("div");
+  sections.forEach((sec) => {
+    if (sec.title) { const t = document.createElement("div"); t.className = "sub"; t.textContent = sec.title; wrap.appendChild(t); }
+    const grid = document.createElement("div"); grid.className = "book-menu";
+    (sec.items || []).forEach((it) => {
+      const b = document.createElement("button");
+      b.innerHTML = `${esc(it.label)}${it.hint ? `<small>${esc(it.hint)}</small>` : ""}`;
+      b.onclick = (e) => { e.stopPropagation(); if (it.sub) popover(b, it.sub()); else send(it.cmd); };
+      grid.appendChild(b);
+    });
+    wrap.appendChild(grid);
+  });
+  return wrap;
+}
+function charHTML(p, life) {
+  const rankName = ["", "", "seasoned ", "master "][p.job_rank] || "";
+  let html = `<div class="sub">${esc(p.name)}</div>`;
+  html += ["energy", "hunger", "social", "fun"].map((k) => needBar(p, k)).join("");
+  html += `<div class="sub">purse &amp; place</div>`;
+  html += stat("coin", "£" + p.wealth);
+  html += stat("trade", p.job ? `${rankName}${p.job}` : "none");
+  html += stat("standing", p.standing);
+  html += stat("home", `${p.dwelling}${p.home_tier ? " · " + p.home_tier : ""}`
+    + `${p.comfort ? " · comfort " + p.comfort : ""}`);
+  if (life) html += lifeHTML(life);
+  if (p.place_tags.length)
+    html += `<div class="sub">this place</div><div>${esc(p.place_privacy)} — `
+      + p.place_tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("") + `</div>`;
+  return html;
+}
+function lifeHTML(l) {
+  let h = `<div class="sub">your life</div>`;
+  if (l.background) h += stat("who", l.background);
+  h += stat("aspirations", `${l.aspirations.done}/${l.aspirations.total}`
+    + (l.aspirations.focus ? ` · ${l.aspirations.focus}` : ""));
+  if (l.titles.length)
+    h += `<div class="stat"><span class="k">titles</span><span>`
+      + l.titles.map((t) => `<span class="chip heart">${esc(t)}</span>`).join(" ")
+      + `</span></div>`;
+  h += stat("circle", `${l.circle.friends} friends · ${l.circle.confidants} confidants`
+    + (l.matches ? ` · ${l.matches} matched` : ""));
+  const extras = [];
+  if (l.companion) extras.push(`companion ${l.companion}`);
+  if (l.travelled) extras.push(`${l.travelled}/3 places seen`);
+  if (l.legends_known) extras.push(`${l.legends_known} legends`);
+  if (l.memoir) extras.push(`${l.memoir} memories`);
+  if (extras.length) h += stat("also", extras.join(" · "));
+  if (l.notoriety.band !== "clear")
+    h += `<div class="stat"><span class="k">notoriety</span>`
+      + `<span><span class="chip low">${esc(l.notoriety.band)} (${l.notoriety.level})</span></span></div>`;
+  return h;
+}
+function stat(k, v) {
+  return `<div class="stat"><span class="k">${k}</span><span>${esc(String(v))}</span></div>`;
+}
+function holdHTML(h) {
+  let html = "";
+  const larder = Object.entries(h.larder);
+  html += `<div class="sub">larder</div>`;
+  html += larder.length
+    ? larder.map(([k, n]) => `<span class="chip">${n}× ${esc(k)}</span>`).join("")
+    : `<div class="none">bare</div>`;
+  html += `<div class="sub">keepsakes</div>`;
+  html += h.keepsakes.length
+    ? h.keepsakes.map((k) => `<span class="chip${k.dearest ? " heart" : ""}">`
+        + `${k.dearest ? "♥ " : ""}${esc(k.name)}</span>`).join("")
+    : `<div class="none">nothing treasured yet</div>`;
+  if (h.plots.length || h.animals.length) {
+    html += `<div class="sub">holding</div>`;
+    h.plots.forEach((p) => html += `<span class="chip">${esc(p.crop)} (${esc(p.state)})</span>`);
+    h.animals.forEach((a) => html += `<span class="chip">${a.n} ${esc(a.kind)}</span>`);
+  }
+  return html;
+}
+function chronHTML(v) {
+  let left = `<div class="sub">signs you've read</div>`;
+  if (!readSigns.length) left += `<div class="none">nothing amiss… yet</div>`;
+  else readSigns.slice().reverse().forEach((n) => left += `<div class="sig-note">${esc(n)}</div>`);
+  let right = `<div class="sub">the chronicle</div>`;
+  const evs = v.log.filter((e) => e.cat !== "summary").slice(-24).reverse();
+  if (!evs.length) right += `<div class="none">quiet, so far</div>`;
+  evs.forEach((e) => right += `<div class="ev ${esc(e.cat)}">${esc(e.text)}</div>`);
+  return `<div class="cols"><div>${left}</div><div>${right}</div></div>`;
 }
 
 /* ---- generic popover action menu (sections → items → optional submenus) ---- */
@@ -430,149 +643,6 @@ function placeSections() {
   return sections;
 }
 
-function renderStatus(p, life) {
-  const need = (k) => {
-    const v = p.needs[k], pct = Math.round(v * 100);
-    const cls = v < 0.25 ? "low" : v < 0.5 ? "mid" : "";
-    return `<div class="need"><span class="lbl">${k}</span>`
-      + `<span class="bar ${cls}"><i style="width:${pct}%"></i></span>`
-      + `<span class="v">${pct}%</span></div>`;
-  };
-  const rankName = ["", "", "seasoned ", "master "][p.job_rank] || "";
-  let html = need("energy") + need("hunger") + need("social") + need("fun");
-  html += `<div class="sub">purse &amp; place</div>`;
-  html += stat("coin", "£" + p.wealth);
-  html += stat("trade", p.job ? `${rankName}${p.job}` : "none");
-  html += stat("standing", p.standing);
-  html += stat("home", `${p.dwelling}${p.home_tier ? " · " + p.home_tier : ""}`
-    + `${p.comfort ? " · comfort " + p.comfort : ""}`);
-  if (life) html += renderLife(life);
-  if (p.place_tags.length)
-    html += `<div class="sub">this place</div><div>${p.place_privacy} — `
-      + p.place_tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("") + `</div>`;
-  $("status").innerHTML = html;
-  const la = $("status").querySelector(".life-act");
-  if (la) la.onclick = (e) => popover(e.currentTarget, lifeSections());
-}
-function renderLife(l) {
-  let h = `<div class="sub life-act" title="your goals, bonds & pastimes">`
-    + `▸ your life</div>`;
-  if (l.background) h += stat("who", l.background);
-  h += stat("aspirations", `${l.aspirations.done}/${l.aspirations.total}`
-    + (l.aspirations.focus ? ` · ${l.aspirations.focus}` : ""));
-  if (l.titles.length)
-    h += `<div class="stat"><span class="k">titles</span><span>`
-      + l.titles.map((t) => `<span class="chip heart">${esc(t)}</span>`).join(" ")
-      + `</span></div>`;
-  h += stat("circle", `${l.circle.friends} friends · ${l.circle.confidants} confidants`
-    + (l.matches ? ` · ${l.matches} matched` : ""));
-  const extras = [];
-  if (l.companion) extras.push(`companion ${l.companion}`);
-  if (l.travelled) extras.push(`${l.travelled}/3 places seen`);
-  if (l.legends_known) extras.push(`${l.legends_known} legends`);
-  if (l.memoir) extras.push(`${l.memoir} memories`);
-  if (extras.length) h += stat("also", extras.join(" · "));
-  if (l.notoriety.band !== "clear")
-    h += `<div class="stat"><span class="k">notoriety</span>`
-      + `<span class="chip low">${esc(l.notoriety.band)} (${l.notoriety.level})</span></div>`;
-  return h;
-}
-function stat(k, v) {
-  return `<div class="stat"><span class="k">${k}</span><span>${esc(String(v))}</span></div>`;
-}
-
-function renderHold(h) {
-  let html = "";
-  const larder = Object.entries(h.larder);
-  html += `<div class="sub">larder</div>`;
-  html += larder.length
-    ? larder.map(([k, n]) => `<span class="chip">${n}× ${esc(k)}</span>`).join("")
-    : `<div class="none">bare</div>`;
-  html += `<div class="sub">keepsakes</div>`;
-  html += h.keepsakes.length
-    ? h.keepsakes.map((k) => `<span class="chip${k.dearest ? " heart" : ""}">`
-        + `${k.dearest ? "♥ " : ""}${esc(k.name)}</span>`).join("")
-    : `<div class="none">nothing treasured yet</div>`;
-  if (h.plots.length || h.animals.length) {
-    html += `<div class="sub">holding</div>`;
-    h.plots.forEach((p) => html += `<span class="chip">${esc(p.crop)} (${esc(p.state)})</span>`);
-    h.animals.forEach((a) => html += `<span class="chip">${a.n} ${esc(a.kind)}</span>`);
-  }
-  $("hold").innerHTML = html;
-}
-
-function renderSigns(v) {
-  // left column: the felt signs you've read (the threat's telegraphing)
-  let left = `<div class="sub">signs you've read</div>`;
-  if (!readSigns.length) left += `<div class="none">nothing amiss… yet</div>`;
-  else readSigns.slice().reverse().forEach((n) =>
-    left += `<div class="sig-note">${esc(n)}</div>`);
-  // right column: the town chronicle
-  let right = `<div class="sub">the chronicle</div>`;
-  const evs = v.log.filter((e) => e.cat !== "summary").slice(-16).reverse();
-  if (!evs.length) right += `<div class="none">quiet, so far</div>`;
-  evs.forEach((e) => right += `<div class="ev ${esc(e.cat)}">${esc(e.text)}</div>`);
-  $("signs").innerHTML = `<div>${left}</div><div>${right}</div>`;
-}
-
-/* ------------------------------------------------------- save / load ---- */
-const SP = "hh:save:", AUTO = "hh:autosave";
-function autosave() {
-  try { if (api && V) localStorage.setItem(AUTO, api.api_save()); } catch (e) { /* full/blocked */ }
-}
-function saveNamed() {
-  if (!V) return;
-  const def = "Day " + V.clock.day;
-  const name = (window.prompt("name this save:", def) || "").trim();
-  if (!name) return;
-  try { localStorage.setItem(SP + name, api.api_save()); toast(`saved “${name}”`); }
-  catch (e) { toast("couldn't save — storage full?"); }
-}
-function listSaves() {
-  const out = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k !== AUTO && !k.startsWith(SP)) continue;
-    let meta = null;
-    try { meta = JSON.parse(localStorage.getItem(k)).meta; } catch (e) { /* skip */ }
-    out.push({ key: k, name: k === AUTO ? "↺ autosave" : k.slice(SP.length), meta });
-  }
-  out.sort((a, b) => (a.key === AUTO ? -1 : b.key === AUTO ? 1 : a.name.localeCompare(b.name)));
-  return out;
-}
-function openSaves() {
-  const list = $("saves-list"); list.innerHTML = "";
-  const saves = listSaves();
-  if (!saves.length)
-    list.innerHTML = `<div class="saves-empty">no saved games in this browser yet</div>`;
-  saves.forEach((s) => {
-    const row = document.createElement("div"); row.className = "save-row";
-    const nm = document.createElement("span"); nm.className = "nm";
-    nm.textContent = s.name; nm.onclick = () => loadKey(s.key);
-    const when = document.createElement("span"); when.className = "when";
-    when.textContent = s.meta ? `${s.meta.name} · ${s.meta.stamp}` : "";
-    const del = document.createElement("button");
-    del.className = "del"; del.textContent = "×"; del.title = "delete";
-    del.onclick = (e) => { e.stopPropagation(); localStorage.removeItem(s.key); openSaves(); };
-    row.append(nm, when, del); list.appendChild(row);
-  });
-  $("saves").classList.remove("hidden");
-}
-function loadKey(k) {
-  const blob = localStorage.getItem(k); if (!blob) return;
-  let res;
-  try { res = JSON.parse(api.api_load(blob)); }
-  catch (e) { toast("this save could not be read"); return; }
-  ["saves", "start", "boot", "over"].forEach((id) => $(id).classList.add("hidden"));
-  $("game").classList.remove("hidden");
-  buildQuick();
-  echoSystem(res.out); render(res.view); $("cmd").focus();
-}
-let toastT;
-function toast(msg) {
-  const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hidden"), 1900);
-}
 
 /* --------------------------------------------- history + tab-completion --- */
 let VOCAB = { verbs: [], jobs: [], keepsakes: [], crops: [], dishes: [],
@@ -685,12 +755,80 @@ function showComp() {
 }
 function resetComp() { comp = null; $("comphint").classList.add("hidden"); }
 
+
+/* ------------------------------------------------------- save / load ---- */
+const SP = "hh:save:", AUTO = "hh:autosave";
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function autosave() { if (api && V) lsSet(AUTO, api.api_save()); }
+function saveNamed() {
+  if (!V) return;
+  const box = $("namebox"), inp = $("name-input");
+  inp.value = "Day " + V.clock.day;
+  box.classList.remove("hidden"); inp.focus(); inp.select();
+  const done = (ok) => {
+    box.classList.add("hidden");
+    $("name-ok").onclick = $("name-cancel").onclick = inp.onkeydown = null;
+    if (!ok) return;
+    const name = inp.value.trim(); if (!name) return;
+    toast(lsSet(SP + name, api.api_save()) ? `saved “${name}”` : "couldn't save — storage full?");
+  };
+  $("name-ok").onclick = () => done(true);
+  $("name-cancel").onclick = () => done(false);
+  inp.onkeydown = (e) => { if (e.key === "Enter") done(true); if (e.key === "Escape") done(false); };
+}
+function listSaves() {
+  const out = [];
+  let n = 0; try { n = localStorage.length; } catch (e) { return out; }
+  for (let i = 0; i < n; i++) {
+    const k = localStorage.key(i);
+    if (k !== AUTO && !k.startsWith(SP)) continue;
+    let meta = null;
+    try { meta = JSON.parse(lsGet(k)).meta; } catch (e) { /* skip */ }
+    out.push({ key: k, name: k === AUTO ? "↺ autosave" : k.slice(SP.length), meta });
+  }
+  out.sort((a, b) => (a.key === AUTO ? -1 : b.key === AUTO ? 1 : a.name.localeCompare(b.name)));
+  return out;
+}
+function openSaves() {
+  const list = $("saves-list"); list.innerHTML = "";
+  const saves = listSaves();
+  if (!saves.length)
+    list.innerHTML = `<div class="saves-empty">no saved games in this browser yet</div>`;
+  saves.forEach((s) => {
+    const row = document.createElement("div"); row.className = "save-row";
+    const nm = document.createElement("span"); nm.className = "nm";
+    nm.textContent = s.name; nm.onclick = () => loadKey(s.key);
+    const when = document.createElement("span"); when.className = "when";
+    when.textContent = s.meta ? `${s.meta.name} · ${s.meta.stamp}` : "";
+    const del = document.createElement("button");
+    del.className = "del"; del.textContent = "×"; del.title = "delete";
+    del.onclick = (e) => { e.stopPropagation(); try { localStorage.removeItem(s.key); } catch (x) { /* */ } openSaves(); };
+    row.append(nm, when, del); list.appendChild(row);
+  });
+  $("saves").classList.remove("hidden");
+}
+function loadKey(k) {
+  const blob = lsGet(k); if (!blob) return;
+  let res;
+  try { res = JSON.parse(api.api_load(blob)); }
+  catch (e) { toast("this save could not be read"); return; }
+  enterGame();
+  Town3D.reset && Town3D.reset();
+  echoSystem(res.out); render(res.view);
+}
+let toastT;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.remove("hidden");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.add("hidden"), 1900);
+}
+
 /* ------------------------------------------------------------- game over */
 function gameOver(over) {
   const titles = {
-    slain: "A LIFE CUT SHORT", jailed: "THE LOCK-UP", time: "THE DAYS ARE SPENT",
+    slain: "A Life Cut Short", jailed: "The Lock-up", time: "The Days Are Spent",
   };
-  $("over-title").textContent = titles[over.kind] || "AN ENDING";
+  $("over-title").textContent = titles[over.kind] || "An Ending";
   $("over-text").textContent = over.text
     + (over.wrongful ? "  You are innocent of what they say. It does not matter tonight." : "");
   $("over").classList.remove("hidden");
@@ -698,7 +836,13 @@ function gameOver(over) {
 
 /* --------------------------------------------------------------- helpers */
 function esc(s) {
-  return String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function toggleConsole(show) {
+  const c = $("console");
+  const on = show === undefined ? c.classList.contains("hidden") : show;
+  c.classList.toggle("hidden", !on);
+  if (on) $("cmd").focus(); else $("cmd").blur();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -714,18 +858,36 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault(); histPrev(e.target);
     } else if (e.key === "ArrowDown") {
       e.preventDefault(); histNext(e.target);
+    } else if (e.key === "`" || e.key === "Escape") {
+      e.preventDefault(); toggleConsole(false);
     }
+    e.stopPropagation();
   });
-  cmdEl.addEventListener("input", resetComp);   // typing invalidates a completion cycle
-  // click outside an open popover (and not on the thing that opened it) closes it
+  cmdEl.addEventListener("input", resetComp);
+  // clicks outside an open popover close it (the 3-D canvas closes it on press)
   document.addEventListener("click", (e) => {
-    if (popEl && !e.target.closest(".popmenu")
+    if (popEl && !e.target.closest(".popmenu") && e.target.id !== "world"
         && !e.target.closest(".who") && !e.target.closest(".place-act")
-        && !e.target.closest(".leg")) closePop();
+        && !e.target.closest(".act") && !e.target.closest(".book-menu")) closePop();
   });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePop(); });
+  $("world").addEventListener("pointerdown", () => { closePop(); $("tip").classList.add("hidden"); });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "Escape") { closePop(); hideDialogue(); closeWin(); }
+    if (e.key === "`") { e.preventDefault(); toggleConsole(true); }
+  });
   $("b-save").onclick = saveNamed;
   $("b-load").onclick = openSaves;
   $("saves-close").onclick = () => $("saves").classList.add("hidden");
+  $("dlg-close").onclick = hideDialogue;
+  $("win-close").onclick = closeWin;
+  $("me-card").onclick = () => openWin("char");
+  document.querySelectorAll("#camctl button").forEach((b) => {
+    b.onclick = () => ({
+      rotl: () => Town3D.rotate(-1), rotr: () => Town3D.rotate(1),
+      in: () => Town3D.zoomBy(1 / 1.25), out: () => Town3D.zoomBy(1.25),
+      ctr: () => Town3D.recenter(),
+    })[b.dataset.c]();
+  });
   boot();
 });

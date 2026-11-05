@@ -181,6 +181,55 @@ def _map(sim, player):
     return {"rows": rows, "codes": codes, "legend": legend, "nearby": nearby}
 
 
+# ---------------------------------------------------- the 3-D scene (iso client)
+def _scene(sim, player):
+    """Geometry for the isometric renderer: every place with its engine (x, y),
+    the lane network, and the folk you can actually SEE right now — the same
+    fog-of-war rule as the ASCII map, so the 3-D view never leaks knowledge the
+    text game withholds. Positions are raw engine units; the client scales."""
+    town = sim.town
+    places = [{"name": n, "kind": p.kind, "x": p.x, "y": p.y,
+               "privacy": p.privacy, "tags": list(p.tags),
+               "mine": p.kind == "home" and n == player.home,
+               "owner": p.owner}
+              for n, p in town.places.items()]
+    roads, seen_edge = [], set()
+    for a, nbrs in town.roads.items():
+        for b in nbrs:
+            key = (a, b) if a < b else (b, a)
+            if key not in seen_edge:
+                seen_edge.add(key)
+                roads.append(list(key))
+    ppos = _pos(sim, player)
+    sight = sim.tuning.spatial.sight_radius
+    folk = []
+    for o in sim.residents:
+        if o.is_player or not o.alive:
+            continue
+        po = _pos(sim, o)
+        if po is None:
+            continue
+        walking = sim.tick < o.travel_until
+        seen = (o.location == player.location and not walking) \
+            or (ppos and _dist(po, ppos) <= sight)
+        if not seen:
+            continue
+        folk.append({"rid": o.rid, "name": first(o), "full": o.name,
+                     "role": o.role, "action": o.action, "sex": o.sex,
+                     "age": o.age, "child": sim._is_child(o),
+                     "x": round(po[0], 3), "y": round(po[1], 3),
+                     "walking": walking, "from": o.travel_from,
+                     "to": o.location, "ill": bool(o.ill)})
+    return {
+        "places": places, "roads": roads, "folk": folk,
+        "me": {"x": round(ppos[0], 3) if ppos else 0.0,
+               "y": round(ppos[1], 3) if ppos else 0.0,
+               "from": player.travel_from, "at": player.location,
+               "sex": player.sex, "rid": player.rid},
+        "sight": sight,
+    }
+
+
 def _kind_code(kind):
     return {"home": "h", "social": "s", "civic": "c",
             "work": "w", "outdoor": "o"}.get(kind, "p")
@@ -248,6 +297,7 @@ def view(intro=False):
             "present": present, "passersby": passers,
         },
         "map": _map(sim, player),
+        "scene": _scene(sim, player),
         "menus": _menus(sim, player),
         "holdings": _holdings(sim, player),
         "notices": notices,

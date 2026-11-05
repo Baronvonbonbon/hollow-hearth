@@ -5,64 +5,84 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hollow Hearth</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>🏚️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<canvas id="world"></canvas>
+
 <!-- boot / loading -->
 <div id="boot" class="overlay">
-  <div class="boot-box">
-    <pre class="sigil">╔═╗ HOLLOW HEARTH
-║ ╬ a town that watches back
-╚═╝</pre>
+  <div class="card">
+    <h1 class="sigil">Hollow Hearth</h1>
+    <div class="subtitle">a town that watches back</div>
     <div id="boot-msg">waking the town…</div>
     <div class="boot-bar"><div id="boot-fill"></div></div>
-    <div class="boot-note">the whole village runs in your browser (Python via WebAssembly);
+    <div class="note">The whole village runs in your browser (Python via WebAssembly);
       the first wake takes a few seconds.</div>
   </div>
 </div>
 
 <!-- start screen -->
 <div id="start" class="overlay hidden">
-  <div class="boot-box">
-    <pre class="sigil">HOLLOW HEARTH</pre>
+  <div class="card wide">
+    <h1 class="sigil">Hollow Hearth</h1>
     <p class="lede">You arrive a stranger. Something in this town is wrong —
       but first, a life must be lived. Take a trade, mind your needs, and watch
       the lanes after dark.</p>
     <div class="field">
-      <label>seed <input id="f-seed" type="number" value="2" min="1"></label>
+      <label>town seed <input id="f-seed" type="number" value="2" min="1"></label>
       <label>days <input id="f-days" type="number" value="45" min="0"></label>
     </div>
-    <div class="field"><span>trade</span><div id="job-list" class="jobs"></div></div>
-    <button id="continue" class="btn-major hidden">↺ continue your last game</button>
-    <button id="begin" class="btn-major">begin your days →</button>
+    <div class="field col"><span class="lbl">your trade</span><div id="job-list" class="jobs"></div></div>
+    <div class="row">
+      <button id="continue" class="btn-major hidden">↺ continue your last game</button>
+      <button id="begin" class="btn-major">Begin your days →</button>
+    </div>
+    <a class="classic-link" href="classic/">play the classic text version</a>
   </div>
 </div>
 
 <!-- saves browser -->
 <div id="saves" class="overlay hidden">
-  <div class="boot-box">
-    <pre class="sigil">YOUR SAVES</pre>
+  <div class="card">
+    <h1 class="sigil small">Your saves</h1>
     <div id="saves-list" class="saves-list"></div>
     <button id="saves-close" class="btn-major">back to the town</button>
   </div>
 </div>
 
+<!-- naming a save (no prompt() dialogs) -->
+<div id="namebox" class="overlay hidden">
+  <div class="card">
+    <h1 class="sigil small">Name this save</h1>
+    <input id="name-input" type="text" maxlength="40">
+    <div class="row">
+      <button id="name-cancel" class="btn">cancel</button>
+      <button id="name-ok" class="btn-major">save</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast hidden"></div>
+<div id="tip" class="tip hidden"></div>
 
 <!-- game over -->
 <div id="over" class="overlay hidden">
-  <div class="boot-box">
-    <pre id="over-title" class="sigil"></pre>
+  <div class="card">
+    <h1 id="over-title" class="sigil"></h1>
     <p id="over-text" class="lede"></p>
     <button onclick="location.reload()" class="btn-major">begin again</button>
   </div>
 </div>
 
-<!-- the game -->
-<main id="game" class="hidden">
-  <header id="hdr">
-    <span id="h-clock">—</span>
+<!-- the game HUD -->
+<div id="hud" class="hidden">
+  <header id="hdr" class="frame">
+    <span id="h-clock" class="clock">—</span>
     <span id="h-season" class="tag"></span>
     <span id="h-weather" class="tag"></span>
     <span class="spacer"></span>
@@ -72,46 +92,62 @@
     <button id="b-load" class="hbtn" title="load a saved game">load</button>
   </header>
 
-  <section id="p-map" class="panel">
-    <div class="p-title">the town <small>(fog of war — you see only what's near)</small></div>
-    <pre id="map" class="map"></pre>
-    <div id="legend" class="legend"></div>
-  </section>
+  <!-- you: the portrait card -->
+  <aside id="me-card" class="frame" title="your condition — click for the full sheet">
+    <div class="me-name" id="me-name"></div>
+    <div class="me-sub" id="me-sub"></div>
+    <div id="me-needs"></div>
+    <div class="me-purse" id="me-purse"></div>
+  </aside>
 
-  <section id="p-console" class="panel">
-    <div class="p-title">the day</div>
-    <div id="out" class="out"></div>
-    <div id="quick" class="quick"></div>
-    <div id="comphint" class="comphint hidden"></div>
-    <div class="cmd">
+  <!-- here & about -->
+  <aside id="here-card" class="frame">
+    <div class="p-title" id="here-title">here</div>
+    <div id="here" class="here"></div>
+  </aside>
+
+  <!-- dialogue (person verbs) -->
+  <div id="dialogue" class="frame hidden">
+    <div class="dlg-who" id="dlg-who"></div>
+    <div class="dlg-text" id="dlg-text"></div>
+    <button class="dlg-close" id="dlg-close" title="close (Esc)">×</button>
+  </div>
+
+  <!-- bottom: narration + action bar -->
+  <footer id="bottom" class="frame">
+    <div id="out" class="out" aria-live="polite"></div>
+    <div id="actions" class="actions"></div>
+    <div id="console" class="cmd hidden">
       <span id="prompt">›</span>
       <input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="type a command (↹ completes · ↑↓ history) — or click the town.">
+             placeholder="type any command (↹ completes · ↑↓ history · ` hides)">
+      <div id="comphint" class="comphint hidden"></div>
     </div>
-  </section>
+  </footer>
 
-  <section id="p-here" class="panel">
-    <div class="p-title">here &amp; about</div>
-    <div id="here" class="here"></div>
-  </section>
+  <!-- camera controls -->
+  <div id="camctl">
+    <button data-c="rotl" title="rotate (Q)">⟲</button>
+    <button data-c="in" title="zoom in">+</button>
+    <button data-c="out" title="zoom out">−</button>
+    <button data-c="rotr" title="rotate (E)">⟳</button>
+    <button data-c="ctr" title="find yourself (Space)">◎</button>
+  </div>
 
-  <section id="p-status" class="panel">
-    <div class="p-title">your condition</div>
-    <div id="status" class="status"></div>
+  <!-- pop-out book windows -->
+  <section id="win" class="frame book hidden">
+    <div class="win-hdr">
+      <div class="win-tabs" id="win-tabs"></div>
+      <button class="win-close" id="win-close" title="close (Esc)">×</button>
+    </div>
+    <div class="win-body" id="win-body"></div>
   </section>
+</div>
 
-  <section id="p-hold" class="panel">
-    <div class="p-title">what you hold</div>
-    <div id="hold" class="hold"></div>
-  </section>
-
-  <section id="p-signs" class="panel">
-    <div class="p-title">signs &amp; the chronicle</div>
-    <div id="signs" class="signs"></div>
-  </section>
-</main>
-
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@9.30.0/babylon.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.30.0/babylonjs.loaders.min.js"></script>
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+<script src="town3d.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
