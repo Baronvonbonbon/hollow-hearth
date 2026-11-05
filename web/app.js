@@ -49,8 +49,10 @@ async function boot() {
 }
 
 /* ---------------------------------------------------------------- start */
+let JOBS = [];
 function showStart() {
   const jobs = JSON.parse(api.api_jobs());
+  JOBS = jobs;
   const list = $("job-list");
   const mk = (name, blurb, hrs) => {
     const b = document.createElement("button");
@@ -242,10 +244,56 @@ function onHover(meta, e) {
   tip.classList.remove("hidden");
 }
 
+/* ---------------------------------------------------- letting time pass */
+// The play button runs the engine ten minutes at a time, so the town moves
+// under your eyes. It holds while a menu, page or dialogue is open, and stops
+// outright for anything that matters: a notice, flagging strength, the end.
+const PLAY = { on: false, speed: 1, timer: null };
+const STEP_MS = { 1: 900, 2: 450, 4: 200 };
+function playing() { return PLAY.on; }
+function setPlay(on) {
+  PLAY.on = !!on && !!V && !V.over;
+  $("t-play").textContent = PLAY.on ? "❚❚" : "▶";
+  $("t-play").classList.toggle("on", PLAY.on);
+  $("t-play").title = PLAY.on ? "stop time (P)" : "let time pass (P)";
+  $("hdr").classList.toggle("playing", PLAY.on);
+  clearTimeout(PLAY.timer);
+  if (PLAY.on) PLAY.timer = setTimeout(playStep, STEP_MS[PLAY.speed]);
+}
+function cycleSpeed() {
+  PLAY.speed = PLAY.speed === 1 ? 2 : PLAY.speed === 2 ? 4 : 1;
+  $("t-speed").textContent = PLAY.speed + "×";
+}
+function timeHeld() {
+  const open = (id) => !$(id).classList.contains("hidden");
+  return !!popEl || document.hidden || ["dialogue", "win", "namebox", "saves", "over"].some(open);
+}
+function playStep() {
+  if (!PLAY.on) return;
+  if (!timeHeld() && api && V) {
+    const before = Object.assign({ hour: V.clock.hour }, V.player.needs);
+    const res = JSON.parse(api.api_tick(1));
+    const v = res.view;
+    render(v, STEP_MS[PLAY.speed] / 1000);
+    const n = v.player.needs;
+    const flagging = ["energy", "hunger"].find((k) => n[k] < 0.15 && before[k] >= 0.15);
+    if (v.over) { setPlay(false); return; }
+    // town gossip and aspiration hints scroll past; what touches YOU stops the clock
+    if (v.notices.some((t) => !/^(word about town|✦)/.test(t))) { setPlay(false); toast("time stops — see the log"); return; }
+    const j = JOBS.find((x) => x.name === v.player.job);
+    if (j && v.clock.hour === j.start && before.hour !== j.start && v.player.location !== j.place) {
+      setPlay(false); toast(`your shift begins at ${j.place}`); return;
+    }
+    if (flagging) { setPlay(false); toast(flagging === "energy" ? "you're dead on your feet" : "you're faint with hunger"); return; }
+  }
+  PLAY.timer = setTimeout(playStep, STEP_MS[PLAY.speed]);
+}
+
 /* ----------------------------------------------------------- rendering */
 let V = null;              // the latest view, for the menus to read
 const readSigns = [];
-function render(v) {
+let savedHour = -1;
+function render(v, step) {
   if (!v || !v.clock) return;
   V = v;
   renderHeader(v);
@@ -253,9 +301,10 @@ function render(v) {
   renderMe(v.player);
   v.notices.forEach((n) => { addLine(n, "note"); readSigns.push(n); });
   if (readSigns.length > 24) readSigns.splice(0, readSigns.length - 24);
-  try { Town3D.update(v); } catch (e) { console.error(e); }
+  try { Town3D.update(v, { step: step || 0 }); } catch (e) { console.error(e); }
   if (!$("win").classList.contains("hidden") && WIN.tab !== "read") paintWin();
-  autosave();
+  // while time plays, save on the hour rather than every ten minutes
+  if (!step || v.clock.hour !== savedHour) { autosave(); savedHour = v.clock.hour; }
   if (v.over) gameOver(v.over);
 }
 
@@ -814,6 +863,7 @@ function loadKey(k) {
   try { res = JSON.parse(api.api_load(blob)); }
   catch (e) { toast("this save could not be read"); return; }
   enterGame();
+  setPlay(false);
   Town3D.reset && Town3D.reset();
   echoSystem(res.out); render(res.view);
 }
@@ -825,6 +875,7 @@ function toast(msg) {
 
 /* ------------------------------------------------------------- game over */
 function gameOver(over) {
+  setPlay(false);
   const titles = {
     slain: "A Life Cut Short", jailed: "The Lock-up", time: "The Days Are Spent",
   };
@@ -875,8 +926,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.tagName === "INPUT") return;
     if (e.key === "Escape") { closePop(); hideDialogue(); closeWin(); }
     if (e.key === "`") { e.preventDefault(); toggleConsole(true); }
+    if ((e.key === "p" || e.key === "P") && !$("hud").classList.contains("hidden")) setPlay(!PLAY.on);
   });
   $("b-save").onclick = saveNamed;
+  $("t-play").onclick = () => setPlay(!PLAY.on);
+  $("t-speed").onclick = cycleSpeed;
   $("b-load").onclick = openSaves;
   $("saves-close").onclick = () => $("saves").classList.add("hidden");
   $("dlg-close").onclick = hideDialogue;

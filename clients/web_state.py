@@ -18,8 +18,10 @@ from engine.core import (first, stamp, season_of, day_of, hour_of, phase_of,
                          FESTIVALS)
 from engine import (snapshot, keepsakes, farm, venues, decor, aspire, social,
                     notoriety, background)
-from .repl import (make_player, execute, _present, _passersby, _pos, _dist,
-                   JOBS)
+from .repl import (make_player, execute, advance, _present, _passersby, _pos,
+                   _dist, JOBS)
+from engine.core import TICKS_PER_HOUR
+from engine import memoir
 
 # one running game, held here so JS stays stateless
 GAME = {"sim": None, "player": None}
@@ -56,6 +58,29 @@ def do(cmd):
     return {"out": out or "", "view": view()}
 
 
+def tick(n=1):
+    """Let time pass in small steps — the iso client's play button. The same
+    as `wait`, but ten minutes at a time (and the same lift among company), so
+    the town moves under your eyes instead of jumping an hour."""
+    sim, player = GAME["sim"], GAME["player"]
+    if sim is None:
+        return {"out": "no game in progress", "view": {}}
+    n = max(1, min(TICKS_PER_HOUR, int(n)))
+    if player.alive and not (sim.player_jailed or sim.player_slain):
+        lively = player.location in ("the Tavern", "the Market Square")
+        festival = sim.tick < getattr(sim, "festival_until", -1) or \
+            (getattr(sim, "gathering", None) is not None)
+        if lively or festival:
+            h = n / TICKS_PER_HOUR
+            player.needs["fun"] = min(1.0, player.needs["fun"] + 0.05 * h)
+            player.needs["social"] = min(1.0, player.needs["social"] + 0.04 * h)
+        advance(sim, n, player)
+        aspire.check(sim, player)
+        memoir.observe(sim, player)
+        social.observe(sim, player)
+    return {"out": "", "view": view()}
+
+
 # ------ JSON api the browser calls (strings in, JSON strings out — no proxies)
 def api_jobs():
     return json.dumps(jobs())
@@ -68,6 +93,10 @@ def api_new_game(seed, days, job=""):
 
 def api_do(cmd):
     return json.dumps(do(cmd))
+
+
+def api_tick(n=1):
+    return json.dumps(tick(n))
 
 
 def api_help():
@@ -188,6 +217,7 @@ def _scene(sim, player):
     fog-of-war rule as the ASCII map, so the 3-D view never leaks knowledge the
     text game withholds. Positions are raw engine units; the client scales."""
     town = sim.town
+    here = sim.town.places.get(player.location)
     places = [{"name": n, "kind": p.kind, "x": p.x, "y": p.y,
                "privacy": p.privacy, "tags": list(p.tags),
                "mine": p.kind == "home" and n == player.home,
@@ -225,7 +255,10 @@ def _scene(sim, player):
         "me": {"x": round(ppos[0], 3) if ppos else 0.0,
                "y": round(ppos[1], 3) if ppos else 0.0,
                "from": player.travel_from, "at": player.location,
-               "sex": player.sex, "rid": player.rid},
+               "sex": player.sex, "rid": player.rid,
+               # let in, or loitering by a stranger's fence (cmd_go's rule)
+               "inside": bool(here.can_admit(player, sim.town)) if here
+               else False},
         "sight": sight,
     }
 

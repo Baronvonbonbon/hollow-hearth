@@ -37,13 +37,31 @@ Both run the same engine through the same three calls (`new_game`, `do`,
 - **Animation is interpolation.** The engine is turn-based: a command advances
   the clock. The client tweens you and the folk between the before and after
   views, along the real lanes.
+- **Letting time pass.** The ▶ button in the header (or **P**) runs the engine
+  ten minutes at a time (`api_tick`, the same as `wait` with the same lift among
+  company), at 1×, 2× or 4×. While it plays, walkers move in step with the
+  ticks, so travel looks continuous. Time holds while a menu, page, dialogue or
+  save box is open. It stops outright when something touches *you*: a personal
+  notice (rent, a missed shift, collapse…), energy or hunger running low, your
+  shift starting elsewhere, or the end. Town gossip and aspiration hints only
+  scroll past in the log.
+- **Interiors.** When you're inside a building (`scene.me.inside`, the engine's
+  `can_admit` rule; loitering by a stranger's fence doesn't count), its shell
+  lifts away. A furnished room is laid out where it stood, corner-on to the
+  camera. The walls on your side drop to a stub and the far walls stand, and
+  this swaps as you rotate. The folk inside take their places: diners and
+  drinkers seated, workers at their post (behind the bar, at the altar or
+  forge), and sleepers in bed. A hearth fire lights the room, brighter at
+  night. People walk in and out through the door. There are room layouts for
+  cottages, the Tavern, Church, shops, Smithy, Surgery, Schoolhouse, Mill and
+  Watch House (`ROOMS` in `town3d.js`).
 - **Panels:** the narration log and the action bar sit at the bottom. Your
   portrait card shows your needs. "Here & about" lists who is present and who
   is passing on the lanes. Person-verbs answer in a dialogue window. Long
   answers (casebook, board, aspirations, memoir, catalogue…) open in a
   parchment *book* window, which also has Character / Your life / Holdings /
   Chronicle tabs.
-- **Controls:** Q/E rotate 90°, WASD/arrows or drag to pan, wheel to zoom,
+- **Controls:** P plays/pauses time, Q/E rotate 90°, WASD/arrows or drag to pan, wheel to zoom,
   Space finds you, Esc closes things, and `` ` `` opens a command line (with
   tab-completion and history) for typing any command directly.
 - **Day and night** follow the game clock. Storms darken the sky.
@@ -56,7 +74,7 @@ web/
   app.js         boots Pyodide + the 3-D view, drives execute(), paints the HUD
   town3d.js      Babylon.js scene: builds the valley, animates folk, picking
   style.css      the carved-wood & parchment skin
-  assets/        CC0 KayKit models (town.glb, chars/*.glb) + CREDITS.md + licences
+  assets/        CC0 KayKit models (town.glb, interior.glb, chars/*.glb) + CREDITS.md + licences
   classic/       the original ASCII client (index.html, app.js, style.css)
   build.sh       bundles engine/ + clients/ -> game.zip
   game.zip       the Python source Pyodide loads (generated; commit it so deploys

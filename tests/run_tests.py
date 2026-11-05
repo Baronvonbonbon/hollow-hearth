@@ -4188,6 +4188,25 @@ class TestWebSurface(unittest.TestCase):
                > sim.tuning.spatial.sight_radius]
         for o in far:
             self.assertNotIn(o.rid, seen, f"{o.name} leaked through the fog")
+        self.assertTrue(sc["me"]["inside"])          # lodged at the Tavern: in
+
+    def test_play_button_ticks_ten_minutes(self):
+        """api_tick (the iso client's play button) moves time one tick at a
+        time and keeps company's lift, like `wait` does."""
+        import json
+        from clients import web_state as ws
+        ws.new_game(2, 45)
+        sim, player = ws.GAME["sim"], ws.GAME["player"]
+        t0 = sim.tick
+        r = json.loads(ws.api_tick(1))
+        self.assertEqual(sim.tick, t0 + 1)
+        self.assertIn("clock", r["view"])
+        json.loads(ws.api_tick(99))                 # capped at an hour
+        self.assertEqual(sim.tick, t0 + 1 + 6)
+        player.location = "the Tavern"
+        player.needs["social"] = 0.2
+        ws.api_tick(6)
+        self.assertGreater(player.needs["social"], 0.2 - 0.05)
 
 
 if __name__ == "__main__":

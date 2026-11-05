@@ -7,7 +7,16 @@ import path from 'node:path';
 const K = process.env.KAYKIT || './kaykit';   // folder holding the cloned KayKit repos
 const H = `${K}/KayKit-Medieval-Hexagon-Pack-1.0/addons/kaykit_medieval_hexagon_pack/Assets/gltf`;
 const W = `${K}/KayKit-Halloween-Bits-1.0/addons/kaykit_halloween_bits/Assets/gltf`;
+const F = `${K}/KayKit-Furniture-Bits-1.0/addons/kaykit_furniture_bits/Assets/gltf`;
 const list = {};
+if (process.argv[3] === 'interior') {
+  // furniture for the cut-away rooms (KayKit Furniture Bits)
+  for (const n of ['bed_single_A','bed_double_A','table_medium','table_medium_long','table_small','table_low',
+    'chair_A_wood','chair_B_wood','chair_stool_wood','cabinet_medium','cabinet_small','shelf_A_big',
+    'shelf_B_large_decorated','shelf_B_small_decorated','rug_rectangle_A','rug_rectangle_stripes_A','rug_oval_A',
+    'book_set','lamp_table','armchair','pictureframe_large_A'])
+    list[n] = `${F}/${n}.gltf`;
+} else {
 for (const c of ['blue','red','green','yellow']) for (const b of ['home_A','home_B']) list[`${b}_${c}`] = `${H}/buildings/${c}/building_${b}_${c}.gltf`;
 Object.assign(list, {
   tavern: `${H}/buildings/red/building_tavern_red.gltf`,
@@ -35,6 +44,7 @@ for (const n of ['barrel','crate_A_big','crate_B_small','sack','wheelbarrow','bu
   list[n] = `${H}/decoration/props/${n}.gltf`;
 for (const n of ['gravestone','grave_A','grave_B','gravemarker_A','gravemarker_B','fence','fence_gate','fence_pillar','lantern_standing','post_lantern','bench','tree_dead_large','shrine','plaque','pumpkin_orange','candle_triple'])
   list[`hw_${n}`] = `${W}/${n}.gltf`;
+}
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 let out = null;

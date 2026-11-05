@@ -96,6 +96,11 @@ input[type=number], input[type=text] { background: #120d09; color: var(--ink); b
 .spacer { flex: 1; }
 .hbtn { background: #1a1410; border: 1px solid #4a3a2a; padding: .15rem .6rem; border-radius: 3px; font-size: .9rem; }
 .hbtn:hover { border-color: var(--brass); }
+#timectl { display: inline-flex; gap: 2px; }
+.tbtn { min-width: 2.1rem; text-align: center; padding: .15rem .35rem; }
+#t-play.on { border-color: var(--brass); color: var(--brass); background: #2c2118; }
+#hdr.playing .clock { animation: tick-glow 1.8s ease-in-out infinite; }
+@keyframes tick-glow { 50% { color: #f3d58c; text-shadow: 0 0 8px rgba(201,163,90,.6); } }
 
 #me-card { position: absolute; left: 8px; top: 60px; width: 210px; padding: .55rem .7rem; cursor: pointer; }
 #me-card:hover { border-color: var(--brass-dim); }

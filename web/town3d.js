@@ -112,25 +112,30 @@
     const scene = T.scene;
     const load = (url) => B.LoadAssetContainerAsync(url, scene);
     let done = 0;
-    const total = 1 + CHAR_MODELS.length;
+    const total = 2 + CHAR_MODELS.length;
     const step = (x) => { done++; if (onProgress) onProgress(done / total); return x; };
-    const jobs = [load("assets/town.glb").then(step)]
+    const jobs = [load("assets/town.glb").then(step), load("assets/interior.glb").then(step)]
       .concat(CHAR_MODELS.map((m) => load(`assets/chars/${m}.glb`).then(step)));
-    const [town, ...chars] = await Promise.all(jobs);
-    T.town = town;
+    const [town, furn, ...chars] = await Promise.all(jobs);
+    T.town = town; T.furn = furn;
     // the source models live in the scene far below the valley, so instances
     // of them can render; nobody ever sees the originals.
-    town.addAllToScene();
-    const root = town.meshes.find((m) => m.name === "__root__");
-    if (root) { root.position.y = -1000; root.setEnabled(true); }
-    town.meshes.forEach((m) => { m.isPickable = false; m.alwaysSelectAsActiveMesh = false; });
+    [town, furn].forEach((c) => {
+      c.addAllToScene();
+      const root = c.meshes.find((m) => m.name === "__root__");
+      if (root) { root.position.y = -1000; root.setEnabled(true); }
+      c.meshes.forEach((m) => { m.isPickable = false; m.alwaysSelectAsActiveMesh = false; });
+    });
     CHAR_MODELS.forEach((m, i) => { T.chars[m] = chars[i]; });
   };
 
   /* -------------------------------------------------------- model kit */
   function modelNode(key) {
-    return T.town.transformNodes.find((n) => n.name === key)
-      || T.town.meshes.find((n) => n.name === key);
+    for (const c of [T.town, T.furn]) {
+      const n = c && (c.transformNodes.find((x) => x.name === key) || c.meshes.find((x) => x.name === key));
+      if (n) return n;
+    }
+    return null;
   }
   // place a copy of a kit model; size = target footprint (largest of x/z)
   function spawn(key, x, z, opts) {
@@ -189,6 +194,7 @@
     "the millpond": "pond",
     "the crossroads": [["hw_post_lantern", 1.0, 1.2, 1.2], ["hw_plaque", 1.0, -1.2, 1.3], ["rock_single_A", 1.2, 2.2, -1.6]],
   };
+  const OUTDOOR = new Set(["the Market Square", "the crossroads"]);
   const HOMES = ["home_A_blue", "home_B_blue", "home_A_red", "home_B_red",
     "home_A_green", "home_B_green", "home_A_yellow", "home_B_yellow"];
 
@@ -210,10 +216,11 @@
     const cs = Math.cos(rot), sn = Math.sin(rot);
     const local = (dx, dz) => [x + dx * cs + dz * sn, z - dx * sn + dz * cs];
     let radius = 3;
+    const parts = [];
     const add = (key, size, dx, dz, extra) => {
       const [px, pz] = local(dx || 0, dz || 0);
       const h = spawn(key, px, pz, Object.assign({ size, rot, pick: true }, extra || {}));
-      if (h) { h.parent = root; }
+      if (h) { h.parent = root; parts.push(h); }
       return h;
     };
     let plan = DRESS[pl.name];
@@ -269,12 +276,14 @@
     T.placeNodes[pl.name] = root;
     T.places[pl.name].radius = radius;
     T.places[pl.name].face = rot;
+    T.places[pl.name].parts = parts;
+    T.places[pl.name].indoor = Array.isArray(plan) && !OUTDOOR.has(pl.name);
   }
 
   function buildTown(sc) {
     const scene = T.scene;
     T.townRoot = new B.TransformNode("town", scene);
-    T.places = {}; T.adj = {};
+    T.places = {}; T.adj = {}; T.nature = [];
     sc.places.forEach((p) => { T.places[p.name] = { x: wx(p.x), z: wz(p.y), kind: p.kind, raw: p }; T.adj[p.name] = []; });
     sc.roads.forEach(([a, b]) => { T.adj[a].push(b); T.adj[b].push(a); });
     T.roads = sc.roads.slice();
@@ -337,9 +346,266 @@
       if (!clear(x, z)) continue;
       const k = r() < 0.86 ? kinds[Math.floor(r() * kinds.length)] : ["rock_single_A", "rock_single_C", "hill_single_A"][Math.floor(r() * 3)];
       const sz = k.startsWith("trees") ? 3 + r() * 1.6 : k.startsWith("tree") ? 1.8 + r() * 1.2 : 1 + r() * 1.5;
-      spawn(k, x, z, { size: sz, rot: r() * Math.PI * 2 });
+      T.nature.push({ node: spawn(k, x, z, { size: sz, rot: r() * Math.PI * 2 }), x, z });
       placed++;
     }
+  }
+
+  /* ---------------------------------------------------------- interiors */
+  // Step inside and the building lifts away: its room is laid out where it
+  // stood — back walls full height, the walls toward the camera cut down to a
+  // stub (the doll's-house view), furniture, a hearth, and the folk inside
+  // seated, working or abed. Pure dressing: who is inside is the engine's say.
+  const FURN = 1.2;                  // furniture shares the characters' scale
+  // items: [model, dx, dz, {turn: deg | look: [x,z], size, lift, seats}]
+  // local frame: -dz is the back wall, +dz the door side (toward the lane)
+  const ROOMS = {
+    home: { w: 11, d: 9, hearth: 1.2, items: [
+      ["bed_single_A", -3.8, -2.6, { turn: 0, lie: true }],
+      ["rug_oval_A", 1.2, 0.9], ["table_medium", 1.2, 0.9],
+      ["chair_A_wood", -0.7, 0.9, { look: [1.2, 0.9] }], ["chair_A_wood", 3.1, 0.9, { look: [1.2, 0.9] }],
+      ["shelf_B_large_decorated", -5.0, 2.0, { turn: 90 }],
+      ["cabinet_small", 4.6, -3.7], ["barrel", 4.6, 3.4, { size: 1.0 }]],
+      stand: [[-1.6, 3.0], [3.0, 3.0], [-1.4, -1.6], [3.6, -1.4], [-4.0, 1.4]] },
+    tavern: { w: 15, d: 11, hearth: -4.2, items: [
+      ["table_medium_long", 3.6, -2.4], ["shelf_B_large_decorated", 3.6, -5.1],
+      ["barrel", 6.4, -4.6, { size: 1.1 }], ["barrel", 6.4, -3.3, { size: 1.1 }], ["barrel", 0.9, -4.7, { size: 1.1 }],
+      ["rug_rectangle_stripes_A", -3.6, 2.2],
+      ["table_medium", -3.6, 2.2],
+      ["chair_stool_wood", -5.3, 2.2, { look: [-3.6, 2.2] }], ["chair_stool_wood", -1.9, 2.2, { look: [-3.6, 2.2] }],
+      ["chair_stool_wood", -3.6, 0.5, { look: [-3.6, 2.2] }], ["chair_stool_wood", -3.6, 3.9, { look: [-3.6, 2.2] }],
+      ["table_medium", 3.0, 2.6],
+      ["chair_stool_wood", 1.3, 2.6, { look: [3.0, 2.6] }], ["chair_stool_wood", 4.7, 2.6, { look: [3.0, 2.6] }],
+      ["chair_stool_wood", 3.0, 0.9, { look: [3.0, 2.6] }], ["chair_stool_wood", 3.0, 4.3, { look: [3.0, 2.6] }],
+      ["hw_bench", -6.6, -1.6, { size: 2.6, turn: 90, seats: 2 }]],
+      stand: [[3.6, -3.9, 3.6, 0], [2.4, -0.6, 3.0, -2.4], [4.8, -0.6, 4.2, -2.4], [0.0, 0.6], [-1.0, -2.2], [6.2, 0.8], [0.4, 4.2]] },
+    church: { w: 12, d: 15, items: [
+      ["table_medium_long", 0, -5.8], ["hw_candle_triple", -1.0, -5.8, { size: 0.55, lift: 1.2 }],
+      ["hw_candle_triple", 1.0, -5.8, { size: 0.55, lift: 1.2 }],
+      ["hw_lantern_standing", -4.8, -6.4, { size: 0.9 }], ["hw_lantern_standing", 4.8, -6.4, { size: 0.9 }],
+      ["rug_rectangle_A", 0, 1.6, { turn: 90 }],
+      ...[-2.6, -0.4, 1.8, 4.0].flatMap((z) => [
+        ["hw_bench", -2.9, z, { size: 2.8, look: [-2.9, -9], seats: 2 }],
+        ["hw_bench", 2.9, z, { size: 2.8, look: [2.9, -9], seats: 2 }]])],
+      stand: [[0, -4.2, 0, 4], [0, 5.8, 0, -4], [-4.9, 5.6, 0, 0], [4.9, 5.6, 0, 0], [-4.9, -1.5, 0, 0]] },
+    shop: { w: 11, d: 9, hearth: -3.2, items: [
+      ["table_medium_long", 0.6, -1.6],
+      ["shelf_B_large_decorated", 1.6, -4.2], ["shelf_B_small_decorated", 4.4, -4.2],
+      ["crate_A_big", -4.6, 2.4, { size: 1.1 }], ["sack", -3.6, 3.4, { size: 0.9 }],
+      ["barrel", 4.6, 2.8, { size: 1.0 }], ["crate_B_small", 4.6, 1.5, { size: 0.8 }],
+      ["chair_A_wood", 4.4, -0.6, { look: [0, 1] }]],
+      stand: [[0.6, -3.1, 0.6, 3], [-0.6, 0.4, 0.6, -1.6], [1.6, 0.6, 0.6, -1.6], [-2.6, 1.6], [2.4, 2.8], [-1.2, 3.0]] },
+    smithy: { w: 11, d: 9, hearth: -2.4, items: [
+      ["table_medium_long", 2.8, -3.2], ["barrel", -4.6, -3.6, { size: 1.0 }], ["barrel", -4.6, -2.3, { size: 1.0 }],
+      ["resource_lumber", 4.2, 2.6, { size: 1.8 }], ["crate_A_big", -4.4, 2.6, { size: 1.1 }],
+      ["chair_stool_wood", 0.0, 1.6, { look: [0, -3] }]],
+      stand: [[-2.4, -2.2, -2.4, -5], [2.8, -1.4, 2.8, -3.2], [-1.6, 3.0], [1.8, 2.8], [4.0, 0.2]] },
+    surgery: { w: 11, d: 9, items: [
+      ["bed_single_A", -3.8, -2.6, { turn: 0, lie: true }], ["bed_single_A", -0.9, -2.6, { turn: 0, lie: true }],
+      ["cabinet_medium", 3.4, -3.9], ["shelf_B_small_decorated", 4.9, -1.2, { turn: -90 }],
+      ["table_small", 3.4, 1.4], ["chair_A_wood", 2.0, 1.4, { look: [3.4, 1.4] }],
+      ["lamp_table", 3.4, 1.4, { lift: 1.15, size: 0.8 }], ["rug_rectangle_A", -2.3, 1.6]],
+      stand: [[1.4, -1.6, -0.9, -2.6], [-2.3, 0.4, -2.3, -2.6], [0.4, 3.0], [-3.8, 2.8], [4.0, 3.2]] },
+    school: { w: 13, d: 11, hearth: 4.0, items: [
+      ["table_medium", -1.0, -3.4], ["chair_A_wood", -1.0, -4.9, { look: [-1, 0] }],
+      ["shelf_B_large_decorated", -6.0, -1.0, { turn: 90 }], ["book_set", -1.0, -3.4, { lift: 1.15, size: 0.8 }],
+      ...[[-3.2, 0], [0, 0], [3.2, 0], [-3.2, 3], [0, 3], [3.2, 3]].flatMap(([x, z]) => [
+        ["table_small", x, z], ["chair_stool_wood", x, z + 1.15, { look: [x, -6] }]])],
+      stand: [[1.2, -3.8, 0, 2], [-5.0, 4.0], [5.0, 4.2], [5.0, 1.2], [-5.0, 1.6]] },
+    mill: { w: 11, d: 9, items: [
+      ["sack", -4.2, -3.6, { size: 0.9 }], ["sack", -3.2, -3.8, { size: 0.9 }], ["sack", -4.0, -2.6, { size: 0.9 }],
+      ["crate_A_big", 4.4, -3.6, { size: 1.1 }], ["crate_A_big", 4.4, -2.4, { size: 1.1 }],
+      ["barrel", 4.5, 2.8, { size: 1.0 }], ["table_medium", 0.6, 0.6],
+      ["chair_stool_wood", -1.1, 0.6, { look: [0.6, 0.6] }], ["chair_stool_wood", 2.3, 0.6, { look: [0.6, 0.6] }]],
+      stand: [[-2.4, -2.4, -4, -3.6], [2.6, -2.6, 4.4, -3], [-1.8, 3.0], [2.4, 3.0], [-4.0, 0.8]] },
+    watch: { w: 10, d: 9, hearth: 1.4, items: [
+      ["bed_single_A", -3.3, -2.6, { turn: 0, lie: true }],
+      ["table_medium", 1.2, 1.0], ["chair_A_wood", -0.5, 1.0, { look: [1.2, 1.0] }],
+      ["chair_A_wood", 2.9, 1.0, { look: [1.2, 1.0] }],
+      ["hw_lantern_standing", 4.0, -3.6, { size: 0.9 }], ["shelf_A_big", -4.6, 1.8, { turn: 90 }]],
+      stand: [[1.2, 3.2], [-2.0, 3.0], [3.6, -1.6], [-1.0, -1.8]] },
+  };
+  const ROOM_OF = {
+    "the Tavern": "tavern", "the Church": "church", "the Smithy": "smithy", "the Surgery": "surgery",
+    "the Schoolhouse": "school", "the Mill": "mill", "the Watch House": "watch",
+    "the General Store": "shop", "the Post Office": "shop", "the Bakery": "shop", "the Draper's": "shop",
+  };
+  function roomDef(name) {
+    const p = T.places[name];
+    return ROOMS[ROOM_OF[name] || (p && p.kind === "home" ? "home" : "home")];
+  }
+  // rooms are turned to the camera, corner-on: the door wall and one side
+  // toward you (cut down), the hearth wall and the other side standing
+  function roomRot(name) {
+    if (T.room && T.room.name === name) return T.room.rot;
+    const a = T.yawGoal;
+    return Math.atan2(Math.cos(a), Math.sin(a)) + Math.PI / 4;
+  }
+  function roomFrame(name) {
+    const p = T.places[name], rot = roomRot(name), cs = Math.cos(rot), sn = Math.sin(rot);
+    return {
+      rot,
+      at: (dx, dz, y) => new B.Vector3(p.x + dx * cs + dz * sn, y || 0, p.z - dx * sn + dz * cs),
+      heading: (lx, lz) => rot + Math.atan2(lx, lz),
+    };
+  }
+  // the two doorway points (inside, outside) of a building, open or not
+  function doorway(name) {
+    const p = T.places[name];
+    if (!p || !p.indoor) return null;
+    const d = roomDef(name).d, f = roomFrame(name);
+    return [f.at(0, d / 2 - 1.0), f.at(0, d / 2 + 1.4)];
+  }
+
+  function roomMats() {
+    if (T.floorMat) return;
+    const mk = (n, r, g, b) => {
+      const m = new B.StandardMaterial(n, T.scene);
+      m.diffuseColor = new B.Color3(r, g, b); m.specularColor = new B.Color3(0.03, 0.03, 0.03); return m;
+    };
+    T.floorMat = mk("floor", 0.46, 0.33, 0.21);
+    T.wallMat = mk("plaster", 0.84, 0.77, 0.63);
+    T.beamMat = mk("beam", 0.33, 0.22, 0.14);
+    T.stoneMat = mk("stone", 0.5, 0.48, 0.46);
+    T.sootMat = mk("soot", 0.08, 0.06, 0.05);
+    T.fireMat = mk("fire", 1, 0.55, 0.15); T.fireMat.emissiveColor = new B.Color3(1, 0.5, 0.12); T.fireMat.disableLighting = true;
+  }
+
+  function openRoom(name) {
+    roomMats();
+    const p = T.places[name], def = roomDef(name), f = roomFrame(name), rot = f.rot;
+    const scene = T.scene, root = new B.TransformNode("room:" + name, scene);
+    root.parent = T.townRoot;
+    const room = { name, root, rot, walls: [], hidden: [], slots: { sit: [], stand: [], lie: [] }, light: null, def };
+    const box = (n, w, h, d, mat, dx, dz, y, turn) => {
+      const m = B.MeshBuilder.CreateBox(n, { width: w, height: h, depth: d }, scene);
+      m.bakeTransformIntoVertices(B.Matrix.Translation(0, h / 2, 0));      // base on the floor
+      m.position = f.at(dx, dz, y || 0); m.rotation.y = rot + (turn || 0);
+      m.material = mat; m.receiveShadows = true; m.parent = root;
+      return m;
+    };
+    const W = def.w, D = def.d, H = 3.6, th = 0.32;
+    box("floor", W, 0.1, D, T.floorMat, 0, 0, -0.04);
+    // walls: [dx, dz, length, along-x?, outward normal]
+    const gap = 2.4, seg = (W - gap) / 2;
+    [[0, -D / 2, W, 0, [0, -1]], [-W / 2, 0, D + th, 1, [-1, 0]], [W / 2, 0, D + th, 1, [1, 0]],
+      [-(gap / 2 + seg / 2), D / 2, seg, 0, [0, 1]], [gap / 2 + seg / 2, D / 2, seg, 0, [0, 1]]]
+      .forEach(([dx, dz, len, side, nrm], i) => {
+        const m = box("wall" + i, len, H, th, T.wallMat, dx, dz, 0, side ? Math.PI / 2 : 0);
+        const beam = box("beam" + i, len + 0.02, 0.35, th + 0.06, T.beamMat, dx, dz, 0, side ? Math.PI / 2 : 0);
+        T.shadow.addShadowCaster(m, false);
+        const cs = Math.cos(rot), sn = Math.sin(rot);
+        room.walls.push({ parts: [m, beam], nx: nrm[0] * cs + nrm[1] * sn, nz: -nrm[0] * sn + nrm[1] * cs, h: 1 });
+      });
+    // the hearth: stone chimney-breast, sooty mouth, a fire and its light
+    if (def.hearth !== undefined) {
+      const hx = def.hearth, hz = -D / 2 + 0.6;
+      room.walls[0].breast = box("hearth", 2.6, H, 1.0, T.stoneMat, hx, hz);
+      box("mouth", 1.6, 1.2, 0.2, T.sootMat, hx, hz + 0.45);
+      const fire = box("fire", 0.9, 0.45, 0.3, T.fireMat, hx, hz + 0.5, 0.05);
+      fire.receiveShadows = false;
+      room.fire = fire; room.fireAt = f.at(hx, hz + 1.6, 1.0);
+    }
+    // a warm room light (the hearth's, or candles where there is none)
+    const lightAt = room.fireAt || f.at(0, -D / 2 + 2, 2.2);
+    const light = new B.PointLight("roomlight", lightAt, scene);
+    light.diffuse = new B.Color3(1, 0.68, 0.38); light.specular = new B.Color3(0.2, 0.15, 0.1);
+    light.range = Math.max(W, D) * 1.2; light.intensity = 0.8;
+    room.light = light;
+    // furniture, and the seats it offers
+    def.items.forEach(([key, dx, dz, o]) => {
+      o = o || {};
+      let turn = o.turn !== undefined ? o.turn * Math.PI / 180 : 0;
+      if (o.look) turn = Math.atan2(o.look[0] - dx, o.look[1] - dz);
+      const pos = f.at(dx, dz);
+      const h = spawn(key, pos.x, pos.z, Object.assign({ rot: rot + turn, lift: o.lift || 0, pick: true },
+        o.size ? { size: o.size } : { scale: FURN }));
+      if (h) h.parent = root;
+      const heading = rot + turn;
+      if (o.lie) room.slots.lie.push({ pos: f.at(dx, dz, 0.62), heading, pose: "lie" });
+      else if (/chair|stool/.test(key) || o.seats) {
+        const n = o.seats || 1;
+        for (let i = 0; i < n; i++) {
+          const off = n > 1 ? (i - (n - 1) / 2) * 1.1 : 0;
+          // along the bench: perpendicular to its facing
+          const ox = Math.cos(turn) * off, oz = -Math.sin(turn) * off;
+          room.slots.sit.push({ pos: f.at(dx + ox, dz + oz, key === "hw_bench" ? 0.05 : 0), heading, pose: "sit" });
+        }
+      }
+    });
+    (def.stand || []).forEach(([dx, dz, lx, lz]) => {
+      const look = lx === undefined ? [0, 0] : [lx, lz];
+      room.slots.stand.push({ pos: f.at(dx, dz), heading: f.heading(look[0] - dx, look[1] - dz), pose: "stand" });
+    });
+    room.door = { pos: f.at(0.9, D / 2 - 1.8), heading: f.heading(-0.9, -2), pose: "stand" };
+    // clicking the floor or walls is clicking the place
+    setMeta(root, { kind: "place", name, pkind: p.kind });
+    // lift the roof off: this building and anything that would poke into the room
+    const R = Math.hypot(W, D) / 2 + 1.5;
+    const hide = (n) => { if (n && n.isEnabled()) { n.setEnabled(false); room.hidden.push(n); } };
+    (p.parts || []).forEach(hide);
+    for (const q in T.places) {
+      if (q === name) continue;
+      const o = T.places[q];
+      if (Math.hypot(o.x - p.x, o.z - p.z) < R + (o.radius || 3)) (o.parts || []).forEach(hide);
+    }
+    (T.nature || []).forEach((t) => { if (Math.hypot(t.x - p.x, t.z - p.z) < R + 1.5) hide(t.node); });
+    room.prevZoom = T.zoom;
+    T.zoom = Math.min(T.zoom, 13); fitOrtho();
+    T.room = room;
+    cutWalls(true);
+  }
+
+  function closeRoom() {
+    const room = T.room;
+    if (!room) return;
+    room.hidden.forEach((n) => n.setEnabled(true));
+    room.root.getChildMeshes(false).forEach((m) => T.shadow.removeShadowCaster(m));
+    if (room.light) room.light.dispose();
+    room.root.dispose(false, false);       // materials are shared with the town kit
+    if (room.prevZoom > T.zoom) { T.zoom = room.prevZoom; fitOrtho(); }
+    T.room = null;
+  }
+
+  // walls between the camera and the room drop to a stub; the rest stand
+  function cutWalls(snap, dt) {
+    const room = T.room;
+    if (!room) return;
+    const cx = Math.cos(T.camera.alpha), cz = Math.sin(T.camera.alpha);
+    room.walls.forEach((w) => {
+      const goal = (w.nx * cx + w.nz * cz) > 0.2 ? 0.16 : 1;
+      w.h = snap ? goal : w.h + (goal - w.h) * Math.min(1, (dt || 0) * 8);
+      w.parts[0].scaling.y = w.h;
+      w.parts[1].position.y = Math.max(0, 3.6 * w.h - 0.35);
+      if (w.breast) w.breast.scaling.y = Math.max(w.h, 0.42);    // the hearth keeps a stone sill
+    });
+  }
+
+  // who sits where: sleepers abed, diners & drinkers seated, workers at their post
+  function roomSpots(room, folk) {
+    const out = {};
+    const free = { sit: room.slots.sit.slice(), stand: room.slots.stand.slice(), lie: room.slots.lie.slice() };
+    const take = (rid, kinds) => {
+      for (const k of kinds) if (free[k].length) { out[rid] = free[k].shift(); return true; }
+      return false;
+    };
+    const sorted = folk.slice().sort((a, b) => {
+      const w = (f) => (/work/.test(f.action) ? 0 : 1);
+      return w(a) - w(b) || a.rid - b.rid;
+    });
+    sorted.forEach((f) => {
+      const act = f.action || "";
+      if (act === "sleep") take(f.rid, ["lie"]);
+      else if (/eat|drink|rest|relax|worship|social|read|school|learn/.test(act)) take(f.rid, ["sit", "stand"]);
+      else take(f.rid, ["stand", "sit"]);
+      if (!out[f.rid]) {
+        // a crowd: spill into open floor, stable per person
+        const r = rng(hash("crowd" + f.rid)), d = room.def, fr = roomFrame(room.name);
+        const dx = (r() - 0.5) * (d.w - 3), dz = (r() * 0.5) * (d.d / 2 - 1);
+        out[f.rid] = { pos: fr.at(dx, dz), heading: fr.heading(-dx, -dz - 2), pose: "stand" };
+      }
+    });
+    return out;
   }
 
   /* ------------------------------------------------------------- folk */
@@ -405,14 +671,14 @@
     a.cur = name;
   }
   function placeActor(a, v) { a.pos.copyFrom(v); a.root.position.copyFrom(v); }
-  function walkActor(a, pts, minDur) {
+  function walkActor(a, pts, minDur, fixedDur) {
     const path = [a.pos.clone()].concat(pts);
     const seg = [];
     let total = 0;
     for (let i = 1; i < path.length; i++) { const d = B.Vector3.Distance(path[i - 1], path[i]); seg.push(d); total += d; }
     if (total < 0.05) { a.path = null; return 0; }
     a.path = path; a.segLen = seg; a.total = total; a.t = 0;
-    a.dur = Math.max(minDur || 0.4, Math.min(3.2, total / WALK_SPEED));
+    a.dur = fixedDur || Math.max(minDur || 0.4, Math.min(3.2, total / WALK_SPEED));
     play(a, "Walking_A");
     return a.dur;
   }
@@ -433,6 +699,15 @@
   function settle(a) {
     if (a.walkingOn) { play(a, "Walking_A"); return; }
     const act = a.action || "";
+    if (a.spot) {                                   // a place in a room
+      const sp = a.spot;
+      a.pos.copyFrom(sp.pos); a.root.position.copyFrom(sp.pos);
+      a.heading = sp.heading; a.root.rotation.y = sp.heading;
+      if (sp.pose === "lie") play(a, "Lie_Idle");
+      else if (sp.pose === "sit") play(a, "Sit_Chair_Idle");
+      else play(a, /work/.test(act) ? "Interact" : /festival|celebr|dance/.test(act) ? "Cheer" : "Idle");
+      return;
+    }
     if (/work|labor|tend|garden|forage|fish/.test(act)) play(a, "Interact");
     else if (/drink|eat|rest|pray|church|read/.test(act)) play(a, "Sit_Floor_Idle");
     else if (/festival|celebr|dance/.test(act)) play(a, "Cheer");
@@ -449,6 +724,7 @@
 
   // a loaded save may be a different town: tear the valley down and rebuild
   T.reset = function () {
+    closeRoom();
     Object.values(T.folk).forEach(removeActor); T.folk = {};
     if (T.me) { removeActor(T.me); T.me = null; }
     if (T.townRoot) { T.townRoot.dispose(false, false); T.townRoot = null; }
@@ -456,7 +732,7 @@
   };
 
   /* --------------------------------------------------------- the update */
-  T.update = function (v) {
+  T.update = function (v, opts) {
     if (!T.town || !v || !v.scene) return;
     const sc = v.scene;
     if (!T.built) buildTown(sc);
@@ -472,23 +748,37 @@
     }
     T.view = v;
     let moveDur = 0;
+    const step = (opts && opts.step) || 0;      // seconds between ticks while time plays
 
     // the player
     const me = sc.me;
     const myAt = me.at;
+    const wasAt = T.me ? T.me.place : null;
+    if (T.room && (T.room.name !== myAt || me.inside === false)) closeRoom();
+    if (!T.room && T.places[myAt] && T.places[myAt].indoor && me.inside !== false) openRoom(myAt);
+    const inRoom = (f) => T.room && !f.walking && f.to === T.room.name;
+    const spots = T.room ? roomSpots(T.room, sc.folk.filter(inRoom)) : {};
+    const mySpot = T.room ? T.room.door : null;
+    const myTarget = mySpot ? mySpot.pos : standSpot(myAt, "me");
+    // through the door, not the wall
+    const viaDoor = (from, to, pts) => {
+      const out = doorway(from), inn = doorway(to);
+      return (out ? [out[0], out[1]] : []).concat(pts.slice(0, -1), inn ? [inn[1], inn[0]] : [], pts.slice(-1));
+    };
     if (!T.me) {
       T.me = makeActor("player", { model: "rogue", tint: new B.Color3(1, 0.96, 0.88),
         meta: { kind: "me" }, onTop: true });
-      placeActor(T.me, standSpot(myAt, "me") || new B.Vector3(wx(me.x), 0, wz(me.y)));
-      T.me.place = myAt;
+      placeActor(T.me, myTarget || new B.Vector3(wx(me.x), 0, wz(me.y)));
+      T.me.place = myAt; T.me.spot = mySpot;
       const ring = B.MeshBuilder.CreateTorus("me-ring", { diameter: 1.9, thickness: 0.16, tessellation: 32 }, T.scene);
       ring.material = T.markMat; ring.parent = T.me.root; ring.position.y = 0.05; ring.isPickable = false;
       ring.scaling.setAll(1 / T.me.root.scaling.x); ring.renderingGroupId = 1;
       settle(T.me);
       snapCamera();
-    } else if (T.me.place !== myAt) {
-      const via = pathBetween(T.me.place, myAt) || [];
-      const pts = via.slice(1, -1).concat([standSpot(myAt, "me")]);
+    } else if (wasAt !== myAt) {
+      const via = pathBetween(wasAt, myAt) || [];
+      const pts = viaDoor(wasAt, myAt, via.slice(1, -1).concat([myTarget]));
+      T.me.spot = mySpot;
       moveDur = walkActor(T.me, pts, 0.8);
       T.me.place = myAt;
       T.follow = true;
@@ -498,12 +788,13 @@
     // the folk you can see
     const seen = new Set();
     sc.folk.forEach((f) => {
-      if (f.action === "sleep" && !f.walking) return;      // abed, indoors
+      const spot = spots[f.rid] || null;
+      if (f.action === "sleep" && !f.walking && !(spot && spot.pose === "lie")) return;   // abed, unseen
       seen.add(f.rid);
       const meta = { kind: "person", name: f.name, full: f.full, role: f.role, rid: f.rid,
         at: f.walking ? null : f.to, walking: f.walking };
       let a = T.folk[f.rid];
-      const target = f.walking ? new B.Vector3(wx(f.x), 0, wz(f.y)) : standSpot(f.to, f.rid);
+      const target = spot ? spot.pos : f.walking ? new B.Vector3(wx(f.x), 0, wz(f.y)) : standSpot(f.to, f.rid);
       if (!a) {
         a = makeActor("rid" + f.rid, { child: f.child, old: f.age >= 65, meta });
         T.folk[f.rid] = a;
@@ -515,8 +806,15 @@
           const via = pathBetween(from, f.to);
           if (via) pts = via.slice(1, -1).concat([target]);
         }
-        walkActor(a, pts, Math.max(0.6, moveDur));
+        if (a.inside && a.inside !== (spot ? T.room.name : null)) {
+          const d = doorway(a.inside); if (d) pts = [d[0], d[1]].concat(pts);
+        }
+        if (spot && a.inside !== T.room.name) { const d = doorway(T.room.name); pts = pts.slice(0, -1).concat([d[1], d[0], target]); }
+        // while time plays, a walker's step lasts exactly one tick: smooth, unbroken travel
+        walkActor(a, pts, Math.max(0.6, moveDur), f.walking && step ? step * 1.05 : 0);
       }
+      a.spot = spot;
+      a.inside = spot ? T.room.name : null;
       a.meta = meta; a.root.metadata = meta; a.hit.metadata = meta;
       a.walkingOn = f.walking;
       a.action = f.action;
@@ -551,6 +849,7 @@
     T.sun.diffuse = (h >= 17 && h < 20) ? new B.Color3(1, 0.78, 0.55) : new B.Color3(1, 0.97, 0.9);
     T.shadow.darkness = lerp(0.85, 0.35, day);
     T.night = day < 0.3;
+    T.roomGlow = lerp(1.7, 0.75, day);
   }
 
   /* ------------------------------------------------------------- camera */
@@ -583,6 +882,16 @@
     c.target = B.Vector3.Lerp(c.target, T.camTarget, Math.min(1, dt * 8));
     T.yaw += (T.yawGoal - T.yaw) * Math.min(1, dt * 7);
     c.alpha = T.yaw;
+    if (T.room) {
+      cutWalls(false, dt);
+      const L = T.room.light;
+      if (L && T.room.fire) {
+        T.flick = (T.flick || 0) + dt;
+        const f = 1 + 0.08 * Math.sin(T.flick * 11) + 0.05 * Math.sin(T.flick * 23.7);
+        L.intensity = (T.roomGlow || 0.9) * f;
+        T.room.fire.scaling.y = 0.85 + 0.25 * Math.abs(Math.sin(T.flick * 7.3));
+      } else if (L) L.intensity = T.roomGlow || 0.9;
+    }
   }
   function panBy(right, fwd) {
     // camera-relative axes on the ground plane
@@ -666,5 +975,7 @@
   };
   // for tests & screenshots
   T.debug = () => ({ places: Object.keys(T.places).length, folk: Object.keys(T.folk).length,
+    room: T.room && T.room.name, roomAt: T.room && T.places[T.room.name] && [T.places[T.room.name].x, T.places[T.room.name].z],
+    door: T.room && T.room.door.pos.asArray(), seated: Object.values(T.folk).filter((a) => a.spot).map((a) => a.cur),
     me: T.me && T.me.pos.asArray(), meshes: T.scene.meshes.length });
 })();
