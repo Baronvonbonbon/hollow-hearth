@@ -757,6 +757,8 @@
     (T.lamps || []).forEach((l) => {
       if (Math.hypot(l.x - p.x, l.z - p.z) < R + 1) [l.node, l.flame, l.pool].forEach(hide);
     });
+    const sq = T.places[SQUARE];
+    if (T.fest && sq && Math.hypot(sq.x - p.x, sq.z - p.z) < R + (sq.radius || 4) + 9) hide(T.fest.root);
     room.prevZoom = T.zoom;
     T.zoom = Math.min(T.zoom, 13); fitOrtho();
     T.room = room;
@@ -766,7 +768,7 @@
   function closeRoom() {
     const room = T.room;
     if (!room) return;
-    room.hidden.forEach((n) => n.setEnabled(true));
+    room.hidden.forEach((n) => { if (!(T.fest && T.fest.cleared.includes(n))) n.setEnabled(true); });
     room.root.getChildMeshes(false).forEach((m) => T.shadow.removeShadowCaster(m));
     if (room.light) room.light.dispose();
     room.root.dispose(false, false);       // materials are shared with the town kit
@@ -813,6 +815,369 @@
       }
     });
     return out;
+  }
+
+  /* ------------------------------------------------------ festival days */
+  // Every tenth day at noon the engine holds the season's feast in the Market
+  // Square for six hours (clock.festival_on). The square is dressed for it:
+  // bunting on a ring of flagpoles, the season's set-piece, and the folk who
+  // turn out dance round it, watch, or sit down to the harvest board.
+  const SQUARE = "the Market Square";
+  const FEST = {
+    spring: { piece: "maypole", flags: ["flag_green", "flag_yellow"],
+      colors: [[0.98, 0.7, 0.8], [0.98, 0.93, 0.55], [0.62, 0.86, 0.58], [0.68, 0.78, 0.98], [1, 1, 1]] },
+    summer: { piece: "stage", flags: ["flag_red", "flag_yellow", "flag_blue"],
+      colors: [[0.92, 0.25, 0.2], [1, 0.8, 0.18], [0.25, 0.55, 0.92], [1, 1, 1]] },
+    autumn: { piece: "feast", flags: ["flag_red", "flag_yellow"],
+      colors: [[0.86, 0.42, 0.12], [0.96, 0.72, 0.2], [0.62, 0.2, 0.12], [0.78, 0.62, 0.3]] },
+    winter: { piece: "fire", flags: ["flag_blue", "flag_red"],
+      colors: [[0.92, 0.94, 1], [0.78, 0.14, 0.14], [0.22, 0.46, 0.3], [0.96, 0.8, 0.34]] },
+  };
+  function nearLane(x, z, pad) {
+    return (T.roads || []).some(([a, b]) => {
+      const A = T.places[a], Q = T.places[b];
+      if (!A || !Q) return false;
+      const dx = Q.x - A.x, dz = Q.z - A.z, L2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((x - A.x) * dx + (z - A.z) * dz) / L2));
+      return Math.hypot(A.x + dx * t - x, A.z + dz * t - z) < pad;
+    });
+  }
+  function nearPlace(x, z, skip, pad) {
+    for (const q in T.places) {
+      if (q === skip) continue;
+      const o = T.places[q];
+      if (Math.hypot(o.x - x, o.z - z) < (o.radius || 3) + pad) return true;
+    }
+    return false;
+  }
+  // the widest gap between the lanes leaving a place (an angle in the x-z plane)
+  function openDir(name) {
+    const p = T.places[name];
+    const angs = (T.adj[name] || []).map((n) => Math.atan2(T.places[n].z - p.z, T.places[n].x - p.x))
+      .sort((a, b) => a - b);
+    if (!angs.length) return 0;
+    let best = 0, gap = -1;
+    angs.forEach((a, i) => {
+      const b = i + 1 < angs.length ? angs[i + 1] : angs[0] + 2 * Math.PI;
+      if (b - a > gap) { gap = b - a; best = a + gap / 2; }
+    });
+    return best;
+  }
+  function festMat(key, c, emissive) {
+    T.festMats = T.festMats || {};
+    if (T.festMats[key]) return T.festMats[key];
+    const m = new B.StandardMaterial("fest-" + key, T.scene);
+    m.diffuseColor = new B.Color3(c[0], c[1], c[2]);
+    m.specularColor = new B.Color3(0.05, 0.05, 0.05);
+    if (emissive) { m.emissiveColor = new B.Color3(c[0], c[1], c[2]); m.disableLighting = true; }
+    m.backFaceCulling = false; m.twoSidedLighting = true;
+    return (T.festMats[key] = m);
+  }
+
+  // pennants strung between pole tops, all in one vertex-coloured mesh
+  function bunting(F, spans, colors) {
+    const pos = [], col = [], idx = [], cords = [];
+    let ci = 0;
+    spans.forEach(([a, b]) => {
+      const L = B.Vector3.Distance(a, b), n = Math.max(3, Math.round(L / 0.62)), sag = 0.12 * L;
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, v = B.Vector3.Lerp(a, b, t);
+        v.y -= sag * 4 * t * (1 - t);
+        pts.push(v);
+      }
+      cords.push(pts);
+      for (let i = 0; i < n; i++) {
+        const p0 = B.Vector3.Lerp(pts[i], pts[i + 1], 0.1), p1 = B.Vector3.Lerp(pts[i], pts[i + 1], 0.9);
+        const tip = B.Vector3.Lerp(pts[i], pts[i + 1], 0.5); tip.y -= 0.46;
+        const k = pos.length / 3, c = colors[ci++ % colors.length];
+        pos.push(p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, tip.x, tip.y, tip.z);
+        for (let j = 0; j < 3; j++) col.push(c[0], c[1], c[2], 1);
+        idx.push(k, k + 1, k + 2);
+      }
+    });
+    if (!idx.length) return;
+    const m = new B.Mesh("bunting", T.scene);
+    const vd = new B.VertexData(), nrm = [];
+    B.VertexData.ComputeNormals(pos, idx, nrm);
+    vd.positions = pos; vd.indices = idx; vd.colors = col; vd.normals = nrm;
+    vd.applyToMesh(m);
+    m.material = festMat("pennant", [1, 1, 1]); m.parent = F.root; m.isPickable = false;
+    T.shadow.addShadowCaster(m, false);
+    cords.forEach((pts) => {
+      const c = B.MeshBuilder.CreateTube("cord", { path: pts, radius: 0.025, tessellation: 4 }, T.scene);
+      c.material = festMat("cord", [0.3, 0.25, 0.2]); c.parent = F.root; c.isPickable = false;
+    });
+  }
+
+  function buildFestival(season) {
+    const S = FEST[season] || FEST.spring, p = T.places[SQUARE];
+    const root = new B.TransformNode("festival", T.scene);
+    root.parent = T.townRoot;
+    const F = { season, root, dance: null, seats: null, seatOf: {}, fire: null };
+    const put = (key, x, z, o) => {
+      const h = spawn(key, x, z, Object.assign({}, o || {}));
+      if (h) h.parent = root;
+      return h;
+    };
+    const cyl = (name, h, d, mat, x, y, z) => {
+      const m = B.MeshBuilder.CreateCylinder(name, { height: h, diameter: d, tessellation: 8 }, T.scene);
+      m.position.set(x, y + h / 2, z); m.material = mat; m.parent = root; m.isPickable = false;
+      T.shadow.addShadowCaster(m, false);
+      return m;
+    };
+    const wood = festMat("pole", [0.8, 0.68, 0.48]);
+    const ang = openDir(SQUARE), ux = Math.cos(ang), uz = Math.sin(ang);   // towards the open ground
+    const vx = -uz, vz = ux;                                                 // across
+    const R0 = p.radius || 4;
+    const at = (u, v) => [p.x + ux * u + vx * v, p.z + uz * u + vz * v];
+    const facing = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+    const flower = (x, y, z, c, key, d) => {
+      const f = B.MeshBuilder.CreateSphere("flower", { diameter: d || 0.22, segments: 4 }, T.scene);
+      f.position.set(x, y, z); f.material = festMat(key, c); f.parent = root; f.isPickable = false;
+    };
+
+    // the stalls are cleared away for the day: the feast takes the middle
+    F.cleared = (p.parts || []).filter((n) => n.isEnabled());
+    F.cleared.forEach((n) => n.setEnabled(false));
+
+    // flagpoles round the edge of the square (off the lanes), strung with bunting
+    const R = R0 + 1.7, N = 10, poles = [];
+    for (let i = 0; i < N; i++) {
+      const a = ang + Math.PI / N + i * 2 * Math.PI / N;
+      const x = p.x + Math.cos(a) * R, z = p.z + Math.sin(a) * R;
+      if (nearLane(x, z, 1.3) || nearPlace(x, z, SQUARE, 0.3)) { poles.push(null); continue; }
+      cyl("flagpole", 4.0, 0.14, wood, x, 0, z);
+      put(S.flags[i % S.flags.length], x, z, { size: 0.9, lift: 3.9, rot: a });
+      poles.push(new B.Vector3(x, 3.95, z));
+    }
+    const spans = [];
+    for (let i = 0; i < N; i++) {
+      const a = poles[i];
+      if (!a) continue;
+      for (let j = 1; j <= 3; j++) {                // leap a lane where one cuts the ring
+        const b = poles[(i + j) % N];
+        if (b) { if (b !== a) spans.push([a, b]); break; }
+      }
+    }
+    // free ground at the edge, between the poles and off the lanes, for props
+    const edge = [];
+    for (let i = 0; i < N; i++) {
+      const a = ang + i * 2 * Math.PI / N;
+      const x = p.x + Math.cos(a) * (R - 0.2), z = p.z + Math.sin(a) * (R - 0.2);
+      if (!nearLane(x, z, 1.6) && !nearPlace(x, z, SQUARE, 0.3)) edge.push([x, z]);
+    }
+    const prop = (key, size, i) => {
+      const e = edge[i % Math.max(1, edge.length)];
+      if (e) put(key, e[0], e[1], { size, rot: facing(e[0], e[1], p.x, p.z) });
+    };
+
+    if (S.piece === "maypole") {
+      cyl("maypole", 6.4, 0.24, wood, p.x, 0, p.z);
+      const crown = B.MeshBuilder.CreateTorus("crown", { diameter: 1.0, thickness: 0.2, tessellation: 18 }, T.scene);
+      crown.position.set(p.x, 5.9, p.z); crown.material = festMat("leaf", [0.36, 0.6, 0.28]);
+      crown.parent = root; crown.isPickable = false;
+      const spin = new B.TransformNode("ribbons", T.scene);
+      spin.position.set(p.x, 0, p.z); spin.parent = root;
+      const r = 2.0;
+      for (let i = 0; i < 10; i++) {
+        const t = i * 2 * Math.PI / 10, c = S.colors[i % S.colors.length], key = "rib" + (i % S.colors.length) + season;
+        const rib = B.MeshBuilder.CreateTube("ribbon", { path: [new B.Vector3(0, 6.05, 0),
+          new B.Vector3(Math.cos(t) * r * 0.55, 3.6, Math.sin(t) * r * 0.55),
+          new B.Vector3(Math.cos(t) * r, 1.45, Math.sin(t) * r)], radius: 0.035, tessellation: 4 }, T.scene);
+        rib.material = festMat(key, c); rib.parent = spin; rib.isPickable = false;
+        flower(p.x + Math.cos(t) * 0.5, 5.95, p.z + Math.sin(t) * 0.5, c, key);
+      }
+      // garlands from the pole's crown out to the flagpoles
+      poles.forEach((q) => { if (q && spans.length) spans.push([new B.Vector3(p.x, 5.7, p.z), q]); });
+      F.dance = { x: p.x, z: p.z, r: r + 0.35, w: 0.32, t: 0, spin };
+      prop("tent", 2.4, 0); prop("sack", 0.8, 1); prop("wheelbarrow", 1.3, 2); prop("crate_A_big", 0.9, 3);
+    } else if (S.piece === "stage") {
+      // minstrels' stage at the open side, the dance in front of it
+      const [sx, sz] = at(R0 - 0.6, 0);
+      put("stage", sx, sz, { size: 3.6, rot: facing(sx, sz, p.x, p.z) });
+      const [dx, dz] = at(-1.3, 0);
+      for (let i = 0; i < 16; i++) {
+        const t = i * 2 * Math.PI / 16, c = S.colors[i % S.colors.length];
+        flower(dx + Math.cos(t) * 1.15, 0.1, dz + Math.sin(t) * 1.15, c, "rib" + (i % S.colors.length) + season, 0.3);
+      }
+      F.dance = { x: dx, z: dz, r: 2.0, w: 0.4, t: 0 };
+      F.watchDir = ang + Math.PI;                    // the crowd keeps clear of the stage
+      prop("target", 1.3, 3); prop("target", 1.3, 4); prop("barrel", 0.8, 6); prop("barrel", 0.8, 7);
+    } else if (S.piece === "feast") {
+      // the harvest board: two long tables end to end, stools both sides
+      F.seats = [];
+      const TH = 1.2;                                  // table-top height at furniture scale
+      const rot = Math.atan2(ux, uz) + Math.PI / 2;    // long side across the square
+      [-1.85, 1.85].forEach((v) => {
+        const [x, z] = at(0, v);
+        put("table_medium_long", x, z, { scale: FURN, rot });
+        [-1.15, 0, 1.15].forEach((along) => [-1, 1].forEach((side) => {
+          const sx = x + vx * along + ux * side * 1.75, sz = z + vz * along + uz * side * 1.75;
+          const h = facing(sx, sz, sx - ux * side, sz - uz * side);
+          put("chair_stool_wood", sx, sz, { scale: FURN, rot: h });
+          F.seats.push({ pos: new B.Vector3(sx, 0, sz), heading: h, pose: "sit" });
+        }));
+        [["hw_pumpkin_orange_small", -1.1], ["hw_pumpkin_yellow_small", 0.15], ["hw_pumpkin_orange_small", 1.2]]
+          .forEach(([k, a], i) => {
+            const off = i % 2 ? 0.3 : -0.3;
+            put(k, x + vx * a + ux * off, z + vz * a + uz * off, { size: 0.42, lift: TH });
+          });
+      });
+      ["hw_pumpkin_orange", "hw_pumpkin_yellow_jackolantern", "sack", "hw_pumpkin_yellow",
+        "hw_pumpkin_orange_jackolantern", "crate_long_A", "hw_pumpkin_orange_small", "sack"]
+        .forEach((k, i) => prop(k, /long/.test(k) ? 1.5 : /small|sack/.test(k) ? 0.7 : 1.0, i));
+      F.watch = { x: p.x, z: p.z, r: 4.2 };
+    } else {
+      // the Midwinter fire: a teepee of logs in a ring of stones
+      const logMat = festMat("log", [0.36, 0.24, 0.14]);
+      for (let i = 0; i < 9; i++) {
+        const t = i * 2 * Math.PI / 9 + 0.3;
+        const base = new B.Vector3(p.x + Math.cos(t) * 0.95, 0, p.z + Math.sin(t) * 0.95);
+        const top = new B.Vector3(p.x + Math.cos(t + 2) * 0.12, 2.1, p.z + Math.sin(t + 2) * 0.12);
+        const log = B.MeshBuilder.CreateCylinder("log", { height: B.Vector3.Distance(base, top), diameter: 0.2, tessellation: 6 }, T.scene);
+        log.position = B.Vector3.Lerp(base, top, 0.5);
+        log.rotationQuaternion = new B.Quaternion();
+        B.Quaternion.FromUnitVectorsToRef(B.Vector3.Up(), top.subtract(base).normalize(), log.rotationQuaternion);
+        log.material = logMat; log.parent = root; log.isPickable = false;
+        T.shadow.addShadowCaster(log, false);
+      }
+      for (let i = 0; i < 10; i++) {
+        const t = i * 2 * Math.PI / 10;
+        put("rock_single_A", p.x + Math.cos(t) * 1.45, p.z + Math.sin(t) * 1.45, { size: 0.55, rot: t * 3 });
+      }
+      const core = B.MeshBuilder.CreateCylinder("embers", { height: 1.0, diameterTop: 0, diameterBottom: 1.1, tessellation: 8 }, T.scene);
+      core.position.set(p.x, 0.5, p.z); core.material = festMat("ember", [1, 0.55, 0.15], true);
+      core.parent = root; core.isPickable = false; T.glow.addIncludedOnlyMesh(core);
+      const ps = new B.ParticleSystem("bonfire", 260, T.scene);
+      ps.particleTexture = glowTex();
+      ps.emitter = new B.Vector3(p.x, 0.35, p.z);
+      ps.minEmitBox = new B.Vector3(-0.45, 0, -0.45); ps.maxEmitBox = new B.Vector3(0.45, 0.4, 0.45);
+      ps.color1 = new B.Color4(1, 0.78, 0.3, 1); ps.color2 = new B.Color4(1, 0.42, 0.1, 1);
+      ps.colorDead = new B.Color4(0.3, 0.05, 0, 0);
+      ps.minSize = 0.45; ps.maxSize = 1.25; ps.minLifeTime = 0.45; ps.maxLifeTime = 0.95;
+      ps.emitRate = 150; ps.blendMode = B.ParticleSystem.BLENDMODE_ADD;
+      ps.direction1 = new B.Vector3(-0.25, 2.2, -0.25); ps.direction2 = new B.Vector3(0.25, 3.4, 0.25);
+      ps.minEmitPower = 0.8; ps.maxEmitPower = 1.3; ps.gravity = new B.Vector3(0, 0.6, 0);
+      ps.start();
+      lightMats();
+      const pm = T.poolMat.clone("firepool");
+      const glowDisc = pool(p.x, p.z, 6.5, pm); glowDisc.parent = root;
+      const light = new B.PointLight("firelight", new B.Vector3(p.x, 2.2, p.z), T.scene);
+      light.diffuse = new B.Color3(1, 0.6, 0.3); light.specular = new B.Color3(0.1, 0.06, 0.03);
+      light.range = 11; light.intensity = 0.6;
+      F.fire = { ps, light, core, pm, t: 0 };
+      F.dance = { x: p.x, z: p.z, r: 2.4, w: 0.28, t: 0 };
+      prop("resource_lumber", 1.5, 0); prop("hw_bench", 1.7, 2); prop("hw_bench", 1.7, 5); prop("barrel", 0.8, 7);
+    }
+    bunting(F, spans, S.colors);
+    if (F.dance && !F.watch) F.watch = { x: F.dance.x, z: F.dance.z, r: F.dance.r + 2.6 };
+    F.dir = ang;
+    root.getChildMeshes(false).forEach((m) => { m.isPickable = false; m.receiveShadows = true; });
+    T.fest = F;
+    // a room open nearby keeps the square out of its way
+    if (T.room && T.room.name !== SQUARE) {
+      const q = T.places[T.room.name];
+      if (q && Math.hypot(q.x - p.x, q.z - p.z) < R + 12) { root.setEnabled(false); T.room.hidden.push(root); }
+    }
+  }
+  function clearFestival() {
+    const F = T.fest;
+    if (!F) return;
+    if (F.fire) { F.fire.ps.dispose(); F.fire.light.dispose(); F.fire.pm.dispose(); }
+    F.root.getChildMeshes(false).forEach((m) => T.shadow.removeShadowCaster(m));
+    if (T.room) T.room.hidden = T.room.hidden.filter((n) => n !== F.root);
+    // the stalls come back, unless a room nearby is holding them out of the way
+    let roomNear = false;
+    if (T.room) {
+      const q = T.places[T.room.name], p = T.places[SQUARE], d = T.room.def;
+      roomNear = Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(d.w, d.d) / 2 + 1.5 + (p.radius || 3);
+    }
+    F.cleared.forEach((n) => { if (roomNear) T.room.hidden.push(n); else n.setEnabled(true); });
+    F.root.dispose(false, false);
+    Object.values(T.folk || {}).forEach((a) => { a.dance = null; });
+    T.fest = null;
+  }
+  function setFestival(clock) {
+    const want = clock.festival_on && T.places[SQUARE] ? clock.season : null;
+    if ((T.fest ? T.fest.season : null) === want) return;
+    clearFestival();
+    if (want) buildFestival(want);
+  }
+  // what a villager in the square does at the feast: a seat, the dance, or a
+  // place among the watchers
+  const RING = 8;                      // dancers to a ring; two rings at most
+  function chooseDancers(folk) {
+    const F = T.fest;
+    if (!F || !F.dance) return;
+    const keen = folk.filter((f) => !f.walking && f.to === SQUARE && f.action !== "sleep"
+      && !/work/.test(f.action || "") && hash("dance" + f.rid) % 10 < 7)
+      .sort((a, b) => hash("dance" + a.rid) - hash("dance" + b.rid)).slice(0, RING * 2);
+    F.dancers = {};
+    keen.sort((a, b) => a.rid - b.rid).forEach((f, i) => { F.dancers[f.rid] = i < RING ? 0 : 1; });
+  }
+  function festRole(f) {
+    const F = T.fest;
+    if (!F || f.walking || f.to !== SQUARE || f.action === "sleep") return null;
+    if (F.seats && F.seatOf[f.rid] !== undefined) return { spot: F.seats[F.seatOf[f.rid]] };
+    if (F.dance && F.dancers && F.dancers[f.rid] !== undefined) return { dance: true, ring: F.dancers[f.rid] };
+    const W = F.watch;
+    if (!W) return null;
+    const h = hash("watch" + f.rid);
+    const a = (F.watchDir !== undefined ? F.watchDir : F.dir) + ((h % 200) - 100) * Math.PI / 180;
+    const r = W.r + ((h >> 9) % 100) / 100 * 1.6;
+    const pos = new B.Vector3(W.x + Math.cos(a) * r, 0, W.z + Math.sin(a) * r);
+    return { spot: { pos, heading: Math.atan2(W.x - pos.x, W.z - pos.z), pose: h % 3 ? "watch" : "cheer" } };
+  }
+  function seatTheFeast(folk) {
+    const F = T.fest;
+    if (!F || !F.seats) return;
+    const here = folk.filter((f) => !f.walking && f.to === SQUARE && f.action !== "sleep" && !/work/.test(f.action || ""));
+    const ids = new Set(here.map((f) => f.rid)), taken = new Set(), keep = {};
+    for (const rid in F.seatOf) if (ids.has(+rid)) { keep[rid] = F.seatOf[rid]; taken.add(F.seatOf[rid]); }
+    here.sort((a, b) => a.rid - b.rid).forEach((f) => {
+      if (keep[f.rid] !== undefined) return;
+      for (let i = 0; i < F.seats.length; i++) if (!taken.has(i)) { keep[f.rid] = i; taken.add(i); return; }
+    });
+    F.seatOf = keep;
+  }
+  // the inner ring turns one way, the outer the other
+  const ringR = (D, ring) => D.r + (ring ? 1.35 : 0);
+  const ringW = (D, ring) => (ring ? -0.8 : 1) * D.w;
+  function ringPoint(D, theta, ring) {
+    const r = ringR(D, ring);
+    return new B.Vector3(D.x + Math.cos(theta) * r, 0, D.z + Math.sin(theta) * r);
+  }
+  function stepFestival(dt) {
+    const F = T.fest;
+    if (!F) return;
+    const D = F.dance;
+    if (D) {
+      D.t += dt;
+      if (D.spin) D.spin.rotation.y = -D.t * D.w;
+      const ring = Object.values(T.folk).filter((a) => a.dance && !a.path);
+      ring.forEach((a) => {
+        // drift towards an even spacing round the ring
+        let diff = a.dance.slot - a.dance.phase;
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+        a.dance.phase += diff * Math.min(1, dt * 0.5);
+        const w = ringW(D, a.dance.ring), th = a.dance.phase + D.t * w;
+        a.pos.copyFrom(ringPoint(D, th, a.dance.ring)); a.root.position.copyFrom(a.pos);
+        const s = Math.sign(w);
+        a.heading = Math.atan2(-Math.sin(th) * s, Math.cos(th) * s); a.root.rotation.y = a.heading;
+      });
+    }
+    if (F.fire) {
+      const f = F.fire, k = T.lampK || 0;
+      f.t += dt;
+      const fl = 1 + 0.12 * Math.sin(f.t * 9.1) + 0.07 * Math.sin(f.t * 21.3);
+      f.light.intensity = (0.5 + 0.9 * k) * fl;
+      f.pm.alpha = (0.3 + 0.45 * k) * fl;
+      f.core.scaling.y = 0.85 + 0.2 * Math.abs(Math.sin(f.t * 6.7));
+      const on = F.root.isEnabled();
+      if (on && !f.ps.isStarted()) f.ps.start();
+      else if (!on && f.ps.isStarted()) f.ps.stop();
+    }
   }
 
   /* ------------------------------------------------------------- folk */
@@ -887,6 +1252,7 @@
     a.path = path; a.segLen = seg; a.total = total; a.t = 0;
     a.dur = fixedDur || Math.max(minDur || 0.4, Math.min(3.2, total / WALK_SPEED));
     play(a, "Walking_A");
+    if (a.anims.Walking_A) a.anims.Walking_A.speedRatio = 1;
     return a.dur;
   }
   function stepActor(a, dt) {
@@ -906,12 +1272,21 @@
   function settle(a) {
     if (a.walkingOn) { play(a, "Walking_A"); return; }
     const act = a.action || "";
+    if (a.dance && T.fest && T.fest.dance) {           // join the ring where you stand
+      const D = T.fest.dance;
+      a.dance.phase = Math.atan2(a.pos.z - D.z, a.pos.x - D.x) - D.t * ringW(D, a.dance.ring);
+      play(a, "Walking_A");
+      if (a.anims.Walking_A) a.anims.Walking_A.speedRatio = 0.6;
+      return;
+    }
     if (a.spot) {                                   // a place in a room
       const sp = a.spot;
       a.pos.copyFrom(sp.pos); a.root.position.copyFrom(sp.pos);
       a.heading = sp.heading; a.root.rotation.y = sp.heading;
       if (sp.pose === "lie") play(a, "Lie_Idle");
       else if (sp.pose === "sit") play(a, "Sit_Chair_Idle");
+      else if (sp.pose === "cheer") play(a, "Cheer");
+      else if (sp.pose === "watch") play(a, "Idle");
       else play(a, /work/.test(act) ? "Interact" : /festival|celebr|dance/.test(act) ? "Cheer" : "Idle");
       return;
     }
@@ -932,6 +1307,7 @@
   // a loaded save may be a different town: tear the valley down and rebuild
   T.reset = function () {
     closeRoom();
+    clearFestival();
     Object.values(T.folk).forEach(removeActor); T.folk = {};
     if (T.me) { removeActor(T.me); T.me = null; T.myPool = null; }
     T.lamps = []; T.homePools = [];
@@ -1004,19 +1380,29 @@
     T.me.action = "";
 
     // the folk you can see
+    setFestival(v.clock);
+    seatTheFeast(sc.folk);
+    chooseDancers(sc.folk);
     const seen = new Set();
     sc.folk.forEach((f) => {
-      const spot = spots[f.rid] || null;
+      const rspot = spots[f.rid] || null;
+      const role = rspot ? null : festRole(f);
+      const spot = rspot || (role && role.spot) || null;
+      const dance = role && role.dance ? T.fest.dance : null;
       if (f.action === "sleep" && !f.walking && !(spot && spot.pose === "lie")) return;   // abed, unseen
       seen.add(f.rid);
       const meta = { kind: "person", name: f.name, full: f.full, role: f.role, rid: f.rid,
         at: f.walking ? null : f.to, walking: f.walking };
       let a = T.folk[f.rid];
-      const target = spot ? spot.pos : f.walking ? new B.Vector3(wx(f.x), 0, wz(f.y)) : standSpot(f.to, f.rid);
+      const target = spot ? spot.pos
+        : dance ? ringPoint(dance, (hash("ring" + f.rid) % 628) / 100 + dance.t * ringW(dance, role.ring), role.ring)
+        : f.walking ? new B.Vector3(wx(f.x), 0, wz(f.y)) : standSpot(f.to, f.rid);
       if (!a) {
         a = makeActor("rid" + f.rid, { child: f.child, old: f.age >= 65, meta });
         T.folk[f.rid] = a;
         placeActor(a, target);
+      } else if (dance && a.dance && a.dance.ring === role.ring) {
+        // already in the ring: dance on
       } else if (B.Vector3.Distance(a.pos, target) > 0.3) {
         let pts = [target];
         const from = a.place || f.from;
@@ -1027,12 +1413,14 @@
         if (a.inside && a.inside !== (spot ? T.room.name : null)) {
           const d = doorway(a.inside); if (d) pts = [d[0], d[1]].concat(pts);
         }
-        if (spot && a.inside !== T.room.name) { const d = doorway(T.room.name); pts = pts.slice(0, -1).concat([d[1], d[0], target]); }
+        if (rspot && a.inside !== T.room.name) { const d = doorway(T.room.name); pts = pts.slice(0, -1).concat([d[1], d[0], target]); }
         // while time plays, a walker's step lasts exactly one tick: smooth, unbroken travel
         walkActor(a, pts, Math.max(0.6, moveDur), f.walking && step ? step * 1.05 : 0);
       }
       a.spot = spot;
-      a.inside = spot ? T.room.name : null;
+      a.inside = rspot ? T.room.name : null;
+      if (!dance) a.dance = null;
+      else if (!a.dance || a.dance.ring !== role.ring) a.dance = { phase: 0, slot: 0, ring: role.ring };
       a.meta = meta; a.root.metadata = meta; a.hit.metadata = meta;
       a.walkingOn = f.walking;
       a.action = f.action;
@@ -1041,6 +1429,12 @@
     });
     Object.keys(T.folk).forEach((rid) => {
       if (!seen.has(+rid)) { removeActor(T.folk[rid]); delete T.folk[rid]; }
+    });
+    // the dancers share the ring out evenly
+    [0, 1].forEach((k) => {
+      const ring = Object.keys(T.folk).filter((rid) => T.folk[rid].dance && T.folk[rid].dance.ring === k)
+        .sort((x, y) => x - y);
+      ring.forEach((rid, i) => { T.folk[rid].dance.slot = i * 2 * Math.PI / ring.length; });
     });
 
     setTimeOfDay(v.clock);
@@ -1104,6 +1498,7 @@
     T.yaw += (T.yawGoal - T.yaw) * Math.min(1, dt * 7);
     c.alpha = T.yaw;
     stepWeather(dt);
+    stepFestival(dt);
     if (T.room) {
       cutWalls(false, dt);
       const L = T.room.light;
@@ -1199,5 +1594,8 @@
   T.debug = () => ({ places: Object.keys(T.places).length, folk: Object.keys(T.folk).length,
     room: T.room && T.room.name, roomAt: T.room && T.places[T.room.name] && [T.places[T.room.name].x, T.places[T.room.name].z],
     door: T.room && T.room.door.pos.asArray(), seated: Object.values(T.folk).filter((a) => a.spot).map((a) => a.cur),
-    me: T.me && T.me.pos.asArray(), weather: T.weather, lamps: (T.lamps || []).length, lampK: T.lampK, meshes: T.scene.meshes.length });
+    me: T.me && T.me.pos.asArray(), weather: T.weather, lamps: (T.lamps || []).length, lampK: T.lampK,
+    fest: T.fest && { season: T.fest.season, dancers: Object.values(T.folk).filter((a) => a.dance).length,
+      seated: Object.keys(T.fest.seatOf || {}).length, at: T.fest.dance ? [T.fest.dance.x, T.fest.dance.z] : null },
+    meshes: T.scene.meshes.length });
 })();

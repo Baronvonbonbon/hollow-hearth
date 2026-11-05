@@ -40,9 +40,11 @@ Object.assign(list, {
 });
 for (const n of ['tree_single_A','tree_single_B','trees_A_medium','trees_B_medium','trees_A_small','trees_B_small','rock_single_A','rock_single_C','rock_single_E','hill_single_A','waterlily_A','waterlily_B','waterplant_A','cloud_small','cloud_big'])
   list[n] = `${H}/decoration/nature/${n}.gltf`;
-for (const n of ['barrel','crate_A_big','crate_B_small','sack','wheelbarrow','bucket_water','flag_red','tent','pallet','resource_lumber','crate_open','ladder'])
+for (const n of ['barrel','crate_A_big','crate_B_small','sack','wheelbarrow','bucket_water','flag_red','flag_blue','flag_green','flag_yellow','target','crate_long_A','tent','pallet','resource_lumber','crate_open','ladder'])
   list[n] = `${H}/decoration/props/${n}.gltf`;
-for (const n of ['gravestone','grave_A','grave_B','gravemarker_A','gravemarker_B','fence','fence_gate','fence_pillar','lantern_standing','post_lantern','bench','tree_dead_large','shrine','plaque','pumpkin_orange','candle_triple'])
+for (const n of ['gravestone','grave_A','grave_B','gravemarker_A','gravemarker_B','fence','fence_gate','fence_pillar','lantern_standing','post_lantern','bench','tree_dead_large','shrine','plaque','pumpkin_orange','candle_triple',
+  'pumpkin_orange_small','pumpkin_yellow','pumpkin_yellow_small','pumpkin_orange_jackolantern','pumpkin_yellow_jackolantern',
+  'bench_decorated','lantern_hanging','tree_pine_orange_small'])
   list[`hw_${n}`] = `${W}/${n}.gltf`;
 }
 

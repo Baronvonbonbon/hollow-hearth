@@ -76,6 +76,16 @@ Both run the same engine through the same three calls (`new_game`, `do`,
   and then, and the ground darkens with a wet sheen. In winter it falls as snow
   and whitens the grass. The weather follows the camera and is sized to the
   view. No drops fall inside a room you're in.
+- **Festival days.** When the engine holds the season's feast (every tenth
+  day, noon to six, `clock.festival_on`), the Market Square is dressed for it.
+  The stalls are cleared, bunting is strung between flagpoles round the edge,
+  and the middle holds the season's set-piece. Spring's Sowing Fair has a
+  maypole whose ribbons turn with the dancers. The Midsummer revels have a
+  minstrels' stage, a ring of flowers and archery butts. The Harvest Feast
+  has long tables laid with pumpkins, where folk sit down to eat. The
+  Midwinter fire is a log bonfire whose flicker lights the square. Up to
+  sixteen villagers dance in two rings turning opposite ways. The rest stand
+  watching or cheering. The header shows "✦ … today" while it's on.
 
 ## Files
 

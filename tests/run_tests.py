@@ -4208,6 +4208,17 @@ class TestWebSurface(unittest.TestCase):
         ws.api_tick(6)
         self.assertGreater(player.needs["social"], 0.2 - 0.05)
 
+    def test_view_says_when_the_festival_is_on(self):
+        """The iso client dresses the square from clock.festival_on."""
+        from clients import web_state as ws
+        ws.new_game(2, 45)
+        sim = ws.GAME["sim"]
+        self.assertFalse(ws.view()["clock"]["festival_on"])
+        sim.festival_until = sim.tick + 6
+        c = ws.view()["clock"]
+        self.assertTrue(c["festival_on"])
+        self.assertTrue(c["festival"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

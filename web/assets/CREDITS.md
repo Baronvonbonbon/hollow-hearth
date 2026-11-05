@@ -6,8 +6,8 @@ is not required by the licence, but it's given here with thanks.
 
 | File | Source pack | What we use |
 |---|---|---|
-| `town.glb` | [KayKit Medieval Hexagon Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | cottages, tavern, church, smithy, market, watermill, tower, well, bridge, grain, fences, trees, rocks, props |
-| `town.glb` | [KayKit Halloween Bits 1.0](https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0) | gravestones, churchyard fence, lanterns, shrine, dead tree, bench |
+| `town.glb` | [KayKit Medieval Hexagon Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | cottages, tavern, church, smithy, market, watermill, tower, well, bridge, grain, stage, fences, trees, rocks, props, flags, archery target |
+| `town.glb` | [KayKit Halloween Bits 1.0](https://github.com/KayKit-Game-Assets/KayKit-Halloween-Bits-1.0) | gravestones, churchyard fence, lanterns, shrine, dead tree, bench, pumpkins and jack-o'-lanterns, orange pine |
 | `interior.glb` | [KayKit Furniture Bits 1.0](https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0) | beds, tables, chairs, stools, shelves, cabinets, rugs, books, lamp |
 | `chars/*.glb` | [KayKit Character Pack: Adventurers 1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | Rogue, Rogue (hooded), Mage, Barbarian — weapons and helmets stripped, animations cut to the dozen the village uses |
 
