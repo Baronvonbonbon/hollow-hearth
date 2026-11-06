@@ -86,6 +86,9 @@ Both run the same engine through the same three calls (`new_game`, `do`,
   Midwinter fire is a log bonfire whose flicker lights the square. Up to
   sixteen villagers dance in two rings turning opposite ways. The rest stand
   watching or cheering. The header shows "✦ … today" while it's on.
+- **Market day** (the engine's weekly "the square fills with stalls", or once
+  midway through a set-length game) puts a ring of awning stalls and wares
+  round the square from nine till five.
 
 ## Files
 

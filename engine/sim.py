@@ -827,12 +827,16 @@ class Sim:
                      witnesses, juiciness=0.7,
                      subject_rid=a.rid, object_rid=b.rid)
 
+    def is_market_day(self, d):
+        """Weekly in an open-ended game; once, midway, in a set-length one."""
+        return (d % 7 == 3) if self.days == 0 else (d == max(3, self.days // 2))
+
     # ================================================================ director
     def director(self):
         dt, ct = self.tuning.director, self.tuning.calendar
         from .core import season_of, FESTIVALS
         h, m, d = hour_of(self.tick), minute_of(self.tick), day_of(self.tick)
-        market = (d % 7 == 3) if self.days == 0 else (d == max(3, self.days // 2))
+        market = self.is_market_day(d)
         if market and h == 9 and m == 0:
             self.chron("event", "Market day! The square fills with stalls and gossip.")
         # feast days: every so often the whole village turns out together

@@ -305,6 +305,8 @@ def view(intro=False):
             "phase": phase_of(sim.tick),
             "season": season, "festival": FESTIVALS.get(season, ""),
             "festival_on": sim.tick < getattr(sim, "festival_until", -1),
+            "market_on": sim.is_market_day(day_of(sim.tick))
+                         and 9 <= hour_of(sim.tick) < 17,
             "storm": storm, "days_total": sim.days,
         },
         "player": {

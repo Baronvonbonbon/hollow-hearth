@@ -311,7 +311,7 @@ function render(v, step) {
 function renderHeader(v) {
   $("h-clock").textContent = v.clock.stamp;
   $("h-season").textContent = v.clock.festival_on
-    ? `✦ ${v.clock.festival} today` : v.clock.festival
+    ? `✦ ${v.clock.festival} today` : v.clock.market_on ? `${v.clock.season} · market day` : v.clock.festival
     ? `${v.clock.season} · ${v.clock.festival}` : v.clock.season;
   $("h-season").classList.toggle("feast", !!v.clock.festival_on);
   $("h-weather").textContent = !v.clock.storm ? ""

@@ -4219,6 +4219,19 @@ class TestWebSurface(unittest.TestCase):
         self.assertTrue(c["festival_on"])
         self.assertTrue(c["festival"])
 
+    def test_view_says_when_the_market_is_on(self):
+        """Market day (the director's 'square fills with stalls') shows in the
+        clock from nine till five, for the iso client's stalls."""
+        from clients import web_state as ws
+        ws.new_game(2, 0)                        # open-ended: weekly, day 3, 10, ...
+        sim = ws.GAME["sim"]
+        sim.tick = (3 - 1) * 144 + 10 * 6
+        self.assertTrue(ws.view()["clock"]["market_on"])
+        sim.tick = (3 - 1) * 144 + 18 * 6
+        self.assertFalse(ws.view()["clock"]["market_on"])
+        sim.tick = (4 - 1) * 144 + 10 * 6
+        self.assertFalse(ws.view()["clock"]["market_on"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

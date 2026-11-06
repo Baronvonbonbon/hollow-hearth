@@ -759,6 +759,7 @@
     });
     const sq = T.places[SQUARE];
     if (T.fest && sq && Math.hypot(sq.x - p.x, sq.z - p.z) < R + (sq.radius || 4) + 9) hide(T.fest.root);
+    if (T.market && sq && Math.hypot(sq.x - p.x, sq.z - p.z) < R + (sq.radius || 4) + 9) hide(T.market.root);
     room.prevZoom = T.zoom;
     T.zoom = Math.min(T.zoom, 13); fitOrtho();
     T.room = room;
@@ -1098,6 +1099,54 @@
     Object.values(T.folk || {}).forEach((a) => { a.dance = null; });
     T.fest = null;
   }
+  // market day: stalls ring the square from nine till five (clock.market_on)
+  function buildMarket() {
+    const p = T.places[SQUARE];
+    const root = new B.TransformNode("marketday", T.scene);
+    root.parent = T.townRoot;
+    const R = (p.radius || 4) + 1.9, N = 12, ang = openDir(SQUARE);
+    const wares = [["crate_A_big", 0.9], ["sack", 0.75], ["barrel", 0.8], ["crate_B_small", 0.7], ["hw_pumpkin_orange_small", 0.5], ["crate_open", 0.8]];
+    let k = 0;
+    for (let i = 0; i < N; i++) {
+      const a = ang + i * 2 * Math.PI / N;
+      const x = p.x + Math.cos(a) * R, z = p.z + Math.sin(a) * R;
+      if (nearLane(x, z, 1.8) || nearPlace(x, z, SQUARE, 0.4)) continue;
+      const face = Math.atan2(p.x - x, p.z - z);
+      const r = rng(hash("stall" + i));
+      const put = (key, size, dx, dz, o) => {
+        // dx across the stall, dz towards the square
+        const cs = Math.cos(face), sn = Math.sin(face);
+        const h = spawn(key, x + dx * cs + dz * sn, z - dx * sn + dz * cs, Object.assign({ size, rot: face + (r() - 0.5) * 0.6 }, o || {}));
+        if (h) h.parent = root;
+      };
+      if (k % 3 === 2) put("crate_long_A", 1.6, 0, 0);
+      else put("tent", 2.3, 0, 0, { rot: face });
+      const w1 = wares[(i + k) % wares.length], w2 = wares[(i * 3 + 1) % wares.length];
+      put(w1[0], w1[1], -0.8, 1.6); put(w2[0], w2[1], 0.7, 1.7);
+      if (r() < 0.5) put("flag_" + ["red", "blue", "green", "yellow"][i % 4], 0.9, 1.3, -0.4);
+      k++;
+    }
+    root.getChildMeshes(false).forEach((m) => { m.isPickable = false; });
+    T.market = { root };
+    if (T.room && T.room.name !== SQUARE) {
+      const q = T.places[T.room.name];
+      if (q && Math.hypot(q.x - p.x, q.z - p.z) < R + 12) { root.setEnabled(false); T.room.hidden.push(root); }
+    }
+  }
+  function clearMarket() {
+    if (!T.market) return;
+    const root = T.market.root;
+    root.getChildMeshes(false).forEach((m) => T.shadow.removeShadowCaster(m));
+    if (T.room) T.room.hidden = T.room.hidden.filter((n) => n !== root);
+    root.dispose(false, false);
+    T.market = null;
+  }
+  function setMarket(clock) {
+    const want = !!clock.market_on && !clock.festival_on && !!T.places[SQUARE];
+    if (want === !!T.market) return;
+    clearMarket();
+    if (want) buildMarket();
+  }
   function setFestival(clock) {
     const want = clock.festival_on && T.places[SQUARE] ? clock.season : null;
     if ((T.fest ? T.fest.season : null) === want) return;
@@ -1308,6 +1357,7 @@
   T.reset = function () {
     closeRoom();
     clearFestival();
+    clearMarket();
     Object.values(T.folk).forEach(removeActor); T.folk = {};
     if (T.me) { removeActor(T.me); T.me = null; T.myPool = null; }
     T.lamps = []; T.homePools = [];
@@ -1381,6 +1431,7 @@
 
     // the folk you can see
     setFestival(v.clock);
+    setMarket(v.clock);
     seatTheFeast(sc.folk);
     chooseDancers(sc.folk);
     const seen = new Set();
@@ -1595,6 +1646,7 @@
     room: T.room && T.room.name, roomAt: T.room && T.places[T.room.name] && [T.places[T.room.name].x, T.places[T.room.name].z],
     door: T.room && T.room.door.pos.asArray(), seated: Object.values(T.folk).filter((a) => a.spot).map((a) => a.cur),
     me: T.me && T.me.pos.asArray(), weather: T.weather, lamps: (T.lamps || []).length, lampK: T.lampK,
+    market: !!T.market,
     fest: T.fest && { season: T.fest.season, dancers: Object.values(T.folk).filter((a) => a.dance).length,
       seated: Object.keys(T.fest.seatOf || {}).length, at: T.fest.dance ? [T.fest.dance.x, T.fest.dance.z] : null },
     meshes: T.scene.meshes.length });
