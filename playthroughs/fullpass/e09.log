@@ -1,0 +1,991 @@
+# e09 — master a trade (post clerk)
+seed 309 · days 45 · job post clerk
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 08h] > go Office
+    you make your way to the Post Office.
+[D01 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £24.8 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Jasper and Agnes once courted; it ended badly.”
+      a letter crosses the counter: “A letter across the counter hints: Ambrose owes Barnaby C. a debt of £20.”
+[D01 12h] > go tavern
+    you make your way to the Tavern.
+[D01 12h] > eat
+    a hot meal (£1.5). Hunger 88%; £23.3 left.
+[D01 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+    ! word about town: Alden V. betrayed a secret Cornelius had confided.
+    ! word about town: Wren C. betrayed a secret Horace had confided.
+[D01 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 03h] > eat
+    a hot meal (£1.5). Hunger 80%; £21.8 left.
+[D02 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 05h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D02 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Nan Thorn has taken ill and keeps to bed.
+    ! word about town: Barnaby C. betrayed a secret Wren C. had confided.
+[D02 09h] > go Office
+    you make your way to the Post Office.
+[D02 10h] > work
+    you work the post clerk's shift (2h) and earn £2.4. £24.2 in your pocket.
+    ! word about town: Bad blood hardens: Alden V. and Agnes are enemies now.
+[D02 12h] > go tavern
+    you make your way to the Tavern.
+[D02 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 14h] > eat
+    a hot meal (£1.5). Hunger 86%; £22.7 left.
+[D02 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Bad blood hardens: Thaddeus and Nan R. are enemies now.
+    ! word about town: Clara P. betrayed a secret Amos had confided.
+[D02 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 02h] > eat
+    a hot meal (£1.5). Hunger 87%; £21.2 left.
+[D03 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 05h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 09h] > go Office
+    you make your way to the Post Office.
+[D03 09h] > work
+    you work the post clerk's shift (3h) and earn £3.6. £24.8 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Edith lent Alden H. £17.5 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Alden H. owes Cornelius a debt of £16.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D03 12h] > go tavern
+    you make your way to the Tavern.
+[D03 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Barnaby C. and Cordelia danced every dance at the dance; the town noted it.
+[D03 23h] > eat
+    a hot meal (£1.5). Hunger 57%; £23.3 left.
+[D03 23h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D03 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Horace will not forgive Wren C. — and has begun to talk.
+[D04 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 05h] > eat
+    a hot meal (£1.5). Hunger 81%; £21.8 left.
+[D04 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 08h] > go Office
+    you make your way to the Post Office.
+[D04 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £26.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Bad blood hardens: Thaddeus and Nan R. are enemies now.”
+      a letter crosses the counter: “A letter across the counter hints: Clara P. and Wren F. have a new child, Horace F.. The valley wets the baby's head.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D04 12h] > go tavern
+    you make your way to the Tavern.
+[D04 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Thaddeus betrayed a secret Mabel T. had confided.
+    ! word about town: Prudence betrayed a secret Silas had confided.
+[D04 22h] > eat
+    a hot meal (£1.5). Hunger 63%; £25.1 left.
+[D04 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Horace will not forgive Wren C. — and has begun to talk.
+[D05 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 05h] > eat
+    a hot meal (£1.5). Hunger 87%; £23.6 left.
+[D05 05h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 09h] > go Office
+    you make your way to the Post Office.
+[D05 10h] > work
+    you work the post clerk's shift (2h) and earn £2.4. £26.0 in your pocket.
+      you are TRUSTED at the post clerk's work now — better wages, and doors open a little wider.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Horace F. betrayed a secret Mabel F. had confided.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D05 12h] > go tavern
+    you make your way to the Tavern.
+[D05 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 21%.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 22h] > eat
+    a hot meal (£1.5). Hunger 69%; £24.5 left.
+[D05 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Silas will not forgive Prudence — and has begun to talk.
+[D06 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 06h] > eat
+    a hot meal (£1.5). Hunger 86%; £23.0 left.
+[D06 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D06 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 09h] > go Office
+    you make your way to the Post Office.
+[D06 09h] > work
+    you work the post clerk's shift (3h) and earn £4.9. £27.9 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Alden V. confronted Mabel S. over the talk going round.”
+      a letter crosses the counter: “A letter across the counter hints: Silas confronted Ambrose C. over the talk going round — though the tale never came from them.”
+      a letter crosses the counter: “A letter across the counter hints: Ezra lent Thaddeus £15.9 in a hard week.”
+[D06 12h] > go tavern
+    you make your way to the Tavern.
+[D06 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 24%.
+[D06 23h] > eat
+    a hot meal (£1.5). Hunger 72%; £26.4 left.
+[D06 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D07 13h] > eat
+    a hot meal (£1.5). Hunger 63%; £24.9 left.
+[D07 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D07 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D07 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D07 20h] > eat
+    a hot meal (£1.5). Hunger 87%; £23.4 left.
+[D07 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D07 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Horace will not forgive Wren C. — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £15.4 left.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 44%.
+[D08 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 09h] > eat
+    a hot meal (£1.5). Hunger 84%; £13.9 left.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D08 10h] > go Office
+    you make your way to the Post Office.
+[D08 10h] > work
+    you work the post clerk's shift (2h) and earn £3.2. £17.1 in your pocket.
+[D08 12h] > go tavern
+    you make your way to the Tavern.
+[D08 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara P. betrayed a secret Horace had confided.
+[D08 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 23h] > eat
+    a hot meal (£1.5). Hunger 82%; £15.6 left.
+[D08 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 50%.
+    ! word about town: Silas will not forgive Prudence — and has begun to talk.
+[D09 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D09 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 09h] > go Office
+    you make your way to the Post Office.
+[D09 09h] > work
+    you work the post clerk's shift (3h) and earn £4.9. £20.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Horace F. £24.3 in a hard week.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D09 12h] > go tavern
+    you make your way to the Tavern.
+[D09 13h] > eat
+    a hot meal (£1.5). Hunger 76%; £19.0 left.
+[D09 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D09 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 23h] > eat
+    a hot meal (£1.5). Hunger 84%; £17.5 left.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+[D10 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 56%.
+    ! word about town: Nan Thorn has died in the night.
+    ! word about town:   Nan Thorn's estate (£40.1305) passes to Mabel T..
+[D10 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 09h] > go Office
+    you make your way to the Post Office.
+[D10 09h] > work
+    you work the post clerk's shift (3h) and earn £4.9. £22.4 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia lent Amos £19.6 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Cornelius lent Horace F. £22.2 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Wren C. lent Mabel F. £20 in a hard week.”
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go tavern
+    you make your way to the Tavern.
+[D10 12h] > eat
+    a hot meal (£1.5). Hunger 82%; £20.9 left.
+[D10 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D10 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £19.4 left.
+[D11 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 09h] > go Office
+    you make your way to the Post Office.
+[D11 10h] > work
+    you work the post clerk's shift (2h) and earn £3.2. £22.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Horace F. betrayed a secret Mabel F. had confided.”
+[D11 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D11 12h] > go tavern
+    you make your way to the Tavern.
+[D11 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 14h] > eat
+    a hot meal (£1.5). Hunger 80%; £21.1 left.
+[D11 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Horace will not forgive Wren C. — and has begun to talk.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £19.6 left.
+[D12 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D12 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 09h] > go Office
+    you make your way to the Post Office.
+[D12 09h] > work
+    you work the post clerk's shift (3h) and earn £4.9. £24.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Alden V. betrayed a secret Cornelius had confided.”
+[D12 12h] > go tavern
+    you make your way to the Tavern.
+[D12 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence betrayed a secret Susannah had confided.
+[D12 15h] > eat
+    a hot meal (£1.5). Hunger 83%; £23.0 left.
+[D12 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D12 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Susannah will not forgive Prudence — and has begun to talk.
+    ! word about town: Barnaby C. takes Wren C. in hand over Thaddeus — bound over and watched. The menace is checked before it could come to its worst.
+[D13 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £21.5 left.
+[D13 08h] > go Office
+    you make your way to the Post Office.
+[D13 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £28.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. warned Ezra of danger.”
+      a letter crosses the counter: “A letter across the counter hints: Barnaby W. lent Ambrose £23.6 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Josiah C. lent Josiah H. £16.1 in a hard week.”
+      you have MASTERED the post clerk's trade — the wage of it, and everything the work lets you see.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 12h] > go tavern
+    you make your way to the Tavern.
+[D13 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 16h] > eat
+    a hot meal (£1.5). Hunger 81%; £26.5 left.
+[D13 17h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D13 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 25%.
+    ! word about town: Silas will not forgive Prudence — and has begun to talk.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+    ! word about town: Susannah will not forgive Prudence — and has begun to talk.
+[D14 07h] > eat
+    a hot meal (£1.5). Hunger 73%; £25.0 left.
+[D14 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 09h] > go Office
+    you make your way to the Post Office.
+[D14 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £29.1 in your pocket.
+[D14 12h] > go tavern
+    you make your way to the Tavern.
+[D14 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D14 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Amos betrayed a secret Ambrose had confided.
+[D14 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £27.6 left.
+[D14 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 32%.
+    ! word about town: Barnaby C. takes Prudence in hand over Ezra — bound over and watched. The menace is checked before it could come to its worst.
+    ! Rent day: £8 to the tavern keeper. £19.6 left.
+    ! word about town: Ambrose, 64 now, has taken ill and keeps to bed.
+    ! word about town: Amos, 68 now, has taken ill and keeps to bed.
+    ! word about town: Nan R., 77 now, has taken ill and keeps to bed.
+    ! word about town: Agnes, 70 now, has taken ill and keeps to bed.
+    ! word about town: Alden V., 76 now, has taken ill and keeps to bed.
+[D15 07h] > eat
+    a hot meal (£1.5). Hunger 80%; £18.1 left.
+[D15 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 09h] > go Office
+    you make your way to the Post Office.
+[D15 09h] > work
+    you work the post clerk's shift (3h) and earn £6.1. £24.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Horace humiliated Ezra before the whole square — an old grudge, repaid in public.”
+[D15 12h] > go tavern
+    you make your way to the Tavern.
+[D15 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 19h] > eat
+    a hot meal (£1.5). Hunger 82%; £22.7 left.
+[D15 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 34%.
+    ! word about town: Nan Rooke has died in the night.
+    ! word about town: Agnes Dell has died in the night.
+    ! word about town:   Agnes Dell's estate (£37.8606) passes to Thaddeus.
+    ! word about town: Agnes's estate has set kin against kin — Prudence will not soon forgive Thaddeus for what the will left them.
+[D16 07h] > eat
+    a hot meal (£1.5). Hunger 82%; £21.2 left.
+[D16 08h] > go Office
+    you make your way to the Post Office.
+[D16 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £29.4 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Edith and Silas once courted; it ended badly.”
+      a letter crosses the counter: “A letter across the counter hints: Josiah H. confronted Prudence over the talk going round.”
+[D16 12h] > go tavern
+    you make your way to the Tavern.
+[D16 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 18h] > eat
+    a hot meal (£1.5). Hunger 88%; £27.9 left.
+[D16 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+    ! word about town: Horace will not forgive Wren C. — and has begun to talk.
+    ! word about town: Silas will not forgive Prudence — and has begun to talk.
+[D17 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 09h] > eat
+    a hot meal (£1.5). Hunger 80%; £26.4 left.
+[D17 09h] > go Office
+    you make your way to the Post Office.
+[D17 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £30.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Clara F. lent Reuben £16.8 in a hard week.”
+[D17 12h] > go tavern
+    you make your way to the Tavern.
+[D17 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £29.0 left.
+    ! word about town: Bad blood hardens: Thaddeus and Wren C. are enemies now.
+[D17 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 47%.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+    ! word about town: Susannah will not forgive Prudence — and has begun to talk.
+    ! word about town: Humiliation sits ill with Josiah H.; their eye keeps drifting to the Bakery.
+    ! word about town: Barnaby C. takes Ezra in hand over Horace — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Alden Vane has died in the night.
+    ! word about town:   Alden Vane's estate (£45.5) passes to Cornelius.
+[D18 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 09h] > eat
+    a hot meal (£1.5). Hunger 87%; £27.5 left.
+[D18 09h] > go Office
+    you make your way to the Post Office.
+[D18 09h] > work
+    you work the post clerk's shift (3h) and earn £6.1. £33.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia and Barnaby W. have feuded for years.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Winifred betrayed a secret Mabel H. had confided.
+[D18 12h] > go tavern
+    you make your way to the Tavern.
+[D18 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Mabel H. betrayed a secret Winifred had confided.
+[D18 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 17h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D18 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Prudence is ruined for weeks. By whom, no one saw.
+[D18 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 23h] > eat
+    a hot meal (£1.5). Hunger 81%; £32.1 left.
+[D18 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+[D19 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 09h] > go Office
+    you make your way to the Post Office.
+[D19 10h] > go tavern
+    you make your way to the Tavern.
+[D19 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £30.6 left.
+[D19 10h] > go Office
+    you make your way to the Post Office.
+[D19 11h] > work
+    you work the post clerk's shift (1h) and earn £2. £32.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Winifred betrayed a secret Mabel H. had confided.”
+[D19 12h] > go tavern
+    you make your way to the Tavern.
+[D19 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Josiah H. betrayed a secret Alden H. had confided.
+[D19 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Winifred betrayed a secret Mabel H. had confided.
+[D19 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+[D20 00h] > eat
+    a hot meal (£1.5). Hunger 80%; £31.1 left.
+[D20 01h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 57%.
+[D20 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence betrayed a secret Clara P. had confided.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D20 09h] > go Office
+    you make your way to the Post Office.
+[D20 09h] > work
+    you work the post clerk's shift (3h) and earn £6.1. £37.2 in your pocket.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > go tavern
+    you make your way to the Tavern.
+[D20 12h] > eat
+    a hot meal (£1.5). Hunger 82%; £35.7 left.
+[D20 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence betrayed a secret Agnes had confided.
+[D20 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D20 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+[D21 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £34.2 left.
+[D21 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D21 09h] > go Office
+    you make your way to the Post Office.
+[D21 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £38.3 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cornelius lent Silas £15.3 in a hard week.”
+[D21 12h] > go tavern
+    you make your way to the Tavern.
+[D21 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 14h] > eat
+    a hot meal (£1.5). Hunger 80%; £36.8 left.
+[D21 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D21 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas will not forgive Prudence — and has begun to talk.
+    ! word about town: Susannah will not forgive Prudence — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £28.8 left.
+[D22 07h] > eat
+    a hot meal (£1.5). Hunger 61%; £27.3 left.
+[D22 08h] > go Office
+    you make your way to the Post Office.
+[D22 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £35.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cornelius lent Prudence £23.9 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Mabel S. lent Josiah H. £16.5 in a hard week.”
+    ! Winifred is near your door again — the third time this week, and no reason for it.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 12h] > go tavern
+    you make your way to the Tavern.
+[D22 13h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D22 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 15h] > eat
+    a hot meal (£1.5). Hunger 83%; £34.0 left.
+[D22 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+    ! word about town: Susannah will not forgive Prudence — and has begun to talk.
+[D23 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £32.5 left.
+[D23 08h] > go Office
+    you make your way to the Post Office.
+[D23 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £40.7 in your pocket.
+    ! Winifred is near your door again — the third time this week, and no reason for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D23 12h] > go tavern
+    you make your way to the Tavern.
+[D23 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 16h] > eat
+    a hot meal (£1.5). Hunger 81%; £39.2 left.
+[D23 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 26%.
+    ! word about town: Barnaby C. takes Clara P. in hand over Wren F. — bound over and watched. The menace is checked before it could come to its worst.
+[D24 07h] > eat
+    a hot meal (£1.5). Hunger 74%; £37.7 left.
+[D24 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D24 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D24 09h] > go Office
+    you make your way to the Post Office.
+[D24 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £41.8 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia lent Horace F. £18.5 in a hard week.”
+[D24 12h] > go tavern
+    you make your way to the Tavern.
+[D24 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £40.3 left.
+[D24 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 20h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D24 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 28%.
+[D25 07h] > eat
+    a hot meal (£1.5). Hunger 76%; £38.8 left.
+[D25 08h] > go Office
+    you make your way to the Post Office.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D25 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £47.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia lent Reuben £11.1 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Prudence betrayed a secret Clara P. had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Ezra — bound over once already and found circling Horace again — is taken to the assizes. The valley will not give a second warning.”
+[D25 12h] > go tavern
+    you make your way to the Tavern.
+[D25 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 19h] > eat
+    a hot meal (£1.5). Hunger 82%; £45.5 left.
+[D25 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 34%.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+[D26 07h] > eat
+    a hot meal (£1.5). Hunger 82%; £44.0 left.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D26 08h] > go Office
+    you make your way to the Post Office.
+[D26 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £52.2 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D26 12h] > go tavern
+    you make your way to the Tavern.
+[D26 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 20h] > eat
+    a hot meal (£1.5). Hunger 80%; £50.7 left.
+[D26 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 41%.
+[D27 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D27 09h] > eat
+    a hot meal (£1.5). Hunger 81%; £49.2 left.
+[D27 09h] > go Office
+    you make your way to the Post Office.
+    ! word about town: Mabel T. betrayed a secret Thaddeus had confided.
+[D27 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £53.3 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. warned Agnes of danger.”
+[D27 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 12h] > go tavern
+    you make your way to the Tavern.
+[D27 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £51.8 left.
+[D27 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 43%.
+    ! word about town: Thaddeus will not forgive Mabel T. — and has begun to talk.
+[D28 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D28 09h] > eat
+    a hot meal (£1.5). Hunger 83%; £50.3 left.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D28 10h] > go Office
+    you make your way to the Post Office.
+[D28 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £54.4 in your pocket.
+[D28 12h] > go tavern
+    you make your way to the Tavern.
+[D28 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 23h] > eat
+    a hot meal (£1.5). Hunger 81%; £52.9 left.
+[D28 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+    ! word about town: Horace will not forgive Clara P. — and has begun to talk.
+    ! word about town: Thaddeus will not forgive Mabel T. — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £44.9 left.
+    ! word about town: Hattie has come to the valley. New face, new talk.
+    ! word about town: Hattie has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D29 09h] > go Office
+    you make your way to the Post Office.
+[D29 09h] > go tavern
+    you make your way to the Tavern.
+[D29 10h] > eat
+    a hot meal (£1.5). Hunger 87%; £43.4 left.
+    ! word about town: Clara P. betrayed a secret Ezra had confided.
+[D29 10h] > go Office
+    you make your way to the Post Office.
+[D29 11h] > work
+    you work the post clerk's shift (1h) and earn £2. £45.4 in your pocket.
+[D29 12h] > go tavern
+    you make your way to the Tavern.
+[D29 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Silas; their eye keeps drifting to the Bakery.
+    ! word about town: Barnaby C. takes Mabel T. in hand over Thaddeus — bound over and watched. The menace is checked before it could come to its worst.
+[D30 00h] > eat
+    a hot meal (£1.5). Hunger 81%; £43.9 left.
+[D30 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 53%.
+[D30 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Winifred watching you — and looking away a beat too late.
+[D30 09h] > go Office
+    you make your way to the Post Office.
+[D30 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £48.0 in your pocket.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 12h] > go tavern
+    you make your way to the Tavern.
+[D30 12h] > eat
+    a hot meal (£1.5). Hunger 82%; £46.5 left.
+[D30 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Winifred betrayed a secret Wren H. had confided.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Clara F. is ruined for weeks. By whom, no one saw.
+[D30 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 01:00 (autumn) — the Tavern
+  energy 28%  hunger 35%  spirits 95%
+  £46.5; standing 45; trade: master post clerk (08–12 at the Post Office)
+  living in a room at the Tavern
+  rent £8 due in 5 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 14 Sun 00:00 [event] Susannah will not forgive Prudence — and has begun to talk.
+  Day 14 Sun 12:40 [betrayal] Amos betrayed a secret Ambrose had confided.
+  Day 14 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 15 Mon 00:00 [event] Barnaby C. takes Prudence in hand over Ezra — bound over and watched. The menace is checked before it could come to its worst.
+  Day 15 Mon 06:00 [event] Ambrose, 64 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Amos, 68 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Nan R., 77 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Agnes, 70 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Alden V., 76 now, has taken ill and keeps to bed.
+  Day 16 Tue 04:00 [death] Nan Rooke has died in the night.
+  Day 16 Tue 04:00 [death] Agnes Dell has died in the night.
+  Day 16 Tue 04:00 [death]   Agnes Dell's estate (£37.8606) passes to Thaddeus.
+  Day 16 Tue 04:00 [feud] Agnes's estate has set kin against kin — Prudence will not soon forgive Thaddeus for what the will left them.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 17 Wed 00:00 [event] Horace will not forgive Wren C. — and has begun to talk.
+  Day 17 Wed 00:00 [event] Silas will not forgive Prudence — and has begun to talk.
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 17 Wed 20:50 [feud] Bad blood hardens: Thaddeus and Wren C. are enemies now.
+  Day 18 Thu 00:00 [event] Horace will not forgive Clara P. — and has begun to talk.
+  Day 18 Thu 00:00 [event] Susannah will not forgive Prudence — and has begun to talk.
+  Day 18 Thu 00:00 [event] Humiliation sits ill with Josiah H.; their eye keeps drifting to the Bakery.
+  Day 18 Thu 00:00 [event] Barnaby C. takes Ezra in hand over Horace — bound over and watched. The menace is checked before it could come to its worst.
+  Day 18 Thu 04:00 [death] Alden Vane has died in the night.
+  Day 18 Thu 04:00 [death]   Alden Vane's estate (£45.5) passes to Cornelius.
+  Day 18 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 18 Thu 11:10 [betrayal] Winifred betrayed a secret Mabel H. had confided.
+  Day 18 Thu 14:30 [betrayal] Mabel H. betrayed a secret Winifred had confided.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 19 Fri 20:10 [betrayal] Josiah H. betrayed a secret Alden H. had confided.
+  Day 19 Fri 20:50 [betrayal] Winifred betrayed a secret Mabel H. had confided.
+  Day 20 Sat 00:00 [event] Horace will not forgive Clara P. — and has begun to talk.
+  Day 20 Sat 07:30 [betrayal] Prudence betrayed a secret Clara P. had confided.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 20 Sat 17:10 [betrayal] Prudence betrayed a secret Agnes had confided.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 22 Mon 00:00 [event] Silas will not forgive Prudence — and has begun to talk.
+  Day 22 Mon 00:00 [event] Susannah will not forgive Prudence — and has begun to talk.
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 23 Tue 00:00 [event] Horace will not forgive Clara P. — and has begun to talk.
+  Day 23 Tue 00:00 [event] Susannah will not forgive Prudence — and has begun to talk.
+  Day 23 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 00:00 [event] Barnaby C. takes Clara P. in hand over Wren F. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 26 Fri 00:00 [event] Horace will not forgive Clara P. — and has begun to talk.
+  Day 26 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 09:50 [betrayal] Mabel T. betrayed a secret Thaddeus had confided.
+  Day 28 Sun 00:00 [event] Thaddeus will not forgive Mabel T. — and has begun to talk.
+  Day 28 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Horace will not forgive Clara P. — and has begun to talk.
+  Day 29 Mon 00:00 [event] Thaddeus will not forgive Mabel T. — and has begun to talk.
+  Day 29 Mon 06:00 [event] Hattie has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 29 Mon 10:20 [betrayal] Clara P. betrayed a secret Ezra had confided.
+  Day 30 Tue 00:00 [event] Humiliation sits ill with Silas; their eye keeps drifting to the Bakery.
+  Day 30 Tue 00:00 [event] Barnaby C. takes Mabel T. in hand over Thaddeus — bound over and watched. The menace is checked before it could come to its worst.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 30 Tue 19:00 [betrayal] Winifred betrayed a secret Wren H. had confided.

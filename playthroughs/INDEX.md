@@ -1,5 +1,30 @@
 # Playthrough Logs Index
 
+## Full pass: 36 engine games + 12 browser sessions (2026-12-04)
+
+Summary: [FULLPASS-2026-12.md](FULLPASS-2026-12.md) · logs: `fullpass/e01–e36.log`
+· `fullpass/roster.json` · browser: `fullpass/ui/` · harnesses: `fullpass.py`,
+`fullpass_ui.mjs`. Played through `clients/web_state` (what the web clients call)
+against `main` at 9c82e4d. No exceptions in 23,577 commands, and every save/load
+and determinism check came back clean. **Found:**
+- web games end at 2/3 of their days (F1)
+- the web game never starts a mystery case (F2)
+- saves outgrow localStorage by mid-game, and the autosave fails silently (F3)
+- 4× play stutters on autosave late in a game (F4)
+- the square can't be clicked from inside the Tavern (F5)
+- `spread` tells a lie to its own subject (F6)
+- text glitches (F7–F8)
+
+**Fixed afterwards** on branch `fullpass-fixes`, with results in
+`fullpass/after-fixes/`:
+- the mystery is now on, with the three-act arc
+- F1 (game length)
+- F3 (save size: compressed, about 6× smaller)
+- F5 (clicking the square from the Tavern)
+
+The re-run found F9 (`escalated` isn't saved) and F10: 74 of 88 closed cases
+collapsed before the player could solve them, and 1 was solved.
+
 ## Casual 100-day life (2026-07-07)
 
 Summary: [CASUAL-100.md](CASUAL-100.md) · transcript: `casual100.log` · town

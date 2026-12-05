@@ -1,0 +1,2195 @@
+# e04 — investigate, never befriend
+seed 304 · days 45 · job farmhand
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > go Fields
+    you make your way to the Fields.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > work
+    you work the farmhand's shift (5h) and earn £6. £26.0 in your pocket.
+      from the field you mark: Silas P. (for Silas Pike's cottage), Hattie (for the Post Office), Edith F. (for the Church)
+      from the field you mark: Silas W. (for Silas Wick's cottage), Silas P. (for the Fields), Edith S. (for the Tavern), Opal (for Silas Pike's cottage)
+      from the field you mark: Cordelia S. (for the General Store), Ambrose (for the Fields), Silas D. (for the Mill), Elias (for Elias Yarrow's cottage)
+      from the field you mark: Horace (for the General Store), Elias (for the Tavern), Alden W. (for the Market Square)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D01 12h] > go mill
+    you make your way to the Mill.
+[D01 13h] > go tavern
+    you make your way to the Tavern.
+[D01 13h] > eat
+    a hot meal (£1.5). Hunger 85%; £24.5 left.
+[D01 13h] > ask ezra about case
+    there is no case that you know of.
+[D01 14h] > go mill
+    you make your way to the Mill.
+[D01 14h] > ask silas d. about case
+    there is no case that you know of.
+[D01 15h] > go post
+    you make your way to the Post Office.
+[D01 15h] > search
+    you poke around and find dust.
+    ! word about town: Silas W. betrayed a secret Hattie had confided.
+    ! word about town: Hattie betrayed a secret Silas W. had confided.
+[D01 16h] > search
+    you poke around and find dust.
+    ! word about town: Florence betrayed a secret Ezra S. had confided.
+[D01 17h] > search
+    you poke around and find dust.
+[D01 18h] > search
+    you poke around and find dust.
+[D01 19h] > search
+    you poke around and find dust.
+[D01 20h] > search
+    you poke around and find dust.
+[D01 21h] > search
+    you poke around and find dust.
+[D01 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Josiah Yarrow has taken ill and keeps to bed.
+[D02 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £29.3 in your pocket.
+      from the field you mark: Silas W. (for the Post Office), Cordelia S. (for the General Store), Hattie (for the Post Office), Elias (for the Market Square)
+      from the field you mark: Lottie W. (for Barnaby Harrow's cottage), Edith S. (for Edith Sedge's cottage)
+      from the field you mark: Lottie W. (for the Market Square), Florence (for the Bakery), Cornelius R. (for the Church)
+      from the field you mark: Edith S. (for the Tavern), Alden W. (for Silas Wick's cottage)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D02 12h] > go tavern
+    you make your way to the Tavern.
+[D02 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £27.8 left.
+[D02 13h] > ask lottie w. about case
+    there is no case that you know of.
+[D02 13h] > go mill
+    you make your way to the Mill.
+[D02 13h] > ask silas d. about case
+    there is no case that you know of.
+[D02 14h] > go post
+    you make your way to the Post Office.
+[D02 14h] > search
+    you poke around and find dust.
+[D02 15h] > go tavern
+    you make your way to the Tavern.
+[D02 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £26.3 left.
+[D02 16h] > go post
+    you make your way to the Post Office.
+[D02 16h] > search
+    you poke around and find dust.
+[D02 17h] > search
+    you poke around and find dust.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 18h] > search
+    you poke around and find dust.
+[D02 19h] > search
+    you poke around and find dust.
+    ! word about town: Opal betrayed a secret Cordelia S. had confided.
+[D02 20h] > search
+    you poke around and find dust.
+[D02 21h] > search
+    you poke around and find dust.
+[D02 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 23%.
+    ! word about town: Florence betrayed a secret Barnaby had confided.
+    ! word about town: Bad blood hardens: Amos and Edith S. are enemies now.
+[D03 07h] > go Fields
+    you make your way to the Fields.
+[D03 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £31.1 in your pocket.
+      from the field you mark: Silas W. (for the Post Office), Opal (for the Tavern)
+      from the field you mark: Horace (for Edith Sedge's cottage), Alden W. (for the Tavern)
+      from the field you mark: Elias (for Elias Yarrow's cottage), Edith S. (for Edith Sedge's cottage)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D03 12h] > go tavern
+    you make your way to the Tavern.
+[D03 12h] > eat
+    a hot meal (£1.5). Hunger 52%; £29.6 left.
+[D03 13h] > go post
+    you make your way to the Post Office.
+[D03 13h] > search
+    you poke around and find dust.
+[D03 14h] > search
+    you poke around and find dust.
+[D03 15h] > search
+    you poke around and find dust.
+[D03 16h] > go tavern
+    you make your way to the Tavern.
+[D03 17h] > eat
+    a hot meal (£1.5). Hunger 85%; £28.1 left.
+[D03 17h] > go mill
+    you make your way to the Mill.
+[D03 17h] > go store
+    you make your way to the General Store.
+[D03 18h] > search
+    you poke around and find dust.
+    ! word about town: Bad blood hardens: Silas Y. and Horace are enemies now.
+[D03 19h] > search
+    you poke around and find dust.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 20h] > search
+    you poke around and find dust.
+[D03 21h] > search
+    you poke around and find dust.
+[D03 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 32%.
+[D04 07h] > go Fields
+    you make your way to the Fields.
+[D04 07h] > work
+    you work the farmhand's shift (5h) and earn £6. £34.1 in your pocket.
+      from the field you mark: Lottie W. (for the Market Square), Silas P. (for Silas Pike's cottage), Horace (for the Tavern), Elias (for the Tavern)
+      from the field you mark: Reuben (for the Draper's), Alden W. (for the Tavern)
+      from the field you mark: Horace (for Edith Sedge's cottage)
+      from the field you mark: Cornelius R. (for the Market Square)
+[D04 12h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Cornelius P. betrayed a secret Opal had confided.
+[D04 12h] > eat
+    a hot meal (£1.5). Hunger 57%; £32.6 left.
+[D04 13h] > ask lottie w. about case
+    there is no case that you know of.
+[D04 13h] > go mill
+    you make your way to the Mill.
+[D04 14h] > go store
+    you make your way to the General Store.
+[D04 14h] > search
+    you poke around and find dust.
+[D04 15h] > search
+    you poke around and find dust.
+    ! word about town: Bad blood hardens: Silas W. and Ezra are enemies now.
+[D04 16h] > search
+    you poke around and find dust.
+[D04 17h] > search
+    you poke around and find dust.
+[D04 18h] > go tavern
+    you make your way to the Tavern.
+[D04 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £31.1 left.
+[D04 19h] > go mill
+    you make your way to the Mill.
+[D04 19h] > go store
+    you make your way to the General Store.
+[D04 19h] > search
+    you poke around and find dust.
+    ! word about town: Silas W. betrayed a secret Lottie W. had confided.
+[D04 20h] > search
+    you poke around and find dust.
+    ! word about town: Bad blood hardens: Barnaby and Silas P. are enemies now.
+[D04 21h] > search
+    you poke around and find dust.
+[D04 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 35%.
+[D05 07h] > go Fields
+    you make your way to the Fields.
+[D05 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £35.9 in your pocket.
+      from the field you mark: Opal (for Silas Pike's cottage), Alden W. (for the Market Square)
+      from the field you mark: Amos (for the Surgery), Ambrose (for the Fields), Elias (for Elias Yarrow's cottage), Cornelius P. (for Silas Pike's cottage)
+      from the field you mark: Ambrose (for the Church), Horace (for Edith Sedge's cottage)
+      from the field you mark: Ambrose (for the Fields)
+      you are TRUSTED at the farmhand's work now — better wages, and doors open a little wider.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 12h] > go tavern
+    you make your way to the Tavern.
+[D05 12h] > eat
+    a hot meal (£1.5). Hunger 64%; £34.4 left.
+[D05 12h] > go post
+    you make your way to the Post Office.
+[D05 13h] > search
+    you poke around and find dust.
+[D05 14h] > search
+    you poke around and find dust.
+[D05 15h] > search
+    you poke around and find dust.
+[D05 16h] > search
+    you poke around and find dust.
+[D05 17h] > search
+    you poke around and find dust.
+[D05 18h] > search
+    you poke around and find dust.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 19h] > go tavern
+    you make your way to the Tavern.
+[D05 19h] > eat
+    a hot meal (£1.5). Hunger 85%; £32.9 left.
+[D05 20h] > ask silas w. about case
+    there is no case that you know of.
+[D05 20h] > go mill
+    you make your way to the Mill.
+[D05 20h] > go store
+    you make your way to the General Store.
+[D05 21h] > search
+    you poke around and find dust.
+[D05 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 42%.
+    ! word about town: Josiah Yarrow has died in the night.
+[D06 07h] > go Fields
+    you make your way to the Fields.
+[D06 07h] > work
+    you work the farmhand's shift (5h) and earn £8.1. £41.0 in your pocket.
+      from the field you mark: Silas W. (for the Post Office), Lottie W. (for the Tavern), Silas P. (for the Fields)
+      from the field you mark: Cordelia S. (for the General Store), Lottie M. (for the Post Office)
+      from the field you mark: Opal (for the Tavern)
+      from the field you mark: Reuben (for the Draper's)
+      from the field you mark: Horace (for Edith Sedge's cottage)
+[D06 12h] > go tavern
+    you make your way to the Tavern.
+[D06 12h] > eat
+    a hot meal (£1.5). Hunger 67%; £39.5 left.
+[D06 13h] > go mill
+    you make your way to the Mill.
+[D06 13h] > ask silas d. about case
+    there is no case that you know of.
+[D06 14h] > go post
+    you make your way to the Post Office.
+[D06 14h] > search
+    you poke around and find dust.
+[D06 15h] > search
+    you poke around and find dust.
+[D06 16h] > search
+    you poke around and find dust.
+[D06 17h] > search
+    you poke around and find dust.
+[D06 18h] > search
+    you poke around and find dust.
+[D06 19h] > search
+    you poke around and find dust.
+    ! word about town: Horace betrayed a secret Edith S. had confided.
+    ! word about town: Florence betrayed a secret Cornelius R. had confided.
+[D06 20h] > go tavern
+    you make your way to the Tavern.
+[D06 20h] > eat
+    a hot meal (£1.5). Hunger 85%; £38.0 left.
+[D06 21h] > ask barnaby about case
+    there is no case that you know of.
+[D06 21h] > go mill
+    you make your way to the Mill.
+[D06 22h] > sleep
+    you sleep 9 hour(s) rough, at the Mill. Energy 100%, hunger 46%.
+[D08 00h] > sleep
+    you sleep 1 hour(s) rough, at the Mill. Energy 97%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas P. betrayed a secret Cordelia S. had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Lottie L. betrayed a secret Edith L. had confided.
+    ! word about town: Words were had between Alden and Ambrose at the choir — the room went quiet.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £30.0 left.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 01h] > sleep
+    you sleep 1 hour(s) rough, at the Mill. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) rough, at the Mill. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) rough, at the Mill. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) rough, at the Mill. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > sleep
+    you sleep 1 hour(s) rough, at the Mill. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 06h] > go tavern
+    you make your way to the Tavern.
+[D08 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £28.5 left.
+[D08 07h] > go Fields
+    you make your way to the Fields.
+[D08 07h] > work
+    you work the farmhand's shift (5h) and earn £8.1. £36.6 in your pocket.
+      from the field you mark: Lottie W. (for Barnaby Harrow's cottage), Silas D. (for the Mill), Hattie (for the General Store), Horace (for Edith Sedge's cottage)
+      from the field you mark: Barnaby (for Barnaby Harrow's cottage), Alden (for the Churchyard), Edith S. (for the Market Square)
+      from the field you mark: Silas Y. (for the Smithy), Reuben (for the Draper's), Horace (for the Market Square), Alden W. (for the Market Square)
+[D08 12h] > go tavern
+    you make your way to the Tavern.
+[D08 13h] > eat
+    a hot meal (£1.5). Hunger 74%; £35.1 left.
+[D08 13h] > go post
+    you make your way to the Post Office.
+[D08 13h] > search
+    you poke around and find dust.
+[D08 14h] > search
+    you poke around and find dust.
+[D08 15h] > search
+    you poke around and find dust.
+[D08 16h] > search
+    you poke around and find dust.
+[D08 17h] > search
+    you poke around and find dust.
+[D08 18h] > search
+    you poke around and find dust.
+[D08 19h] > search
+    you poke around and find dust.
+[D08 20h] > search
+    you poke around and find dust.
+[D08 21h] > search
+    you poke around and find dust.
+[D08 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D09 07h] > go Fields
+    you make your way to the Fields.
+[D09 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £41.6 in your pocket.
+      from the field you mark: Cordelia S. (for the General Store), Horace (for the Tavern), Opal (for Silas Pike's cottage)
+      from the field you mark: Silas P. (for the Fields), Hattie (for Silas Wick's cottage), Opal (for the Tavern)
+      from the field you mark: Alden W. (for the Tavern)
+    ! word about town: Cornelius P. betrayed a secret Cordelia S. had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D09 12h] > go tavern
+    you make your way to the Tavern.
+[D09 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £40.1 left.
+[D09 13h] > ask lottie w. about case
+    there is no case that you know of.
+[D09 13h] > go post
+    you make your way to the Post Office.
+[D09 14h] > search
+    you poke around and find dust.
+[D09 15h] > search
+    you poke around and find dust.
+[D09 16h] > go tavern
+    you make your way to the Tavern.
+[D09 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £38.6 left.
+[D09 17h] > ask ambrose about case
+    there is no case that you know of.
+[D09 17h] > go mill
+    you make your way to the Mill.
+[D09 17h] > go store
+    you make your way to the General Store.
+[D09 18h] > search
+    you poke around and find dust.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 19h] > search
+    you poke around and find dust.
+[D09 20h] > search
+    you poke around and find dust.
+[D09 21h] > search
+    you poke around and find dust.
+[D09 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 28%.
+[D10 07h] > go Fields
+    you make your way to the Fields.
+[D10 07h] > work
+    you work the farmhand's shift (5h) and earn £8.1. £46.7 in your pocket.
+      from the field you mark: Silas W. (for the Market Square), Barnaby (for the Church), Lottie M. (for the Market Square), Hattie (for the Post Office)
+      from the field you mark: Amos (for the Surgery), Horace (for the Church), Elias (for the General Store), Edith S. (for the Church)
+      from the field you mark: Ambrose (for the Fields), Opal (for the Tavern)
+      from the field you mark: Lottie W. (for the Tavern), Florence (for the Bakery)
+      from the field you mark: Silas Y. (for the Smithy), Opal (for Silas Pike's cottage)
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go tavern
+    you make your way to the Tavern.
+[D10 12h] > eat
+    a hot meal (£1.5). Hunger 53%; £45.2 left.
+[D10 13h] > go tavern
+    you make your way to the Tavern.
+[D10 13h] > go mill
+    you make your way to the Mill.
+[D10 13h] > go store
+    you make your way to the General Store.
+[D10 14h] > search
+    you poke around and find dust.
+[D10 15h] > search
+    you poke around and find dust.
+[D10 16h] > search
+    you poke around and find dust.
+[D10 17h] > go tavern
+    you make your way to the Tavern.
+[D10 17h] > eat
+    a hot meal (£1.5). Hunger 86%; £43.7 left.
+[D10 17h] > go tavern
+    you make your way to the Tavern.
+[D10 17h] > go mill
+    you make your way to the Mill.
+[D10 18h] > go store
+    you make your way to the General Store.
+[D10 18h] > search
+    you poke around and find dust.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > search
+    you poke around and find dust.
+[D10 20h] > search
+    you poke around and find dust.
+[D10 21h] > search
+    you poke around and find dust.
+[D10 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 32%.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+[D11 07h] > go Fields
+    you make your way to the Fields.
+[D11 07h] > work
+    you work the farmhand's shift (5h) and earn £8.1. £51.8 in your pocket.
+      from the field you mark: Barnaby (for Barnaby Harrow's cottage), Amos (for the Market Square)
+      from the field you mark: Elias (for the General Store), Edith S. (for the Market Square)
+      from the field you mark: Barnaby (for the Draper's), Lottie W. (for the Tavern), Ambrose P. (for Silas Pike's cottage)
+      from the field you mark: Lottie W. (for Barnaby Harrow's cottage)
+[D11 12h] > go tavern
+    you make your way to the Tavern.
+[D11 13h] > eat
+    a hot meal (£1.5). Hunger 57%; £50.3 left.
+[D11 13h] > ask cordelia s. about case
+    there is no case that you know of.
+[D11 14h] > go mill
+    you make your way to the Mill.
+[D11 14h] > go store
+    you make your way to the General Store.
+[D11 14h] > search
+    you poke around and find dust.
+[D11 15h] > search
+    you poke around and find dust.
+[D11 16h] > search
+    you poke around and find dust.
+[D11 17h] > search
+    you poke around and find dust.
+[D11 18h] > go tavern
+    you make your way to the Tavern.
+[D11 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £48.8 left.
+[D11 19h] > go mill
+    you make your way to the Mill.
+[D11 19h] > go store
+    you make your way to the General Store.
+[D11 19h] > search
+    you poke around and find dust.
+[D11 20h] > search
+    you poke around and find dust.
+[D11 21h] > search
+    you poke around and find dust.
+[D11 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 35%.
+[D12 07h] > go Fields
+    you make your way to the Fields.
+[D12 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £55.3 in your pocket.
+      from the field you mark: Alden (for the Churchyard), Lottie W. (for the Church), Hattie (for the Post Office), Ezra S. (for the General Store)
+      from the field you mark: Alden W. (for the Church)
+      from the field you mark: Edith S. (for Edith Sedge's cottage), Ezra S. (for Alden Sedge's cottage)
+[D12 12h] > go tavern
+    you make your way to the Tavern.
+[D12 12h] > eat
+    a hot meal (£1.5). Hunger 64%; £53.8 left.
+[D12 13h] > go post
+    you make your way to the Post Office.
+[D12 13h] > search
+    you poke around and find dust.
+[D12 14h] > search
+    you poke around and find dust.
+[D12 15h] > search
+    you poke around and find dust.
+    ! word about town: Cordelia Y. and Amos are to be married!
+[D12 16h] > search
+    you poke around and find dust.
+[D12 17h] > search
+    you poke around and find dust.
+[D12 18h] > search
+    you poke around and find dust.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > go tavern
+    you make your way to the Tavern.
+[D12 19h] > eat
+    a hot meal (£1.5). Hunger 85%; £52.3 left.
+[D12 20h] > ask silas w. about case
+    there is no case that you know of.
+[D12 20h] > go mill
+    you make your way to the Mill.
+[D12 21h] > go store
+    you make your way to the General Store.
+[D12 21h] > search
+    you poke around and find dust.
+[D12 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 42%.
+[D13 07h] > go Fields
+    you make your way to the Fields.
+[D13 07h] > work
+    you work the farmhand's shift (5h) and earn £8.1. £60.4 in your pocket.
+      from the field you mark: Cordelia S. (for the General Store), Silas D. (for Silas Dell's cottage), Edith S. (for the Market Square)
+      from the field you mark: Barnaby (for the Tavern), Cornelius V. (for the Market Square), Reuben (for the Draper's)
+      from the field you mark: Elias (for Elias Yarrow's cottage), Opal (for the Tavern)
+      you have MASTERED the farmhand's trade — the wage of it, and everything the work lets you see.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Cordelia S. betrayed a secret Alden had confided.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 12h] > go tavern
+    you make your way to the Tavern.
+[D13 13h] > eat
+    a hot meal (£1.5). Hunger 67%; £58.9 left.
+[D13 13h] > go mill
+    you make your way to the Mill.
+[D13 14h] > ask silas d. about case
+    there is no case that you know of.
+[D13 14h] > go post
+    you make your way to the Post Office.
+[D13 14h] > search
+    you poke around and find dust.
+[D13 15h] > search
+    you poke around and find dust.
+[D13 16h] > search
+    you poke around and find dust.
+[D13 17h] > search
+    you poke around and find dust.
+[D13 18h] > search
+    you poke around and find dust.
+[D13 19h] > search
+    you poke around and find dust.
+[D13 20h] > go tavern
+    you make your way to the Tavern.
+[D13 21h] > eat
+    a hot meal (£1.5). Hunger 85%; £57.4 left.
+[D13 21h] > ask florence about case
+    there is no case that you know of.
+[D13 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 47%.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+[D14 07h] > go Fields
+    you make your way to the Fields.
+[D14 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £67.6 in your pocket.
+      from the field you mark: Cordelia S. (for Silas Pike's cottage), Lottie W. (for the Market Square), Hattie (for the Post Office), Edith B. (for the Church)
+      from the field you mark: Silas W. (for the Tavern), Lottie W. (for the Church), Ambrose (for the Fields), Elias (for the Market Square)
+      from the field you mark: Edith S. (for the Market Square)
+      from the field you mark: Elias (for the Surgery), Alden W. (for Silas Wick's cottage)
+      from the field you mark: Florence (for Alden Sedge's cottage), Cornelius R. (for the Market Square)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D14 12h] > go tavern
+    you make your way to the Tavern.
+[D14 12h] > eat
+    a hot meal (£1.5). Hunger 73%; £66.1 left.
+[D14 13h] > ask ambrose about case
+    there is no case that you know of.
+[D14 13h] > go post
+    you make your way to the Post Office.
+[D14 14h] > search
+    you poke around and find dust.
+[D14 15h] > search
+    you poke around and find dust.
+[D14 16h] > search
+    you poke around and find dust.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > search
+    you poke around and find dust.
+[D14 18h] > search
+    you poke around and find dust.
+[D14 19h] > search
+    you poke around and find dust.
+[D14 20h] > search
+    you poke around and find dust.
+[D14 21h] > search
+    you poke around and find dust.
+[D14 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £8 to the tavern keeper. £58.1 left.
+    ! word about town: Ezra, 76 now, has taken ill and keeps to bed.
+    ! word about town: Edith F., 76 now, has taken ill and keeps to bed.
+    ! word about town: Opal has come of age — a child of the valley no longer.
+[D15 07h] > go Fields
+    you make your way to the Fields.
+[D15 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £68.3 in your pocket.
+      from the field you mark: Silas W. (for the Post Office), Alden (for Alden Sedge's cottage), Florence (for Alden Sedge's cottage), Horace (for the Tavern)
+      from the field you mark: Alden (for the Churchyard), Florence (for the Bakery), Silas D. (for the Mill), Hattie (for Silas Wick's cottage)
+      from the field you mark: Lottie M. (for the Church), Cornelius P. (for Silas Pike's cottage)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D15 12h] > go tavern
+    you make your way to the Tavern.
+[D15 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £66.8 left.
+[D15 13h] > go mill
+    you make your way to the Mill.
+[D15 14h] > ask silas d. about case
+    there is no case that you know of.
+[D15 14h] > go post
+    you make your way to the Post Office.
+[D15 14h] > search
+    you poke around and find dust.
+[D15 15h] > go tavern
+    you make your way to the Tavern.
+[D15 16h] > eat
+    a hot meal (£1.5). Hunger 86%; £65.3 left.
+[D15 16h] > go post
+    you make your way to the Post Office.
+[D15 17h] > search
+    you poke around and find dust.
+[D15 18h] > search
+    you poke around and find dust.
+[D15 19h] > search
+    you poke around and find dust.
+[D15 20h] > search
+    you poke around and find dust.
+[D15 21h] > search
+    you poke around and find dust.
+[D15 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 29%.
+[D16 07h] > go Fields
+    you make your way to the Fields.
+[D16 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £75.5 in your pocket.
+      from the field you mark: Silas W. (for the Post Office), Silas P. (for Silas Pike's cottage), Hattie (for the Church), Horace (for the General Store)
+      from the field you mark: Barnaby (for Barnaby Harrow's cottage), Cordelia S. (for the General Store), Silas P. (for the Fields), Ambrose (for the Church)
+      from the field you mark: Barnaby (for the Fields), Lottie W. (for the General Store), Cornelius P. (for the Tavern), Alden W. (for the General Store)
+      from the field you mark: Ambrose (for the Fields), Opal (for Silas Pike's cottage)
+[D16 12h] > go tavern
+    you make your way to the Tavern.
+[D16 13h] > eat
+    a hot meal (£1.5). Hunger 54%; £74.0 left.
+[D16 13h] > ask lottie w. about case
+    there is no case that you know of.
+[D16 14h] > go post
+    you make your way to the Post Office.
+[D16 14h] > search
+    you poke around and find dust.
+[D16 15h] > search
+    you poke around and find dust.
+[D16 16h] > search
+    you poke around and find dust.
+[D16 17h] > go tavern
+    you make your way to the Tavern.
+[D16 17h] > eat
+    a hot meal (£1.5). Hunger 85%; £72.5 left.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 18h] > go mill
+    you make your way to the Mill.
+[D16 18h] > go store
+    you make your way to the General Store.
+[D16 18h] > search
+    you poke around and find dust.
+[D16 19h] > search
+    you poke around and find dust.
+[D16 20h] > search
+    you poke around and find dust.
+[D16 21h] > search
+    you poke around and find dust.
+[D16 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 32%.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+    ! word about town: Ezra Rooke has died in the night.
+    ! word about town:   Ezra Rooke's estate (£43.0974) passes to Cornelius R..
+[D17 07h] > go Fields
+    you make your way to the Fields.
+[D17 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £80.7 in your pocket.
+      from the field you mark: Hattie (for the Post Office), Edith S. (for the Tavern)
+      from the field you mark: Lottie W. (for the Tavern), Elias (for the Surgery), Alden W. (for the Tavern)
+      from the field you mark: Cornelius P. (for Silas Pike's cottage)
+      from the field you mark: Florence (for Alden Sedge's cottage)
+[D17 12h] > go tavern
+    you make your way to the Tavern.
+[D17 12h] > eat
+    a hot meal (£1.5). Hunger 61%; £79.2 left.
+[D17 13h] > ask silas w. about case
+    there is no case that you know of.
+[D17 13h] > go mill
+    you make your way to the Mill.
+[D17 13h] > go store
+    you make your way to the General Store.
+[D17 14h] > search
+    you poke around and find dust.
+[D17 15h] > search
+    you poke around and find dust.
+[D17 16h] > search
+    you poke around and find dust.
+[D17 17h] > search
+    you poke around and find dust.
+[D17 18h] > search
+    you poke around and find dust.
+[D17 19h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 19h] > eat
+    a hot meal (£1.5). Hunger 84%; £77.7 left.
+[D17 19h] > ask silas w. about case
+    there is no case that you know of.
+[D17 20h] > go post
+    you make your way to the Post Office.
+[D17 20h] > search
+    you poke around and find dust.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Alden is ruined for weeks. By whom, no one saw.
+[D17 21h] > search
+    you poke around and find dust.
+[D17 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 37%.
+    ! word about town: Edith Fenwick has died in the night.
+[D18 07h] > go Fields
+    you make your way to the Fields.
+[D18 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £85.9 in your pocket.
+      from the field you mark: Silas W. (for Silas Wick's cottage), Barnaby (for the Fields), Elias (for Cordelia Yarrow's cottage), Edith S. (for the Market Square)
+      from the field you mark: Florence (for the Bakery), Silas D. (for Silas Dell's cottage)
+      from the field you mark: Ezra S. (for the Market Square)
+      from the field you mark: Cornelius V. (for the Church)
+[D18 12h] > go tavern
+    you make your way to the Tavern.
+[D18 12h] > eat
+    a hot meal (£1.5). Hunger 66%; £84.4 left.
+[D18 13h] > go post
+    you make your way to the Post Office.
+[D18 13h] > search
+    you poke around and find dust.
+[D18 14h] > search
+    you poke around and find dust.
+[D18 15h] > search
+    you poke around and find dust.
+[D18 16h] > search
+    you poke around and find dust.
+[D18 17h] > search
+    you poke around and find dust.
+[D18 18h] > search
+    you poke around and find dust.
+[D18 19h] > search
+    you poke around and find dust.
+[D18 20h] > go tavern
+    you make your way to the Tavern.
+[D18 20h] > eat
+    a hot meal (£1.5). Hunger 83%; £82.9 left.
+[D18 21h] > go mill
+    you make your way to the Mill.
+[D18 21h] > go store
+    you make your way to the General Store.
+[D18 21h] > search
+    you poke around and find dust.
+[D18 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 42%.
+[D19 07h] > go Fields
+    you make your way to the Fields.
+[D19 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £91.1 in your pocket.
+      from the field you mark: Horace (for the Tavern)
+      from the field you mark: Florence (for the Bakery)
+      from the field you mark: Cornelius P. (for Silas Pike's cottage), Ambrose P. (for the Church)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D19 12h] > go tavern
+    you make your way to the Tavern.
+[D19 12h] > eat
+    a hot meal (£1.5). Hunger 70%; £89.6 left.
+[D19 13h] > go mill
+    you make your way to the Mill.
+[D19 13h] > go store
+    you make your way to the General Store.
+[D19 13h] > search
+    you poke around and find dust.
+[D19 14h] > search
+    you poke around and find dust.
+[D19 15h] > search
+    you poke around and find dust.
+[D19 16h] > search
+    you poke around and find dust.
+[D19 17h] > search
+    you poke around and find dust.
+[D19 18h] > search
+    you poke around and find dust.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 19h] > search
+    you poke around and find dust.
+[D19 20h] > search
+    you poke around and find dust.
+[D19 21h] > go tavern
+    you make your way to the Tavern.
+[D19 21h] > eat
+    a hot meal (£1.5). Hunger 84%; £88.1 left.
+[D19 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+[D20 07h] > go Fields
+    you make your way to the Fields.
+[D20 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £98.3 in your pocket.
+      from the field you mark: Barnaby (for the Fields), Lottie W. (for the General Store), Silas D. (for the Mill), Hattie (for the Post Office)
+      from the field you mark: Edith S. (for the Tavern), Cornelius P. (for the Market Square)
+      from the field you mark: Horace (for the Tavern), Ambrose P. (for the Tavern)
+      from the field you mark: Ambrose (for the Market Square), Silas D. (for the Mill), Cornelius P. (for Silas Pike's cottage), Alden W. (for Silas Wick's cottage)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > go tavern
+    you make your way to the Tavern.
+[D20 12h] > eat
+    a hot meal (£1.5). Hunger 74%; £96.8 left.
+[D20 13h] > go store
+    you make your way to the General Store.
+[D20 13h] > search
+    you poke around and find dust.
+[D20 14h] > search
+    you poke around and find dust.
+[D20 15h] > search
+    you poke around and find dust.
+[D20 16h] > search
+    you poke around and find dust.
+[D20 17h] > search
+    you poke around and find dust.
+[D20 18h] > search
+    you poke around and find dust.
+[D20 19h] > search
+    you poke around and find dust.
+[D20 20h] > search
+    you poke around and find dust.
+[D20 21h] > search
+    you poke around and find dust.
+[D20 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+    ! word about town: Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+[D21 07h] > go Fields
+    you make your way to the Fields.
+[D21 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £105.0 in your pocket.
+      from the field you mark: Silas W. (for the Market Square), Cordelia S. (for the Market Square), Cornelius P. (for the Market Square)
+      from the field you mark: Elias (for the Church), Edith S. (for the Tavern)
+      from the field you mark: Ambrose (for the Fields), Reuben (for the Draper's), Cornelius P. (for Silas Pike's cottage)
+      from the field you mark: Hattie (for the Post Office)
+[D21 12h] > go tavern
+    you make your way to the Tavern.
+[D21 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £103.5 left.
+[D21 12h] > go mill
+    you make your way to the Mill.
+[D21 13h] > ask silas d. about case
+    there is no case that you know of.
+[D21 13h] > go post
+    you make your way to the Post Office.
+[D21 14h] > search
+    you poke around and find dust.
+[D21 15h] > go tavern
+    you make your way to the Tavern.
+[D21 15h] > eat
+    a hot meal (£1.5). Hunger 86%; £102.0 left.
+[D21 15h] > go post
+    you make your way to the Post Office.
+[D21 16h] > search
+    you poke around and find dust.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > search
+    you poke around and find dust.
+[D21 18h] > search
+    you poke around and find dust.
+[D21 19h] > search
+    you poke around and find dust.
+[D21 20h] > search
+    you poke around and find dust.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Florence is ruined for weeks. By whom, no one saw.
+[D21 21h] > search
+    you poke around and find dust.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Alden is ruined for weeks. By whom, no one saw.
+[D21 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 25%.
+    ! word about town: Humiliation sits ill with Opal; their eye keeps drifting to the Tavern.
+    ! Rent day: £8 to the tavern keeper. £94.0 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D22 07h] > go Fields
+    you make your way to the Fields.
+[D22 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £104.2 in your pocket.
+      from the field you mark: Silas Y. (for the Smithy), Hattie (for the Market Square)
+      from the field you mark: Cordelia S. (for the General Store), Lottie W. (for Barnaby Harrow's cottage), Ambrose P. (for Silas Pike's cottage)
+      from the field you mark: Edith L. (for the Schoolhouse), Ezra S. (for the General Store)
+      from the field you mark: Ezra S. (for Alden Sedge's cottage)
+      from the field you mark: Edith S. (for the Market Square), Ambrose P. (for Silas Pike's cottage)
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 12h] > go tavern
+    you make your way to the Tavern.
+[D22 13h] > eat
+    a hot meal (£1.5). Hunger 50%; £102.7 left.
+[D22 13h] > go post
+    you make your way to the Post Office.
+[D22 14h] > search
+    you poke around and find dust.
+[D22 15h] > search
+    you poke around and find dust.
+[D22 16h] > search
+    you poke around and find dust.
+[D22 17h] > go tavern
+    you make your way to the Tavern.
+[D22 17h] > eat
+    a hot meal (£1.5). Hunger 83%; £101.2 left.
+[D22 17h] > go mill
+    you make your way to the Mill.
+[D22 18h] > go store
+    you make your way to the General Store.
+[D22 18h] > search
+    you poke around and find dust.
+[D22 19h] > search
+    you poke around and find dust.
+[D22 20h] > search
+    you poke around and find dust.
+[D22 21h] > search
+    you poke around and find dust.
+[D22 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 30%.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Lottie W. is ruined for weeks. By whom, no one saw.
+    ! word about town: Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+[D23 07h] > go Fields
+    you make your way to the Fields.
+[D23 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £111.4 in your pocket.
+      from the field you mark: Silas P. (for the Fields), Horace (for the Tavern)
+      from the field you mark: Alden (for the General Store), Lottie W. (for Barnaby Harrow's cottage), Edith S. (for the Church), Alden W. (for Silas Wick's cottage)
+      from the field you mark: Silas W. (for Silas Wick's cottage), Alden W. (for the Tavern), Ambrose P. (for Silas Pike's cottage)
+      from the field you mark: Lottie W. (for the Market Square), Silas P. (for Silas Pike's cottage), Elias (for Elias Yarrow's cottage)
+[D23 12h] > go tavern
+    you make your way to the Tavern.
+[D23 13h] > eat
+    a hot meal (£1.5). Hunger 55%; £109.9 left.
+[D23 13h] > ask lottie w. about case
+    there is no case that you know of.
+[D23 14h] > go mill
+    you make your way to the Mill.
+[D23 14h] > ask silas d. about case
+    there is no case that you know of.
+[D23 15h] > go post
+    you make your way to the Post Office.
+[D23 15h] > search
+    you poke around and find dust.
+[D23 16h] > search
+    you poke around and find dust.
+[D23 17h] > search
+    you poke around and find dust.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > go tavern
+    you make your way to the Tavern.
+[D23 18h] > eat
+    a hot meal (£1.5). Hunger 83%; £108.4 left.
+[D23 19h] > go mill
+    you make your way to the Mill.
+[D23 19h] > go store
+    you make your way to the General Store.
+[D23 19h] > search
+    you poke around and find dust.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Florence is ruined for weeks. By whom, no one saw.
+[D23 20h] > search
+    you poke around and find dust.
+[D23 21h] > search
+    you poke around and find dust.
+[D23 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 33%.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+[D24 07h] > go Fields
+    you make your way to the Fields.
+[D24 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £116.6 in your pocket.
+      from the field you mark: Barnaby (for the General Store), Alden (for the Churchyard), Florence (for the Market Square), Elias (for Cordelia Yarrow's cottage)
+      from the field you mark: Cordelia S. (for the General Store), Edith B. (for the General Store), Opal (for Silas Pike's cottage), Cornelius P. (for the Tavern)
+      from the field you mark: Silas D. (for the Mill), Horace (for the General Store), Opal (for the Tavern)
+      from the field you mark: Lottie W. (for Barnaby Harrow's cottage)
+[D24 12h] > go tavern
+    you make your way to the Tavern.
+[D24 12h] > eat
+    a hot meal (£1.5). Hunger 62%; £115.1 left.
+[D24 13h] > go post
+    you make your way to the Post Office.
+[D24 13h] > search
+    you poke around and find dust.
+[D24 14h] > search
+    you poke around and find dust.
+[D24 15h] > search
+    you poke around and find dust.
+[D24 16h] > search
+    you poke around and find dust.
+[D24 17h] > search
+    you poke around and find dust.
+[D24 18h] > search
+    you poke around and find dust.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 19h] > go tavern
+    you make your way to the Tavern.
+[D24 19h] > eat
+    a hot meal (£1.5). Hunger 84%; £113.6 left.
+[D24 20h] > ask silas w. about case
+    there is no case that you know of.
+[D24 20h] > go mill
+    you make your way to the Mill.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Alden is ruined for weeks. By whom, no one saw.
+[D24 21h] > go store
+    you make your way to the General Store.
+[D24 21h] > search
+    you poke around and find dust.
+[D24 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 40%.
+[D25 07h] > go Fields
+    you make your way to the Fields.
+[D25 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £123.8 in your pocket.
+      from the field you mark: Cordelia S. (for the Tavern), Hattie (for the Market Square), Elias (for the General Store)
+      from the field you mark: Florence (for the Market Square), Edith S. (for the Tavern), Cornelius P. (for the Market Square)
+      from the field you mark: Barnaby (for the Draper's), Ambrose (for the Market Square), Opal (for the Market Square)
+      from the field you mark: Ambrose (for the Fields)
+      from the field you mark: Alden W. (for Silas Wick's cottage)
+[D25 12h] > go tavern
+    you make your way to the Tavern.
+[D25 13h] > eat
+    a hot meal (£1.5). Hunger 65%; £122.3 left.
+[D25 13h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D25 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D25 13h] > letters
+    No letters yet. Folk write to those they've come to trust.
+[D25 13h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D25 13h] > hear
+    Standing here, you feel the story that clings to the place: The Hearth-Guest. "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+    ! ✦ 'Keeper of the Valley's Memory' — you hear a legend of the valley.
+    ! ✦ Folk are saying you've the makings of it — 'Keeper of the Valley's Memory'. Set your heart on it? (aspire memory)
+[D25 13h] > folklore
+    THE VALLEY'S LEGENDS  (1/6 known)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D25 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 15h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D25 15h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D25 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D25 15h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D25 15h] > hear
+    Elias tells you a tale: The Drowned Girl of the Millpond. "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."  There's the shape of something real in it — an old wrong, if you'd chase it.
+[D25 16h] > folklore
+    THE VALLEY'S LEGENDS  (2/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D25 16h] > travel coast
+    there's no 'coast' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D25 16h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D25 16h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D25 16h] > go millpond
+    you make your way to the millpond.
+[D25 16h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D25 16h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D25 16h] > folklore
+    THE VALLEY'S LEGENDS  (2/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D25 16h] > go tavern
+    you make your way to the Tavern.
+[D25 16h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D25 16h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D25 16h] > go millpond
+    you make your way to the millpond.
+[D25 17h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D25 17h] > status
+    Day 25 Thu 17:10 (summer) — the millpond
+      energy 58%  hunger 51%  spirits 4%  (worn down — your memory for detail suffers)
+      £122.3; standing 54; trade: master farmhand (07–12 at the Fields)
+      living in a room at the Tavern
+      rent £8 due in 4 day(s)
+      known as: Master of the Trade
+[D25 17h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D25 17h] > go tavern
+    you make your way to the Tavern.
+[D25 17h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D25 17h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D25 17h] > go millpond
+    you make your way to the millpond.
+[D25 17h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D25 17h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D25 17h] > folklore
+    THE VALLEY'S LEGENDS  (2/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D25 17h] > travel market
+    there's no 'market' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D25 17h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D25 17h] > forage
+    you work the hedgerows and the wild ground: blackberries — a new find for the catalogue!
+    ! ✦ 'The Full Cabinet' — you spot your first wild thing.
+    ! ✦ Folk are saying you've the makings of it — 'The Full Cabinet'. Set your heart on it? (aspire cabinet)
+[D25 19h] > fish
+    you cast a line, and after a while land a trout — new for the catalogue!
+    ! ✦ 'The Full Cabinet' — you land a fish.
+[D25 22h] > sleep
+    you sleep 7 hour(s) rough, at the millpond. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Opal; their eye keeps drifting to the Tavern.
+    ! word about town: Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+    ! word about town: Lottie M. takes Edith S. in hand over Edith B. — bound over and watched. The menace is checked before it could come to its worst.
+[D26 05h] > go tavern
+    you make your way to the Tavern.
+[D26 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £120.8 left.
+[D26 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 08h] > go Fields
+    you make your way to the Fields.
+[D26 09h] > work
+    you work the farmhand's shift (3h) and earn £6.1. £126.9 in your pocket.
+      from the field you mark: Silas W. (for Silas Wick's cottage), Barnaby (for the Fields), Cornelius V. (for the Market Square), Lottie M. (for the Post Office)
+      from the field you mark: Silas W. (for the Post Office), Alden W. (for Silas Wick's cottage)
+      from the field you mark: Barnaby (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D26 12h] > go tavern
+    you make your way to the Tavern.
+[D26 12h] > eat
+    a hot meal (£1.5). Hunger 74%; £125.4 left.
+[D26 12h] > hear
+    Elias tells you a tale: The Locket No One Will Own. "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."  There's the shape of something real in it — an old wrong, if you'd chase it.
+    ! ✦ 'Keeper of the Valley's Memory' — you come to know half its tales.
+[D26 13h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D26 13h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  1/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  1/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D26 13h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  1/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  1/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D26 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D26 13h] > go millpond
+    you make your way to the millpond.
+[D26 13h] > catalogue
+    THE CATALOGUE  (2/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (1/4): blackberries
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (1/8): trout
+      RELICS (0/8): —
+[D26 13h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D26 13h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D26 13h] > travel fair
+    the Michaelmas Fair only stands in autumn — there's nothing there now.
+[D26 13h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  1/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  1/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D26 13h] > forage
+    you work the hedgerows and the wild ground: chanterelles — a new find for the catalogue!
+[D26 15h] > fish
+    you cast a line, and after a while land a eel — new for the catalogue!
+[D26 18h] > catalogue
+    THE CATALOGUE  (4/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (2/4): blackberries, chanterelles
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D26 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 18h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D26 18h] > go tavern
+    you make your way to the Tavern.
+[D26 18h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  2/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  2/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D26 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D26 18h] > go millpond
+    you make your way to the millpond.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 19h] > catalogue
+    THE CATALOGUE  (4/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (2/4): blackberries, chanterelles
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D26 19h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D26 19h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D26 19h] > go tavern
+    you make your way to the Tavern.
+[D26 19h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  2/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  2/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D26 19h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      (no one yet above a passing acquaintance. Warmth and time will change that.)
+[D26 19h] > go millpond
+    you make your way to the millpond.
+[D26 19h] > catalogue
+    THE CATALOGUE  (4/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (2/4): blackberries, chanterelles
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D26 19h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D26 19h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D26 19h] > travel coast
+    there's no 'coast' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D26 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 19h] > forage
+    you work the hedgerows and the wild ground: chanterelles (you've one of those already)
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Florence is ruined for weeks. By whom, no one saw.
+[D26 21h] > go tavern
+    you make your way to the Tavern.
+[D26 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Lottie W. is ruined for weeks. By whom, no one saw.
+[D27 07h] > go Fields
+    you make your way to the Fields.
+[D27 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £135.6 in your pocket.
+      from the field you mark: Elias (for Cordelia Yarrow's cottage), Opal (for Silas Pike's cottage)
+      from the field you mark: Alden (for the Churchyard), Lottie W. (for the Market Square), Silas D. (for the Mill), Cornelius P. (for the Market Square)
+      from the field you mark: Cornelius R. (for the Church)
+[D27 12h] > go tavern
+    you make your way to the Tavern.
+[D27 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £134.1 left.
+[D27 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D27 13h] > go millpond
+    you make your way to the millpond.
+[D27 13h] > catalogue
+    THE CATALOGUE  (4/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (2/4): blackberries, chanterelles
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D27 13h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D27 13h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D27 13h] > go tavern
+    you make your way to the Tavern.
+[D27 14h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  2/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  3/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D27 14h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D27 14h] > go millpond
+    you make your way to the millpond.
+[D27 14h] > aspirations
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (0/3)  — Grow skilled at the work of a life.
+          · reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (2/5)  — Know the valley completely — every wild thing, fish, and relic.
+          ✔ spot your first wild thing
+          ✔ land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (2/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          ✔ hear a legend of the valley
+          ✔ come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (0/3)  — There is something wrong in the valley. See it through.
+          · a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D27 14h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D27 14h] > folklore
+    THE VALLEY'S LEGENDS  (3/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D27 14h] > travel market
+    there's no 'market' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D27 14h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  2/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  3/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D27 14h] > forage
+    you work the hedgerows and the wild ground: dog-roses — a new find for the catalogue!
+[D27 16h] > go tavern
+    you make your way to the Tavern.
+[D27 16h] > eat
+    a hot meal (£1.5). Hunger 83%; £132.6 left.
+[D27 17h] > hear
+    Elias tells you a tale: The Crossroads Dead. "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."  There's the shape of something real in it — an old wrong, if you'd chase it.
+[D27 17h] > folklore
+    THE VALLEY'S LEGENDS  (4/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D27 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 19h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  2/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  4/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D27 19h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D27 19h] > go millpond
+    you make your way to the millpond.
+[D27 19h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D27 19h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D27 19h] > folklore
+    THE VALLEY'S LEGENDS  (4/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D27 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 19h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  2/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  4/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D27 19h] > forage
+    you work the hedgerows and the wild ground: blackberries (you've one of those already)
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Alden is ruined for weeks. By whom, no one saw.
+[D27 21h] > fish
+    you cast a line, and after a while land a trout (you've one already)
+[D28 00h] > sleep
+    you sleep 7 hour(s) rough, at the millpond. Energy 100%, hunger 25%.
+[D28 07h] > go Fields
+    you make your way to the Fields.
+[D28 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £140.8 in your pocket.
+      from the field you mark: Cordelia S. (for the Church), Lottie W. (for the Church), Hattie (for the Post Office), Horace (for the Church)
+      from the field you mark: Silas W. (for the Market Square), Edith S. (for the Tavern)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D28 12h] > go tavern
+    you make your way to the Tavern.
+[D28 13h] > eat
+    a hot meal (£1.5). Hunger 52%; £139.3 left.
+[D28 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D28 13h] > go millpond
+    you make your way to the millpond.
+[D28 13h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D28 13h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D28 13h] > folklore
+    THE VALLEY'S LEGENDS  (4/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D28 13h] > go tavern
+    you make your way to the Tavern.
+[D28 14h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D28 14h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D28 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 14h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D28 14h] > hear
+    Horace tells you a tale: The Light in the Old Mill. "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+[D28 14h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D28 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 16h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D28 16h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D28 16h] > go millpond
+    you make your way to the millpond.
+[D28 16h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > eat
+    a hot meal (£1.5). Hunger 86%; £137.8 left.
+[D28 17h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D28 17h] > travel coast
+    there's no 'coast' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D28 17h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D28 17h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D28 17h] > go millpond
+    you make your way to the millpond.
+[D28 18h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D28 18h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D28 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 18h] > go tavern
+    you make your way to the Tavern.
+[D28 18h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D28 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D28 18h] > go millpond
+    you make your way to the millpond.
+[D28 18h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D28 18h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D28 18h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D28 18h] > go tavern
+    you make your way to the Tavern.
+[D28 19h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D28 19h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D28 19h] > go millpond
+    you make your way to the millpond.
+[D28 19h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D28 19h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D28 19h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D28 19h] > travel market
+    there's no 'market' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D28 19h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D28 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 19h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D28 22h] > sleep
+    you sleep 9 hour(s) rough, at the millpond. Energy 100%, hunger 32%.
+    ! word about town: Opal will not forgive Cornelius P. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+    ! word about town: Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+    ! Rent day: £8 to the tavern keeper. £129.8 left.
+    ! word about town: Lottie L., 71 now, has taken ill and keeps to bed.
+    ! word about town: Elias, 77 now, has taken ill and keeps to bed.
+    ! word about town: Silas M. has come to the valley. New face, new talk.
+    ! word about town: Silas M. has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 07h] > go Fields
+    you make your way to the Fields.
+[D29 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £138.0 in your pocket.
+      from the field you mark: Silas W. (for Silas Wick's cottage), Ambrose (for the Fields)
+      from the field you mark: Silas W. (for the Post Office), Opal (for the Tavern)
+      from the field you mark: Edith S. (for the Church)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D29 12h] > go tavern
+    you make your way to the Tavern.
+[D29 12h] > eat
+    a hot meal (£1.5). Hunger 59%; £136.5 left.
+[D29 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D29 13h] > go millpond
+    you make your way to the millpond.
+[D29 13h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: autumn
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D29 13h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D29 13h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D29 13h] > go tavern
+    you make your way to the Tavern.
+[D29 13h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D29 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D29 13h] > go millpond
+    you make your way to the millpond.
+[D29 14h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: autumn
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D29 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 14h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D29 14h] > travel fair
+    You set off for the Michaelmas Fair — the great autumn hiring-fair on the common — stalls, a fiddler, a strong-man, and half the county come to gawp and haggle.
+    You'd brought nothing to trade — a pity, the prices were keener than home.
+    News of the wider world: a ballad-seller cries a murder-sheet — a killing three counties off, sung to a tune you can't shake.
+    You take your fill of the fair — the fiddler, the tumblers, the smell of frying and crushed grass.
+    You carry home a shell from the strand — a small memento of the road.
+    You fall in with Clara on the road, bound for the valley to try their luck — a new face come home with you.
+    You come home to the valley near dark, glad of your own hearth.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Alden is ruined for weeks. By whom, no one saw.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Florence is ruined for weeks. By whom, no one saw.
+    ! word about town: Lottie Larch has died in the night.
+    ! word about town:   Lottie Larch's estate (£31.1242) passes to Edith L..
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+    ! word about town: Clara has come to the valley. New face, new talk.
+    ! word about town: Clara has arrived in the valley — a stranger, lodging where the last life left off.
+    ! ✦ 'Seen the Wider World' — you journey beyond the valley.
+    ! ✦ Folk are saying you've the makings of it — 'Seen the Wider World'. Set your heart on it? (aspire wider)
+[D30 14h] > go square
+    you make your way to the Market Square.
+[D30 14h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D30 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > family
+    YOUR HOUSEHOLD
+      no spouse yet (court / propose)
+      no children yet — you'd want a spouse to raise a child with, first.
+[D30 18h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D30 18h] > go tavern
+    you make your way to the Tavern.
+[D30 18h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D30 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D30 18h] > go millpond
+    you make your way to the millpond.
+[D30 18h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: autumn
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D30 18h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D30 18h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D30 18h] > go tavern
+    you make your way to the Tavern.
+[D30 19h] > eat
+    a hot meal (£1.5). Hunger 88%; £135.0 left.
+[D30 19h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D30 19h] > go millpond
+    you make your way to the millpond.
+[D30 20h] > catalogue
+    THE CATALOGUE  (5/32 known)
+      season now: autumn
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (3/4): blackberries, chanterelles, dog-roses
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (2/8): eel, trout
+      RELICS (0/8): —
+[D30 20h] > hear
+    no one old enough for the old tales is about — try the Tavern, or the churchyard bench.
+[D30 20h] > folklore
+    THE VALLEY'S LEGENDS  (5/6 known)
+     ✦ The Drowned Girl of the Millpond  [the millpond]  — a cold case; find its token in the old ground
+          "a child drowned in the millpond, long ago, and was never named; folk still leave the far side alone."
+     ✦ The Locket No One Will Own  [the Churchyard]  — a cold case; find its token in the old ground
+          "an old family kept a scandal quiet with coin, the story goes — a face in a locket no one will own to."
+     ✦ The Crossroads Dead  [the crossroads]  — a cold case; find its token in the old ground
+          "the crossroads was a burying-place once, before the church; the ground remembers what the register forgot."
+       The Light in the Old Mill  [the Mill]
+          "a lamp is seen in the mill of a night, though the wheel's been still for years and no one keeps it."
+       · (a tale you've not yet heard)
+       The Hearth-Guest  [the Tavern]
+          "the Tavern keeps a chair no one sits in — for the hearth-guest, the old luck of the house, who must always find room."
+[D30 20h] > travel coast
+    there's no 'coast' within a day's reach. (Harrowgate, the Michaelmas Fair, Saltmarsh)
+[D30 20h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  3/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  5/6 to next
+      social    ▰▱▱▱▱ lvl 1  0/6 to next
+[D30 20h] > forage
+    you work the hedgerows and the wild ground: penny-buns — a new find for the catalogue!
+    ! ✦ your foraging is now level 2 — a better eye for what's new in the hedgerows.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D30 22h] > sleep
+    you sleep 9 hour(s) rough, at the millpond. Energy 100%, hunger 43%.
+    ! word about town: Humiliation sits ill with Opal; their eye keeps drifting to the Tavern.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 07:00 (autumn) — the millpond
+  energy 100%  hunger 43%  spirits 5%  (worn down — your memory for detail suffers)
+  £135.0; standing 60; trade: master farmhand (07–12 at the Fields)
+  living in a room at the Tavern
+  rent £8 due in 5 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 7 Sun 18:50 [event] Words were had between Alden and Ambrose at the choir — the room went quiet.
+  Day 8 Mon 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 9 Tue 09:20 [betrayal] Cornelius P. betrayed a secret Cordelia S. had confided.
+  Day 9 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 9 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 10 Wed 12:00 [event] The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 10 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 11 Thu 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 12 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 13 Sat 09:30 [betrayal] Cordelia S. betrayed a secret Alden had confided.
+  Day 13 Sat 12:50 [event] Rue is spoken of now as Master of the Trade.
+  Day 14 Sun 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 14 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 14 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 15 Mon 06:00 [event] Ezra, 76 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Edith F., 76 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Opal has come of age — a child of the valley no longer.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 17 Wed 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 17 Wed 00:00 [event] Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+  Day 17 Wed 04:00 [death] Ezra Rooke has died in the night.
+  Day 17 Wed 04:00 [death]   Ezra Rooke's estate (£43.0974) passes to Cornelius R..
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 18 Thu 04:00 [death] Edith Fenwick has died in the night.
+  Day 19 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 20 Sat 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 20 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 21 Sun 00:00 [event] Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+  Day 21 Sun 00:00 [event] Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 22 Mon 00:00 [event] Humiliation sits ill with Opal; their eye keeps drifting to the Tavern.
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 23 Tue 00:00 [event] Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 24 Wed 00:00 [event] Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Opal; their eye keeps drifting to the Tavern.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+  Day 26 Fri 00:00 [event] Lottie M. takes Edith S. in hand over Edith B. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 26 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 00:00 [event] Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Opal will not forgive Cornelius P. — and has begun to talk.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Ambrose P.; their eye keeps drifting to the Churchyard.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Horace P.; their eye keeps drifting to the Bakery.
+  Day 29 Mon 06:00 [event] Lottie L., 71 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Elias, 77 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Silas M. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 29 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 04:00 [death] Lottie Larch has died in the night.
+  Day 30 Tue 04:00 [death]   Lottie Larch's estate (£31.1242) passes to Edith L..
+  Day 30 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 14:00 [event] Clara has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 31 Wed 00:00 [event] Humiliation sits ill with Opal; their eye keeps drifting to the Tavern.

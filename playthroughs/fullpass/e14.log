@@ -1,0 +1,688 @@
+# e14 — make enemies, be a target
+seed 314 · days 45 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > home rent
+    the cottage is yours to rent (£12/week). Four walls, a fence, and a patch for a garden.
+    ! word about town: Rue has taken the little cottage — a newcomer no longer, maybe.
+    ! ✦ 'A Roof of My Own' — you take a cottage of your own.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'A Roof of My Own'. Set your heart on it? (aspire roots)
+[D01 00h] > sleep
+    you sleep 7 hour(s) rough, at the Tavern. Energy 100%, hunger 61%.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > accuse hattie m.
+    You name Hattie M. before the town — but you've nothing to show for it. The muttering turns on YOU, not them. Your standing takes the blow, and Hattie M. will remember the insult.
+    Bring something real next time — a sighting, a note, a witness — or hold your tongue.
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > accuse alden
+    You name Alden before the town — but you've nothing to show for it. The muttering turns on YOU, not them. Your standing takes the blow, and Alden will remember the insult.
+    Bring something real next time — a sighting, a note, a witness — or hold your tongue.
+    ! word about town: Bad blood hardens: Alden and Jasper are enemies now.
+[D01 08h] > accuse alden
+    You name Alden before the town — but you've nothing to show for it. The muttering turns on YOU, not them. Your standing takes the blow, and Alden will remember the insult.
+    Bring something real next time — a sighting, a note, a witness — or hold your tongue.
+[D01 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 14h] > eat
+    a hot meal (£1.5). Hunger 81%; £18.5 left.
+[D01 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Ambrose betrayed a secret Jasper had confided.
+    ! word about town: Bad blood hardens: Reuben F. and Silas P. are enemies now.
+[D01 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > eat
+    a hot meal (£1.5). Hunger 62%; £17.0 left.
+    ! word about town: Prudence Wick has taken ill and keeps to bed.
+[D02 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Jasper A. betrayed a secret Hattie Y. had confided.
+[D02 14h] > eat
+    a hot meal (£1.5). Hunger 86%; £15.5 left.
+[D02 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D03 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Amos betrayed a secret Thaddeus had confided.
+[D03 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £14.0 left.
+[D03 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! word about town: Agnes betrayed a secret Cordelia C. had confided.
+[D03 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 20h] > eat
+    a hot meal (£1.5). Hunger 67%; £12.5 left.
+[D03 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! You missed yesterday's shift (2 of 3 before dismissal).
+[D04 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 24%.
+[D04 07h] > eat
+    a hot meal (£1.5). Hunger 72%; £11.0 left.
+[D04 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+[D04 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Opal Y. betrayed a secret Hattie M. had confided.
+[D04 20h] > eat
+    a hot meal (£1.5). Hunger 72%; £9.5 left.
+[D04 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Rue has been dismissed — the barkeep's work went undone once too often.
+    ! You are dismissed from your post as barkeep. The wage stops; the rent will not. (In 7 days, hat in hand, they may take you back.)
+[D05 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 29%.
+[D05 07h] > eat
+    a hot meal (£1.5). Hunger 77%; £8.0 left.
+[D05 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Alden is near your door again — the third time this week, and no reason for it.
+[D05 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Bad blood hardens: Florence and Cordelia C. are enemies now.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 20h] > eat
+    a hot meal (£1.5). Hunger 77%; £6.5 left.
+[D05 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 34%.
+    ! word about town: Prudence Wick has died in the night.
+    ! word about town:   Prudence Wick's estate (£30.7) passes to Clara W., Silas W..
+[D06 07h] > eat
+    a hot meal (£1.5). Hunger 82%; £5.0 left.
+    ! Alden is near your door again — the third time this week, and no reason for it.
+[D06 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Opal Y. watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D06 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 20h] > eat
+    a hot meal (£1.5). Hunger 82%; £3.5 left.
+[D06 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie M. will not forgive Opal Y. — and has begun to talk.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D07 21h] > eat
+    a hot meal (£1.5). Hunger 48%; £7.0 left.
+    ! you catch Opal Y. watching you — and looking away a beat too late.
+    ! someone says Alden has been asking where you go, and when.
+    ! word about town: Ambrose betrayed a secret Jasper had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Bad blood hardens: Hattie M. and Amos are enemies now.
+    ! word about town: Words were had between Hattie M. and Amos at the choir — the room went quiet.
+[D07 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie M. will not forgive Opal Y. — and has begun to talk.
+    ! word about town: Rue cannot make the rent; the cottage is let to another.
+    ! You cannot make the rent (£12 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+[D08 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 8%.
+      you wake hungry — best eat before the day runs you down.
+[D08 07h] > eat
+    a hot meal (£1.5). Hunger 56%; £5.5 left.
+[D08 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Alden has been asking where you go, and when.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! Opal Y. is near your door again — the third time this week, and no reason for it.
+    ! word about town: Alden betrayed a secret Hattie Y. had confided.
+[D08 14h] > eat
+    a hot meal (£1.5). Hunger 81%; £4.0 left.
+[D08 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D09 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+[D09 07h] > eat
+    a hot meal (£1.5). Hunger 61%; £2.5 left.
+[D09 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Opal Y. is near your door again — the third time this week, and no reason for it.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! someone says Alden has been asking where you go, and when.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D09 14h] > eat
+    a hot meal (£1.5). Hunger 86%; £1.0 left.
+[D09 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah betrayed a secret Cordelia T. had confided.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+[D10 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 36%.
+    ! someone says Opal Y. has been asking where you go, and when.
+[D10 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 54%.
+[D10 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Alden has been asking where you go, and when.
+    ! Agnes is near your door again — the third time this week, and no reason for it.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D10 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 43%.
+[D10 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie M. will not forgive Opal Y. — and has begun to talk.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D11 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £4.5 left.
+[D11 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Opal Y. has been asking where you go, and when.
+    ! Alden is near your door again — the third time this week, and no reason for it.
+    ! Agnes is near your door again — the third time this week, and no reason for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D11 14h] > eat
+    a hot meal (£1.5). Hunger 76%; £3.0 left.
+[D11 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity C. takes Jasper in hand over Alden — bound over and watched. The menace is checked before it could come to its worst.
+[D12 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 8%.
+      you wake hungry — best eat before the day runs you down.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 56%; £1.5 left.
+    ! an ugly story about you is going round — it traces back to Opal Y..
+[D12 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Alden is near your door again — the third time this week, and no reason for it.
+    ! Agnes is near your door again — the third time this week, and no reason for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D12 14h] > eat
+    a hot meal (£1.5). Hunger 81%; £0.0 left.
+[D12 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! an ugly story about you is going round — it traces back to Opal Y..
+[D13 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+[D13 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 31%.
+[D13 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D13 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! Agnes is near your door again — the third time this week, and no reason for it.
+[D13 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 44%.
+[D13 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 38%.
+[D13 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 56%.
+[D13 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 20%.
+[D14 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 38%.
+[D14 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 56%.
+    ! a note, no name to it: that you should watch yourself. The hand looks like Opal Y.'s.
+[D14 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! Agnes is near your door again — the third time this week, and no reason for it.
+[D14 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D14 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 45%.
+[D14 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D15 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Clara C. has come to the valley. New face, new talk.
+    ! word about town: Clara C. has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 07h] > eat
+    a hot meal (£1.5). Hunger 53%; £3.5 left.
+[D15 07h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! Agnes is near your door again — the third time this week, and no reason for it.
+[D15 13h] > eat
+    a hot meal (£1.5). Hunger 77%; £2.0 left.
+[D15 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+[D16 07h] > eat
+    a hot meal (£1.5). Hunger 58%; £0.5 left.
+[D16 07h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D16 13h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D16 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 47%.
+[D16 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie M. will not forgive Opal Y. — and has begun to talk.
+[D17 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+[D17 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 21%.
+[D17 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 39%.
+    ! you catch Alden watching you — and looking away a beat too late.
+[D17 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 57%.
+    ! you catch Agnes watching you — and looking away a beat too late.
+[D17 09h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D17 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D17 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 46%.
+[D17 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+[D18 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 28%.
+[D18 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 46%.
+[D18 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+[D18 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 40%.
+[D18 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 35%.
+[D18 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 53%.
+[D18 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D19 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 61%; £4.0 left.
+[D19 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: Florence betrayed a secret Ambrose had confided.
+[D19 14h] > eat
+    a hot meal (£1.5). Hunger 85%; £2.5 left.
+[D19 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+    ! word about town: Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+[D20 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+[D20 07h] > eat
+    a hot meal (£1.5). Hunger 66%; £1.0 left.
+[D20 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 36%.
+[D20 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 54%.
+[D20 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie M. will not forgive Opal Y. — and has begun to talk.
+    ! word about town: Ambrose will not forgive Florence — and has begun to talk.
+    ! word about town: Verity C. takes Opal Y. in hand over you — bound over and watched. The menace is checked before it could come to its worst.
+[D21 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+[D21 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 33%.
+[D21 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D21 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D21 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 45%.
+[D21 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 39%.
+[D21 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 57%.
+[D21 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+[D22 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+[D22 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 36%.
+[D22 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 54%.
+    ! you catch Alden watching you — and looking away a beat too late.
+[D22 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 48%.
+[D22 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 42%.
+[D22 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+    ! word about town: Humiliation sits ill with Reuben F.; their eye keeps drifting to the Draper's.
+    ! word about town: Ambrose will not forgive Florence — and has begun to talk.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D23 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+[D23 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £4.5 left.
+[D23 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+[D23 14h] > eat
+    a hot meal (£1.5). Hunger 75%; £3.0 left.
+[D23 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+[D24 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 8%.
+      you wake hungry — best eat before the day runs you down.
+[D24 07h] > eat
+    a hot meal (£1.5). Hunger 56%; £1.5 left.
+[D24 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D24 14h] > eat
+    a hot meal (£1.5). Hunger 80%; £0.0 left.
+[D24 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara S. and Jasper A. danced every dance at the dance; the town noted it.
+[D25 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+[D25 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 31%.
+[D25 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D25 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+[D25 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 43%.
+[D25 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 37%.
+[D25 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 55%.
+[D25 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 20%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ambrose will not forgive Florence — and has begun to talk.
+[D26 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 38%.
+[D26 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 56%.
+[D26 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+[D26 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D26 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 44%.
+[D26 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+    ! word about town: Humiliation sits ill with Edith; their eye keeps drifting to the General Store.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D27 03h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 53%; £3.5 left.
+[D27 07h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D27 13h] > eat
+    a hot meal (£1.5). Hunger 77%; £2.0 left.
+[D27 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+[D28 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+[D28 07h] > eat
+    a hot meal (£1.5). Hunger 58%; £0.5 left.
+[D28 07h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! you catch Alden watching you — and looking away a beat too late.
+[D28 13h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D28 14h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 46%.
+[D28 20h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+    ! word about town: Humiliation sits ill with Edith; their eye keeps drifting to the General Store.
+    ! word about town: Humiliation sits ill with Clara C.; their eye keeps drifting to the Smithy.
+    ! word about town: Verity C. takes Hattie M. in hand over Amos — bound over and watched. The menace is checked before it could come to its worst.
+[D29 02h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Amos, 76 now, has taken ill and keeps to bed.
+    ! word about town: Opal B., 72 now, has taken ill and keeps to bed.
+[D29 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 21%.
+[D29 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 39%.
+[D29 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 57%.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! you catch Agnes watching you — and looking away a beat too late.
+[D29 09h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D29 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D29 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Reuben D. is ruined for weeks. By whom, no one saw.
+[D29 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 45%.
+[D29 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ambrose will not forgive Florence — and has begun to talk.
+    ! word about town: Verity C. takes Florence in hand over Cordelia C. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Cordelia T. is ruined for weeks. By whom, no one saw.
+    ! word about town: Amos Ashby has died in the night.
+    ! word about town:   Amos Ashby's estate (£51.2936) passes to Thaddeus.
+    ! word about town: Opal Bram has died in the night.
+    ! word about town:   Opal Bram's estate (£21.4345) passes to Florence.
+[D30 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 28%.
+[D30 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 46%.
+[D30 08h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Agnes watching you — and looking away a beat too late.
+    ! you catch Alden watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 40%.
+[D30 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 58%.
+[D30 15h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 21h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D30 21h] > wait 6
+    you let 6 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Florence presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 03:30 (autumn) — the Tavern
+  energy 14%  hunger 28%  spirits 86%
+  £5.5; standing 0; trade: barkeep (17–22 at the Tavern) — DISMISSED
+  living in your rented cottage
+  rent £12 due in 5 day(s); ARREARS £48 — you sleep rough
+
+## town chronicle (events)
+  Day 8 Mon 11:50 [betrayal] Alden betrayed a secret Hattie Y. had confided.
+  Day 9 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 9 Tue 17:50 [betrayal] Josiah betrayed a secret Cordelia T. had confided.
+  Day 9 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 10 Wed 12:00 [event] The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 10 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 11 Thu 00:00 [event] Hattie M. will not forgive Opal Y. — and has begun to talk.
+  Day 11 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 12 Fri 00:00 [event] Verity C. takes Jasper in hand over Alden — bound over and watched. The menace is checked before it could come to its worst.
+  Day 12 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 12 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 14 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 15 Mon 00:00 [event] Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+  Day 15 Mon 06:00 [event] Clara C. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 16 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 17 Wed 00:00 [event] Hattie M. will not forgive Opal Y. — and has begun to talk.
+  Day 17 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 19 Fri 00:00 [event] Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+  Day 19 Fri 12:50 [betrayal] Florence betrayed a secret Ambrose had confided.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 20 Sat 00:00 [event] Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+  Day 20 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 21 Sun 00:00 [event] Hattie M. will not forgive Opal Y. — and has begun to talk.
+  Day 21 Sun 00:00 [event] Ambrose will not forgive Florence — and has begun to talk.
+  Day 21 Sun 00:00 [event] Verity C. takes Opal Y. in hand over you — bound over and watched. The menace is checked before it could come to its worst.
+  Day 21 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 23 Tue 00:00 [event] Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+  Day 23 Tue 00:00 [event] Humiliation sits ill with Reuben F.; their eye keeps drifting to the Draper's.
+  Day 23 Tue 00:00 [event] Ambrose will not forgive Florence — and has begun to talk.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 24 Wed 20:30 [event] Clara S. and Jasper A. danced every dance at the dance; the town noted it.
+  Day 26 Fri 00:00 [event] Ambrose will not forgive Florence — and has begun to talk.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 00:00 [event] Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+  Day 27 Sat 00:00 [event] Humiliation sits ill with Edith; their eye keeps drifting to the General Store.
+  Day 27 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Reuben D.; their eye keeps drifting to the General Store.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Edith; their eye keeps drifting to the General Store.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Clara C.; their eye keeps drifting to the Smithy.
+  Day 29 Mon 00:00 [event] Verity C. takes Hattie M. in hand over Amos — bound over and watched. The menace is checked before it could come to its worst.
+  Day 29 Mon 06:00 [event] Amos, 76 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Opal B., 72 now, has taken ill and keeps to bed.
+  Day 29 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 00:00 [event] Ambrose will not forgive Florence — and has begun to talk.
+  Day 30 Tue 00:00 [event] Verity C. takes Florence in hand over Cordelia C. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 30 Tue 04:00 [death] Amos Ashby has died in the night.
+  Day 30 Tue 04:00 [death]   Amos Ashby's estate (£51.2936) passes to Thaddeus.
+  Day 30 Tue 04:00 [death] Opal Bram has died in the night.
+  Day 30 Tue 04:00 [death]   Opal Bram's estate (£21.4345) passes to Florence.
+  Day 30 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.

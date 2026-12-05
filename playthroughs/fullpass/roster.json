@@ -1,0 +1,5198 @@
+[
+ {
+  "id": "e01",
+  "title": "investigate (barkeep)",
+  "seed": 301,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 566,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 570193,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 689745,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 808989,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1005625,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1193393,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1364308,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1605049,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1727740,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1872504,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 179,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 06:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 94.0,
+  "standing": 49.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 30.3,
+  "cmd_ms": {
+   "sleep": 141.8,
+   "chat": 19.1,
+   "treat": 14.3,
+   "eat": 24.1,
+   "work": 160.7,
+   "go": 18.4,
+   "search": 40.0,
+   "ask": 23.5,
+   "match": 64.2,
+   "defend": 71.5,
+   "give": 23.8,
+   "praise": 96.0,
+   "pay": 16.1,
+   "console": 55.2,
+   "reconcile": 18.0,
+   "bonds": 20.6,
+   "talk": 24.4,
+   "aspirations": 5.6,
+   "memoir": 17.3,
+   "compete": 90.0,
+   "projects": 17.0,
+   "wait": 57.2
+  },
+  "cmd_ms_max": {
+   "sleep": 423.5,
+   "chat": 38.6,
+   "treat": 63.7,
+   "eat": 50.1,
+   "work": 267.4,
+   "go": 47.4,
+   "search": 113.2,
+   "ask": 45.7,
+   "match": 162.3,
+   "defend": 97.7,
+   "give": 40.7,
+   "praise": 135.6,
+   "pay": 28.5,
+   "console": 70.7,
+   "reconcile": 23.2,
+   "bonds": 20.6,
+   "talk": 34.2,
+   "aspirations": 5.6,
+   "memoir": 17.3,
+   "compete": 90.0,
+   "projects": 17.0,
+   "wait": 61.6
+  },
+  "chronicle_events": 111
+ },
+ {
+  "id": "e02",
+  "title": "investigate (post clerk)",
+  "seed": 302,
+  "days": 45,
+  "job": "post clerk",
+  "turns": 571,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 611915,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 772587,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 945915,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1176452,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1423627,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1634187,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1984819,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 2283963,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2501566,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 164,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 47.3,
+  "standing": 60.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 2,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 35.7,
+  "cmd_ms": {
+   "sleep": 220.4,
+   "chat": 21.4,
+   "go": 21.7,
+   "work": 137.4,
+   "eat": 27.3,
+   "treat": 15.0,
+   "search": 53.4,
+   "ask": 26.3,
+   "praise": 87.8,
+   "talk": 26.0,
+   "match": 12.1,
+   "defend": 76.5,
+   "give": 21.9,
+   "pay": 11.9,
+   "console": 78.8,
+   "bonds": 5.7,
+   "reconcile": 20.2,
+   "aspirations": 13.6,
+   "projects": 12.0,
+   "compete": 133.2,
+   "wait": 64.9
+  },
+  "cmd_ms_max": {
+   "sleep": 456.9,
+   "chat": 51.0,
+   "go": 51.7,
+   "work": 256.6,
+   "eat": 63.6,
+   "treat": 33.3,
+   "search": 152.5,
+   "ask": 51.3,
+   "praise": 144.5,
+   "talk": 41.7,
+   "match": 16.1,
+   "defend": 122.2,
+   "give": 37.5,
+   "pay": 18.5,
+   "console": 122.3,
+   "bonds": 5.7,
+   "reconcile": 24.6,
+   "aspirations": 13.6,
+   "projects": 12.0,
+   "compete": 133.2,
+   "wait": 77.8
+  },
+  "chronicle_events": 103
+ },
+ {
+  "id": "e03",
+  "title": "investigate + warn the victim",
+  "seed": 303,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 566,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 618440,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 736801,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 911900,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1138996,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1407822,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1622782,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1839762,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 2053827,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2206678,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 230,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 101.5,
+  "standing": 74.7,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 2,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 27.8,
+  "cmd_ms": {
+   "sleep": 121.9,
+   "chat": 19.4,
+   "treat": 12.3,
+   "eat": 20.1,
+   "work": 137.3,
+   "go": 15.5,
+   "search": 34.5,
+   "ask": 18.7,
+   "praise": 81.4,
+   "talk": 30.9,
+   "match": 6.6,
+   "defend": 65.9,
+   "pay": 7.7,
+   "console": 47.1,
+   "give": 14.9,
+   "bonds": 6.2,
+   "reconcile": 93.8,
+   "aspirations": 27.3,
+   "projects": 13.7,
+   "compete": 151.7,
+   "wait": 47.4
+  },
+  "cmd_ms_max": {
+   "sleep": 407.0,
+   "chat": 51.7,
+   "treat": 36.7,
+   "eat": 55.9,
+   "work": 242.7,
+   "go": 36.5,
+   "search": 118.4,
+   "ask": 34.9,
+   "praise": 209.7,
+   "talk": 88.3,
+   "match": 11.5,
+   "defend": 130.8,
+   "pay": 12.0,
+   "console": 63.3,
+   "give": 25.3,
+   "bonds": 6.2,
+   "reconcile": 218.8,
+   "aspirations": 27.3,
+   "projects": 13.7,
+   "compete": 151.7,
+   "wait": 47.4
+  },
+  "chronicle_events": 120
+ },
+ {
+  "id": "e04",
+  "title": "investigate, never befriend",
+  "seed": 304,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 625,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 534746,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 632393,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 757818,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 936965,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1135813,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1295121,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1490795,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1702468,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1915499,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 128,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 135.0,
+  "standing": 59.7,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 25.8,
+  "cmd_ms": {
+   "sleep": 151.6,
+   "go": 16.3,
+   "work": 98.6,
+   "eat": 20.5,
+   "ask": 22.6,
+   "search": 36.1,
+   "skills": 6.4,
+   "forage": 16.2,
+   "letters": 5.7,
+   "catalogue": 5.7,
+   "hear": 7.5,
+   "folklore": 5.9,
+   "wait": 33.3,
+   "pay": 6.1,
+   "travel": 36.8,
+   "status": 5.2,
+   "fish": 87.3,
+   "bonds": 19.1,
+   "aspirations": 5.6,
+   "projects": 5.5,
+   "compete": 57.5,
+   "family": 4.6
+  },
+  "cmd_ms_max": {
+   "sleep": 405.3,
+   "go": 88.0,
+   "work": 246.7,
+   "eat": 81.7,
+   "ask": 41.6,
+   "search": 104.3,
+   "skills": 15.7,
+   "forage": 91.8,
+   "letters": 5.7,
+   "catalogue": 17.4,
+   "hear": 16.5,
+   "folklore": 14.2,
+   "wait": 52.9,
+   "pay": 12.4,
+   "travel": 276.1,
+   "status": 5.2,
+   "fish": 117.0,
+   "bonds": 19.1,
+   "aspirations": 5.6,
+   "projects": 5.5,
+   "compete": 57.5,
+   "family": 4.6
+  },
+  "chronicle_events": 84
+ },
+ {
+  "id": "e05",
+  "title": "investigate (gravedigger)",
+  "seed": 305,
+  "days": 45,
+  "job": "gravedigger's help",
+  "turns": 622,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 478830,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 547522,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 636742,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 794040,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 961814,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1122858,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1354584,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1574106,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1783875,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 146,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 129.8,
+  "standing": 56.4,
+  "job_now": "gravedigger's help",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 22.1,
+  "cmd_ms": {
+   "sleep": 126.0,
+   "chat": 13.6,
+   "go": 13.1,
+   "eat": 20.0,
+   "treat": 11.6,
+   "work": 121.0,
+   "search": 28.4,
+   "ask": 19.2,
+   "talk": 24.2,
+   "memoir": 5.7,
+   "defend": 33.5,
+   "match": 13.6,
+   "praise": 48.7,
+   "console": 52.3,
+   "give": 23.1,
+   "pay": 12.7,
+   "hobbies": 13.6,
+   "reconcile": 15.3,
+   "family": 12.1,
+   "compete": 105.8,
+   "wait": 57.2
+  },
+  "cmd_ms_max": {
+   "sleep": 291.8,
+   "chat": 45.7,
+   "go": 61.9,
+   "eat": 54.4,
+   "treat": 29.0,
+   "work": 223.9,
+   "search": 71.9,
+   "ask": 51.6,
+   "talk": 43.3,
+   "memoir": 5.7,
+   "defend": 51.6,
+   "match": 16.2,
+   "praise": 64.7,
+   "console": 60.0,
+   "give": 35.6,
+   "pay": 12.7,
+   "hobbies": 13.6,
+   "reconcile": 15.3,
+   "family": 12.1,
+   "compete": 105.8,
+   "wait": 57.2
+  },
+  "chronicle_events": 95
+ },
+ {
+  "id": "e06",
+  "title": "investigate, short game",
+  "seed": 306,
+  "days": 20,
+  "job": "barkeep",
+  "turns": 272,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 580878,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 714426,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 872640,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1056388,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 70,
+  "end_day": 14,
+  "end_stamp": "Day 14 Sun 08:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 37.5,
+  "standing": 57.2,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 2,
+  "mystery": null,
+  "wall_secs": 10.6,
+  "cmd_ms": {
+   "sleep": 107.3,
+   "chat": 17.9,
+   "treat": 10.8,
+   "eat": 16.6,
+   "work": 116.9,
+   "go": 13.3,
+   "search": 24.4,
+   "ask": 13.9
+  },
+  "cmd_ms_max": {
+   "sleep": 332.5,
+   "chat": 61.0,
+   "treat": 24.1,
+   "eat": 39.5,
+   "work": 218.1,
+   "go": 31.0,
+   "search": 63.4,
+   "ask": 18.4
+  },
+  "chronicle_events": 43
+ },
+ {
+  "id": "e07",
+  "title": "master a trade (barkeep)",
+  "seed": 307,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 294,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 517671,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 610776,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 746196,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 921840,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1086767,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1256961,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1429207,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1614740,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1830755,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 104,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 00:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 138.7,
+  "standing": 53.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 22.0,
+  "cmd_ms": {
+   "wait": 57.3,
+   "pay": 10.5,
+   "eat": 17.3,
+   "sleep": 119.9,
+   "work": 113.1
+  },
+  "cmd_ms_max": {
+   "wait": 178.8,
+   "pay": 22.8,
+   "eat": 40.3,
+   "sleep": 214.6,
+   "work": 196.3
+  },
+  "chronicle_events": 75
+ },
+ {
+  "id": "e08",
+  "title": "master a trade (baker's help)",
+  "seed": 308,
+  "days": 45,
+  "job": "baker's help",
+  "turns": 334,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 586359,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 693364,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 886558,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1130010,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1344335,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1534309,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1753203,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1972923,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2211349,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "sleep",
+    "day": 10,
+    "secs": 0.54
+   }
+  ],
+  "notices": 193,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 05:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 167.7,
+  "standing": 50.8,
+  "job_now": "baker's help",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 24.9,
+  "cmd_ms": {
+   "wait": 51.9,
+   "go": 13.1,
+   "work": 112.1,
+   "pay": 8.8,
+   "eat": 21.2,
+   "sleep": 236.0
+  },
+  "cmd_ms_max": {
+   "wait": 205.6,
+   "go": 31.9,
+   "work": 224.2,
+   "pay": 14.5,
+   "eat": 130.6,
+   "sleep": 541.6
+  },
+  "chronicle_events": 152
+ },
+ {
+  "id": "e09",
+  "title": "master a trade (post clerk)",
+  "seed": 309,
+  "days": 45,
+  "job": "post clerk",
+  "turns": 373,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 588807,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 736023,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 882033,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1062792,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1257633,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1436458,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1589340,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1724210,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1828461,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 127,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 01:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 46.5,
+  "standing": 44.5,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 23.1,
+  "cmd_ms": {
+   "wait": 57.5,
+   "go": 16.0,
+   "work": 63.2,
+   "eat": 20.8,
+   "sleep": 165.4,
+   "pay": 9.0
+  },
+  "cmd_ms_max": {
+   "wait": 157.4,
+   "go": 43.4,
+   "work": 124.9,
+   "eat": 223.0,
+   "sleep": 242.6,
+   "pay": 17.8
+  },
+  "chronicle_events": 101
+ },
+ {
+  "id": "e10",
+  "title": "cash farmer",
+  "seed": 310,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 1002,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 527954,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 659117,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 787867,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 951869,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1144940,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1298849,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1474185,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1628783,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1763184,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 167,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 14.4,
+  "standing": 49.1,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "owned",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "A Roof of My Own"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": null,
+  "wall_secs": 26.7,
+  "cmd_ms": {
+   "sleep": 90.8,
+   "go": 21.4,
+   "work": 75.1,
+   "home": 23.2,
+   "eat": 13.1,
+   "plant": 15.8,
+   "garden": 29.1,
+   "harvest": 14.2,
+   "sell": 8.8,
+   "wait": 74.2,
+   "chat": 14.9,
+   "rooms": 11.0,
+   "furniture": 12.4,
+   "host": 6.6,
+   "invite": 20.9,
+   "furnish": 13.4,
+   "decorate": 15.9,
+   "bonds": 12.3,
+   "compete": 89.0,
+   "projects": 12.0
+  },
+  "cmd_ms_max": {
+   "sleep": 245.9,
+   "go": 78.8,
+   "work": 105.6,
+   "home": 37.1,
+   "eat": 50.4,
+   "plant": 19.4,
+   "garden": 64.1,
+   "harvest": 14.2,
+   "sell": 30.3,
+   "wait": 175.6,
+   "chat": 17.8,
+   "rooms": 14.0,
+   "furniture": 16.1,
+   "host": 11.2,
+   "invite": 20.9,
+   "furnish": 14.3,
+   "decorate": 22.4,
+   "bonds": 12.3,
+   "compete": 89.0,
+   "projects": 12.0
+  },
+  "chronicle_events": 131
+ },
+ {
+  "id": "e11",
+  "title": "cash farmer, second seed",
+  "seed": 311,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 984,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 562318,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 680702,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 829448,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 997747,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1205730,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1390210,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1591413,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1806511,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2059525,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 169,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 7.5,
+  "standing": 64.0,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "rented",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 28.3,
+  "cmd_ms": {
+   "sleep": 113.3,
+   "go": 22.8,
+   "work": 76.5,
+   "home": 53.6,
+   "eat": 12.8,
+   "plant": 18.0,
+   "garden": 25.4,
+   "harvest": 40.5,
+   "sell": 9.0,
+   "wait": 82.5,
+   "rooms": 7.6,
+   "furniture": 9.9,
+   "host": 6.3,
+   "invite": 10.3,
+   "decorate": 18.8,
+   "furnish": 19.3,
+   "chat": 19.9,
+   "compete": 105.1,
+   "memoir": 6.5
+  },
+  "cmd_ms_max": {
+   "sleep": 278.7,
+   "go": 71.5,
+   "work": 118.5,
+   "home": 53.6,
+   "eat": 47.1,
+   "plant": 24.4,
+   "garden": 33.3,
+   "harvest": 40.5,
+   "sell": 47.6,
+   "wait": 155.9,
+   "rooms": 11.8,
+   "furniture": 12.3,
+   "host": 7.2,
+   "invite": 11.7,
+   "decorate": 22.8,
+   "furnish": 27.7,
+   "chat": 29.0,
+   "compete": 105.1,
+   "memoir": 6.5
+  },
+  "chronicle_events": 125
+ },
+ {
+  "id": "e12",
+  "title": "befriend deeply",
+  "seed": 312,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 990,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 580227,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 750535,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 927247,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1113135,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1327241,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1557076,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1792148,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 2017940,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2207835,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 174,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 05:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 117.2,
+  "standing": 49.8,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 30.4,
+  "cmd_ms": {
+   "sleep": 119.6,
+   "treat": 17.7,
+   "go": 12.7,
+   "eat": 19.3,
+   "work": 146.8,
+   "search": 35.2,
+   "ask": 19.3,
+   "talk": 19.9,
+   "console": 56.1,
+   "defend": 50.6,
+   "skills": 6.1,
+   "chat": 16.9,
+   "give": 14.3,
+   "match": 15.0,
+   "praise": 50.3,
+   "reconcile": 21.9,
+   "bonds": 6.4,
+   "pay": 10.1,
+   "memoir": 11.5,
+   "compete": 96.9,
+   "wait": 70.6
+  },
+  "cmd_ms_max": {
+   "sleep": 292.0,
+   "treat": 33.1,
+   "go": 58.1,
+   "eat": 59.8,
+   "work": 316.0,
+   "search": 146.5,
+   "ask": 38.0,
+   "talk": 24.1,
+   "console": 89.6,
+   "defend": 60.0,
+   "skills": 6.1,
+   "chat": 26.2,
+   "give": 18.1,
+   "match": 39.1,
+   "praise": 78.8,
+   "reconcile": 46.0,
+   "bonds": 6.4,
+   "pay": 11.5,
+   "memoir": 11.5,
+   "compete": 96.9,
+   "wait": 91.1
+  },
+  "chronicle_events": 110
+ },
+ {
+  "id": "e13",
+  "title": "draw suspicion on yourself",
+  "seed": 313,
+  "days": 30,
+  "job": "",
+  "turns": 148,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 543457,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 672220,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 808765,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 995549,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1189319,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1366509,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 73,
+  "end_day": 21,
+  "end_stamp": "Day 21 Sun 00:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 1.0,
+  "standing": 34.5,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 2,
+  "mystery": null,
+  "wall_secs": 13.3,
+  "cmd_ms": {
+   "sleep": 110.8,
+   "wait": 101.9,
+   "eat": 16.9
+  },
+  "cmd_ms_max": {
+   "sleep": 273.3,
+   "wait": 251.5,
+   "eat": 36.0
+  },
+  "chronicle_events": 60
+ },
+ {
+  "id": "e14",
+  "title": "make enemies, be a target",
+  "seed": 314,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 207,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 549354,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 670132,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 810021,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 955316,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1124091,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1328519,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1593186,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1811444,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2033383,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 172,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 03:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 5.5,
+  "standing": 0,
+  "job_now": "barkeep",
+  "rank": 1,
+  "dwelling": "rented",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 3,
+  "mystery": null,
+  "wall_secs": 17.4,
+  "cmd_ms": {
+   "home": 32.1,
+   "sleep": 81.8,
+   "accuse": 8.3,
+   "wait": 116.5,
+   "eat": 16.3
+  },
+  "cmd_ms_max": {
+   "home": 32.1,
+   "sleep": 269.7,
+   "accuse": 11.6,
+   "wait": 317.5,
+   "eat": 60.6
+  },
+  "chronicle_events": 84
+ },
+ {
+  "id": "e15",
+  "title": "survive with no job",
+  "seed": 315,
+  "days": 45,
+  "job": "",
+  "turns": 375,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 452401,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 522375,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 619179,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 726384,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 838943,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 931261,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1063935,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1151029,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1254027,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 97,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 5.5,
+  "standing": 43.8,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 3,
+  "mystery": null,
+  "wall_secs": 15.2,
+  "cmd_ms": {
+   "sleep": 64.5,
+   "labor": 47.7,
+   "wait": 90.6,
+   "eat": 13.7,
+   "garden": 7.0,
+   "pay": 6.0,
+   "skills": 6.7,
+   "forage": 19.9,
+   "go": 10.7,
+   "catalogue": 6.0,
+   "hear": 7.6,
+   "folklore": 7.2,
+   "legacy": 11.5,
+   "travel": 45.4,
+   "fish": 63.3,
+   "treasures": 3.0,
+   "casebook": 8.7,
+   "board": 10.7,
+   "larder": 5.9,
+   "rooms": 13.1,
+   "compete": 165.8
+  },
+  "cmd_ms_max": {
+   "sleep": 250.5,
+   "labor": 103.9,
+   "wait": 301.6,
+   "eat": 79.7,
+   "garden": 20.4,
+   "pay": 10.6,
+   "skills": 20.6,
+   "forage": 89.7,
+   "go": 26.1,
+   "catalogue": 11.9,
+   "hear": 23.1,
+   "folklore": 21.6,
+   "legacy": 11.5,
+   "travel": 300.2,
+   "fish": 90.5,
+   "treasures": 3.0,
+   "casebook": 8.7,
+   "board": 10.7,
+   "larder": 5.9,
+   "rooms": 13.1,
+   "compete": 165.8
+  },
+  "chronicle_events": 72
+ },
+ {
+  "id": "e16",
+  "title": "survive with no job, second seed",
+  "seed": 316,
+  "days": 45,
+  "job": "",
+  "turns": 373,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 560235,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 670477,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 789211,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 997768,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1213635,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1451705,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1756016,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 2001006,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2271006,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "travel fair",
+    "day": 29,
+    "secs": 0.83
+   }
+  ],
+  "notices": 126,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 00:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 5.5,
+  "standing": 31.6,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 3,
+  "mystery": null,
+  "wall_secs": 24.1,
+  "cmd_ms": {
+   "sleep": 116.3,
+   "labor": 78.5,
+   "wait": 149.3,
+   "eat": 23.0,
+   "garden": 9.9,
+   "pay": 9.5,
+   "skills": 8.3,
+   "forage": 28.5,
+   "go": 17.1,
+   "catalogue": 7.3,
+   "hear": 9.3,
+   "folklore": 7.5,
+   "legacy": 5.9,
+   "travel": 109.0,
+   "fish": 106.1,
+   "treasures": 5.8,
+   "casebook": 16.7,
+   "board": 5.5,
+   "larder": 11.3,
+   "rooms": 15.4,
+   "compete": 287.8
+  },
+  "cmd_ms_max": {
+   "sleep": 277.8,
+   "labor": 139.0,
+   "wait": 391.2,
+   "eat": 79.8,
+   "garden": 34.7,
+   "pay": 16.5,
+   "skills": 17.8,
+   "forage": 206.8,
+   "go": 60.2,
+   "catalogue": 12.3,
+   "hear": 19.8,
+   "folklore": 21.5,
+   "legacy": 5.9,
+   "travel": 825.6,
+   "fish": 201.9,
+   "treasures": 5.8,
+   "casebook": 16.7,
+   "board": 5.5,
+   "larder": 11.3,
+   "rooms": 15.4,
+   "compete": 287.8
+  },
+  "chronicle_events": 92
+ },
+ {
+  "id": "e17",
+  "title": "rumour-monger (antagonist)",
+  "seed": 317,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 350,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 580692,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 698392,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 829924,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 979310,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1166576,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1362333,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1583090,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1810663,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2025831,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 145,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 00:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 143.3,
+  "standing": 0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "The One They Never Suspected",
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "notorious",
+  "memoir": 5,
+  "mystery": null,
+  "wall_secs": 24.1,
+  "cmd_ms": {
+   "wait": 62.7,
+   "pay": 9.8,
+   "spread": 17.4,
+   "eat": 17.8,
+   "sleep": 135.1,
+   "work": 125.8
+  },
+  "cmd_ms_max": {
+   "wait": 243.0,
+   "pay": 33.0,
+   "spread": 57.3,
+   "eat": 43.3,
+   "sleep": 274.6,
+   "work": 274.3
+  },
+  "chronicle_events": 76
+ },
+ {
+  "id": "e18",
+  "title": "socialite who treats everyone",
+  "seed": 318,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 348,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 580788,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 679853,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 813292,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1030196,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1237506,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1421347,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1679278,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1900127,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2138554,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 119,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 01:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 134.7,
+  "standing": 50.9,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 26.9,
+  "cmd_ms": {
+   "wait": 57.6,
+   "chat": 19.8,
+   "pay": 9.8,
+   "eat": 20.6,
+   "sleep": 208.6,
+   "work": 155.2,
+   "treat": 16.5
+  },
+  "cmd_ms_max": {
+   "wait": 208.0,
+   "chat": 34.5,
+   "pay": 21.5,
+   "eat": 48.6,
+   "sleep": 448.8,
+   "work": 360.9,
+   "treat": 33.6
+  },
+  "chronicle_events": 72
+ },
+ {
+  "id": "e19",
+  "title": "aspirations hunter",
+  "seed": 319,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 375,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 475313,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 599215,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 729712,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 944097,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1130470,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1324607,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1481707,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1619656,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1754862,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 187,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 164.1,
+  "standing": 59.9,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 21.6,
+  "cmd_ms": {
+   "sleep": 114.4,
+   "aspire": 13.3,
+   "wait": 50.5,
+   "pay": 10.6,
+   "praise": 44.0,
+   "eat": 19.5,
+   "status": 5.3,
+   "work": 117.3,
+   "chat": 20.7,
+   "goals": 10.0,
+   "bonds": 13.9,
+   "aspirations": 12.1,
+   "memoir": 8.2,
+   "go": 18.4,
+   "compete": 92.5,
+   "projects": 5.5,
+   "hobbies": 5.6,
+   "family": 13.4,
+   "legacy": 20.5,
+   "catalogue": 13.1,
+   "folklore": 5.3,
+   "board": 13.7,
+   "larder": 12.5,
+   "rooms": 5.9
+  },
+  "cmd_ms_max": {
+   "sleep": 309.9,
+   "aspire": 17.8,
+   "wait": 95.4,
+   "pay": 20.9,
+   "praise": 94.7,
+   "eat": 59.7,
+   "status": 5.3,
+   "work": 231.7,
+   "chat": 59.4,
+   "goals": 18.3,
+   "bonds": 13.9,
+   "aspirations": 12.1,
+   "memoir": 8.2,
+   "go": 38.9,
+   "compete": 109.0,
+   "projects": 5.5,
+   "hobbies": 5.6,
+   "family": 13.4,
+   "legacy": 20.5,
+   "catalogue": 13.1,
+   "folklore": 5.3,
+   "board": 13.7,
+   "larder": 12.5,
+   "rooms": 5.9
+  },
+  "chronicle_events": 160
+ },
+ {
+  "id": "e20",
+  "title": "aspirations hunter, no job",
+  "seed": 320,
+  "days": 45,
+  "job": "",
+  "turns": 498,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 479756,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 559853,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 675711,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 798223,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 955084,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1076493,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1244693,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1377021,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1553926,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 174,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 06:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 5.0,
+  "standing": 48.7,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 4,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 3,
+  "mystery": null,
+  "wall_secs": 20.9,
+  "cmd_ms": {
+   "sleep": 123.5,
+   "aspire": 7.2,
+   "wait": 43.6,
+   "pay": 10.8,
+   "praise": 44.5,
+   "eat": 17.4,
+   "status": 5.6,
+   "goals": 8.4,
+   "chat": 18.5,
+   "bonds": 6.6,
+   "aspirations": 12.0,
+   "projects": 6.2,
+   "go": 17.1,
+   "compete": 101.3,
+   "family": 6.5,
+   "treasures": 12.0,
+   "catalogue": 6.6,
+   "folklore": 12.2,
+   "casebook": 7.2,
+   "board": 6.5,
+   "rooms": 6.6,
+   "furniture": 5.1,
+   "letters": 6.3,
+   "skills": 7.2
+  },
+  "cmd_ms_max": {
+   "sleep": 242.9,
+   "aspire": 12.8,
+   "wait": 171.8,
+   "pay": 16.5,
+   "praise": 129.2,
+   "eat": 43.7,
+   "status": 6.1,
+   "goals": 18.5,
+   "chat": 39.3,
+   "bonds": 6.6,
+   "aspirations": 12.0,
+   "projects": 6.2,
+   "go": 34.0,
+   "compete": 130.0,
+   "family": 6.5,
+   "treasures": 12.0,
+   "catalogue": 6.6,
+   "folklore": 12.2,
+   "casebook": 7.2,
+   "board": 6.5,
+   "rooms": 6.6,
+   "furniture": 5.1,
+   "letters": 6.3,
+   "skills": 7.2
+  },
+  "chronicle_events": 169
+ },
+ {
+  "id": "e21",
+  "title": "hobbyist & festival performer",
+  "seed": 321,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 306,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 592555,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 698853,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 855317,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1018660,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1197210,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1467992,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1723079,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1943406,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2229095,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 177,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 132.5,
+  "standing": 67.2,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 24.5,
+  "cmd_ms": {
+   "sleep": 130.0,
+   "wait": 55.3,
+   "pay": 10.4,
+   "eat": 20.4,
+   "perform": 61.2,
+   "status": 5.7,
+   "work": 120.0,
+   "skills": 5.4,
+   "bonds": 6.5,
+   "aspirations": 5.4,
+   "go": 19.5,
+   "compete": 153.9,
+   "memoir": 7.7,
+   "hobbies": 6.5,
+   "family": 6.0,
+   "treasures": 12.6,
+   "folklore": 5.4
+  },
+  "cmd_ms_max": {
+   "sleep": 250.5,
+   "wait": 125.4,
+   "pay": 21.0,
+   "eat": 50.8,
+   "perform": 204.4,
+   "status": 5.7,
+   "work": 192.7,
+   "skills": 5.4,
+   "bonds": 6.5,
+   "aspirations": 5.4,
+   "go": 28.7,
+   "compete": 158.6,
+   "memoir": 7.7,
+   "hobbies": 6.5,
+   "family": 6.0,
+   "treasures": 12.6,
+   "folklore": 5.4
+  },
+  "chronicle_events": 107
+ },
+ {
+  "id": "e22",
+  "title": "hobbyist, long game",
+  "seed": 322,
+  "days": 60,
+  "job": "post clerk",
+  "turns": 487,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 574326,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 704263,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 828399,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1007499,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1194828,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1409896,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1713075,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1978314,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2218280,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 2479591,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 2697526,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 2877179,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 3057577,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 196,
+  "end_day": 41,
+  "end_stamp": "Day 41 Sat 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 92.1,
+  "standing": 78.6,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "The Village Entertainer"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": null,
+  "wall_secs": 31.7,
+  "cmd_ms": {
+   "sleep": 159.4,
+   "wait": 52.7,
+   "go": 15.0,
+   "work": 65.3,
+   "eat": 20.6,
+   "perform": 55.4,
+   "status": 7.4,
+   "pay": 9.2,
+   "skills": 6.1,
+   "bonds": 6.8,
+   "compete": 112.9,
+   "catalogue": 3.6,
+   "folklore": 5.1,
+   "casebook": 6.1,
+   "board": 5.3,
+   "furniture": 16.1,
+   "favors": 6.3,
+   "letters": 5.4
+  },
+  "cmd_ms_max": {
+   "sleep": 437.9,
+   "wait": 165.5,
+   "go": 41.4,
+   "work": 132.6,
+   "eat": 71.3,
+   "perform": 146.9,
+   "status": 11.7,
+   "pay": 25.5,
+   "skills": 6.1,
+   "bonds": 6.8,
+   "compete": 155.6,
+   "catalogue": 3.6,
+   "folklore": 5.1,
+   "casebook": 6.1,
+   "board": 5.3,
+   "furniture": 16.1,
+   "favors": 6.3,
+   "letters": 5.4
+  },
+  "chronicle_events": 140
+ },
+ {
+  "id": "e23",
+  "title": "civic leader (projects)",
+  "seed": 323,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 416,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 542092,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 610181,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 730544,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 897600,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1067157,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1244943,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1387411,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1539119,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1699603,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 134,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 107.3,
+  "standing": 85.1,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Warden of the Green",
+   "Master of the Trade",
+   "the Bridge-Mender"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": null,
+  "wall_secs": 20.4,
+  "cmd_ms": {
+   "sleep": 138.7,
+   "go": 27.3,
+   "work": 71.2,
+   "pay": 7.0,
+   "contribute": 22.6,
+   "eat": 19.2,
+   "status": 5.0,
+   "chat": 19.6,
+   "wait": 47.2,
+   "forage": 7.4,
+   "bonds": 12.9,
+   "fish": 9.4,
+   "memoir": 11.7,
+   "compete": 78.7,
+   "hobbies": 12.7,
+   "legacy": 13.7,
+   "folklore": 6.1,
+   "rooms": 14.5
+  },
+  "cmd_ms_max": {
+   "sleep": 310.5,
+   "go": 75.9,
+   "work": 145.6,
+   "pay": 12.7,
+   "contribute": 234.9,
+   "eat": 43.0,
+   "status": 5.0,
+   "chat": 40.8,
+   "wait": 118.4,
+   "forage": 14.1,
+   "bonds": 12.9,
+   "fish": 15.6,
+   "memoir": 11.7,
+   "compete": 95.1,
+   "hobbies": 12.7,
+   "legacy": 13.7,
+   "folklore": 6.1,
+   "rooms": 14.5
+  },
+  "chronicle_events": 79
+ },
+ {
+  "id": "e24",
+  "title": "civic leader, second seed",
+  "seed": 324,
+  "days": 45,
+  "job": "gravedigger's help",
+  "turns": 615,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 554982,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 690912,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 834927,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1037238,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1264057,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1465622,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1678653,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1884246,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2068288,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "sleep",
+    "day": 9,
+    "secs": 0.55
+   }
+  ],
+  "notices": 158,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 5.0,
+  "standing": 67.5,
+  "job_now": "gravedigger's help",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [
+   "Warden of the Green",
+   "the Bridge-Mender"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": null,
+  "wall_secs": 24.3,
+  "cmd_ms": {
+   "sleep": 148.2,
+   "wait": 52.4,
+   "go": 8.5,
+   "eat": 17.9,
+   "chat": 17.5,
+   "forage": 7.7,
+   "contribute": 18.2,
+   "pay": 7.1,
+   "fish": 13.9,
+   "projects": 7.1,
+   "family": 4.7,
+   "legacy": 5.4,
+   "treasures": 45.7,
+   "catalogue": 15.3,
+   "compete": 106.3,
+   "folklore": 5.9,
+   "casebook": 6.7,
+   "board": 5.7,
+   "larder": 5.7,
+   "rooms": 17.8,
+   "furniture": 6.3,
+   "favors": 11.1,
+   "letters": 21.0,
+   "skills": 18.7,
+   "bonds": 7.1,
+   "aspirations": 6.8,
+   "memoir": 5.9,
+   "hobbies": 6.0
+  },
+  "cmd_ms_max": {
+   "sleep": 551.4,
+   "wait": 243.9,
+   "go": 26.6,
+   "eat": 42.9,
+   "chat": 65.1,
+   "forage": 15.7,
+   "contribute": 119.7,
+   "pay": 12.4,
+   "fish": 24.9,
+   "projects": 8.4,
+   "family": 5.7,
+   "legacy": 5.4,
+   "treasures": 45.7,
+   "catalogue": 15.3,
+   "compete": 130.6,
+   "folklore": 5.9,
+   "casebook": 6.7,
+   "board": 5.7,
+   "larder": 5.7,
+   "rooms": 17.8,
+   "furniture": 6.3,
+   "favors": 11.1,
+   "letters": 21.0,
+   "skills": 18.7,
+   "bonds": 7.1,
+   "aspirations": 6.8,
+   "memoir": 5.9,
+   "hobbies": 6.0
+  },
+  "chronicle_events": 117
+ },
+ {
+  "id": "e25",
+  "title": "homemaker (rent, furnish, host)",
+  "seed": 325,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 1117,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 481291,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 574890,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 716338,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 878229,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1032810,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1141902,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1285208,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1460654,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1610451,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 148,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 27.5,
+  "standing": 72.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "rented",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 26.4,
+  "cmd_ms": {
+   "sleep": 67.5,
+   "home": 88.1,
+   "wait": 41.2,
+   "go": 17.0,
+   "furniture": 9.0,
+   "host": 8.2,
+   "invite": 10.8,
+   "status": 5.6,
+   "decorate": 8.7,
+   "garden": 24.2,
+   "rooms": 7.8,
+   "furnish": 8.3,
+   "eat": 12.0,
+   "work": 103.9,
+   "larder": 4.6,
+   "favors": 6.2,
+   "letters": 10.3,
+   "compete": 118.2,
+   "bonds": 16.7,
+   "aspirations": 6.2,
+   "memoir": 5.9,
+   "projects": 5.6,
+   "hobbies": 13.0,
+   "chat": 12.0,
+   "legacy": 9.0,
+   "treasures": 5.4,
+   "catalogue": 5.3,
+   "folklore": 7.5,
+   "casebook": 5.9,
+   "board": 5.2,
+   "skills": 5.5,
+   "family": 5.4
+  },
+  "cmd_ms_max": {
+   "sleep": 263.8,
+   "home": 88.1,
+   "wait": 68.9,
+   "go": 45.8,
+   "furniture": 137.8,
+   "host": 46.1,
+   "invite": 23.7,
+   "status": 5.8,
+   "decorate": 40.3,
+   "garden": 79.5,
+   "rooms": 38.0,
+   "furnish": 46.8,
+   "eat": 57.8,
+   "work": 267.6,
+   "larder": 5.0,
+   "favors": 6.2,
+   "letters": 14.3,
+   "compete": 151.1,
+   "bonds": 26.3,
+   "aspirations": 6.2,
+   "memoir": 6.2,
+   "projects": 6.0,
+   "hobbies": 14.5,
+   "chat": 12.9,
+   "legacy": 11.8,
+   "treasures": 5.5,
+   "catalogue": 5.6,
+   "folklore": 7.5,
+   "casebook": 5.9,
+   "board": 5.2,
+   "skills": 5.5,
+   "family": 5.4
+  },
+  "chronicle_events": 104
+ },
+ {
+  "id": "e26",
+  "title": "homemaker, aims to buy",
+  "seed": 326,
+  "days": 60,
+  "job": "post clerk",
+  "turns": 1450,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 619839,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 757457,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 902237,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1104868,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1304611,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1475120,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1663215,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1899836,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2099877,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 2358812,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 2551569,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 2768293,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 3010212,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 171,
+  "end_day": 41,
+  "end_stamp": "Day 41 Sat 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 59.8,
+  "standing": 43.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "rented",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 43.6,
+  "cmd_ms": {
+   "sleep": 153.5,
+   "home": 71.3,
+   "wait": 63.5,
+   "go": 20.0,
+   "work": 89.0,
+   "eat": 16.2,
+   "status": 7.7,
+   "rooms": 8.3,
+   "furniture": 8.7,
+   "invite": 12.5,
+   "garden": 34.1,
+   "furnish": 10.2,
+   "decorate": 8.8,
+   "host": 8.1,
+   "skills": 15.4,
+   "chat": 26.8,
+   "catalogue": 11.3,
+   "folklore": 10.7,
+   "board": 4.9,
+   "larder": 5.9,
+   "compete": 157.5,
+   "favors": 6.7,
+   "bonds": 5.3,
+   "aspirations": 10.4,
+   "memoir": 5.9,
+   "projects": 12.8,
+   "hobbies": 13.0,
+   "family": 8.2,
+   "legacy": 11.0,
+   "casebook": 8.6,
+   "letters": 5.6,
+   "treasures": 6.8
+  },
+  "cmd_ms_max": {
+   "sleep": 355.6,
+   "home": 71.3,
+   "wait": 216.6,
+   "go": 83.2,
+   "work": 195.5,
+   "eat": 68.9,
+   "status": 12.1,
+   "rooms": 20.6,
+   "furniture": 37.4,
+   "invite": 32.7,
+   "garden": 155.8,
+   "furnish": 79.6,
+   "decorate": 35.1,
+   "host": 64.8,
+   "skills": 33.0,
+   "chat": 43.3,
+   "catalogue": 15.9,
+   "folklore": 14.9,
+   "board": 4.9,
+   "larder": 6.7,
+   "compete": 218.0,
+   "favors": 11.3,
+   "bonds": 5.9,
+   "aspirations": 13.6,
+   "memoir": 6.5,
+   "projects": 17.9,
+   "hobbies": 13.0,
+   "family": 11.2,
+   "legacy": 16.2,
+   "casebook": 11.3,
+   "letters": 5.6,
+   "treasures": 6.8
+  },
+  "chronicle_events": 118
+ },
+ {
+  "id": "e27",
+  "title": "family (court, wed, children)",
+  "seed": 327,
+  "days": 60,
+  "job": "barkeep",
+  "turns": 741,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 587657,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 726101,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 913957,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1155780,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1376453,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1554592,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1756127,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1924548,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2142669,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 2420938,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 2644105,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 2859039,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 3069295,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 248,
+  "end_day": 41,
+  "end_stamp": "Day 41 Sat 05:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 204.2,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "spouse",
+  "married": true,
+  "children": 3,
+  "aspirations_done": 3,
+  "titles": [
+   "A Heart to Come Home To",
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 10,
+  "mystery": null,
+  "wall_secs": 36.8,
+  "cmd_ms": {
+   "sleep": 138.0,
+   "go": 14.3,
+   "pay": 11.0,
+   "status": 5.1,
+   "court": 17.5,
+   "treat": 9.8,
+   "chat": 19.0,
+   "give": 9.1,
+   "eat": 20.4,
+   "skills": 5.2,
+   "work": 126.5,
+   "bonds": 5.5,
+   "aspirations": 6.0,
+   "memoir": 17.0,
+   "projects": 8.8,
+   "hobbies": 5.7,
+   "family": 7.1,
+   "legacy": 6.4,
+   "treasures": 10.6,
+   "catalogue": 22.5,
+   "folklore": 14.9,
+   "casebook": 7.3,
+   "propose": 15.9,
+   "board": 12.3,
+   "larder": 6.0,
+   "compete": 132.5,
+   "wait": 57.5,
+   "child": 11.9,
+   "teach": 16.5,
+   "play": 18.3,
+   "favors": 5.1,
+   "letters": 12.6
+  },
+  "cmd_ms_max": {
+   "sleep": 313.4,
+   "go": 93.6,
+   "pay": 22.3,
+   "status": 5.1,
+   "court": 37.5,
+   "treat": 17.7,
+   "chat": 59.6,
+   "give": 25.1,
+   "eat": 68.4,
+   "skills": 5.2,
+   "work": 272.0,
+   "bonds": 5.7,
+   "aspirations": 6.7,
+   "memoir": 23.9,
+   "projects": 11.8,
+   "hobbies": 5.7,
+   "family": 7.1,
+   "legacy": 7.2,
+   "treasures": 15.5,
+   "catalogue": 22.5,
+   "folklore": 14.9,
+   "casebook": 7.3,
+   "propose": 21.0,
+   "board": 12.3,
+   "larder": 6.0,
+   "compete": 187.0,
+   "wait": 220.8,
+   "child": 49.4,
+   "teach": 48.6,
+   "play": 80.0,
+   "favors": 5.1,
+   "letters": 12.6
+  },
+  "chronicle_events": 123
+ },
+ {
+  "id": "e28",
+  "title": "family, second seed",
+  "seed": 328,
+  "days": 60,
+  "job": "baker's help",
+  "turns": 843,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 535060,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 624498,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 745062,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 948465,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1140833,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1346166,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1582571,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1769110,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1926044,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 2220163,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 2453642,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 2663820,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 2874539,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 227,
+  "end_day": 41,
+  "end_stamp": "Day 41 Sat 05:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 267.4,
+  "standing": 89.2,
+  "job_now": "baker's help",
+  "rank": 3,
+  "dwelling": "spouse",
+  "married": true,
+  "children": 3,
+  "aspirations_done": 3,
+  "titles": [
+   "A Heart to Come Home To",
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 10,
+  "mystery": null,
+  "wall_secs": 35.8,
+  "cmd_ms": {
+   "sleep": 153.5,
+   "go": 11.6,
+   "work": 114.3,
+   "pay": 7.4,
+   "treat": 13.5,
+   "chat": 18.8,
+   "status": 5.1,
+   "court": 18.1,
+   "eat": 22.0,
+   "give": 11.4,
+   "skills": 12.6,
+   "bonds": 7.8,
+   "aspirations": 7.6,
+   "memoir": 12.9,
+   "projects": 9.1,
+   "hobbies": 13.8,
+   "family": 5.9,
+   "legacy": 5.9,
+   "catalogue": 16.4,
+   "folklore": 8.7,
+   "propose": 19.4,
+   "board": 11.9,
+   "larder": 5.8,
+   "rooms": 5.8,
+   "compete": 154.0,
+   "wait": 57.3,
+   "furniture": 8.5,
+   "favors": 6.0,
+   "child": 9.8,
+   "play": 19.6,
+   "teach": 19.0,
+   "letters": 14.7,
+   "casebook": 11.3
+  },
+  "cmd_ms_max": {
+   "sleep": 429.6,
+   "go": 35.3,
+   "work": 238.5,
+   "pay": 15.2,
+   "treat": 56.7,
+   "chat": 64.9,
+   "status": 5.1,
+   "court": 53.3,
+   "eat": 101.6,
+   "give": 55.4,
+   "skills": 12.6,
+   "bonds": 7.8,
+   "aspirations": 7.6,
+   "memoir": 16.2,
+   "projects": 9.1,
+   "hobbies": 16.8,
+   "family": 6.3,
+   "legacy": 6.4,
+   "catalogue": 19.6,
+   "folklore": 8.7,
+   "propose": 22.8,
+   "board": 12.3,
+   "larder": 5.8,
+   "rooms": 5.8,
+   "compete": 255.4,
+   "wait": 156.8,
+   "furniture": 8.5,
+   "favors": 6.3,
+   "child": 27.9,
+   "play": 37.7,
+   "teach": 35.3,
+   "letters": 14.7,
+   "casebook": 11.3
+  },
+  "chronicle_events": 119
+ },
+ {
+  "id": "e29",
+  "title": "wanderer & collector (travel, forage, fish)",
+  "seed": 329,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 1105,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 500720,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 572285,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 665422,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 786379,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 925511,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1077082,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1240904,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1395052,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1562783,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 128,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 18:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 140.7,
+  "standing": 46.2,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": null,
+  "wall_secs": 26.5,
+  "cmd_ms": {
+   "sleep": 161.6,
+   "go": 14.6,
+   "work": 86.7,
+   "pay": 8.4,
+   "folklore": 8.0,
+   "eat": 19.2,
+   "status": 5.3,
+   "catalogue": 8.1,
+   "hear": 9.0,
+   "travel": 16.7,
+   "skills": 9.2,
+   "forage": 18.5,
+   "fish": 62.8,
+   "bonds": 10.0,
+   "wait": 55.2,
+   "aspirations": 10.2,
+   "projects": 8.9,
+   "family": 5.7,
+   "legacy": 8.7,
+   "treasures": 10.3,
+   "casebook": 6.8,
+   "board": 17.9,
+   "larder": 6.0,
+   "compete": 79.2,
+   "furniture": 5.1,
+   "memoir": 5.3,
+   "hobbies": 5.6
+  },
+  "cmd_ms_max": {
+   "sleep": 312.7,
+   "go": 41.3,
+   "work": 161.0,
+   "pay": 21.7,
+   "folklore": 24.0,
+   "eat": 41.0,
+   "status": 5.5,
+   "catalogue": 27.6,
+   "hear": 28.1,
+   "travel": 377.7,
+   "skills": 49.8,
+   "forage": 135.4,
+   "fish": 106.0,
+   "bonds": 14.9,
+   "wait": 129.3,
+   "aspirations": 12.9,
+   "projects": 11.4,
+   "family": 6.5,
+   "legacy": 11.5,
+   "treasures": 15.1,
+   "casebook": 7.3,
+   "board": 23.3,
+   "larder": 6.6,
+   "compete": 82.2,
+   "furniture": 5.1,
+   "memoir": 5.3,
+   "hobbies": 5.6
+  },
+  "chronicle_events": 73
+ },
+ {
+  "id": "e30",
+  "title": "matchmaker & peacemaker",
+  "seed": 330,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 514,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 520674,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 626216,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 753663,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 938613,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1096674,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1273666,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1482297,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1708377,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1898357,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 188,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 06:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 11.5,
+  "standing": 87.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "Beloved of the Valley",
+   "The Heart of the Town"
+  ],
+  "friends": 8,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": null,
+  "wall_secs": 21.2,
+  "cmd_ms": {
+   "sleep": 100.7,
+   "praise": 41.1,
+   "chat": 16.9,
+   "pay": 8.1,
+   "console": 42.6,
+   "defend": 28.5,
+   "give": 13.2,
+   "status": 6.1,
+   "eat": 15.3,
+   "talk": 17.1,
+   "match": 18.1,
+   "reconcile": 19.0,
+   "treat": 12.7,
+   "work": 115.2,
+   "go": 11.1,
+   "skills": 6.5,
+   "bonds": 10.3,
+   "memoir": 12.0,
+   "projects": 5.1,
+   "hobbies": 6.6,
+   "compete": 108.3,
+   "wait": 58.9,
+   "legacy": 5.5,
+   "treasures": 5.5,
+   "folklore": 5.8,
+   "casebook": 6.2,
+   "larder": 15.0,
+   "rooms": 12.4,
+   "furniture": 5.1,
+   "favors": 5.4,
+   "letters": 4.1
+  },
+  "cmd_ms_max": {
+   "sleep": 269.9,
+   "praise": 119.8,
+   "chat": 34.3,
+   "pay": 22.2,
+   "console": 88.6,
+   "defend": 120.5,
+   "give": 41.8,
+   "status": 6.6,
+   "eat": 38.5,
+   "talk": 46.6,
+   "match": 54.5,
+   "reconcile": 105.4,
+   "treat": 28.3,
+   "work": 244.7,
+   "go": 30.4,
+   "skills": 6.6,
+   "bonds": 14.6,
+   "memoir": 12.0,
+   "projects": 5.1,
+   "hobbies": 6.6,
+   "compete": 143.8,
+   "wait": 81.7,
+   "legacy": 5.5,
+   "treasures": 5.5,
+   "folklore": 5.8,
+   "casebook": 6.2,
+   "larder": 15.0,
+   "rooms": 12.4,
+   "furniture": 5.1,
+   "favors": 5.4,
+   "letters": 4.1
+  },
+  "chronicle_events": 130
+ },
+ {
+  "id": "e31",
+  "title": "fuzzer: random clicks",
+  "seed": 331,
+  "days": 30,
+  "job": "barkeep",
+  "turns": 1399,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 520552,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 631907,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 785751,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 948341,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1119507,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1295693,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 109,
+  "end_day": 21,
+  "end_stamp": "Day 21 Sun 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 68.9,
+  "standing": 55.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "The One They Never Suspected",
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 15,
+  "mystery": null,
+  "wall_secs": 20.0,
+  "cmd_ms": {
+   "break": 7.9,
+   "invite": 9.0,
+   "status": 5.2,
+   "pet": 8.2,
+   "share": 7.9,
+   "casebook": 6.0,
+   "adopt": 5.2,
+   "reply": 3.9,
+   "legends": 3.7,
+   "whereabouts": 7.7,
+   "report": 4.9,
+   "sleep": 55.4,
+   "board": 7.9,
+   "breakin": 6.6,
+   "\u25b6": 15.7,
+   "warn": 7.9,
+   "goals": 7.3,
+   "propose": 6.2,
+   "furniture": 6.1,
+   "collection": 5.2,
+   "aspire": 5.2,
+   "wait": 46.4,
+   "journal": 5.4,
+   "projects": 6.9,
+   "routine": 8.5,
+   "coop": 8.1,
+   "furnish": 8.5,
+   "host": 4.8,
+   "teach": 8.2,
+   "work": 57.7,
+   "search": 8.9,
+   "family": 8.5,
+   "hear": 8.9,
+   "compete": 5.9,
+   "favors": 6.7,
+   "project": 5.9,
+   "aspirations": 8.8,
+   "child": 5.5,
+   "court": 11.8,
+   "accuse": 7.2,
+   "trip": 7.1,
+   "walk": 6.6,
+   "console": 6.9,
+   "labour": 6.6,
+   "catalog": 6.8,
+   "look": 7.9,
+   "map": 10.3,
+   "chat": 7.6,
+   "circle": 5.9,
+   "eat": 15.8,
+   "cook": 4.8,
+   "rummage": 10.9,
+   "larder": 6.4,
+   "tend": 8.5,
+   "treat": 9.5,
+   "apply": 5.7,
+   "join": 5.9,
+   "give": 6.6,
+   "hobbies": 4.3,
+   "catalogue": 7.1,
+   "reconcile": 6.2,
+   "ask": 5.6,
+   "forgive": 8.0,
+   "spread": 8.5,
+   "praise": 6.2,
+   "labor": 4.5,
+   "feed": 5.6,
+   "deliver": 5.8,
+   "sell": 6.2,
+   "memoir": 7.9,
+   "rooms": 9.2,
+   "perform": 4.7,
+   "fish": 10.1,
+   "forage": 5.6,
+   "plant": 6.8,
+   "follow": 27.7,
+   "apologise": 12.1,
+   "diary": 7.0,
+   "garden": 6.9,
+   "go": 10.4,
+   "travel": 6.9,
+   "mail": 7.3,
+   "legacy": 8.8,
+   "harvest": 5.4,
+   "defend": 8.7,
+   "treasures": 7.6,
+   "letters": 5.7,
+   "bonds": 4.2,
+   "play": 8.5,
+   "decorate": 5.0,
+   "match": 12.1,
+   "lend": 7.3,
+   "note": 8.5,
+   "journey": 5.4,
+   "confront": 9.2,
+   "contribute": 8.2,
+   "leave": 7.3,
+   "send": 9.5,
+   "donate": 5.6,
+   "home": 8.0,
+   "skills": 6.4,
+   "talk": 8.7,
+   "craft": 9.5,
+   "lay": 6.4,
+   "folklore": 11.1,
+   "hobby": 11.0,
+   "place": 8.6,
+   "apologize": 13.4,
+   "companion": 6.9,
+   "pay": 8.2
+  },
+  "cmd_ms_max": {
+   "break": 15.4,
+   "invite": 16.1,
+   "status": 11.3,
+   "pet": 16.4,
+   "share": 22.2,
+   "casebook": 17.6,
+   "adopt": 12.0,
+   "reply": 7.6,
+   "legends": 5.4,
+   "whereabouts": 19.0,
+   "report": 11.4,
+   "sleep": 238.2,
+   "board": 32.5,
+   "breakin": 12.4,
+   "\u25b6": 113.2,
+   "warn": 22.2,
+   "goals": 11.8,
+   "propose": 9.0,
+   "furniture": 14.8,
+   "collection": 10.2,
+   "aspire": 19.2,
+   "wait": 162.6,
+   "journal": 11.6,
+   "projects": 13.1,
+   "routine": 21.8,
+   "coop": 15.6,
+   "furnish": 31.7,
+   "host": 5.9,
+   "teach": 20.3,
+   "work": 177.4,
+   "search": 25.1,
+   "family": 21.6,
+   "hear": 17.0,
+   "compete": 12.6,
+   "favors": 11.7,
+   "project": 12.8,
+   "aspirations": 20.9,
+   "child": 14.4,
+   "court": 19.0,
+   "accuse": 17.1,
+   "trip": 12.2,
+   "walk": 11.4,
+   "console": 18.2,
+   "labour": 14.2,
+   "catalog": 13.6,
+   "look": 17.7,
+   "map": 23.2,
+   "chat": 29.4,
+   "circle": 12.0,
+   "eat": 66.2,
+   "cook": 6.3,
+   "rummage": 23.7,
+   "larder": 9.3,
+   "tend": 19.0,
+   "treat": 22.3,
+   "apply": 11.9,
+   "join": 11.7,
+   "give": 21.4,
+   "hobbies": 5.6,
+   "catalogue": 20.5,
+   "reconcile": 10.8,
+   "ask": 11.5,
+   "forgive": 16.3,
+   "spread": 17.6,
+   "praise": 12.3,
+   "labor": 5.7,
+   "feed": 11.7,
+   "deliver": 10.6,
+   "sell": 8.5,
+   "memoir": 18.6,
+   "rooms": 22.9,
+   "perform": 7.1,
+   "fish": 20.4,
+   "forage": 11.5,
+   "plant": 13.0,
+   "follow": 158.9,
+   "apologise": 34.9,
+   "diary": 15.9,
+   "garden": 12.1,
+   "go": 27.5,
+   "travel": 27.4,
+   "mail": 18.0,
+   "legacy": 12.6,
+   "harvest": 9.3,
+   "defend": 16.6,
+   "treasures": 12.0,
+   "letters": 14.4,
+   "bonds": 7.3,
+   "play": 19.0,
+   "decorate": 9.8,
+   "match": 34.1,
+   "lend": 17.6,
+   "note": 30.7,
+   "journey": 10.5,
+   "confront": 13.2,
+   "contribute": 20.6,
+   "leave": 12.3,
+   "send": 18.5,
+   "donate": 11.4,
+   "home": 15.1,
+   "skills": 11.9,
+   "talk": 13.9,
+   "craft": 21.0,
+   "lay": 11.8,
+   "folklore": 38.7,
+   "hobby": 19.4,
+   "place": 21.8,
+   "apologize": 32.6,
+   "companion": 12.7,
+   "pay": 22.9
+  },
+  "chronicle_events": 70
+ },
+ {
+  "id": "e32",
+  "title": "fuzzer, no job",
+  "seed": 332,
+  "days": 30,
+  "job": "",
+  "turns": 1176,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 496521,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 579506,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 674258,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 830062,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1011626,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1157998,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 91,
+  "end_day": 21,
+  "end_stamp": "Day 21 Sun 03:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 2.5,
+  "standing": 44.3,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 11,
+  "mystery": null,
+  "wall_secs": 22.1,
+  "cmd_ms": {
+   "court": 11.5,
+   "\u25b6": 19.5,
+   "sleep": 126.3,
+   "warn": 14.3,
+   "hobby": 9.7,
+   "labor": 63.8,
+   "coop": 10.7,
+   "forgive": 11.7,
+   "fish": 14.3,
+   "travel": 9.0,
+   "confront": 7.0,
+   "larder": 8.8,
+   "hear": 13.0,
+   "sell": 9.4,
+   "follow": 26.1,
+   "apologise": 11.2,
+   "favors": 10.8,
+   "labour": 49.1,
+   "eat": 18.4,
+   "contribute": 14.2,
+   "project": 9.5,
+   "look": 11.9,
+   "tend": 14.3,
+   "diary": 8.6,
+   "join": 27.2,
+   "projects": 9.3,
+   "child": 9.9,
+   "reply": 12.3,
+   "garden": 6.4,
+   "breakin": 11.9,
+   "reconcile": 10.4,
+   "craft": 7.9,
+   "journey": 6.6,
+   "feed": 11.3,
+   "break": 6.1,
+   "place": 9.8,
+   "adopt": 11.6,
+   "go": 10.0,
+   "lend": 9.8,
+   "note": 9.3,
+   "cook": 6.8,
+   "collection": 6.1,
+   "plant": 6.6,
+   "home": 5.6,
+   "wait": 57.5,
+   "defend": 8.8,
+   "donate": 12.6,
+   "perform": 9.4,
+   "trip": 11.4,
+   "status": 13.5,
+   "propose": 18.6,
+   "harvest": 8.5,
+   "apologize": 18.1,
+   "skills": 7.9,
+   "legends": 8.6,
+   "casebook": 10.5,
+   "hobbies": 7.5,
+   "work": 8.1,
+   "send": 7.4,
+   "legacy": 8.1,
+   "circle": 10.0,
+   "furniture": 7.6,
+   "match": 9.4,
+   "decorate": 8.7,
+   "teach": 10.6,
+   "pay": 10.9,
+   "accuse": 9.3,
+   "folklore": 8.0,
+   "companion": 8.9,
+   "ask": 7.7,
+   "compete": 9.1,
+   "aspirations": 10.6,
+   "bonds": 8.4,
+   "journal": 10.9,
+   "search": 13.9,
+   "treasures": 10.1,
+   "leave": 12.6,
+   "talk": 14.9,
+   "board": 9.8,
+   "praise": 8.1,
+   "rummage": 6.9,
+   "lay": 10.0,
+   "share": 9.6,
+   "mail": 8.1,
+   "deliver": 8.3,
+   "chat": 13.9,
+   "treat": 11.2,
+   "pet": 6.6,
+   "goals": 8.8,
+   "give": 9.8,
+   "whereabouts": 13.7,
+   "forage": 9.1,
+   "report": 9.5,
+   "console": 11.9,
+   "memoir": 10.1,
+   "routine": 11.3,
+   "letters": 8.9,
+   "family": 8.5,
+   "invite": 12.8,
+   "host": 10.3,
+   "furnish": 13.0,
+   "catalog": 13.4,
+   "catalogue": 11.4,
+   "play": 12.9,
+   "rooms": 10.9,
+   "walk": 9.7,
+   "apply": 9.4,
+   "map": 18.6,
+   "spread": 8.3,
+   "aspire": 11.5
+  },
+  "cmd_ms_max": {
+   "court": 22.0,
+   "\u25b6": 63.0,
+   "sleep": 293.7,
+   "warn": 26.4,
+   "hobby": 18.2,
+   "labor": 125.3,
+   "coop": 24.9,
+   "forgive": 31.6,
+   "fish": 23.3,
+   "travel": 21.1,
+   "confront": 8.3,
+   "larder": 21.0,
+   "hear": 24.5,
+   "sell": 17.7,
+   "follow": 82.0,
+   "apologise": 15.7,
+   "favors": 21.7,
+   "labour": 110.0,
+   "eat": 50.0,
+   "contribute": 87.8,
+   "project": 24.1,
+   "look": 28.0,
+   "tend": 25.6,
+   "diary": 15.0,
+   "join": 151.6,
+   "projects": 17.4,
+   "child": 19.6,
+   "reply": 33.8,
+   "garden": 11.4,
+   "breakin": 29.8,
+   "reconcile": 18.4,
+   "craft": 12.0,
+   "journey": 13.3,
+   "feed": 17.4,
+   "break": 12.1,
+   "place": 22.2,
+   "adopt": 22.9,
+   "go": 21.8,
+   "lend": 17.3,
+   "note": 14.4,
+   "cook": 12.9,
+   "collection": 11.8,
+   "plant": 15.3,
+   "home": 6.0,
+   "wait": 123.6,
+   "defend": 17.6,
+   "donate": 20.5,
+   "perform": 15.4,
+   "trip": 20.7,
+   "status": 18.2,
+   "propose": 42.5,
+   "harvest": 17.9,
+   "apologize": 43.1,
+   "skills": 19.0,
+   "legends": 19.0,
+   "casebook": 22.4,
+   "hobbies": 12.8,
+   "work": 17.7,
+   "send": 12.3,
+   "legacy": 18.3,
+   "circle": 12.2,
+   "furniture": 12.9,
+   "match": 17.4,
+   "decorate": 14.6,
+   "teach": 20.8,
+   "pay": 20.5,
+   "accuse": 12.0,
+   "folklore": 13.1,
+   "companion": 17.4,
+   "ask": 12.6,
+   "compete": 18.0,
+   "aspirations": 14.7,
+   "bonds": 13.7,
+   "journal": 17.8,
+   "search": 26.3,
+   "treasures": 21.5,
+   "leave": 31.9,
+   "talk": 21.8,
+   "board": 15.0,
+   "praise": 12.9,
+   "rummage": 10.3,
+   "lay": 20.3,
+   "share": 16.5,
+   "mail": 17.9,
+   "deliver": 12.1,
+   "chat": 24.2,
+   "treat": 17.8,
+   "pet": 12.4,
+   "goals": 12.3,
+   "give": 23.9,
+   "whereabouts": 16.6,
+   "forage": 18.1,
+   "report": 18.6,
+   "console": 19.7,
+   "memoir": 22.4,
+   "routine": 18.8,
+   "letters": 12.4,
+   "family": 12.5,
+   "invite": 21.7,
+   "host": 23.7,
+   "furnish": 17.9,
+   "catalog": 17.2,
+   "catalogue": 39.0,
+   "play": 26.8,
+   "rooms": 17.3,
+   "walk": 20.0,
+   "apply": 23.8,
+   "map": 41.7,
+   "spread": 14.9,
+   "aspire": 11.5
+  },
+  "chronicle_events": 65
+ },
+ {
+  "id": "e33",
+  "title": "idler: play button only",
+  "seed": 333,
+  "days": 30,
+  "job": "barkeep",
+  "turns": 373,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 558508,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 688460,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 841164,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1066872,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1267166,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1456799,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "__tick__6",
+    "day": 20,
+    "secs": 0.62
+   }
+  ],
+  "notices": 92,
+  "end_day": 21,
+  "end_stamp": "Day 21 Sun 00:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 9.0,
+  "standing": 41.6,
+  "job_now": "barkeep",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 2,
+  "mystery": null,
+  "wall_secs": 18.6,
+  "cmd_ms": {
+   "\u25b6": 40.0
+  },
+  "cmd_ms_max": {
+   "\u25b6": 616.8
+  },
+  "chronicle_events": 60
+ },
+ {
+  "id": "e34",
+  "title": "watcher: play, eat, sleep",
+  "seed": 334,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 541,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 499083,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 599793,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 718878,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 886631,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1061898,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1236194,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1423279,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1583885,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1812212,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 126,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 5.5,
+  "standing": 35.3,
+  "job_now": "barkeep",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 3,
+  "mystery": null,
+  "wall_secs": 22.1,
+  "cmd_ms": {
+   "sleep": 145.0,
+   "\u25b6": 28.5,
+   "eat": 18.1
+  },
+  "cmd_ms_max": {
+   "sleep": 248.9,
+   "\u25b6": 120.3,
+   "eat": 60.7
+  },
+  "chronicle_events": 92
+ },
+ {
+  "id": "e35",
+  "title": "100-day life, set length",
+  "seed": 335,
+  "days": 100,
+  "job": "barkeep",
+  "turns": 856,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 520050,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 660331,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 775559,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 912500,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1086356,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1236301,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1448924,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1628127,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 1778330,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 2026141,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 2198202,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 2378616,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 2540653,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 2721826,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 2906992,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 3070635,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 3259053,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 3416331,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 3594640,
+    "diffs": []
+   },
+   {
+    "day": 61,
+    "bytes": 3803087,
+    "diffs": []
+   },
+   {
+    "day": 64,
+    "bytes": 3956498,
+    "diffs": []
+   },
+   {
+    "day": 67,
+    "bytes": 4145569,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 416,
+  "end_day": 67,
+  "end_stamp": "Day 67 Thu 17:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 353.8,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 4,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 7,
+  "mystery": null,
+  "wall_secs": 54.1,
+  "cmd_ms": {
+   "sleep": 126.4,
+   "aspire": 7.7,
+   "wait": 50.1,
+   "pay": 7.5,
+   "praise": 47.2,
+   "eat": 18.5,
+   "status": 13.5,
+   "work": 118.2,
+   "chat": 16.5,
+   "goals": 9.3,
+   "bonds": 5.3,
+   "aspirations": 6.7,
+   "memoir": 5.7,
+   "go": 16.8,
+   "compete": 115.3,
+   "projects": 6.0,
+   "hobbies": 11.5,
+   "family": 5.6,
+   "legacy": 6.0,
+   "catalogue": 5.5,
+   "folklore": 9.2,
+   "board": 5.9,
+   "larder": 20.2,
+   "furniture": 5.8,
+   "favors": 6.1,
+   "letters": 8.3,
+   "skills": 6.0
+  },
+  "cmd_ms_max": {
+   "sleep": 349.1,
+   "aspire": 18.4,
+   "wait": 158.2,
+   "pay": 16.4,
+   "praise": 130.7,
+   "eat": 98.9,
+   "status": 19.8,
+   "work": 298.1,
+   "chat": 51.7,
+   "goals": 32.0,
+   "bonds": 5.7,
+   "aspirations": 6.7,
+   "memoir": 5.9,
+   "go": 30.0,
+   "compete": 169.5,
+   "projects": 6.3,
+   "hobbies": 16.7,
+   "family": 5.6,
+   "legacy": 6.5,
+   "catalogue": 5.5,
+   "folklore": 12.4,
+   "board": 5.9,
+   "larder": 20.2,
+   "furniture": 5.8,
+   "favors": 6.2,
+   "letters": 8.3,
+   "skills": 6.0
+  },
+  "chronicle_events": 268
+ },
+ {
+  "id": "e36",
+  "title": "endless life to day 100",
+  "seed": 336,
+  "days": 0,
+  "job": "post clerk",
+  "turns": 1765,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 663018,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 773864,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 900419,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 1121743,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 1323634,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 1538206,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 1784078,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 1974441,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 2145032,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 2383060,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 2611919,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 2851485,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 3100509,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 3345235,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 3611057,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 3840380,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 4113119,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 4367065,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 4621519,
+    "diffs": []
+   },
+   {
+    "day": 61,
+    "bytes": 4834059,
+    "diffs": []
+   },
+   {
+    "day": 64,
+    "bytes": 5010520,
+    "diffs": []
+   },
+   {
+    "day": 67,
+    "bytes": 5228114,
+    "diffs": []
+   },
+   {
+    "day": 70,
+    "bytes": 5441654,
+    "diffs": []
+   },
+   {
+    "day": 73,
+    "bytes": 5700227,
+    "diffs": []
+   },
+   {
+    "day": 76,
+    "bytes": 5892893,
+    "diffs": []
+   },
+   {
+    "day": 79,
+    "bytes": 6132410,
+    "diffs": []
+   },
+   {
+    "day": 82,
+    "bytes": 6402236,
+    "diffs": []
+   },
+   {
+    "day": 85,
+    "bytes": 6664165,
+    "diffs": []
+   },
+   {
+    "day": 88,
+    "bytes": 6927115,
+    "diffs": []
+   },
+   {
+    "day": 91,
+    "bytes": 7191576,
+    "diffs": []
+   },
+   {
+    "day": 94,
+    "bytes": 7432687,
+    "diffs": []
+   },
+   {
+    "day": 97,
+    "bytes": 7650886,
+    "diffs": []
+   },
+   {
+    "day": 100,
+    "bytes": 7901561,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "sleep",
+    "day": 58,
+    "secs": 0.62
+   }
+  ],
+  "notices": 512,
+  "end_day": 101,
+  "end_stamp": "Day 101 Wed 07:30",
+  "over": null,
+  "alive": true,
+  "wealth": 337.6,
+  "standing": 65.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "spouse",
+  "married": true,
+  "children": 3,
+  "aspirations_done": 4,
+  "titles": [
+   "A Heart to Come Home To",
+   "Master of the Trade",
+   "Beloved of the Valley",
+   "A Family Line"
+  ],
+  "friends": 3,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 18,
+  "mystery": null,
+  "wall_secs": 107.2,
+  "cmd_ms": {
+   "sleep": 235.5,
+   "go": 14.7,
+   "chat": 17.3,
+   "pay": 7.2,
+   "court": 16.9,
+   "treat": 11.5,
+   "work": 86.3,
+   "eat": 20.7,
+   "give": 9.7,
+   "skills": 7.8,
+   "bonds": 18.6,
+   "aspirations": 6.9,
+   "memoir": 6.0,
+   "projects": 9.0,
+   "hobbies": 9.3,
+   "family": 9.2,
+   "legacy": 8.1,
+   "treasures": 13.1,
+   "catalogue": 12.0,
+   "casebook": 6.2,
+   "propose": 14.2,
+   "board": 8.9,
+   "larder": 6.0,
+   "rooms": 8.8,
+   "compete": 150.5,
+   "wait": 63.0,
+   "furniture": 3.6,
+   "child": 8.1,
+   "play": 19.8,
+   "teach": 17.0,
+   "status": 8.0,
+   "favors": 10.3,
+   "folklore": 3.2,
+   "letters": 15.0
+  },
+  "cmd_ms_max": {
+   "sleep": 616.3,
+   "go": 67.3,
+   "chat": 36.6,
+   "pay": 18.0,
+   "court": 36.3,
+   "treat": 22.3,
+   "work": 218.5,
+   "eat": 53.8,
+   "give": 20.8,
+   "skills": 11.9,
+   "bonds": 43.3,
+   "aspirations": 8.2,
+   "memoir": 6.3,
+   "projects": 12.3,
+   "hobbies": 12.2,
+   "family": 13.8,
+   "legacy": 13.1,
+   "treasures": 25.4,
+   "catalogue": 18.7,
+   "casebook": 6.8,
+   "propose": 27.4,
+   "board": 13.8,
+   "larder": 7.1,
+   "rooms": 12.7,
+   "compete": 236.1,
+   "wait": 185.4,
+   "furniture": 3.6,
+   "child": 35.7,
+   "play": 75.3,
+   "teach": 63.3,
+   "status": 13.4,
+   "favors": 14.0,
+   "folklore": 3.2,
+   "letters": 15.0
+  },
+  "chronicle_events": 287
+ }
+]

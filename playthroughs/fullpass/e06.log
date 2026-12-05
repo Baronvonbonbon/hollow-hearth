@@ -1,0 +1,702 @@
+# e06 — investigate, short game
+seed 306 · days 20 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > chat thaddeus about family
+    Thaddeus speaks of their own: partner — Opal Y.; family — Mabel H..
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Yarrow, 30, old family; by nature sociable, hot_tempered, timid. What they want, if you ask: to be loved by the whole valley.
+[D01 08h] > treat reuben
+    you stand Reuben a drink; they warm to you. (£18.0 left)
+[D01 08h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Yarrow, 30, old family; by nature sociable, hot_tempered, timid. What they want, if you ask: to be loved by the whole valley.
+[D01 08h] > chat ambrose about friends
+    Ambrose counts as friends: Agnes, Silas.
+[D01 09h] > treat silas
+    you stand Silas a drink; they warm to you. (£16.0 left)
+[D01 09h] > chat opal s. about friends
+    Opal S. keeps mostly to themselves.
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D01 10h] > chat opal s. about work
+    Opal S. is homemaker — the days keep themselves.
+[D01 10h] > treat mabel h.
+    you stand Mabel H. a drink; they warm to you. (£14.0 left)
+[D01 11h] > chat mabel h. about work
+    Mabel H. is homemaker — the days keep themselves.
+[D01 11h] > chat reuben about past
+    Reuben waves it away. “Old stories, for old friends.”
+[D01 12h] > treat nan
+    you stand Nan a drink; they warm to you. (£12.0 left)
+[D01 12h] > chat lottie about past
+    Lottie waves it away. “Old stories, for old friends.”
+[D01 12h] > eat
+    a hot meal (£1.5). Hunger 87%; £10.5 left.
+[D01 13h] > treat cordelia
+    you stand Cordelia a drink; they warm to you. (£8.5 left)
+[D01 13h] > chat lottie about family
+    Lottie speaks of their own: family — Susannah.
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+[D01 14h] > chat lottie about life
+    Lottie talks easily of themselves: Lottie Pike, 80, old family; by nature lazy, devout; keeps with the Church. What they want, if you ask: a quiet corner to call their own.
+    ! word about town: Bad blood hardens: Ambrose and Lottie are enemies now.
+[D01 14h] > treat lottie
+    you stand Lottie a drink; they warm to you. (£6.5 left)
+[D01 15h] > chat wren about life
+    Wren talks easily of themselves: Wren Ashby, 74, old family; by nature lazy, secretive. What they want, if you ask: a quiet corner to call their own.
+[D01 15h] > chat nan about friends
+    Nan keeps mostly to themselves.
+[D01 16h] > treat lottie
+    you stand Lottie a drink; they warm to you. (£4.5 left)
+[D01 16h] > chat hattie b. about friends
+    Hattie B. keeps mostly to themselves.
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+[D01 16h] > chat nan about work
+    Nan is convalescent — the days keep themselves.
+[D01 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £10.5 in your pocket.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+    ! Cordelia takes you aside: a hard week — could you lend £6.4? (lend cordelia)
+[D02 07h] > eat
+    a hot meal (£1.5). Hunger 64%; £9.0 left.
+[D02 07h] > treat cordelia
+    you stand Cordelia a drink; they warm to you. (£7.0 left)
+    ! word about town: Ezra Dell has taken ill and keeps to bed.
+[D02 08h] > chat thaddeus about friends
+    Thaddeus counts as friends: Jasper L..
+[D02 08h] > chat hattie b. about work
+    Hattie B. is child — the days keep themselves.
+[D02 09h] > treat clara
+    you stand Clara a drink; they warm to you. (£5.0 left)
+[D02 09h] > chat clara about work
+    Clara is postman at the Post Office, 07:00–15:00 most days.
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D02 10h] > chat agnes b. about past
+    Agnes B. waves it away. “Old stories, for old friends.”
+[D02 10h] > treat reuben
+    you stand Reuben a drink; they warm to you. (£3.0 left)
+[D02 10h] > chat agnes b. about past
+    Agnes B. waves it away. “Old stories, for old friends.”
+[D02 11h] > chat cordelia about family
+    Cordelia speaks of their own: family — Mabel H.; family — Jasper L..
+[D02 11h] > treat mabel m.
+    you stand Mabel M. a drink; they warm to you. (£1.0 left)
+[D02 12h] > chat wren about family
+    Wren has no kin in the valley to speak of.
+[D02 12h] > chat mabel h. about life
+    Mabel H. talks easily of themselves: Mabel Harrow, 24, newcomer; by nature honest, gloomy, cunning. What they want, if you ask: to be loved by the whole valley.
+[D02 13h] > treat clara
+    a round costs £2 — you haven't got it.
+[D02 13h] > chat ezra c. about friends
+    Ezra C. counts as friends: Opal Y..
+    ! word about town: Bad blood hardens: Reuben and Agnes are enemies now.
+[D02 13h] > chat agnes b. about work
+    Agnes B. is child — the days keep themselves.
+[D02 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 57%.
+[D02 14h] > chat ambrose about family
+    Ambrose speaks of their own: family — Josiah.
+[D02 15h] > chat opal y. about life
+    Opal Y. talks easily of themselves: Opal Yarrow, 34, newcomer; by nature cunning, timid; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D02 15h] > treat reuben
+    a round costs £2 — you haven't got it.
+[D02 15h] > chat wren about friends
+    Wren counts as friends: Opal V., Reuben.
+[D02 16h] > chat cordelia about work
+    Cordelia is child — the days keep themselves.
+[D02 16h] > treat amos
+    a round costs £2 — you haven't got it.
+[D02 16h] > chat cordelia about past
+    Cordelia waves it away. “Old stories, for old friends.”
+[D02 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £7.0 in your pocket.
+      overheard, from Nan: “Jasper Thorn had a bitter quarrel with Susannah Pike near the crossroads, after dark”
+    ! word about town: Bad blood hardens: Opal S. and Jasper T. are enemies now.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Mabel H. betrayed a secret Cordelia had confided.
+    ! word about town: Amos betrayed a secret Agnes had confided.
+[D02 22h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! Reuben asks a kindness: carry a parcel to Lottie when you can. (deliver lottie)
+[D03 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £5.5 left.
+[D03 06h] > chat mabel h. about friends
+    Mabel H. keeps mostly to themselves.
+[D03 07h] > chat agnes about work
+    Agnes is farmer at the Fields, 06:00–18:00 most days.
+[D03 07h] > treat agnes
+    you stand Agnes a drink; they warm to you. (£3.5 left)
+[D03 08h] > chat susannah about work
+    Susannah is blacksmith at the Smithy, 07:00–17:00 most days.
+[D03 08h] > chat amos about past
+    Amos waves it away. “Old stories, for old friends.”
+[D03 09h] > eat
+    a hot meal (£1.5). Hunger 87%; £2.0 left.
+[D03 09h] > chat opal s. about life
+    Opal S. talks easily of themselves: Opal Sedge, 33, newcomer; by nature proud, hot_tempered. What they want, if you ask: a family of their own.
+    ! word about town: Opal Y. betrayed a secret Thaddeus had confided.
+[D03 10h] > chat wren about friends
+    Wren counts as friends: Opal V., Josiah, Reuben.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D03 10h] > treat josiah
+    you stand Josiah a drink; they warm to you. (£0.0 left)
+[D03 10h] > chat mabel h. about friends
+    Mabel H. keeps mostly to themselves.
+[D03 11h] > chat lottie about work
+    Lottie is retired — the days keep themselves.
+[D03 11h] > treat josiah
+    a round costs £2 — you haven't got it.
+[D03 11h] > chat wren about past
+    Wren waves it away. “Old stories, for old friends.”
+[D03 12h] > chat josiah about family
+    Josiah speaks of their own: partner — Susannah; family — Ambrose; family — Hattie B.; family — Agnes B..
+[D03 12h] > treat cordelia
+    a round costs £2 — you haven't got it.
+[D03 12h] > chat opal v. about life
+    Opal V. talks easily of themselves: Opal Vane, 45, old family; by nature gossipy, curious, cheerful; keeps with the Watch. What they want, if you ask: to be loved by the whole valley.
+[D03 13h] > chat clara about friends
+    Clara keeps mostly to themselves.
+[D03 13h] > treat mabel m.
+    a round costs £2 — you haven't got it.
+[D03 13h] > chat josiah about work
+    Josiah is homemaker — the days keep themselves.
+[D03 14h] > chat reuben about past
+    Reuben waves it away. “Old stories, for old friends.”
+[D03 14h] > treat hattie b.
+    a round costs £2 — you haven't got it.
+[D03 14h] > chat mabel m. about family
+    Mabel M. speaks of their own: family — Nan; partner — Reuben; family — Alden.
+[D03 15h] > chat cordelia about life
+    Cordelia talks easily of themselves: Cordelia Larch, 2, newcomer; by nature secretive, gossipy. What they want, if you ask: a family of their own.
+[D03 15h] > treat opal y.
+    a round costs £2 — you haven't got it.
+[D03 15h] > chat mabel m. about friends
+    Mabel M. counts as friends: Ezra D., Josiah.
+[D03 16h] > chat thaddeus about work
+    Thaddeus is schoolteacher at the Schoolhouse, 08:00–15:00 most days.
+[D03 16h] > treat ambrose
+    a round costs £2 — you haven't got it.
+[D03 16h] > chat hattie b. about past
+    Hattie B. waves it away. “Old stories, for old friends.”
+[D03 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.0 in your pocket.
+    ! word about town: Josiah betrayed a secret Ambrose had confided.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ambrose will not forgive Josiah — and has begun to talk.
+[D04 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £4.5 left.
+[D04 07h] > chat jasper s. about past
+    Jasper S. waves it away. “Old stories, for old friends.”
+[D04 08h] > treat jasper s.
+    you stand Jasper S. a drink; they warm to you. (£2.5 left)
+[D04 08h] > chat mabel m. about past
+    Mabel M. waves it away. “Old stories, for old friends.”
+[D04 09h] > chat silas about family
+    Silas speaks of their own: partner — Jasper T..
+[D04 09h] > treat hattie c.
+    you stand Hattie C. a drink; they warm to you. (£0.5 left)
+[D04 10h] > eat
+    no coin — you make do with scraps and charity. Hunger 58%.
+[D04 10h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Yarrow, 30, old family; by nature sociable, hot_tempered, timid. What they want, if you ask: to be loved by the whole valley.
+[D04 11h] > treat agnes b.
+    a round costs £2 — you haven't got it.
+[D04 11h] > chat cordelia about friends
+    Cordelia counts as friends: Edith, Mabel M., Agnes.
+[D04 11h] > chat agnes b. about work
+    Agnes B. is child — the days keep themselves.
+[D04 12h] > treat agnes
+    a round costs £2 — you haven't got it.
+[D04 12h] > chat lottie about past
+    Lottie waves it away. “Old stories, for old friends.”
+[D04 12h] > chat alden about family
+    Alden speaks of their own: family — Mabel M.; family — Reuben.
+[D04 13h] > treat reuben
+    a round costs £2 — you haven't got it.
+[D04 13h] > chat hattie b. about life
+    Hattie B. talks easily of themselves: Hattie Bram, 8, old family; by nature secretive, warm. What they want, if you ask: a family of their own.
+[D04 13h] > chat hattie b. about friends
+    Hattie B. counts as friends: Jasper T., Wren.
+[D04 14h] > treat reuben
+    a round costs £2 — you haven't got it.
+[D04 14h] > chat hattie b. about work
+    Hattie B. is child — the days keep themselves.
+[D04 14h] > chat cordelia about past
+    Cordelia waves it away. “Old stories, for old friends.”
+[D04 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 58%.
+[D04 15h] > chat thaddeus about life
+    Thaddeus talks easily of themselves: Thaddeus Harrow, 52, newcomer; by nature gloomy, cunning; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D04 16h] > chat ambrose about friends
+    Ambrose counts as friends: Agnes, Silas.
+[D04 16h] > treat opal y.
+    a round costs £2 — you haven't got it.
+[D04 16h] > chat mabel m. about work
+    Mabel M. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D04 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.5 in your pocket.
+[D04 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ambrose will not forgive Josiah — and has begun to talk.
+[D05 06h] > eat
+    a hot meal (£1.5). Hunger 49%; £5.0 left.
+[D05 06h] > go post
+    you make your way to the Post Office.
+[D05 06h] > search
+    you poke around and find dust.
+[D05 07h] > search
+    you poke around and find dust.
+[D05 08h] > go tavern
+    you make your way to the Tavern.
+[D05 09h] > eat
+    a hot meal (£1.5). Hunger 86%; £3.5 left.
+[D05 09h] > chat nan about past
+    Nan waves it away. “Old stories, for old friends.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Opal V. betrayed a secret Edith had confided.
+[D05 10h] > chat alden about family
+    Alden speaks of their own: family — Mabel M.; family — Reuben.
+[D05 10h] > treat lottie
+    you stand Lottie a drink; they warm to you. (£1.5 left)
+[D05 11h] > chat lottie about family
+    Lottie speaks of their own: family — Susannah.
+[D05 11h] > chat ambrose about life
+    Ambrose talks easily of themselves: Ambrose Bram, 20, old family; by nature hot_tempered, cheerful; keeps with the Market. What they want, if you ask: a family of their own.
+[D05 12h] > treat hattie b.
+    a round costs £2 — you haven't got it.
+[D05 12h] > chat agnes b. about friends
+    Agnes B. counts as friends: Lottie, Reuben, Wren.
+[D05 12h] > chat mabel h. about work
+    Mabel H. is homemaker — the days keep themselves.
+[D05 13h] > treat reuben
+    a round costs £2 — you haven't got it.
+[D05 13h] > chat alden about past
+    Alden waves it away. “Old stories, for old friends.”
+    ! word about town: Alden betrayed a secret Mabel M. had confided.
+[D05 13h] > chat opal v. about family
+    Opal V. speaks of their own: family — Edith; family — Hattie V..
+[D05 14h] > treat mabel h.
+    a round costs £2 — you haven't got it.
+[D05 14h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Yarrow, 30, old family; by nature sociable, hot_tempered, timid. What they want, if you ask: to be loved by the whole valley.
+[D05 14h] > chat amos about friends
+    Amos counts as friends: Hattie B..
+[D05 15h] > treat mabel m.
+    a round costs £2 — you haven't got it.
+[D05 15h] > chat ambrose about work
+    Ambrose is baker at the Bakery, 05:00–13:00 most days.
+[D05 15h] > chat ambrose about past
+    Ambrose waves it away. “Old stories, for old friends.”
+[D05 16h] > treat hattie b.
+    a round costs £2 — you haven't got it.
+[D05 16h] > chat opal y. about family
+    Opal Y. speaks of their own: family — Barnaby; partner — Thaddeus; family — Reuben.
+[D05 16h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Yarrow, 30, old family; by nature sociable, hot_tempered, timid. What they want, if you ask: to be loved by the whole valley.
+[D05 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £7.5 in your pocket.
+      overheard, from Nan: “Thaddeus Harrow was heard threatening Opal V. near the old bridge, late one evening”
+      you are TRUSTED at the barkeep's work now — better wages, and doors open a little wider.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Mabel M. will not forgive Alden — and has begun to talk.
+    ! You never helped Cordelia. It is remembered.
+[D06 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £6.0 left.
+[D06 07h] > go post
+    you make your way to the Post Office.
+[D06 07h] > search
+    you poke around and find dust.
+[D06 08h] > search
+    you poke around and find dust.
+[D06 09h] > search
+    you poke around and find dust.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D06 10h] > go tavern
+    you make your way to the Tavern.
+[D06 11h] > eat
+    a hot meal (£1.5). Hunger 83%; £4.5 left.
+[D06 11h] > go mill
+    you make your way to the Mill.
+[D06 12h] > ask jasper s. about case
+    there is no case that you know of.
+[D06 12h] > go post
+    you make your way to the Post Office.
+[D06 12h] > search
+    you poke around and find dust.
+[D06 13h] > search
+    you poke around and find dust.
+[D06 14h] > search
+    you poke around and find dust.
+[D06 15h] > search
+    you poke around and find dust.
+[D06 16h] > search
+    you poke around and find dust.
+[D06 17h] > go Tavern
+    you make your way to the Tavern.
+[D06 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £11.0 in your pocket.
+[D06 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 6%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Reuben. It is remembered.
+    ! Nan asks a kindness: carry a parcel to Reuben when you can. (deliver reuben)
+[D07 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £17.5 in your pocket.
+      overheard, from Nan: “Opal Sedge came to blows with Agnes B. near the crossroads, Sunday night”
+    ! word about town: Bad blood hardens: Opal L. and Ambrose are enemies now.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Words were had between Reuben and Agnes at the choir — the room went quiet.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D07 22h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £8 to the tavern keeper. £9.5 left.
+[D08 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £8.0 left.
+[D08 07h] > ask agnes about case
+    there is no case that you know of.
+    ! word about town: Agnes betrayed a secret Cordelia S. had confided.
+[D08 07h] > go post
+    you make your way to the Post Office.
+[D08 07h] > search
+    you poke around and find dust.
+[D08 08h] > search
+    you poke around and find dust.
+[D08 09h] > go tavern
+    you make your way to the Tavern.
+[D08 10h] > eat
+    a hot meal (£1.5). Hunger 84%; £6.5 left.
+[D08 10h] > ask opal l. about case
+    there is no case that you know of.
+[D08 11h] > go mill
+    you make your way to the Mill.
+[D08 11h] > ask jasper s. about case
+    there is no case that you know of.
+[D08 12h] > go post
+    you make your way to the Post Office.
+[D08 12h] > search
+    you poke around and find dust.
+[D08 13h] > search
+    you poke around and find dust.
+[D08 14h] > search
+    you poke around and find dust.
+[D08 15h] > search
+    you poke around and find dust.
+[D08 16h] > search
+    you poke around and find dust.
+[D08 17h] > go Tavern
+    you make your way to the Tavern.
+[D08 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £14.6 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D08 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ambrose will not forgive Josiah — and has begun to talk.
+    ! word about town: Mabel M. will not forgive Alden — and has begun to talk.
+    ! Agnes B. takes you aside: a hard week — could you lend £7.7? (lend agnes b.)
+    ! word about town: Ezra Dell has died in the night.
+[D09 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £13.1 left.
+[D09 08h] > go mill
+    you make your way to the Mill.
+[D09 08h] > ask jasper s. about case
+    there is no case that you know of.
+[D09 09h] > go post
+    you make your way to the Post Office.
+[D09 09h] > search
+    you poke around and find dust.
+[D09 10h] > go tavern
+    you make your way to the Tavern.
+[D09 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £11.6 left.
+[D09 11h] > go post
+    you make your way to the Post Office.
+[D09 11h] > search
+    you poke around and find dust.
+[D09 12h] > search
+    you poke around and find dust.
+[D09 13h] > search
+    you poke around and find dust.
+[D09 14h] > search
+    you poke around and find dust.
+[D09 15h] > search
+    you poke around and find dust.
+[D09 16h] > search
+    you poke around and find dust.
+[D09 17h] > go Tavern
+    you make your way to the Tavern.
+[D09 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £19.7 in your pocket.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Opal V. takes Josiah in hand over Hattie C. — bound over and watched. The menace is checked before it could come to its worst.
+[D10 07h] > eat
+    a hot meal (£1.5). Hunger 53%; £18.2 left.
+[D10 08h] > ask edith about case
+    there is no case that you know of.
+[D10 08h] > go post
+    you make your way to the Post Office.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D10 09h] > search
+    you poke around and find dust.
+[D10 10h] > search
+    you poke around and find dust.
+[D10 11h] > search
+    you poke around and find dust.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go tavern
+    you make your way to the Tavern.
+[D10 12h] > eat
+    a hot meal (£1.5). Hunger 84%; £16.7 left.
+[D10 13h] > go mill
+    you make your way to the Mill.
+[D10 13h] > go store
+    you make your way to the General Store.
+[D10 13h] > search
+    you poke around and find dust.
+[D10 14h] > search
+    you poke around and find dust.
+[D10 15h] > search
+    you poke around and find dust.
+[D10 16h] > search
+    you poke around and find dust.
+[D10 17h] > go Tavern
+    you make your way to the Tavern.
+[D10 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £24.8 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Words were had between Agnes and Reuben at the dance — the room went quiet.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D10 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ambrose will not forgive Josiah — and has begun to talk.
+    ! word about town: Mabel M. will not forgive Alden — and has begun to talk.
+    ! You never helped Nan. It is remembered.
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 58%; £23.3 left.
+[D11 08h] > go post
+    you make your way to the Post Office.
+[D11 08h] > search
+    you poke around and find dust.
+[D11 09h] > search
+    you poke around and find dust.
+[D11 10h] > search
+    you poke around and find dust.
+[D11 11h] > search
+    you poke around and find dust.
+[D11 12h] > search
+    you poke around and find dust.
+[D11 13h] > go tavern
+    you make your way to the Tavern.
+[D11 13h] > eat
+    a hot meal (£1.5). Hunger 84%; £21.8 left.
+[D11 14h] > go post
+    you make your way to the Post Office.
+[D11 14h] > search
+    you poke around and find dust.
+[D11 15h] > search
+    you poke around and find dust.
+[D11 16h] > search
+    you poke around and find dust.
+[D11 17h] > go Tavern
+    you make your way to the Tavern.
+[D11 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £28.3 in your pocket.
+    ! word about town: Barnaby betrayed a secret Reuben had confided.
+[D11 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben will not forgive Barnaby — and has begun to talk.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 66%; £26.8 left.
+[D12 07h] > go post
+    you make your way to the Post Office.
+[D12 07h] > search
+    you poke around and find dust.
+[D12 08h] > search
+    you poke around and find dust.
+[D12 09h] > search
+    you poke around and find dust.
+[D12 10h] > search
+    you poke around and find dust.
+[D12 11h] > search
+    you poke around and find dust.
+[D12 12h] > search
+    you poke around and find dust.
+[D12 13h] > search
+    you poke around and find dust.
+[D12 14h] > go tavern
+    you make your way to the Tavern.
+[D12 15h] > eat
+    a hot meal (£1.5). Hunger 84%; £25.3 left.
+[D12 15h] > go mill
+    you make your way to the Mill.
+[D12 16h] > ask jasper s. about case
+    there is no case that you know of.
+[D12 16h] > go post
+    you make your way to the Post Office.
+[D12 16h] > search
+    you poke around and find dust.
+[D12 17h] > go Tavern
+    you make your way to the Tavern.
+[D12 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £31.8 in your pocket.
+      you have MASTERED the barkeep's trade — the wage of it, and everything the work lets you see.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D12 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 22%.
+    ! You never helped Agnes B.. It is remembered.
+    ! Opal V. asks a kindness: carry a parcel to Nan when you can. (deliver nan)
+[D13 07h] > eat
+    a hot meal (£1.5). Hunger 70%; £30.3 left.
+    ! word about town: Opal Y. betrayed a secret Barnaby had confided.
+[D13 07h] > go mill
+    you make your way to the Mill.
+[D13 08h] > go store
+    you make your way to the General Store.
+[D13 08h] > search
+    you poke around and find dust.
+[D13 09h] > search
+    you poke around and find dust.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D13 10h] > search
+    you poke around and find dust.
+[D13 11h] > search
+    you poke around and find dust.
+[D13 12h] > search
+    you poke around and find dust.
+[D13 13h] > search
+    you poke around and find dust.
+[D13 14h] > search
+    you poke around and find dust.
+[D13 15h] > search
+    you poke around and find dust.
+[D13 16h] > go tavern
+    you make your way to the Tavern.
+[D13 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £28.8 left.
+[D13 16h] > go mill
+    you make your way to the Mill.
+[D13 17h] > go Tavern
+    you make your way to the Tavern.
+[D13 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £39.0 in your pocket.
+      the slate never lies: “The tavern's books know: Mabel M. lent Josiah £16.7 in a hard week.”
+      the slate never lies: “The tavern's books know: Jasper T. lent Lottie £20.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Jasper L. lent Amos £22.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Mabel M. lent Amos £8.4 in a hard week.”
+[D13 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 26%.
+    ! word about town: Mabel M. will not forgive Alden — and has begun to talk.
+    ! word about town: Reuben will not forgive Barnaby — and has begun to talk.
+    ! word about town: Opal V. takes Opal S. in hand over Thaddeus — bound over and watched. The menace is checked before it could come to its worst.
+[D14 07h] > eat
+    a hot meal (£1.5). Hunger 74%; £37.5 left.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 14 Sun 08:00 (spring) — the Tavern
+  energy 98%  hunger 74%  spirits 0%  (worn down — your memory for detail suffers)
+  £37.5; standing 57; trade: master barkeep (17–22 at the Tavern)
+  living in a room at the Tavern
+  rent £8 due in 1 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 1 Mon 14:10 [feud] Bad blood hardens: Ambrose and Lottie are enemies now.
+  Day 2 Tue 08:00 [event] Ezra Dell has taken ill and keeps to bed.
+  Day 2 Tue 13:30 [feud] Bad blood hardens: Reuben and Agnes are enemies now.
+  Day 2 Tue 17:40 [feud] Bad blood hardens: Opal S. and Jasper T. are enemies now.
+  Day 2 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 2 Tue 18:00 [betrayal] Mabel H. betrayed a secret Cordelia had confided.
+  Day 2 Tue 18:40 [betrayal] Amos betrayed a secret Agnes had confided.
+  Day 3 Wed 09:50 [betrayal] Opal Y. betrayed a secret Thaddeus had confided.
+  Day 3 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 3 Wed 18:00 [betrayal] Josiah betrayed a secret Ambrose had confided.
+  Day 3 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 4 Thu 00:00 [event] Ambrose will not forgive Josiah — and has begun to talk.
+  Day 5 Fri 00:00 [event] Ambrose will not forgive Josiah — and has begun to talk.
+  Day 5 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 5 Fri 10:00 [betrayal] Opal V. betrayed a secret Edith had confided.
+  Day 5 Fri 13:10 [betrayal] Alden betrayed a secret Mabel M. had confided.
+  Day 5 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 6 Sat 00:00 [event] Mabel M. will not forgive Alden — and has begun to talk.
+  Day 6 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 7 Sun 07:40 [feud] Bad blood hardens: Opal L. and Ambrose are enemies now.
+  Day 7 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 7 Sun 18:50 [event] Words were had between Reuben and Agnes at the choir — the room went quiet.
+  Day 8 Mon 07:00 [betrayal] Agnes betrayed a secret Cordelia S. had confided.
+  Day 9 Tue 00:00 [event] Ambrose will not forgive Josiah — and has begun to talk.
+  Day 9 Tue 00:00 [event] Mabel M. will not forgive Alden — and has begun to talk.
+  Day 9 Tue 04:00 [death] Ezra Dell has died in the night.
+  Day 9 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 10 Wed 00:00 [event] Opal V. takes Josiah in hand over Hattie C. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 10 Wed 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 10 Wed 12:00 [event] The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 10 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 10 Wed 19:50 [event] Words were had between Agnes and Reuben at the dance — the room went quiet.
+  Day 11 Thu 00:00 [event] Ambrose will not forgive Josiah — and has begun to talk.
+  Day 11 Thu 00:00 [event] Mabel M. will not forgive Alden — and has begun to talk.
+  Day 11 Thu 20:10 [betrayal] Barnaby betrayed a secret Reuben had confided.
+  Day 12 Fri 00:00 [event] Reuben will not forgive Barnaby — and has begun to talk.
+  Day 12 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 12 Fri 22:10 [event] Rue is spoken of now as Master of the Trade.
+  Day 13 Sat 07:30 [betrayal] Opal Y. betrayed a secret Barnaby had confided.
+  Day 13 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 14 Sun 00:00 [event] Mabel M. will not forgive Alden — and has begun to talk.
+  Day 14 Sun 00:00 [event] Reuben will not forgive Barnaby — and has begun to talk.
+  Day 14 Sun 00:00 [event] Opal V. takes Opal S. in hand over Thaddeus — bound over and watched. The menace is checked before it could come to its worst.

@@ -1,0 +1,2139 @@
+# e27 — family (court, wed, children)
+seed 327 · days 60 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > go Office
+    you make your way to the Post Office.
+[D01 08h] > status
+    Day 1 Mon 08:00 (spring) — the Post Office
+      energy 96%  hunger 58%  spirits 60%
+      £20.0; standing 44; trade: barkeep (17–22 at the Tavern)
+      living in a room at the Tavern
+      rent £8 due in 7 day(s)
+[D01 08h] > court jasper w.
+    Jasper W. deflects it kindly — they hardly know you. (warm them up first)
+[D01 08h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D01 08h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D01 09h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£16.0 left)
+[D01 09h] > court jasper w.
+    Jasper W. deflects it kindly — they hardly know you. (warm them up first)
+[D01 09h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D01 09h] > chat jasper w. about past
+    Jasper W. waves it away. “Old stories, for old friends.”
+[D01 10h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£12.0 left)
+[D01 10h] > court jasper w.
+    Jasper W. deflects it kindly — they hardly know you. (warm them up first)
+[D01 11h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D01 11h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+[D01 11h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£8.0 left)
+[D01 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D01 12h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D01 12h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+[D01 12h] > go tavern
+    you make your way to the Tavern.
+[D01 13h] > eat
+    a hot meal (£1.5). Hunger 87%; £6.5 left.
+[D01 13h] > go Office
+    you make your way to the Post Office.
+[D01 13h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+[D01 14h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£2.5 left)
+[D01 14h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D01 15h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D01 15h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  0/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  3/6 to next
+[D01 15h] > go Square
+    you make your way to the Market Square.
+[D01 15h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D01 16h] > go cottage
+    you make your way to the Tavern.
+[D01 16h] > go cottage
+    you make your way to the Tavern.
+[D01 16h] > go cottage
+    you make your way to the Tavern.
+[D01 16h] > go cottage
+    you make your way to the Tavern.
+[D01 16h] > go cottage
+    you make your way to the Tavern.
+[D01 16h] > go cottage
+    you make your way to the Tavern.
+[D01 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £8.5 in your pocket.
+      overheard, from Florence T.: “Nan Vane was seen arguing with Jasper Wick near the mill, Sunday night”
+    ! word about town: Winifred betrayed a secret Verity had confided.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £7.0 left.
+[D02 07h] > go Square
+    you make your way to the Market Square.
+[D02 07h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£3.0 left)
+[D02 08h] > go cottage
+    you make your way to the Tavern.
+    ! word about town: Agnes Bram has taken ill and keeps to bed.
+[D02 08h] > go cottage
+    you make your way to the Tavern.
+[D02 08h] > go cottage
+    you make your way to the Tavern.
+[D02 08h] > go cottage
+    you make your way to the Tavern.
+[D02 08h] > go cottage
+    you make your way to the Tavern.
+[D02 08h] > go cottage
+    you make your way to the Tavern.
+[D02 09h] > go Office
+    you make your way to the Post Office.
+[D02 09h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D02 09h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+    ! word about town: Nan betrayed a secret Jasper M. had confided.
+[D02 09h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      AN ACQUAINTANCE — a face you know
+          Jasper W.
+[D02 09h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+    ! word about town: Josiah betrayed a secret Alden C. had confided.
+[D02 10h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D02 10h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D02 10h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D02 11h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+    ! word about town: Alden C. betrayed a secret Opal had confided.
+[D02 11h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D02 11h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D02 12h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D02 12h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Jasper W. reckons you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D02 12h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D02 12h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D02 13h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D02 13h] > chat jasper w. about past
+    Jasper W. waves it away. “Old stories, for old friends.”
+[D02 13h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D02 13h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D02 14h] > go tavern
+    you make your way to the Tavern.
+[D02 14h] > eat
+    a hot meal (£1.5). Hunger 85%; £1.5 left.
+[D02 15h] > go Office
+    you make your way to the Post Office.
+[D02 15h] > go Tavern
+    you make your way to the Tavern.
+[D02 15h] > treat jasper w.
+    a round costs £2 — you haven't got it.
+[D02 15h] > chat jasper w. about past
+    Jasper W. waves it away. “Old stories, for old friends.”
+[D02 16h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D02 16h] > aspirations
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Master of the Trade  (1/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          · be trusted at it
+          · master it
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (1/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (0/3)  — There is something wrong in the valley. See it through.
+          · a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+[D02 16h] > treat jasper w.
+    a round costs £2 — you haven't got it.
+[D02 16h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+[D02 16h] > go cottage
+    you make your way to the Tavern.
+[D02 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £7.5 in your pocket.
+      overheard, from Barnaby: “Mabel Marsh was heard threatening Elias C. near the old bridge, late one evening”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Elias S. betrayed a secret Cordelia R. had confided.
+[D02 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 22%.
+    ! word about town: Agnes Bram has died in the night.
+[D03 07h] > eat
+    a hot meal (£1.5). Hunger 70%; £6.0 left.
+[D03 07h] > go cottage
+    you make your way to the Tavern.
+[D03 07h] > go cottage
+    you make your way to the Tavern.
+[D03 07h] > go cottage
+    you make your way to the Tavern.
+[D03 08h] > go cottage
+    you make your way to the Tavern.
+[D03 08h] > go Office
+    you make your way to the Post Office.
+[D03 08h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D03 08h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D03 08h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D03 09h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£2.0 left)
+[D03 09h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D03 10h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D03 10h] > chat jasper w. about past
+    Jasper W. waves it away. “Old stories, for old friends.”
+[D03 10h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D03 10h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D03 11h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D03 11h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D03 11h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+[D03 11h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D03 12h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D03 12h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+    ! ✦ 'Beloved of the Valley' — you make a true friend.
+    ! ✦ Jasper W. reckons you've the makings of it — 'Beloved of the Valley'. Set your heart on it? (aspire beloved)
+    ! ♥ Jasper W. is now a friend — they'll pass you the time, and a kindness.
+[D03 13h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D03 13h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D03 13h] > go cottage
+    you make your way to the Tavern.
+[D03 13h] > go cottage
+    you make your way to the Tavern.
+[D03 14h] > go cottage
+    you make your way to the Tavern.
+[D03 14h] > go cottage
+    you make your way to the Tavern.
+[D03 14h] > go cottage
+    you make your way to the Tavern.
+[D03 14h] > go cottage
+    you make your way to the Tavern.
+[D03 14h] > go Office
+    you make your way to the Post Office.
+[D03 15h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D03 15h] > go tavern
+    you make your way to the Tavern.
+[D03 15h] > eat
+    a hot meal (£1.5). Hunger 85%; £0.5 left.
+[D03 16h] > go Square
+    you make your way to the Market Square.
+[D03 16h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D03 17h] > go Tavern
+    you make your way to the Tavern.
+[D03 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.5 in your pocket.
+      overheard, from Florence T.: “Jasper Marsh has a secret: a private shame near Jasper Marsh's cottage, once”
+      overheard, from Florence T.: “Opal Culpepper had a bitter quarrel with a private shame near Alden Coombe's cottage, Sunday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Susannah betrayed a secret Hattie had confided.
+[D03 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 26%.
+    ! ♥ Jasper W. sought you out to ask you along of an evening — glad of you. (bonds)
+[D04 07h] > eat
+    a hot meal (£1.5). Hunger 75%; £5.0 left.
+[D04 07h] > go Office
+    you make your way to the Post Office.
+[D04 08h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D04 08h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£1.0 left)
+[D04 08h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D04 08h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D04 09h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D04 09h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D04 09h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+    ! word about town: Verity betrayed a secret Winifred had confided.
+[D04 10h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D04 10h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+[D04 10h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D04 10h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D04 11h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D04 11h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+[D04 11h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D04 11h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D04 12h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D04 12h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+[D04 13h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D04 13h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D04 13h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D04 13h] > chat jasper w. about past
+    Jasper W. tells it slowly: “Jasper W. moved to the valley 7 years ago.”
+[D04 14h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D04 14h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D04 14h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D04 14h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D04 15h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D04 15h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D04 15h] > go Tavern
+    you make your way to the Tavern.
+[D04 16h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+[D04 16h] > eat
+    no coin — you make do with scraps and charity. Hunger 58%.
+    ! word about town: Josiah betrayed a secret Alden C. had confided.
+[D04 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £7.0 in your pocket.
+[D04 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! Jasper W. takes you aside — they trust you, and they're uneasy: “Hattie Harrow has a secret: a private shame near the Market Square, some while ago” (about Hattie)
+[D05 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £5.5 left.
+[D05 07h] > go Fields
+    you make your way to the Fields.
+[D05 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D05 07h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D05 08h] > chat jasper w. about past
+    Jasper W. tells it slowly: “Jasper W. and Cordelia C. have feuded for years.”
+[D05 08h] > go Office
+    you make your way to the Post Office.
+[D05 09h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D05 09h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D05 09h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D05 10h] > go tavern
+    you make your way to the Tavern.
+[D05 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £4.0 left.
+[D05 11h] > go Office
+    you make your way to the Post Office.
+[D05 11h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D05 12h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£0.0 left)
+    ! ✦ 'The Heart of the Town' — you become someone's confidant.
+    ! ✦ Jasper W. reckons you've the makings of it — 'The Heart of the Town'. Set your heart on it? (aspire matchmaker)
+    ! ♥ Jasper W. is now a confidant — they tell you straight, and bring you what they hear.
+[D05 12h] > family
+    YOUR HOUSEHOLD
+      no spouse yet (court / propose)
+      no children yet — you'd want a spouse to raise a child with, first.
+[D05 12h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D05 12h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D05 13h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D05 13h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D05 13h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D05 13h] > chat jasper w. about friends
+    Jasper W. keeps mostly to themselves.
+[D05 14h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D05 14h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D05 14h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D05 14h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D05 15h] > go cottage
+    you make your way to the Tavern.
+[D05 15h] > go cottage
+    you make your way to the Tavern.
+[D05 15h] > go cottage
+    you make your way to the Tavern.
+[D05 16h] > go cottage
+    you make your way to the Tavern.
+[D05 16h] > go cottage
+    you make your way to the Tavern.
+[D05 16h] > go cottage
+    you make your way to the Tavern.
+[D05 16h] > treat jasper w.
+    a round costs £2 — you haven't got it.
+[D05 16h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D05 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.0 in your pocket.
+      you are TRUSTED at the barkeep's work now — better wages, and doors open a little wider.
+    ! word about town: Bad blood hardens: Josiah and Elias are enemies now.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 7%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! A letter comes for you, from Jasper W.. (letters)
+    ! ✦ 'A Bond Beyond Words' — you become someone folk write to.
+    ! ✦ Folk are saying you've the makings of it — 'A Bond Beyond Words'. Set your heart on it? (aspire kinship)
+[D06 07h] > eat
+    a hot meal (£1.5). Hunger 55%; £4.5 left.
+[D06 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D06 07h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 17
+[D06 07h] > go Office
+    you make your way to the Post Office.
+[D06 07h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D06 08h] > chat jasper w. about friends
+    Jasper W. counts as friends: Nan.
+[D06 08h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£0.5 left)
+[D06 08h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D06 09h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D06 09h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+[D06 10h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D06 10h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D06 10h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D06 10h] > chat jasper w. about past
+    Jasper W. has told you what there is to tell.
+[D06 11h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D06 11h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D06 11h] > go tavern
+    you make your way to the Tavern.
+[D06 12h] > eat
+    no coin — you make do with scraps and charity. Hunger 55%.
+[D06 12h] > go Office
+    you make your way to the Post Office.
+[D06 12h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D06 13h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D06 13h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D06 14h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D06 14h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D06 14h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D06 14h] > treasures
+    you keep nothing you'd call a treasure — yet. (folk give tokens to those they're fond of; try 'give' in turn)
+[D06 14h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D06 14h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D06 15h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+    ! word about town: Florence T. betrayed a secret Prudence had confided.
+[D06 15h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+[D06 15h] > go Fields
+    you make your way to the Fields.
+[D06 16h] > go tavern
+    you make your way to the Tavern.
+[D06 16h] > eat
+    no coin — you make do with scraps and charity. Hunger 56%.
+[D06 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £8.6 in your pocket.
+      overheard, from Barnaby P.: “Mabel Marsh came to blows with Reuben C. near the tavern's back room, at first light”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D06 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D07 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £15.1 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Alden C. betrayed a secret Opal had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 22h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £8 to the tavern keeper. £7.1 left.
+[D08 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £5.6 left.
+[D08 06h] > go Square
+    you make your way to the Market Square.
+[D08 06h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D08 06h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£1.6 left)
+[D08 07h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D08 07h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: spring
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D08 07h] > chat jasper w. about past
+    Jasper W. tells it slowly: “Jasper W. confronted Jasper A. over the talk going round.”
+    ! ♥ Jasper W. is now a bosom friend — they'll vouch for you, and warn you of harm.
+[D08 08h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D08 08h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D08 08h] > go tavern
+    you make your way to the Tavern.
+[D08 08h] > eat
+    a hot meal (£1.5). Hunger 85%; £0.1 left.
+[D08 09h] > go Office
+    you make your way to the Post Office.
+[D08 09h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D08 10h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D08 10h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D08 10h] > go cottage
+    you make your way to the Tavern.
+[D08 11h] > go cottage
+    you make your way to the Tavern.
+[D08 11h] > go cottage
+    you make your way to the Tavern.
+[D08 11h] > go cottage
+    you make your way to the Tavern.
+[D08 11h] > go Office
+    you make your way to the Post Office.
+[D08 12h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D08 12h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D08 12h] > chat jasper w. about past
+    there is something Jasper W. will not speak of — the talk circles it and lands elsewhere.
+[D08 13h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D08 13h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D08 13h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D08 13h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D08 14h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D08 14h] > folklore
+    THE VALLEY'S LEGENDS  (0/6 known)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+[D08 14h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D08 14h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D08 15h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D08 15h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+    ! word about town: Ezra betrayed a secret Elias S. had confided.
+[D08 15h] > go cottage
+    you make your way to the Tavern.
+[D08 15h] > go cottage
+    you make your way to the Tavern.
+[D08 16h] > go cottage
+    you make your way to the Tavern.
+[D08 16h] > go cottage
+    you make your way to the Tavern.
+[D08 16h] > go cottage
+    you make your way to the Tavern.
+[D08 16h] > go cottage
+    you make your way to the Tavern.
+[D08 16h] > go cottage
+    you make your way to the Tavern.
+[D08 16h] > go cottage
+    you make your way to the Tavern.
+[D08 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £8.2 in your pocket.
+      overheard, from Ezra: “Mabel Marsh came to blows with Cordelia R. near the tavern's back room, late one evening”
+[D08 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! A letter comes for you, from Jasper W.. (letters)
+[D09 06h] > eat
+    a hot meal (£1.5). Hunger 52%; £6.7 left.
+[D09 06h] > go cottage
+    you make your way to the Tavern.
+[D09 06h] > go cottage
+    you make your way to the Tavern.
+[D09 06h] > go cottage
+    you make your way to the Tavern.
+[D09 07h] > go cottage
+    you make your way to the Tavern.
+[D09 07h] > go cottage
+    you make your way to the Tavern.
+[D09 07h] > go cottage
+    you make your way to the Tavern.
+[D09 07h] > go Office
+    you make your way to the Post Office.
+[D09 07h] > casebook
+    CASEBOOK
+    — Mabel Marsh:
+        “Mabel Marsh came to blows with Reuben C. near the tavern's back room, Monday night” (per Thaddeus) [evening of day 2]
+        “Mabel Marsh came to blows with Cordelia R. near the tavern's back room, late one evening” (per Ezra) [evening of day 2]
+        “Mabel Marsh was heard threatening Elias C. near the old bridge, late one evening” (per Barnaby) [night of day 1]
+    — Alden Coombe:
+        “Alden Coombe came to blows with Jasper Wick near the millpond, after dark” (per Barnaby P.) [night of day 1]
+    — Opal Culpepper:
+        “Opal Culpepper had a bitter quarrel with a private shame near Alden Coombe's cottage, Sunday night” (per Florence T.) [evening of day 2]
+    — Jasper Marsh:
+        “Jasper Marsh has a secret: a private shame near Jasper Marsh's cottage, once” (per Florence T.) [morning of day 2]
+    — Hattie Harrow:
+        “Hattie Harrow has a secret: a private shame near the Market Square, some while ago” (per Jasper W.) [evening of day 3]
+[D09 07h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D09 08h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D09 08h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D09 09h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£2.7 left)
+[D09 09h] > go tavern
+    you make your way to the Tavern.
+[D09 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £1.2 left.
+[D09 10h] > go Office
+    you make your way to the Post Office.
+[D09 10h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D09 11h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D09 11h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D09 12h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+    ! word about town: Verity betrayed a secret Barnaby P. had confided.
+[D09 12h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D09 12h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D09 13h] > go cottage
+    you make your way to the Tavern.
+[D09 13h] > go cottage
+    you make your way to the Tavern.
+[D09 13h] > go cottage
+    you make your way to the Tavern.
+[D09 13h] > go cottage
+    you make your way to the Tavern.
+[D09 13h] > go cottage
+    you make your way to the Tavern.
+[D09 14h] > go Office
+    you make your way to the Post Office.
+[D09 14h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D09 14h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D09 15h] > go Tavern
+    you make your way to the Tavern.
+[D09 15h] > board
+    no case on the board.
+[D09 15h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D09 15h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves. (you've said your piece for now — give it a little time before courting them again)
+[D09 16h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D09 16h] > go Square
+    you make your way to the Market Square.
+[D09 16h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D09 16h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D09 17h] > go Tavern
+    you make your way to the Tavern.
+[D09 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £9.3 in your pocket.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D09 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! ♥ Jasper W. sought you out to ask you along of an evening — glad of you. (bonds)
+    ! Jasper W. asks a kindness: carry a parcel to Winifred when you can. (deliver winifred)
+[D10 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £7.8 left.
+[D10 08h] > go Office
+    you make your way to the Post Office.
+[D10 08h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D10 08h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£3.8 left)
+[D10 09h] > court jasper w.
+    a walk, a word, a look held — Jasper W. smiles despite themselves.
+[D10 09h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D10 10h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+[D10 10h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D10 10h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D10 11h] > go tavern
+    you make your way to the Tavern.
+[D10 11h] > eat
+    a hot meal (£1.5). Hunger 85%; £2.3 left.
+[D10 12h] > go Office
+    you make your way to the Post Office.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go square
+    you make your way to the Market Square.
+[D10 12h] > larder
+    Your holding (spring):
+      larder: bare
+[D10 12h] > compete
+    You take your turn at the maypole dance. No prize today, but the doing of it was its own reward — and folk saw you try.
+    ! word about town: Barnaby P. betrayed a secret Verity had confided.
+[D10 14h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Bad blood hardens: Verity and Mabel are enemies now.
+[D10 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 17h] > go Tavern
+    you make your way to the Tavern.
+[D10 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £10.4 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 7%.
+      you wake hungry — best eat before the day runs you down.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Jasper W. takes you aside — they trust you, and they're uneasy: “Jasper Wick has a secret: a private shame near the Post Office, once” (about Jasper W.)
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 55%; £8.9 left.
+[D11 08h] > chat jasper w. about past
+    there is something Jasper W. will not speak of — the talk circles it and lands elsewhere.
+[D11 08h] > go cottage
+    you make your way to the Tavern.
+[D11 08h] > go cottage
+    you make your way to the Tavern.
+[D11 09h] > go cottage
+    you make your way to the Tavern.
+[D11 09h] > go cottage
+    you make your way to the Tavern.
+[D11 09h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D11 09h] > go Office
+    you make your way to the Post Office.
+[D11 09h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D11 10h] > chat jasper w. about work
+    Jasper W. is postman at the Post Office, 07:00–15:00 most days.
+[D11 10h] > give jasper w. a posy
+    you give Jasper W. a posy of wildflowers. Jasper W. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£4.9 left)
+[D11 11h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D11 11h] > treat jasper w.
+    the standing of drinks is done at the Tavern.
+[D11 11h] > chat jasper w. about life
+    Jasper W. talks easily of themselves: Jasper Wick, 41, newcomer; by nature solitary, curious, proud; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+[D11 12h] > go tavern
+    you make your way to the Tavern.
+[D11 12h] > eat
+    a hot meal (£1.5). Hunger 86%; £3.4 left.
+[D11 13h] > go Office
+    you make your way to the Post Office.
+[D11 13h] > propose jasper w.
+    Jasper W. goes still, and gently says not yet. (court them further)
+[D11 13h] > give jasper w. a posy
+    a decent a posy of wildflowers would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D11 13h] > court jasper w.
+    Jasper W.'s eyes stay on you a moment too long. (they would say yes — propose jasper w.)
+[D11 14h] > go cottage
+    you make your way to the Tavern.
+[D11 14h] > go cottage
+    you make your way to the Tavern.
+[D11 14h] > go cottage
+    you make your way to the Tavern.
+[D11 15h] > go cottage
+    you make your way to the Tavern.
+[D11 15h] > go Square
+    you make your way to the Market Square.
+[D11 15h] > chat jasper w. about family
+    Jasper W. has no kin in the valley to speak of.
+[D11 15h] > propose jasper w.
+    Jasper W. says yes. The banns will be read; the town has its happy scandal — and you have a home with Jasper W. in it.
+    ! word about town: Rue and Jasper W. are to be married! The whole valley will drink to it.
+    ! ✦ 'A Roof of My Own' — you take a cottage of your own.
+    ! ✦ 'A Heart to Come Home To' — you win someone's affection.
+    ! ✦ 'A Heart to Come Home To' — you be betrothed.
+    ! word about town: Rue is spoken of now as A Heart to Come Home To.
+    ! ★ ASPIRATION FULFILLED — you are A Heart to Come Home To. The valley will remember it.
+    ! ✦ Folk are saying you've the makings of it — 'A Roof of My Own'. Set your heart on it? (aspire roots)
+[D11 16h] > go tavern
+    you make your way to the Tavern.
+[D11 16h] > child
+    Clara is yours to raise now — you and Jasper W. have opened your home. Raise them well (teach / play).
+    ! ✦ 'A Family Line' — you welcome a child into your household.
+    ! ✦ Jasper W. reckons you've the makings of it — 'A Family Line'. Set your heart on it? (aspire line)
+[D11 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £11.5 in your pocket.
+    ! word about town: Florence T. betrayed a secret Ezra C. had confided.
+    ! word about town: Josiah betrayed a secret Prudence had confided.
+[D11 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+    ! A letter comes for you, from Jasper W.. (letters)
+    ! Jasper W. takes you aside — they trust you, and they're uneasy: “Jasper Ashby has a secret: a private shame near the Post Office, once” (about Jasper A.)
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 61%; £10.0 left.
+[D12 07h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+    ! ✦ 'A Family Line' — you raise them — teach, and play.
+[D12 08h] > child
+    there's a little one to see to already — give it time.
+[D12 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 10h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D12 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 14h] > eat
+    a hot meal (£1.5). Hunger 82%; £8.5 left.
+[D12 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £16.6 in your pocket.
+      you have MASTERED the barkeep's trade — the wage of it, and everything the work lets you see.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D12 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! ♥ Jasper W. sought you out to ask you along of an evening — glad of you. (bonds)
+[D13 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £15.1 left.
+[D13 07h] > child
+    there's a little one to see to already — give it time.
+[D13 07h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D13 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D13 12h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D13 12h] > child
+    there's a little one to see to already — give it time.
+[D13 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 14h] > eat
+    a hot meal (£1.5). Hunger 88%; £13.6 left.
+[D13 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £23.8 in your pocket.
+      the slate never lies: “The tavern's books know: Jasper M. lent Opal M. £17.5 in a hard week.”
+      overheard, from Florence T.: “Jasper Marsh came to blows with Rue near the tavern's back room, late one evening”
+      the slate never lies: “The tavern's books know: Elias lent Barnaby P. £23.7 in a hard week.”
+[D13 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 24%.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! You never helped Jasper W.. It is remembered.
+[D14 07h] > eat
+    a hot meal (£1.5). Hunger 72%; £22.3 left.
+[D14 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 09h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D14 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 11h] > child
+    there's a little one to see to already — give it time.
+[D14 11h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D14 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah betrayed a secret Alden C. had confided.
+[D14 14h] > favors
+    no one is waiting on your kindness just now.
+[D14 14h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D14 14h] > child
+    there's a little one to see to already — give it time.
+[D14 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Ambrose betrayed a secret Verity had confided.
+[D14 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £20.8 left.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £31.0 in your pocket.
+      the slate never lies: “The tavern's books know: Silas lent Ambrose £23.8 in a hard week.”
+      overheard, from Nan: “Mabel Marsh came to blows with Barnaby near the tavern's back room, late one evening”
+      the slate never lies: “The tavern's books know: Opal owes Alden C. a debt of £34.”
+[D14 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 29%.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! Clara takes you aside: a hard week — could you lend £9.3? (lend clara)
+    ! Jasper W. takes you aside — they trust you, and they're uneasy: “Verity Sedge was seen arguing with a private shame near the old bridge, Monday night” (about Verity)
+    ! word about town: Florence D., 78 now, has taken ill and keeps to bed.
+    ! word about town: Thaddeus, 71 now, has taken ill and keeps to bed.
+    ! word about town: Reuben C., 73 now, has taken ill and keeps to bed.
+    ! word about town: Barnaby A. has come to the valley. New face, new talk.
+    ! word about town: Barnaby A. has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 07h] > eat
+    a hot meal (£1.5). Hunger 77%; £29.5 left.
+[D15 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D15 11h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D15 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 14h] > child
+    there's a little one to see to already — give it time.
+[D15 14h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D15 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £37.7 in your pocket.
+      the slate never lies: “The tavern's books know: Silas lent Barnaby P. £21.3 in a hard week.”
+      the slate never lies: “The tavern's books know: Silas lent Elias S. £8.7 in a hard week.”
+[D15 22h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+[D16 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D16 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £36.2 left.
+[D16 06h] > child
+    there's a little one to see to already — give it time.
+[D16 06h] > letters
+    YOUR LETTERS
+      — Jasper W. writes to ask you round — they would be glad of your company soon.
+      — Jasper W. writes to thank you — a kindness of yours has stayed with them, and they wanted you to know it.
+      — Jasper W. writes to thank you — a kindness of yours has stayed with them, and they wanted you to know it.
+[D16 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 08h] > eat
+    a hot meal (£1.5). Hunger 87%; £34.7 left.
+[D16 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 10h] > child
+    there's a little one to see to already — give it time.
+[D16 10h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D16 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 15h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+    ! word about town: Josiah betrayed a secret Ezra C. had confided.
+[D16 15h] > child
+    there's a little one to see to already — give it time.
+[D16 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £44.9 in your pocket.
+      the slate never lies: “The tavern's books know: Wren lent Ezra C. £18 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias lent Silas £9.6 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 22h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Josiah — and has begun to talk.
+    ! A letter comes for you, from Jasper W.. (letters)
+    ! word about town: Thaddeus Dell has died in the night.
+    ! word about town:   Thaddeus Dell's estate (£24.4881) passes to Florence D..
+[D17 06h] > eat
+    a hot meal (£1.5). Hunger 49%; £43.4 left.
+[D17 07h] > child
+    there's a little one to see to already — give it time.
+[D17 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah betrayed a secret Florence T. had confided.
+[D17 11h] > eat
+    a hot meal (£1.5). Hunger 81%; £41.9 left.
+[D17 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 13h] > child
+    there's a little one to see to already — give it time.
+[D17 13h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D17 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £52.1 in your pocket.
+      the slate never lies: “The tavern's books know: Florence T. lent Opal M. £16.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Nan lent Elias C. £23.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Nan lent Wren S. £13.3 in a hard week.”
+      overheard, from Nan: “Cordelia Culpepper came to blows with Jasper Wick near the Fields, Monday night”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Alden Y. takes Cordelia C. in hand over Jasper W. — bound over and watched. The menace is checked before it could come to its worst.
+    ! ♥ Jasper W. sought you out to ask you along of an evening — glad of you. (bonds)
+[D18 07h] > eat
+    a hot meal (£1.5). Hunger 49%; £50.6 left.
+[D18 08h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D18 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 10h] > eat
+    a hot meal (£1.5). Hunger 87%; £49.1 left.
+[D18 11h] > child
+    there's a little one to see to already — give it time.
+[D18 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 15h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D18 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £59.3 in your pocket.
+      overheard, from Nan: “Josiah Coombe came to blows with Elias Yarrow near the tavern's back room, Monday night”
+      the slate never lies: “The tavern's books know: Nan lent Elias C. £10.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Jasper W. lent Ambrose £19.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias lent Elias S. £15.8 in a hard week.”
+      the slate never lies: “The tavern's books know: Jasper M. lent Jasper A. £8.9 in a hard week.”
+[D18 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 7%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! You never helped Clara. It is remembered.
+    ! Clara takes you aside — they trust you, and they're uneasy: “Mabel Marsh was heard threatening Reuben S. near the tavern's back room, late one evening” (about Mabel)
+    ! word about town: Reuben Culpepper has died in the night.
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 55%; £57.8 left.
+[D19 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 10h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D19 10h] > child
+    there's a little one to see to already — give it time.
+[D19 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 12h] > eat
+    a hot meal (£1.5). Hunger 86%; £56.3 left.
+[D19 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 16h] > child
+    there's a little one to see to already — give it time.
+[D19 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £64.5 in your pocket.
+      the slate never lies: “The tavern's books know: Jasper A. lent Winifred £19.5 in a hard week.”
+      the slate never lies: “The tavern's books know: Florence D. lent Elias S. £12.3 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias lent Thaddeus £16.7 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! Clara takes you aside: a hard week — could you lend £7.3? (lend clara)
+[D20 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £63.0 left.
+[D20 08h] > child
+    there's a little one to see to already — give it time.
+[D20 08h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D20 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > go square
+    you make your way to the Market Square.
+[D20 12h] > compete
+    You take your turn at the produce show. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D20 14h] > go tavern
+    you make your way to the Tavern.
+[D20 15h] > eat
+    a hot meal (£1.5). Hunger 80%; £61.5 left.
+[D20 15h] > go square
+    you make your way to the Market Square.
+[D20 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 17h] > go Tavern
+    you make your way to the Tavern.
+[D20 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £71.7 in your pocket.
+      the slate never lies: “The tavern's books know: Elias lent Ezra £9.3 in a hard week.”
+      the slate never lies: “The tavern's books know: Alden Y. lent Ezra C. £21.9 in a hard week.”
+[D20 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Josiah — and has begun to talk.
+[D21 07h] > eat
+    a hot meal (£1.5). Hunger 64%; £70.2 left.
+[D21 08h] > child
+    Elias W. is yours to raise now — you and Jasper W. have opened your home. Raise them well (teach / play).
+    ! ✦ 'Beloved of the Valley' — you be counted a friend by three.
+[D21 09h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D21 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity betrayed a secret Ambrose had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D21 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 13h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D21 13h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      A BOSOM FRIEND — they'll vouch for you, and warn you of harm
+          Jasper W.
+[D21 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 15h] > eat
+    a hot meal (£1.5). Hunger 82%; £68.7 left.
+[D21 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £76.9 in your pocket.
+[D21 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 22%.
+    ! Elias W. asks a kindness: carry a parcel to Nan when you can. (deliver nan)
+[D22 07h] > eat
+    a hot meal (£1.5). Hunger 71%; £75.4 left.
+[D22 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 09h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D22 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 12h] > child
+    there's a little one to see to already — give it time.
+[D22 12h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D22 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £73.9 left.
+[D22 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £84.1 in your pocket.
+[D22 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 28%.
+    ! word about town: Ezra C. will not forgive Josiah — and has begun to talk.
+    ! Clara takes you aside — they trust you, and they're uneasy: “Elias Wick has a secret: a private shame near Jasper Wick's cottage, once” (about Elias W.)
+    ! word about town: Florence Dell has died in the night.
+[D23 07h] > eat
+    a hot meal (£1.5). Hunger 76%; £82.6 left.
+[D23 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 11h] > child
+    there's a little one to see to already — give it time.
+[D23 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 15h] > aspirations
+    TITLES EARNED: A Heart to Come Home To, Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (1/3)  — Stop being a lodger; put down roots in the valley.
+          ✔ take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (2/3)  — Become the soul the whole town is fond of.
+          ✔ make a true friend
+          ✔ be counted a friend by three
+          · become the heart of the town
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (1/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          ✔ become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (1/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          ✔ become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (2/3)  — Raise up children, and a name the valley will remember.
+          ✔ welcome a child into your household
+          ✔ raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (0/3)  — There is something wrong in the valley. See it through.
+          · a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+     ★ A Heart to Come Home To  (2/2)  — Find someone to share the hearth with.
+          ✔ win someone's affection
+          ✔ be betrothed
+[D23 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £92.8 in your pocket.
+      the slate never lies: “The tavern's books know: Elias lent Clara £24 in a hard week.”
+      the slate never lies: “The tavern's books know: Nan lent Winifred £11.5 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 22h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! ♥ Jasper W. sought you out to ask you along of an evening — glad of you. (bonds)
+    ! You never helped Clara. It is remembered.
+[D24 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D24 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D24 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D24 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £91.3 left.
+[D24 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 08h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+    ! word about town: Alden C. betrayed a secret Cordelia C. had confided.
+[D24 08h] > eat
+    a hot meal (£1.5). Hunger 86%; £89.8 left.
+[D24 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 11h] > child
+    there's a little one to see to already — give it time.
+[D24 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 15h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D24 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £100.0 in your pocket.
+      overheard, from Nan: “Jasper Wick had a bitter quarrel with Elias near the tavern's back room, some while ago”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Reuben S. and Opal M. danced every dance at the dance; the town noted it.
+[D24 22h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+[D25 06h] > eat
+    a hot meal (£1.5). Hunger 49%; £98.5 left.
+[D25 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 09h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D25 09h] > eat
+    a hot meal (£1.5). Hunger 87%; £97.0 left.
+[D25 10h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 11: They began to call me A Heart to Come Home To. I did not ask them to — which is how I know I earned it.
+      Day 11: I married Jasper W.. Whatever else this valley holds, it holds a home now.
+      Day 11: Clara came into our household. A small, loud, astonishing thing.
+      Day 12: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+      Day 21: Elias W. came into our household. A small, loud, astonishing thing.
+[D25 10h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D25 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 14h] > child
+    there's a little one to see to already — give it time.
+[D25 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £105.2 in your pocket.
+      overheard, from Nan: “Elias has broken: says Wren has been moving against Mabel, and that they had a hand in covering it.”
+[D25 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the Church was WRECKED in the night — Mabel is ruined for weeks. By whom, no one saw.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! word about town: Alden Y. takes Josiah in hand over Elias — bound over and watched. The menace is checked before it could come to its worst.
+    ! ♥ Jasper W. drew you aside and told you something they'd tell few — they trust you with it. (bonds)
+    ! You never helped Elias W.. It is remembered.
+    ! Elias W. takes you aside: a hard week — could you lend £9.3? (lend elias w.)
+    ! Jasper W. takes you aside — they trust you, and they're uneasy: “Alden Coombe has a secret: a private shame near the churchyard, late one evening” (about Alden C.)
+    ! word about town: Verity betrayed a secret Barnaby P. had confided.
+[D26 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £103.7 left.
+[D26 08h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D26 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah betrayed a secret Cordelia C. had confided.
+[D26 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 12h] > eat
+    a hot meal (£1.5). Hunger 81%; £102.2 left.
+[D26 13h] > child
+    there's a little one to see to already — give it time.
+[D26 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 15h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D26 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £112.4 in your pocket.
+      the slate never lies: “The tavern's books know: Elias lent Ezra £19.2 in a hard week.”
+      overheard, from Nan: “Ambrose has broken: says Verity has been moving against Mabel, and that they had a hand in covering it.”
+      the slate never lies: “The tavern's books know: Nan lent Winifred £18.5 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 8%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Josiah — and has begun to talk.
+    ! word about town: Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+    ! word about town: Alden Y. takes Mabel in hand over Wren — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Alden Y. takes Florence T. in hand over Josiah — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Josiah betrayed a secret Ezra C. had confided.
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 56%; £110.9 left.
+[D27 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 10h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D27 10h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D27 10h] > child
+    there's a little one to see to already — give it time.
+[D27 10h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D27 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 12h] > eat
+    a hot meal (£1.5). Hunger 85%; £109.4 left.
+[D27 13h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D27 13h] > child
+    there's a little one to see to already — give it time.
+[D27 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 15h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D27 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £117.6 in your pocket.
+      overheard, from Nan: “Cordelia Culpepper came to blows with Jasper Wick near the Market Square, to their face”
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+[D27 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Josiah — and has begun to talk.
+    ! A letter comes for you, from Jasper W.. (letters)
+    ! ♥ Jasper W. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+[D28 07h] > eat
+    a hot meal (£1.5). Hunger 62%; £116.1 left.
+[D28 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Elias W. watching you — and looking away a beat too late.
+[D28 09h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D28 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D28 12h] > child
+    there's a little one to see to already — give it time.
+[D28 12h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D28 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 14h] > eat
+    a hot meal (£1.5). Hunger 83%; £114.6 left.
+[D28 15h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D28 15h] > child
+    there's a little one to see to already — give it time.
+[D28 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £124.8 in your pocket.
+[D28 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! Elias W. asks a kindness: carry a parcel to Josiah when you can. (deliver josiah)
+    ! word about town: Hattie, 73 now, has taken ill and keeps to bed.
+    ! word about town: Horace has come to the valley. New face, new talk.
+    ! word about town: Horace has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 07h] > eat
+    a hot meal (£1.5). Hunger 66%; £123.3 left.
+    ! ✦ 'A Life Worth Remembering' — you fill it with a life's moments.
+[D29 07h] > child
+    there's a little one to see to already — give it time.
+[D29 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! you catch Elias W. watching you — and looking away a beat too late.
+    ! you catch Jasper W. watching you — and looking away a beat too late.
+[D29 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 11h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D29 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 14h] > child
+    there's a little one to see to already — give it time.
+[D29 14h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D29 14h] > eat
+    a hot meal (£1.5). Hunger 87%; £121.8 left.
+[D29 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £132.0 in your pocket.
+      the slate never lies: “The tavern's books know: Alden C. lent Elias W. £12.3 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias lent Opal £16.6 in a hard week.”
+[D29 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 24%.
+    ! word about town: Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+    ! You never helped Elias W.. It is remembered.
+    ! Elias W. takes you aside: a hard week — could you lend £7.1? (lend elias w.)
+[D30 07h] > eat
+    a hot meal (£1.5). Hunger 72%; £130.5 left.
+[D30 07h] > teach elias w. kindness
+    you sit with Elias W. and teach them to be kind to folk. They are the closer to you for it.
+[D30 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Elias W. is near your door again — the third time this week, and no reason for it.
+    ! word about town: Market day! The square fills with stalls and gossip.
+    ! you catch Jasper W. watching you — and looking away a beat too late.
+[D30 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 12h] > child
+    there's a little one to see to already — give it time.
+[D30 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 14h] > go square
+    you make your way to the Market Square.
+[D30 14h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D30 16h] > go tavern
+    you make your way to the Tavern.
+[D30 16h] > eat
+    a hot meal (£1.5). Hunger 86%; £129.0 left.
+[D30 16h] > go square
+    you make your way to the Market Square.
+[D30 17h] > go Tavern
+    you make your way to the Tavern.
+[D30 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £139.2 in your pocket.
+      the slate never lies: “The tavern's books know: Alden C. lent Reuben P. £9.1 in a hard week.”
+      overheard, from Nan: “Wren Ashby had a bitter quarrel with Florence Dell near the Church, some while ago”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Florence T. betrayed a secret Prudence had confided.
+    ! word about town: Words were had between Elias and Josiah at the grange supper — the room went quiet.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+[D30 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 29%.
+    ! word about town: the Church was WRECKED in the night — Mabel is ruined for weeks. By whom, no one saw.
+    ! A letter comes for you, from Jasper W.. (letters)
+[D31 07h] > eat
+    a hot meal (£1.5). Hunger 77%; £137.7 left.
+    ! Jasper W. is near your door again — the third time this week, and no reason for it.
+[D31 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Elias W. is near your door again — the third time this week, and no reason for it.
+[D31 09h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D31 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Florence T. betrayed a secret Josiah had confided.
+[D31 14h] > child
+    Horace W. is yours to raise now — you and Jasper W. have opened your home. Raise them well (teach / play).
+    ! ✦ 'Beloved of the Valley' — you become the heart of the town.
+    ! word about town: Rue is spoken of now as Beloved of the Valley.
+    ! ★ ASPIRATION FULFILLED — you are Beloved of the Valley. The valley will remember it.
+[D31 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £145.9 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Jasper A. and Wren S. danced every dance at the dance; the town noted it.
+    ! word about town: Hattie and Jasper A. danced every dance at the dance; the town noted it.
+    ! word about town: Ambrose and Opal M. danced every dance at the dance; the town noted it.
+[D31 22h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! word about town: Ezra C. will not forgive Josiah — and has begun to talk.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Clara takes you aside — they trust you, and they're uneasy: “Ezra Coombe came to blows with Ezra near the tavern's back room, late one evening” (about Ezra C.)
+[D32 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D32 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D32 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D32 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £144.4 left.
+[D32 06h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+    ! Jasper W. is near your door again — the third time this week, and no reason for it.
+    ! Elias W. is near your door again — the third time this week, and no reason for it.
+[D32 06h] > child
+    there's a little one to see to already — give it time.
+[D32 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 08h] > eat
+    a hot meal (£1.5). Hunger 86%; £142.9 left.
+[D32 09h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 55
+      titles of the line: A Heart to Come Home To, Master of the Trade, Beloved of the Valley
+      deeds remembered: took in Clara; took in Elias W.; took in Horace W.
+[D32 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D32 11h] > child
+    there's a little one to see to already — give it time.
+[D32 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 15h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D32 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £153.1 in your pocket.
+[D32 22h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+    ! ♥ Jasper W. drew you aside and told you something they'd tell few — they trust you with it. (bonds)
+    ! You never helped Elias W.. It is remembered.
+    ! Elias W. takes you aside — they trust you, and they're uneasy: “Clara Wick has a secret: a private shame near Jasper Wick's cottage, once” (about Clara)
+[D33 06h] > eat
+    a hot meal (£1.5). Hunger 50%; £151.6 left.
+    ! someone says Jasper W. has been asking where you go, and when.
+[D33 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! Elias W. is near your door again — the third time this week, and no reason for it.
+[D33 09h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D33 09h] > child
+    there's a little one to see to already — give it time.
+[D33 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 11h] > eat
+    a hot meal (£1.5). Hunger 81%; £150.1 left.
+[D33 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 16h] > child
+    there's a little one to see to already — give it time.
+[D33 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £158.3 in your pocket.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+[D33 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Elias W.. It is remembered.
+    ! Jasper W. takes you aside — they trust you, and they're uneasy: “Clara Wick has a secret: a private shame near the Tavern, once” (about Clara)
+[D34 07h] > eat
+    a hot meal (£1.5). Hunger 53%; £156.8 left.
+    ! someone says Elias W. has been asking where you go, and when.
+[D34 07h] > child
+    there's a little one to see to already — give it time.
+[D34 07h] > treasures
+    What you treasure:
+      ♥ a whittled figure from Jasper W.
+[D34 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 11h] > eat
+    a hot meal (£1.5). Hunger 85%; £155.3 left.
+[D34 12h] > child
+    there's a little one to see to already — give it time.
+[D34 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Jasper W. has been asking where you go, and when.
+[D34 14h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D34 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £163.5 in your pocket.
+      the slate never lies: “The tavern's books know: Nan lent Prudence £11 in a hard week.”
+    ! word about town: Ezra Sedge's cottage was WRECKED in the night — Elias S. is ruined for weeks. By whom, no one saw.
+[D34 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+    ! word about town: Alden Y. takes Elias S. in hand over Reuben S. — bound over and watched. The menace is checked before it could come to its worst.
+    ! ♥ Jasper W. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+    ! Clara takes you aside — they trust you, and they're uneasy: “Ambrose Sedge has a secret: a private shame near the Tavern, once” (about Ambrose)
+[D35 07h] > eat
+    a hot meal (£1.5). Hunger 57%; £162.0 left.
+    ! an ugly story about you is going round — it traces back to Jasper W..
+[D35 07h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D35 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Elias W. has been asking where you go, and when.
+[D35 10h] > child
+    there's a little one to see to already — give it time.
+[D35 10h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D35 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D35 12h] > eat
+    a hot meal (£1.5). Hunger 86%; £160.5 left.
+[D35 13h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D35 13h] > child
+    there's a little one to see to already — give it time.
+[D35 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D35 15h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D35 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D35 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £168.7 in your pocket.
+      the slate never lies: “The tavern's books know: Elias lent Ezra £16.6 in a hard week.”
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+    ! word about town: Ezra Sedge's cottage was WRECKED in the night — Elias S. is ruined for weeks. By whom, no one saw.
+[D35 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cordelia R. will not forgive Elias S. — and has begun to talk.
+[D36 07h] > eat
+    a hot meal (£1.5). Hunger 63%; £167.2 left.
+    ! an ugly story about you is going round — it traces back to Jasper W..
+[D36 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! an ugly story about you is going round — it traces back to Elias W..
+[D36 09h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D36 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 12h] > child
+    there's a little one to see to already — give it time.
+[D36 12h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D36 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 14h] > eat
+    a hot meal (£1.5). Hunger 84%; £165.7 left.
+[D36 14h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D36 15h] > child
+    there's a little one to see to already — give it time.
+[D36 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £175.9 in your pocket.
+      the slate never lies: “The tavern's books know: Nan lent Elias C. £9.3 in a hard week.”
+[D36 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+[D37 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £174.4 left.
+[D37 07h] > child
+    there's a little one to see to already — give it time.
+[D37 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! an ugly story about you is going round — it traces back to Elias W..
+[D37 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! an ugly story about you is going round — it traces back to Jasper W..
+[D37 11h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D37 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 14h] > child
+    there's a little one to see to already — give it time.
+[D37 14h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D37 14h] > eat
+    a hot meal (£1.5). Hunger 88%; £172.9 left.
+[D37 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £183.1 in your pocket.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D37 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 24%.
+[D38 07h] > eat
+    a hot meal (£1.5). Hunger 72%; £181.6 left.
+[D38 07h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+    ! an ugly story about you is going round — it traces back to Jasper W..
+[D38 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! a note, no name to it: that you should watch yourself. The hand looks like Elias W.'s.
+[D38 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 12h] > child
+    there's a little one to see to already — give it time.
+[D38 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £180.1 left.
+[D38 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £188.3 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Ambrose and Horace danced every dance at the dance; the town noted it.
+    ! word about town: Opal M. and Ambrose danced every dance at the dance; the town noted it.
+    ! word about town: Hattie and Jasper A. danced every dance at the dance; the town noted it.
+[D38 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 27%.
+    ! word about town: Ezra C. will not forgive Florence T. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+    ! A letter comes for you, from Jasper W.. (letters)
+    ! Barnaby A. asks a kindness: carry a parcel to Jasper W. when you can. (deliver jasper w.)
+[D39 07h] > eat
+    a hot meal (£1.5). Hunger 75%; £186.8 left.
+[D39 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! a note, no name to it: that you should watch yourself. The hand looks like Elias W.'s.
+[D39 10h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D39 10h] > child
+    there's a little one to see to already — give it time.
+[D39 10h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 12h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D39 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Jasper W. has been asking where you go, and when.
+[D39 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £197.0 in your pocket.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Silas is ruined for weeks. By whom, no one saw.
+[D39 22h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! ♥ Jasper W. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+    ! Jasper W. asks a kindness: carry a parcel to Barnaby P. when you can. (deliver barnaby p.)
+[D40 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D40 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D40 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £195.5 left.
+[D40 05h] > child
+    there's a little one to see to already — give it time.
+[D40 05h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D40 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! someone says Jasper W. has been asking where you go, and when.
+[D40 08h] > eat
+    a hot meal (£1.5). Hunger 86%; £194.0 left.
+[D40 08h] > teach clara kindness
+    you sit with Clara and teach them to be kind to folk. They are the closer to you for it.
+[D40 08h] > child
+    there's a little one to see to already — give it time.
+[D40 08h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 10h] > play clara
+    an afternoon with Clara — a game by the hearth, a walk to the mill. They will remember it, and you.
+[D40 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D40 13h] > go square
+    you make your way to the Market Square.
+[D40 13h] > compete
+    You throw yourself into the harvest-home contest — and win! The square cheers; folk think the better of you.
+    ! word about town: Rue carried the day at the harvest-home contest.
+[D40 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 17h] > go Tavern
+    you make your way to the Tavern.
+[D40 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £204.2 in your pocket.
+      the slate never lies: “The tavern's books know: Elias lent Elias S. £22.9 in a hard week.”
+      the slate never lies: “The tavern's books know: Nan lent Elias W. £18.8 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Susannah betrayed a secret Alden C. had confided.
+[D40 22h] > sleep
+    you sleep 7 hour(s) rough, at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word reaches you: Horace W. has cracked, and names Elias W. — with a hand in it themselves.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 41 Sat 05:40 (autumn) — the Tavern
+  energy 100%  hunger 2%  spirits 72%
+  £204.2; standing 65; trade: master barkeep (17–22 at the Tavern)
+  living in home, with your spouse; married to Jasper W.
+  no rent — the roof is yours
+  known as: A Heart to Come Home To, Master of the Trade, Beloved of the Valley
+
+## town chronicle (events)
+  Day 23 Tue 04:00 [death] Florence Dell has died in the night.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 00:00 [event] Ezra C. will not forgive Florence T. — and has begun to talk.
+  Day 24 Wed 08:20 [betrayal] Alden C. betrayed a secret Cordelia C. had confided.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 24 Wed 21:10 [event] Reuben S. and Opal M. danced every dance at the dance; the town noted it.
+  Day 25 Thu 00:00 [event] Cordelia R. will not forgive Elias S. — and has begun to talk.
+  Day 26 Fri 00:00 [event] Cordelia R. will not forgive Elias S. — and has begun to talk.
+  Day 26 Fri 00:00 [event] Alden Y. takes Josiah in hand over Elias — bound over and watched. The menace is checked before it could come to its worst.
+  Day 26 Fri 06:50 [betrayal] Verity betrayed a secret Barnaby P. had confided.
+  Day 26 Fri 09:50 [betrayal] Josiah betrayed a secret Cordelia C. had confided.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 00:00 [event] Ezra C. will not forgive Josiah — and has begun to talk.
+  Day 27 Sat 00:00 [event] Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+  Day 27 Sat 00:00 [event] Alden Y. takes Mabel in hand over Wren — bound over and watched. The menace is checked before it could come to its worst.
+  Day 27 Sat 00:00 [event] Alden Y. takes Florence T. in hand over Josiah — bound over and watched. The menace is checked before it could come to its worst.
+  Day 27 Sat 07:10 [betrayal] Josiah betrayed a secret Ezra C. had confided.
+  Day 27 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 00:00 [event] Ezra C. will not forgive Josiah — and has begun to talk.
+  Day 28 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Cordelia R. will not forgive Elias S. — and has begun to talk.
+  Day 29 Mon 00:00 [event] Ezra C. will not forgive Florence T. — and has begun to talk.
+  Day 29 Mon 06:00 [event] Hattie, 73 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Horace has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 30 Tue 00:00 [event] Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+  Day 30 Tue 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 30 Tue 19:00 [betrayal] Florence T. betrayed a secret Prudence had confided.
+  Day 30 Tue 19:20 [event] Words were had between Elias and Josiah at the grange supper — the room went quiet.
+  Day 31 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 31 Wed 13:00 [betrayal] Florence T. betrayed a secret Josiah had confided.
+  Day 31 Wed 14:50 [event] Rue is spoken of now as Beloved of the Valley.
+  Day 31 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 31 Wed 19:40 [event] Jasper A. and Wren S. danced every dance at the dance; the town noted it.
+  Day 31 Wed 20:40 [event] Hattie and Jasper A. danced every dance at the dance; the town noted it.
+  Day 31 Wed 21:40 [event] Ambrose and Opal M. danced every dance at the dance; the town noted it.
+  Day 32 Thu 00:00 [event] Cordelia R. will not forgive Elias S. — and has begun to talk.
+  Day 32 Thu 00:00 [event] Ezra C. will not forgive Florence T. — and has begun to talk.
+  Day 32 Thu 00:00 [event] Ezra C. will not forgive Josiah — and has begun to talk.
+  Day 32 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 33 Fri 00:00 [event] Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+  Day 33 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 35 Sun 00:00 [event] Ezra C. will not forgive Florence T. — and has begun to talk.
+  Day 35 Sun 00:00 [event] Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+  Day 35 Sun 00:00 [event] Alden Y. takes Elias S. in hand over Reuben S. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 35 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 36 Mon 00:00 [event] Cordelia R. will not forgive Elias S. — and has begun to talk.
+  Day 37 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 38 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 38 Wed 19:20 [event] Ambrose and Horace danced every dance at the dance; the town noted it.
+  Day 38 Wed 21:40 [event] Opal M. and Ambrose danced every dance at the dance; the town noted it.
+  Day 38 Wed 21:40 [event] Hattie and Jasper A. danced every dance at the dance; the town noted it.
+  Day 39 Thu 00:00 [event] Ezra C. will not forgive Florence T. — and has begun to talk.
+  Day 39 Thu 00:00 [event] Humiliation sits ill with Barnaby; their eye keeps drifting to the Bakery.
+  Day 40 Fri 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 40 Fri 13:30 [event] Rue carried the day at the harvest-home contest.
+  Day 40 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 40 Fri 20:20 [betrayal] Susannah betrayed a secret Alden C. had confided.

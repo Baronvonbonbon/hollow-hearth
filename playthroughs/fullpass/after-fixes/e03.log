@@ -1,0 +1,2366 @@
+# e03 — investigate + warn the victim
+seed 303 · days 45 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 07h] > go cottage
+    you make your way to the Tavern.
+[D01 08h] > go cottage
+    you make your way to the Tavern.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > eat
+    a hot meal (£1.5). Hunger 88%; £18.5 left.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 15h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 15h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 15h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 15h] > go Churchyard
+    you are not welcome in the Churchyard.
+    ! word about town: Wren R. betrayed a secret Barnaby R. had confided.
+[D01 15h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 15h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 16h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 16h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 16h] > go Square
+    you make your way to the Market Square.
+[D01 16h] > warn wren s.
+    Wren S. laughs it off — who are you, again?
+[D01 16h] > treat ezra
+    the standing of drinks is done at the Tavern.
+[D01 17h] > go Tavern
+    you make your way to the Tavern.
+[D01 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £24.5 in your pocket.
+    ! word about town: Bad blood hardens: Wren S. and Florence A. are enemies now.
+    ! word about town: Wren B. betrayed a secret Thaddeus B. had confided.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £23.0 left.
+[D02 07h] > chat wren f. about life
+    Wren F. talks easily of themselves: Wren Fenwick, 29, old family; by nature lazy, secretive; keeps with the Watch. What they want, if you ask: a family of their own.
+    ! word about town: Winifred Vane has taken ill and keeps to bed.
+[D02 08h] > treat cornelius
+    you stand Cornelius a drink; they warm to you. (£21.0 left)
+[D02 08h] > chat verity about life
+    Verity talks easily of themselves: Verity Ashby, 0, newcomer; by nature warm, cunning. What they want, if you ask: a family of their own.
+[D02 09h] > chat susannah r. about friends
+    Susannah R. counts as friends: Elias C..
+[D02 09h] > treat ezra
+    you stand Ezra a drink; they warm to you. (£19.0 left)
+[D02 09h] > chat barnaby t. about friends
+    Barnaby T. counts as friends: Wren S..
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D02 10h] > chat thaddeus b. about work
+    Thaddeus B. is child — the days keep themselves.
+[D02 10h] > treat wren b.
+    you stand Wren B. a drink; they warm to you. (£17.0 left)
+[D02 11h] > chat alden about work
+    Alden is homemaker — the days keep themselves.
+[D02 11h] > chat thaddeus b. about past
+    Thaddeus B. waves it away. “Old stories, for old friends.”
+[D02 12h] > treat elias f.
+    you stand Elias F. a drink; they warm to you. (£15.0 left)
+[D02 12h] > chat alden about past
+    Alden waves it away. “Old stories, for old friends.”
+[D02 13h] > chat cornelius about family
+    Cornelius speaks of their own: partner — Florence L.; family — Verity.
+[D02 13h] > treat elias f.
+    you stand Elias F. a drink; they warm to you. (£13.0 left)
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+[D02 13h] > chat barnaby t. about family
+    Barnaby T. has no kin in the valley to speak of.
+[D02 14h] > eat
+    a hot meal (£1.5). Hunger 86%; £11.5 left.
+[D02 14h] > treat barnaby b.
+    you stand Barnaby B. a drink; they warm to you. (£9.5 left)
+[D02 15h] > chat edith about life
+    Edith talks easily of themselves: Edith Harrow, 6, old family; by nature curious, proud. What they want, if you ask: a family of their own.
+[D02 15h] > chat reuben about friends
+    Reuben counts as friends: Wren F., Winifred.
+    ! word about town: Florence L. betrayed a secret Wren S. had confided.
+[D02 16h] > treat reuben
+    you stand Reuben a drink; they warm to you. (£7.5 left)
+[D02 16h] > chat wren f. about friends
+    Wren F. counts as friends: Reuben, Thaddeus.
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+[D02 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £13.5 in your pocket.
+      overheard, from Mabel: “Barnaby Rooke was seen talking with a private shame near Barnaby Rooke's cottage, at first light”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Words were had between Florence A. and Wren S. at the grange supper — the room went quiet.
+[D02 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 22%.
+    ! Edith takes you aside: a hard week — could you lend £8.5? (lend edith)
+[D03 07h] > eat
+    a hot meal (£1.5). Hunger 70%; £12.0 left.
+[D03 07h] > chat thaddeus b. about friends
+    Thaddeus B. keeps mostly to themselves.
+[D03 08h] > treat thaddeus b.
+    you stand Thaddeus B. a drink; they warm to you. (£10.0 left)
+[D03 08h] > chat thaddeus b. about friends
+    Thaddeus B. keeps mostly to themselves.
+[D03 08h] > chat horace b. about work
+    Horace B. is child — the days keep themselves.
+[D03 09h] > treat horace b.
+    you stand Horace B. a drink; they warm to you. (£8.0 left)
+[D03 09h] > chat elias c. about work
+    Elias C. is constable at the Watch House, 09:00–20:00 most days.
+[D03 10h] > chat elias f. about past
+    Elias F. waves it away. “Old stories, for old friends.”
+[D03 10h] > treat jasper
+    you stand Jasper a drink; they warm to you. (£6.0 left)
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D03 11h] > chat thaddeus b. about past
+    Thaddeus B. waves it away. “Old stories, for old friends.”
+[D03 11h] > chat wren r. about family
+    Wren R. speaks of their own: family — Florence A.; family — Barnaby R..
+[D03 12h] > treat barnaby b.
+    you stand Barnaby B. a drink; they warm to you. (£4.0 left)
+[D03 12h] > chat reuben about family
+    Reuben speaks of their own: family — Barnaby A.; family — Florence A..
+[D03 12h] > chat verity about life
+    Verity talks easily of themselves: Verity Ashby, 0, newcomer; by nature warm, cunning. What they want, if you ask: a family of their own.
+[D03 13h] > treat hattie
+    you stand Hattie a drink; they warm to you. (£2.0 left)
+[D03 13h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Ashby, 42, old family; by nature timid, honest; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D03 14h] > chat prudence about friends
+    Prudence counts as friends: Elias C., Susannah C., Cornelius.
+[D03 14h] > treat elias d.
+    you stand Elias D. a drink; they warm to you. (£0.0 left)
+[D03 15h] > chat thaddeus b. about friends
+    Thaddeus B. keeps mostly to themselves.
+[D03 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 57%.
+[D03 16h] > treat elias f.
+    a round costs £2 — you haven't got it.
+[D03 16h] > chat cornelius about past
+    Cornelius waves it away. “Old stories, for old friends.”
+[D03 16h] > chat wren b. about family
+    Wren B. speaks of their own: partner — Nan; family — Ezra; family — Barnaby B.; family — Thaddeus B.; family — Horace B..
+[D03 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.0 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Thaddeus B. betrayed a secret Nan had confided.
+[D03 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! Thaddeus B. takes you aside: a hard week — could you lend £4.7? (lend thaddeus b.)
+[D04 06h] > eat
+    a hot meal (£1.5). Hunger 49%; £4.5 left.
+[D04 06h] > go mill
+    you make your way to the Mill.
+[D04 06h] > chat nan about friends
+    Nan keeps mostly to themselves.
+[D04 07h] > chat nan about work
+    Nan is miller at the Mill, 06:00–16:00 most days.
+[D04 07h] > treat nan
+    the standing of drinks is done at the Tavern.
+[D04 08h] > chat nan about life
+    Nan talks easily of themselves: Nan Harrow, 38, old family; by nature warm, solitary; keeps with the Market. What they want, if you ask: a quiet corner to call their own.
+[D04 08h] > chat nan about friends
+    Nan keeps mostly to themselves.
+[D04 09h] > go tavern
+    you make your way to the Tavern.
+[D04 09h] > eat
+    a hot meal (£1.5). Hunger 86%; £3.0 left.
+    ! word about town: Wren B. betrayed a secret Barnaby B. had confided.
+[D04 09h] > chat horace b. about work
+    Horace B. is child — the days keep themselves.
+[D04 10h] > treat elias d.
+    you stand Elias D. a drink; they warm to you. (£1.0 left)
+[D04 10h] > chat nan about work
+    Nan is miller at the Mill, 06:00–16:00 most days.
+[D04 11h] > chat jasper about past
+    Jasper waves it away. “Old stories, for old friends.”
+[D04 11h] > treat cornelius
+    a round costs £2 — you haven't got it.
+[D04 11h] > chat thaddeus b. about family
+    Thaddeus B. speaks of their own: family — Nan; family — Wren B.; family — Barnaby B.; family — Horace B..
+[D04 12h] > chat prudence r. about life
+    Prudence R. talks easily of themselves: Prudence Rooke, 1, old family; by nature greedy, lazy. What they want, if you ask: a family of their own.
+[D04 12h] > treat elias c.
+    a round costs £2 — you haven't got it.
+[D04 12h] > chat elias d. about friends
+    Elias D. counts as friends: Josiah, Wren F., Ezra, Cornelius, Barnaby T., Prudence R..
+[D04 13h] > chat florence a. about work
+    Florence A. is farmer at the Fields, 06:00–18:00 most days.
+[D04 13h] > treat cornelius
+    a round costs £2 — you haven't got it.
+[D04 13h] > chat prudence r. about past
+    Prudence R. waves it away. “Old stories, for old friends.”
+[D04 14h] > chat cornelius about family
+    Cornelius speaks of their own: partner — Florence L.; family — Verity.
+[D04 14h] > treat ezra
+    a round costs £2 — you haven't got it.
+[D04 14h] > chat cornelius about life
+    Cornelius talks easily of themselves: Cornelius Ashby, 52, newcomer; by nature secretive, cheerful, proud. What they want, if you ask: to be loved by the whole valley.
+[D04 15h] > chat elias d. about friends
+    Elias D. counts as friends: Josiah, Wren F., Ezra, Wren B., Jasper, Cornelius, Barnaby T., Prudence R., Thaddeus B..
+[D04 15h] > treat elias d.
+    a round costs £2 — you haven't got it.
+[D04 15h] > chat wren b. about work
+    Wren B. is homemaker — the days keep themselves.
+[D04 16h] > chat reuben about past
+    Reuben waves it away. “Old stories, for old friends.”
+[D04 16h] > treat thaddeus
+    a round costs £2 — you haven't got it.
+[D04 16h] > chat susannah r. about family
+    Susannah R. speaks of their own: partner — Wren S..
+[D04 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £7.0 in your pocket.
+      overheard, from Elias D.: “Thaddeus Bram has a secret: a private shame near the churchyard, once”
+[D04 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D05 07h] > eat
+    a hot meal (£1.5). Hunger 49%; £5.5 left.
+[D05 07h] > chat horace about family
+    Horace speaks of their own: family — Jasper.
+[D05 08h] > treat florence l.
+    you stand Florence L. a drink; they warm to you. (£3.5 left)
+[D05 08h] > chat alden about family
+    Alden speaks of their own: partner — Elias D..
+[D05 09h] > chat wren r. about life
+    Wren R. talks easily of themselves: Wren Rooke, 1, newcomer; by nature gloomy, solitary. What they want, if you ask: a family of their own.
+[D05 09h] > treat wren r.
+    you stand Wren R. a drink; they warm to you. (£1.5 left)
+[D05 09h] > go store
+    you make your way to the General Store.
+[D05 10h] > chat florence l. about work
+    Florence L. is shopkeeper at the General Store, 08:00–18:00 most days.
+[D05 10h] > go tavern
+    you make your way to the Tavern.
+[D05 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £0.0 left.
+[D05 11h] > chat elias d. about friends
+    Elias D. counts as friends: Josiah, Wren F., Wren S., Ezra, Wren B., Jasper, Cornelius, Barnaby T., Prudence R., Thaddeus B., Verity.
+[D05 11h] > treat prudence
+    a round costs £2 — you haven't got it.
+[D05 11h] > chat wren b. about work
+    Wren B. is homemaker — the days keep themselves.
+    ! word about town: Verity betrayed a secret Cornelius had confided.
+[D05 12h] > chat wren b. about past
+    Wren B. waves it away. “Old stories, for old friends.”
+[D05 12h] > treat wren f.
+    a round costs £2 — you haven't got it.
+[D05 12h] > chat ezra about family
+    Ezra speaks of their own: family — Wren B..
+[D05 13h] > chat barnaby t. about life
+    Barnaby T. talks easily of themselves: Barnaby Thorn, 79, newcomer; by nature curious, greedy. What they want, if you ask: to be loved by the whole valley.
+[D05 13h] > treat elias f.
+    a round costs £2 — you haven't got it.
+[D05 13h] > chat prudence r. about friends
+    Prudence R. counts as friends: Elias C., Elias D., Cornelius, Verity.
+[D05 14h] > chat elias d. about work
+    Elias D. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D05 14h] > treat ezra
+    a round costs £2 — you haven't got it.
+[D05 14h] > chat wren b. about past
+    Wren B. waves it away. “Old stories, for old friends.”
+[D05 15h] > chat elias d. about family
+    Elias D. speaks of their own: partner — Alden.
+[D05 15h] > treat elias d.
+    a round costs £2 — you haven't got it.
+[D05 15h] > chat ezra about life
+    Ezra talks easily of themselves: Ezra Bram, 49, newcomer; by nature cunning, honest. What they want, if you ask: to be loved by the whole valley.
+[D05 16h] > chat horace b. about friends
+    Horace B. counts as friends: Hattie.
+[D05 16h] > treat susannah r.
+    a round costs £2 — you haven't got it.
+[D05 16h] > chat wren b. about work
+    Wren B. is homemaker — the days keep themselves.
+    ! word about town: Elias D. betrayed a secret Alden had confided.
+[D05 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.0 in your pocket.
+      you are TRUSTED at the barkeep's work now — better wages, and doors open a little wider.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 6%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Winifred Vane has died in the night.
+[D06 07h] > eat
+    a hot meal (£1.5). Hunger 54%; £4.5 left.
+[D06 07h] > go post
+    you make your way to the Post Office.
+[D06 08h] > search
+    you poke around and find nothing of note.
+[D06 09h] > search
+    you poke around and find nothing of note.
+[D06 10h] > search
+    you poke around and find nothing of note.
+[D06 11h] > search
+    you poke around and find nothing of note.
+[D06 12h] > go tavern
+    you make your way to the Tavern.
+[D06 12h] > eat
+    a hot meal (£1.5). Hunger 84%; £3.0 left.
+[D06 12h] > ask elias c. about thaddeus b.
+    Elias C., of Thaddeus B.: “Thaddeus Bram had a bitter quarrel with a private shame near the Church, once”
+[D06 13h] > go post
+    you make your way to the Post Office.
+[D06 13h] > search
+    you poke around and find nothing of note.
+[D06 14h] > search
+    you poke around and find nothing of note.
+[D06 15h] > search
+    you poke around and find nothing of note.
+[D06 16h] > search
+    you poke around and find nothing of note.
+[D06 17h] > go Tavern
+    you make your way to the Tavern.
+[D06 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £9.5 in your pocket.
+[D06 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 12%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Edith. It is remembered.
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D07 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £16.0 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Bad blood hardens: Alden and Josiah are enemies now.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 22h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 23h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Wren B. — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £8.0 left.
+    ! You never helped Thaddeus B.. It is remembered.
+[D08 00h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £6.5 left.
+[D08 06h] > go mill
+    you make your way to the Mill.
+[D08 07h] > ask nan about thaddeus b.
+    Nan shrugs: nothing they care to say about Thaddeus B..
+    ! you catch Wren R. watching you — and looking away a beat too late.
+[D08 07h] > go post
+    you make your way to the Post Office.
+[D08 08h] > search
+    you poke around and find nothing of note.
+[D08 09h] > go tavern
+    you make your way to the Tavern.
+[D08 09h] > eat
+    a hot meal (£1.5). Hunger 86%; £5.0 left.
+    ! word about town: Prudence R. betrayed a secret Josiah had confided.
+[D08 09h] > go post
+    you make your way to the Post Office.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D08 10h] > search
+    you poke around and find nothing of note.
+[D08 11h] > search
+    you poke around and find nothing of note.
+[D08 12h] > search
+    you poke around and find nothing of note.
+[D08 13h] > search
+    you poke around and find nothing of note.
+[D08 14h] > search
+    you poke around and find nothing of note.
+    ! word about town: Elias D. betrayed a secret Barnaby B. had confided.
+[D08 15h] > search
+    you poke around and find nothing of note.
+[D08 16h] > search
+    you poke around and find nothing of note.
+[D08 17h] > go Tavern
+    you make your way to the Tavern.
+[D08 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £13.1 in your pocket.
+    ! word about town: Wren B. betrayed a secret Horace B. had confided.
+[D08 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Susannah C. betrayed a secret Prudence R. had confided.
+[D09 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £11.6 left.
+[D09 08h] > go post
+    you make your way to the Post Office.
+[D09 08h] > search
+    you poke around and find nothing of note.
+    ! you catch Wren R. watching you — and looking away a beat too late.
+[D09 09h] > search
+    you poke around and find nothing of note.
+[D09 10h] > go tavern
+    you make your way to the Tavern.
+[D09 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £10.1 left.
+[D09 11h] > ask barnaby t. about case
+    Barnaby T. has nothing more for you — or knows nothing yet.
+[D09 11h] > go mill
+    you make your way to the Mill.
+[D09 12h] > ask nan about thaddeus b.
+    Nan shrugs: nothing they care to say about Thaddeus B..
+[D09 12h] > go post
+    you make your way to the Post Office.
+[D09 12h] > search
+    you poke around and find nothing of note.
+[D09 13h] > search
+    you poke around and find nothing of note.
+    ! word about town: Horace B. betrayed a secret Thaddeus B. had confided.
+[D09 14h] > search
+    you poke around and find nothing of note.
+[D09 15h] > search
+    you poke around and find nothing of note.
+[D09 16h] > search
+    you poke around and find nothing of note.
+[D09 17h] > go Tavern
+    you make your way to the Tavern.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £16.6 in your pocket.
+      overheard, from Hattie: “Florence Ashby was heard threatening Horace near the tavern's back room, late one evening”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Verity betrayed a secret Cornelius had confided.
+[D09 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 7%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! Wren R. takes you aside: a hard week — could you lend £9.8? (lend wren r.)
+[D10 07h] > eat
+    a hot meal (£1.5). Hunger 55%; £15.1 left.
+[D10 07h] > go mill
+    you make your way to the Mill.
+    ! Wren R. is near your door again — the third time this week, and no reason for it.
+[D10 08h] > ask nan about thaddeus b.
+    Nan shrugs: nothing they care to say about Thaddeus B..
+[D10 08h] > go post
+    you make your way to the Post Office.
+[D10 08h] > search
+    you poke around and find nothing of note.
+[D10 09h] > search
+    you poke around and find nothing of note.
+[D10 10h] > search
+    you poke around and find nothing of note.
+[D10 11h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > eat
+    a hot meal (£1.5). Hunger 85%; £13.6 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D10 12h] > go mill
+    you make your way to the Mill.
+[D10 13h] > go store
+    you make your way to the General Store.
+[D10 13h] > search
+    you poke around and find nothing of note.
+[D10 14h] > search
+    you poke around and find nothing of note.
+[D10 15h] > search
+    you poke around and find nothing of note.
+[D10 16h] > search
+    you poke around and find nothing of note.
+[D10 17h] > go Tavern
+    you make your way to the Tavern.
+[D10 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £21.7 in your pocket.
+      overheard, from Prudence R.: “Florence Ashby was heard threatening Thaddeus B. near the tavern's back room, Monday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Josiah betrayed a secret Elias D. had confided.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D10 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Wren B. — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Barnaby B. will not forgive Elias D. — and has begun to talk.
+    ! word about town: Elias D. will not forgive Josiah — and has begun to talk.
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £20.2 left.
+[D11 07h] > go post
+    you make your way to the Post Office.
+[D11 08h] > search
+    you poke around and find nothing of note.
+    ! Wren R. is near your door again — the third time this week, and no reason for it.
+[D11 09h] > search
+    you poke around and find nothing of note.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D11 10h] > search
+    you poke around and find nothing of note.
+[D11 11h] > search
+    you poke around and find nothing of note.
+[D11 12h] > search
+    you poke around and find nothing of note.
+[D11 13h] > go tavern
+    you make your way to the Tavern.
+[D11 13h] > eat
+    a hot meal (£1.5). Hunger 85%; £18.7 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D11 14h] > go post
+    you make your way to the Post Office.
+[D11 14h] > search
+    you poke around and find nothing of note.
+[D11 15h] > search
+    you poke around and find nothing of note.
+[D11 16h] > search
+    you poke around and find nothing of note.
+[D11 17h] > go Tavern
+    you make your way to the Tavern.
+[D11 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £26.8 in your pocket.
+[D11 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+    ! Wren R. takes you aside: a hard week — could you lend £11.5? (lend wren r.)
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 63%; £25.3 left.
+[D12 08h] > go post
+    you make your way to the Post Office.
+[D12 08h] > search
+    you poke around and find nothing of note.
+    ! someone says Wren R. has been asking where you go, and when.
+[D12 09h] > search
+    you poke around and find nothing of note.
+[D12 10h] > search
+    you poke around and find nothing of note.
+[D12 11h] > search
+    you poke around and find nothing of note.
+[D12 12h] > search
+    you poke around and find nothing of note.
+[D12 13h] > search
+    you poke around and find nothing of note.
+[D12 14h] > go tavern
+    you make your way to the Tavern.
+[D12 14h] > eat
+    a hot meal (£1.5). Hunger 84%; £23.8 left.
+[D12 15h] > ask elias d. about case
+    Elias D. has nothing more for you — or knows nothing yet.
+[D12 15h] > go mill
+    you make your way to the Mill.
+[D12 16h] > go store
+    you make your way to the General Store.
+[D12 16h] > search
+    you poke around and find nothing of note.
+[D12 17h] > go Tavern
+    you make your way to the Tavern.
+[D12 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £31.9 in your pocket.
+      overheard, from Ezra: “Wren Sedge was heard threatening Florence Ashby near the Church, Sunday night”
+      you have MASTERED the barkeep's trade — the wage of it, and everything the work lets you see.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Nan Harrow was seen buying a pry-bar at the store — an odd purchase, folk thought.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D12 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 20%.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+[D13 07h] > eat
+    a hot meal (£1.5). Hunger 68%; £30.4 left.
+[D13 08h] > ask wren s. about case
+    Wren S. has nothing more for you — or knows nothing yet.
+    ! someone says Wren R. has been asking where you go, and when.
+[D13 08h] > go mill
+    you make your way to the Mill.
+[D13 08h] > ask nan about thaddeus b.
+    Nan shrugs: nothing they care to say about Thaddeus B..
+[D13 09h] > go post
+    you make your way to the Post Office.
+[D13 09h] > search
+    you poke around and find nothing of note.
+[D13 10h] > search
+    you poke around and find nothing of note.
+[D13 11h] > search
+    you poke around and find nothing of note.
+[D13 12h] > search
+    you poke around and find nothing of note.
+[D13 13h] > search
+    you poke around and find nothing of note.
+[D13 14h] > search
+    you poke around and find nothing of note.
+[D13 15h] > go tavern
+    you make your way to the Tavern.
+[D13 16h] > eat
+    a hot meal (£1.5). Hunger 85%; £28.9 left.
+[D13 16h] > ask elias d. about case
+    Elias D. has nothing more for you — or knows nothing yet.
+    ! uneasy talk: There is worried talk about Prudence: hard words thrown in public, and those who wish them well are uneasy.
+[D13 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £39.1 in your pocket.
+      the slate never lies: “The tavern's books know: Florence L. lent Prudence R. £23.6 in a hard week.”
+      the slate never lies: “The tavern's books know: Susannah R. lent Barnaby B. £23.2 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D13 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 27%.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Elias D. will not forgive Josiah — and has begun to talk.
+    ! You never helped Wren R.. It is remembered.
+    ! Barnaby T. asks a kindness: carry a parcel to Barnaby B. when you can. (deliver barnaby b.)
+[D14 07h] > eat
+    a hot meal (£1.5). Hunger 75%; £37.6 left.
+[D14 07h] > ask wren b. about case
+    Wren B. lowers their voice: “Gossip at the tavern: Nan and Prudence had bad blood between them.”
+    ! an ugly story about you is going round — it traces back to Wren R..
+    ! ✦ 'The Case That Haunts Me' — you a case touches you.
+    ! ✦ Folk are saying you've the makings of it — 'The Case That Haunts Me'. Set your heart on it? (aspire case)
+[D14 08h] > go mill
+    you make your way to the Mill.
+[D14 08h] > go store
+    you make your way to the General Store.
+[D14 08h] > search
+    tucked away, you find it: “The store ledger shows Nan bought a pry-bar shortly before.”
+    ! word about town: Mabel betrayed a secret Edith had confided.
+[D14 09h] > accuse nan
+    You name Nan before it happens. The watch is set; the intended victim is warned.
+    Evidential support: 2/3 (motive:supported, means:supported, opportunity:none)
+    ! ✦ 'The Case That Haunts Me' — you see it through — name them, or stop it.
+[D14 09h] > search
+    you poke around and find nothing of note.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D14 10h] > search
+    you poke around and find nothing of note.
+[D14 11h] > search
+    you poke around and find nothing of note.
+[D14 12h] > search
+    you poke around and find nothing of note.
+[D14 13h] > search
+    you poke around and find nothing of note.
+[D14 14h] > search
+    you poke around and find nothing of note.
+[D14 15h] > search
+    you poke around and find nothing of note.
+[D14 16h] > go tavern
+    you make your way to the Tavern.
+[D14 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £47.8 in your pocket.
+      the slate never lies: “The tavern's books know: Elias D. lent Prudence R. £15.1 in a hard week.”
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D14 22h] > sleep
+    you sleep 4 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Wren B. — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £39.8 left.
+[D15 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D15 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £38.3 left.
+    ! word about town: Hattie, 65 now, has taken ill and keeps to bed.
+    ! word about town: Elias F., 78 now, has taken ill and keeps to bed.
+    ! word about town: Ambrose has come to the valley. New face, new talk.
+    ! word about town: Ambrose has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 06h] > report nan
+    the constable is not here — find Elias C., or leave your account at the Watch House.
+[D15 06h] > go mill
+    you make your way to the Mill.
+[D15 07h] > ask nan about nan
+    Nan shrugs: nothing they care to say about Nan.
+[D15 07h] > go post
+    you make your way to the Post Office.
+    ! an ugly story about you is going round — it traces back to Wren R..
+[D15 07h] > search
+    tucked away, you find it: “A letter in the post reveals Nan's reason to act to settle a feud with Prudence that had festered for years.”
+    ! ✦ 'The Case That Haunts Me' — you gather what you can (three clues).
+    ! word about town: Rue is spoken of now as The Case That Haunts Me.
+    ! ★ ASPIRATION FULFILLED — you are The Case That Haunts Me. The valley will remember it.
+[D15 08h] > go tavern
+    you make your way to the Tavern.
+[D15 09h] > eat
+    a hot meal (£1.5). Hunger 85%; £36.8 left.
+[D15 09h] > go post
+    you make your way to the Post Office.
+[D15 10h] > search
+    you poke around and find nothing of note.
+[D15 11h] > search
+    you poke around and find nothing of note.
+[D15 12h] > search
+    you poke around and find nothing of note.
+[D15 13h] > search
+    you poke around and find nothing of note.
+[D15 14h] > search
+    you poke around and find nothing of note.
+[D15 15h] > search
+    you poke around and find nothing of note.
+[D15 16h] > search
+    you poke around and find nothing of note.
+[D15 17h] > go Tavern
+    you make your way to the Tavern.
+[D15 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £47.0 in your pocket.
+      the slate never lies: “The tavern's books know: Florence L. lent Barnaby A. £21.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Barnaby R. lent Wren S. £18.9 in a hard week.”
+      overheard, from Elias D.: “Rue Vessel came to blows with Nan Harrow near the Market Square, Sunday night”
+      the slate never lies: “The tavern's books know: Susannah R. lent Edith £24.7 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D15 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Elias C. takes Wren B. in hand over Susannah C. — bound over and watched. The menace is checked before it could come to its worst.
+    ! You never helped Wren R.. It is remembered.
+    ! word about town: Elias Fenwick has died in the night.
+    ! word about town:   Elias Fenwick's estate (£35.6365) passes to Wren F., Mabel.
+[D16 06h] > eat
+    a hot meal (£1.5). Hunger 52%; £45.5 left.
+[D16 06h] > go post
+    you make your way to the Post Office.
+[D16 07h] > search
+    you poke around and find nothing of note.
+[D16 08h] > search
+    you poke around and find nothing of note.
+[D16 09h] > search
+    you poke around and find nothing of note.
+[D16 10h] > go tavern
+    you make your way to the Tavern.
+[D16 10h] > eat
+    a hot meal (£1.5). Hunger 85%; £44.0 left.
+[D16 11h] > go mill
+    you make your way to the Mill.
+[D16 11h] > ask nan about nan
+    Nan shrugs: nothing they care to say about Nan.
+[D16 11h] > go post
+    you make your way to the Post Office.
+[D16 12h] > search
+    you poke around and find nothing of note.
+[D16 13h] > search
+    you poke around and find nothing of note.
+[D16 14h] > search
+    you poke around and find nothing of note.
+[D16 15h] > search
+    you poke around and find nothing of note.
+[D16 16h] > search
+    you poke around and find nothing of note.
+[D16 17h] > go Tavern
+    you make your way to the Tavern.
+[D16 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £54.2 in your pocket.
+      the slate never lies: “The tavern's books know: Wren B. lent Cornelius £21 in a hard week.”
+      the slate never lies: “The tavern's books know: Susannah C. lent Josiah £19.4 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Wren B. — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+[D17 07h] > eat
+    a hot meal (£1.5). Hunger 52%; £52.7 left.
+[D17 08h] > go mill
+    you make your way to the Mill.
+[D17 08h] > go store
+    you make your way to the General Store.
+[D17 08h] > search
+    you poke around and find nothing of note.
+[D17 09h] > search
+    you poke around and find nothing of note.
+[D17 10h] > search
+    you poke around and find nothing of note.
+[D17 11h] > go tavern
+    you make your way to the Tavern.
+[D17 11h] > eat
+    a hot meal (£1.5). Hunger 85%; £51.2 left.
+[D17 12h] > ask elias d. about case
+    Elias D. has nothing more for you — or knows nothing yet.
+[D17 12h] > go mill
+    you make your way to the Mill.
+[D17 13h] > go store
+    you make your way to the General Store.
+[D17 13h] > search
+    you poke around and find nothing of note.
+[D17 14h] > search
+    you poke around and find nothing of note.
+[D17 15h] > search
+    you poke around and find nothing of note.
+[D17 16h] > search
+    you poke around and find nothing of note.
+[D17 17h] > go Tavern
+    you make your way to the Tavern.
+[D17 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £61.4 in your pocket.
+      overheard, from Elias D.: “Rue Vessel came to blows with Mabel near the tavern's back room, late one evening”
+      the slate never lies: “The tavern's books know: Florence L. lent Verity £9 in a hard week.”
+      the slate never lies: “The tavern's books know: Florence L. lent Elias F. £10.9 in a hard week.”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D17 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Elias D. — and has begun to talk.
+    ! You never helped Barnaby T.. It is remembered.
+[D18 07h] > eat
+    a hot meal (£1.5). Hunger 58%; £59.9 left.
+[D18 07h] > go post
+    you make your way to the Post Office.
+[D18 08h] > search
+    you poke around and find nothing of note.
+[D18 09h] > search
+    you poke around and find nothing of note.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D18 10h] > search
+    you poke around and find nothing of note.
+[D18 11h] > search
+    you poke around and find nothing of note.
+[D18 12h] > search
+    you poke around and find nothing of note.
+[D18 13h] > go tavern
+    you make your way to the Tavern.
+[D18 13h] > eat
+    a hot meal (£1.5). Hunger 83%; £58.4 left.
+[D18 14h] > go post
+    you make your way to the Post Office.
+[D18 14h] > search
+    you poke around and find nothing of note.
+[D18 15h] > search
+    you poke around and find nothing of note.
+[D18 16h] > search
+    you poke around and find nothing of note.
+[D18 17h] > go Tavern
+    you make your way to the Tavern.
+[D18 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £68.6 in your pocket.
+      overheard, from Ezra: “Barnaby A. has broken: says Florence A. has been moving against Wren S., and that they had a hand in covering it.”
+      the slate never lies: “The tavern's books know: Florence L. lent Verity £22.2 in a hard week.”
+[D18 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Whatever Nan intended toward Prudence, the chance for it has slipped away.
+    ! It comes out in the telling: Prudence kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 61%; £67.1 left.
+[D19 08h] > go post
+    you make your way to the Post Office.
+[D19 08h] > search
+    you poke around and find nothing of note.
+[D19 09h] > search
+    you poke around and find nothing of note.
+[D19 10h] > search
+    you poke around and find nothing of note.
+[D19 11h] > search
+    you poke around and find nothing of note.
+[D19 12h] > search
+    you poke around and find nothing of note.
+[D19 13h] > search
+    you poke around and find nothing of note.
+[D19 14h] > go tavern
+    you make your way to the Tavern.
+[D19 14h] > eat
+    a hot meal (£1.5). Hunger 83%; £65.6 left.
+[D19 15h] > ask elias d. about case
+    Elias D. has nothing more for you — or knows nothing yet.
+[D19 15h] > go mill
+    you make your way to the Mill.
+[D19 16h] > go store
+    you make your way to the General Store.
+[D19 16h] > search
+    you poke around and find nothing of note.
+[D19 17h] > go Tavern
+    you make your way to the Tavern.
+[D19 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £75.8 in your pocket.
+      the slate never lies: “The tavern's books know: Elias D. lent Horace B. £17.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Susannah R. lent Josiah £15.8 in a hard week.”
+      the slate never lies: “The tavern's books know: Nan lent Barnaby B. £10.1 in a hard week.”
+      the slate never lies: “The tavern's books know: Florence L. lent Barnaby A. £9.8 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D19 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Elias D. will not forgive Josiah — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+[D20 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £74.3 left.
+[D20 08h] > ask susannah c. about case
+    Susannah C. has nothing more for you — or knows nothing yet.
+[D20 08h] > go mill
+    you make your way to the Mill.
+[D20 08h] > go store
+    you make your way to the General Store.
+[D20 09h] > search
+    you poke around and find nothing of note.
+[D20 10h] > search
+    you poke around and find nothing of note.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D20 11h] > search
+    you poke around and find nothing of note.
+[D20 12h] > search
+    you poke around and find nothing of note.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 13h] > search
+    you poke around and find nothing of note.
+[D20 14h] > search
+    you poke around and find nothing of note.
+[D20 15h] > go tavern
+    you make your way to the Tavern.
+[D20 15h] > eat
+    a hot meal (£1.5). Hunger 87%; £72.8 left.
+[D20 15h] > go post
+    you make your way to the Post Office.
+[D20 16h] > search
+    you poke around and find nothing of note.
+[D20 17h] > go Tavern
+    you make your way to the Tavern.
+[D20 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £83.0 in your pocket.
+      the slate never lies: “The tavern's books know: Elias C. lent Wren F. £18.5 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D20 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 24%.
+    ! word about town: Barnaby B. will not forgive Elias D. — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+[D21 07h] > eat
+    a hot meal (£1.5). Hunger 72%; £81.5 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D21 07h] > go mill
+    you make your way to the Mill.
+[D21 08h] > ask nan about nan
+    Nan shrugs: nothing they care to say about Nan.
+[D21 08h] > go post
+    you make your way to the Post Office.
+[D21 09h] > search
+    you poke around and find nothing of note.
+[D21 10h] > search
+    you poke around and find nothing of note.
+[D21 11h] > search
+    you poke around and find nothing of note.
+[D21 12h] > search
+    you poke around and find nothing of note.
+[D21 13h] > search
+    you poke around and find nothing of note.
+[D21 14h] > search
+    you poke around and find nothing of note.
+[D21 15h] > search
+    you poke around and find nothing of note.
+[D21 16h] > search
+    you poke around and find nothing of note.
+[D21 17h] > go Tavern
+    you make your way to the Tavern.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £91.7 in your pocket.
+      the slate never lies: “The tavern's books know: Nan lent Thaddeus B. £9.8 in a hard week.”
+      the slate never lies: “The tavern's books know: Florence L. lent Wren S. £8.8 in a hard week.”
+      the slate never lies: “The tavern's books know: Prudence lent Reuben £21.3 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D21 22h] > sleep
+    you sleep 3 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Elias C. takes Josiah in hand over Alden — bound over and watched. The menace is checked before it could come to its worst.
+    ! Rent day: £8 to the tavern keeper. £83.7 left.
+[D22 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D22 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D22 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D22 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D22 05h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D22 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £82.2 left.
+[D22 06h] > go mill
+    you make your way to the Mill.
+[D22 07h] > ask nan about nan
+    Nan shrugs: nothing they care to say about Nan.
+[D22 07h] > go post
+    you make your way to the Post Office.
+[D22 08h] > search
+    you poke around and find nothing of note.
+[D22 09h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 09h] > eat
+    a hot meal (£1.5). Hunger 86%; £80.7 left.
+[D22 09h] > go post
+    you make your way to the Post Office.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D22 10h] > search
+    you poke around and find nothing of note.
+[D22 11h] > search
+    you poke around and find nothing of note.
+[D22 12h] > search
+    you poke around and find nothing of note.
+[D22 13h] > search
+    you poke around and find nothing of note.
+[D22 14h] > search
+    you poke around and find nothing of note.
+[D22 15h] > search
+    you poke around and find nothing of note.
+[D22 16h] > search
+    you poke around and find nothing of note.
+[D22 17h] > go Tavern
+    you make your way to the Tavern.
+[D22 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £90.9 in your pocket.
+      the slate never lies: “The tavern's books know: Florence L. lent Hattie £12.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias C. lent Horace B. £23.8 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D22 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D23 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £89.4 left.
+[D23 08h] > go post
+    you make your way to the Post Office.
+[D23 08h] > search
+    you poke around and find nothing of note.
+[D23 09h] > search
+    you poke around and find nothing of note.
+[D23 10h] > go tavern
+    you make your way to the Tavern.
+[D23 10h] > eat
+    a hot meal (£1.5). Hunger 86%; £87.9 left.
+[D23 11h] > ask hattie about case
+    Hattie has nothing more for you — or knows nothing yet.
+[D23 11h] > go mill
+    you make your way to the Mill.
+[D23 12h] > ask nan about nan
+    Nan shrugs: nothing they care to say about Nan.
+[D23 12h] > go post
+    you make your way to the Post Office.
+[D23 12h] > search
+    you poke around and find nothing of note.
+[D23 13h] > search
+    you poke around and find nothing of note.
+[D23 14h] > search
+    you poke around and find nothing of note.
+[D23 15h] > search
+    you poke around and find nothing of note.
+[D23 16h] > search
+    you poke around and find nothing of note.
+[D23 17h] > go Tavern
+    you make your way to the Tavern.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £96.1 in your pocket.
+      the slate never lies: “The tavern's books know: Thaddeus lent Mabel £22.1 in a hard week.”
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+    ! word about town: Nan Harrow was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+[D23 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 7%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Elias D. will not forgive Josiah — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! Nan takes you aside: a hard week — could you lend £5.6? (lend nan)
+    ! Elias C. stops you, hard-eyed: what takes you prowling about Prudence's place, with everyone on edge? A stranger seen where trouble is brewing is the first the town will blame if it comes. Mind how it looks.
+[D24 07h] > eat
+    a hot meal (£1.5). Hunger 55%; £94.6 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D24 07h] > go mill
+    you make your way to the Mill.
+[D24 08h] > ask nan about thaddeus b.
+    Nan shrugs: nothing they care to say about Thaddeus B..
+[D24 08h] > go post
+    you make your way to the Post Office.
+[D24 08h] > search
+    you poke around and find nothing of note.
+[D24 09h] > search
+    you poke around and find nothing of note.
+[D24 10h] > search
+    you poke around and find nothing of note.
+[D24 11h] > go tavern
+    you make your way to the Tavern.
+[D24 12h] > eat
+    a hot meal (£1.5). Hunger 85%; £93.1 left.
+[D24 12h] > go mill
+    you make your way to the Mill.
+[D24 13h] > ask nan about thaddeus b.
+    Nan shrugs: nothing they care to say about Thaddeus B..
+[D24 13h] > go post
+    you make your way to the Post Office.
+[D24 13h] > search
+    you poke around and find nothing of note.
+[D24 14h] > search
+    you poke around and find nothing of note.
+[D24 15h] > search
+    you poke around and find nothing of note.
+    ! uneasy talk: There is worried talk about Prudence: hard words thrown in public, and those who wish them well are uneasy.
+[D24 16h] > search
+    tucked away, you find it: “A letter in the post reveals Nan's reason to act to settle a feud with Prudence that had festered for years.”
+[D24 17h] > go Tavern
+    you make your way to the Tavern.
+[D24 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £101.3 in your pocket.
+      the slate never lies: “The tavern's books know: Elias C. lent Hattie £15.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias D. lent Prudence R. £14.5 in a hard week.”
+      overheard, from Elias C.: “Susannah R. has broken: says Wren S. has been moving against Florence A., and that they had a hand in covering it.”
+      overheard, from Barnaby T.: “Wren Sedge was heard threatening Florence Ashby near the tavern's back room, some while ago”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Florence L. is ruined for weeks. By whom, no one saw.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Verity and Reuben danced every dance at the dance; the town noted it.
+    ! word about town: Edith betrayed a secret Thaddeus had confided.
+[D24 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 12%.
+      you wake hungry — best eat before the day runs you down.
+[D25 07h] > eat
+    a hot meal (£1.5). Hunger 60%; £99.8 left.
+[D25 07h] > defend horace
+    you stand up for Horace and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Hattie betrayed a secret Elias D. had confided.
+[D25 09h] > give cornelius a ribbon
+    you give Cornelius a length of fine ribbon. Cornelius's face lights up — it is just the thing. They will keep it. (£95.8 left)
+[D25 10h] > treat prudence
+    you stand Prudence a drink; they warm to you. (£93.8 left)
+[D25 10h] > praise alden
+    you put in a good word for Alden where it will be heard. Their standing rises, and they know whom to thank.
+[D25 12h] > match elias d. and wren f.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D25 12h] > reconcile elias d. and wren f.
+    Elias D. and Wren F. bear each other no grudge to mend.
+[D25 12h] > console verity
+    you pass a gentle word with Verity — a small warmth between you.
+[D25 13h] > eat
+    a hot meal (£1.5). Hunger 85%; £92.3 left.
+    ! word about town: Mabel betrayed a secret Edith had confided.
+[D25 14h] > give elias c. a ribbon
+    you give Elias C. a length of fine ribbon. Elias C. is touched, and thanks you kindly. (£88.3 left)
+[D25 14h] > treat prudence
+    you stand Prudence a drink; they warm to you. (£86.3 left)
+[D25 14h] > praise elias d.
+    you put in a good word for Elias D. where it will be heard. Their standing rises, and they know whom to thank.
+[D25 16h] > aspirations
+    TITLES EARNED: Master of the Trade, The Case That Haunts Me
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+     ★ The Case That Haunts Me  (3/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          ✔ gather what you can (three clues)
+          ✔ see it through — name them, or stop it
+[D25 16h] > talk wren s.
+    you pass the time with Wren S.; nothing new surfaces.
+[D25 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £96.5 in your pocket.
+      the slate never lies: “The tavern's books know: Alden lent Barnaby B. £12.7 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D25 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Elias D. — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Elias D. will not forgive Josiah — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+[D26 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £95.0 left.
+[D26 07h] > treat alden
+    you stand Alden a drink; they warm to you. (£93.0 left)
+[D26 08h] > praise horace b.
+    you put in a good word for Horace B. where it will be heard. Their standing rises, and they know whom to thank.
+[D26 10h] > reconcile hattie and barnaby r.
+    Hattie and Barnaby R. bear each other no grudge to mend.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D26 10h] > talk barnaby r.
+    you pass the time with Barnaby R.; nothing new surfaces.
+[D26 10h] > console hattie
+    you sit with Hattie and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D26 12h] > defend edith
+    you stand up for Edith and put the whisperers in their place. They won't forget who took their side.
+[D26 14h] > eat
+    a hot meal (£1.5). Hunger 85%; £91.5 left.
+[D26 15h] > treat reuben
+    you stand Reuben a drink; they warm to you. (£89.5 left)
+[D26 15h] > praise wren f.
+    you put in a good word for Wren F. where it will be heard. Their standing rises, and they know whom to thank.
+[D26 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £99.7 in your pocket.
+      the slate never lies: “The tavern's books know: Prudence lent Wren F. £23.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Florence L. lent Wren B. £22.3 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias D. lent Elias A. £15 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 20%.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Elias D. will not forgive Hattie — and has begun to talk.
+    ! word about town: Elias C. takes Florence A. in hand over Wren S. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Florence L. is ruined for weeks. By whom, no one saw.
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 68%; £98.2 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D27 08h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 08h] > give cornelius a ribbon
+    you give Cornelius a length of fine ribbon. Cornelius's face lights up — it is just the thing. They will keep it. (£94.2 left)
+[D27 08h] > treat jasper
+    you stand Jasper a drink; they warm to you. (£92.2 left)
+[D27 08h] > reconcile jasper and cornelius
+    Jasper and Cornelius bear each other no grudge to mend.
+[D27 08h] > chat cornelius about family
+    Cornelius speaks of their own: partner — Florence L.; family — Verity; family — Elias A..
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D27 09h] > talk cornelius
+    you pass the time with Cornelius; nothing new surfaces.
+[D27 09h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 12: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+      Day 14: The case that haunted me was seen through at last. I can look at the lanes again and see only lanes.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+      Day 15: They began to call me The Case That Haunts Me. I did not ask them to — which is how I know I earned it.
+[D27 09h] > defend cornelius
+    there's no talk against Cornelius that needs answering just now.
+[D27 10h] > give thaddeus b. a ribbon
+    you give Thaddeus B. a length of fine ribbon. Thaddeus B. is touched, and thanks you kindly. (£88.2 left)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D27 10h] > treat jasper
+    you stand Jasper a drink; they warm to you. (£86.2 left)
+[D27 10h] > praise barnaby b.
+    you put in a good word for Barnaby B. where it will be heard. Their standing rises, and they know whom to thank.
+[D27 12h] > chat hattie about life
+    Hattie talks easily of themselves: Hattie Rooke, 65, old family; by nature gossipy, sociable; keeps with the Market. What they want, if you ask: to be loved by the whole valley.
+[D27 13h] > talk alden
+    you pass the time with Alden; nothing new surfaces.
+[D27 13h] > console jasper
+    you sit with Jasper and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D27 15h] > eat
+    a hot meal (£1.5). Hunger 86%; £84.7 left.
+[D27 16h] > give elias a. a ribbon
+    you give Elias A. a length of fine ribbon. Elias A. is touched, and thanks you kindly. (£80.7 left)
+[D27 16h] > reconcile reuben and elias d.
+    Reuben and Elias D. bear each other no grudge to mend.
+[D27 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 16h] > chat elias a. about past
+    Elias A. waves it away. “Old stories, for old friends.”
+[D27 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £90.9 in your pocket.
+      overheard, from Barnaby T.: “Cornelius Ashby came to blows with Nan Harrow near the Church, by an unsigned note”
+      the slate never lies: “The tavern's books know: Elias D. lent Elias A. £22.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias D. lent Barnaby T. £23.2 in a hard week.”
+      overheard, from Elias C.: “Prudence R. has broken: says Josiah has been moving against Alden, and that they had a hand in covering it.”
+[D27 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 26%.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! You never helped Nan. It is remembered.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D28 07h] > eat
+    a hot meal (£1.5). Hunger 74%; £89.4 left.
+[D28 07h] > give barnaby a. a ribbon
+    you give Barnaby A. a length of fine ribbon. Barnaby A. is touched, and thanks you kindly. (£85.4 left)
+[D28 08h] > treat prudence r.
+    you stand Prudence R. a drink; they warm to you. (£83.4 left)
+[D28 08h] > praise verity
+    you put in a good word for Verity where it will be heard. Their standing rises, and they know whom to thank.
+[D28 10h] > chat barnaby a. about life
+    Barnaby A. talks easily of themselves: Barnaby Ashby, 53, old family; by nature timid, curious; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D28 10h] > talk barnaby a.
+    you pass the time with Barnaby A.; nothing new surfaces.
+[D28 11h] > console prudence r.
+    you sit with Prudence R. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D28 13h] > defend elias c.
+    you stand up for Elias C. and put the whisperers in their place. They won't forget who took their side.
+[D28 15h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D28 15h] > treat elias c.
+    you stand Elias C. a drink; they warm to you. (£81.4 left)
+[D28 15h] > match elias c. and reuben
+    you steer Elias C. and Reuben into each other's company, and something kindles — a glance held a beat too long. The valley will see where it goes; you lit it.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! ✦ 'The Heart of the Town' — you spark a courtship between two souls.
+    ! ✦ Cornelius reckons you've the makings of it — 'The Heart of the Town'. Set your heart on it? (aspire matchmaker)
+[D28 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £89.6 in your pocket.
+      the slate never lies: “The tavern's books know: Elias D. lent Nan £9 in a hard week.”
+      the slate never lies: “The tavern's books know: Susannah C. lent Thaddeus B. £12 in a hard week.”
+[D28 22h] > sleep
+    you sleep 3 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Elias D. will not forgive Hattie — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £81.6 left.
+    ! Nan takes you aside: a hard week — could you lend £11.1? (lend nan)
+[D29 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £80.1 left.
+    ! word about town: Barnaby T., 81 now, has taken ill and keeps to bed.
+    ! Word reaches you that Barnaby T. has taken ill and keeps to bed at Barnaby Thorn's cottage. You could look in on them. (tend barnaby t.)
+    ! word about town: Cordelia has come to the valley. New face, new talk.
+    ! word about town: Cordelia has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 06h] > go square
+    you make your way to the Market Square.
+[D29 06h] > go church
+    you make your way to the Church.
+[D29 06h] > go store
+    you make your way to the General Store.
+[D29 07h] > go tavern
+    you make your way to the Tavern.
+[D29 07h] > give prudence r. a ribbon
+    you give Prudence R. a length of fine ribbon. Prudence R. is touched, and thanks you kindly. (£76.1 left)
+[D29 07h] > treat barnaby b.
+    you stand Barnaby B. a drink; they warm to you. (£74.1 left)
+[D29 07h] > praise wren f.
+    you put in a good word for Wren F. where it will be heard. Their standing rises, and they know whom to thank.
+[D29 09h] > eat
+    a hot meal (£1.5). Hunger 82%; £72.6 left.
+[D29 10h] > talk elias d.
+    you pass the time with Elias D.; nothing new surfaces.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D29 10h] > console ezra
+    you pass a gentle word with Ezra — a small warmth between you.
+[D29 11h] > defend ambrose
+    you stand up for Ambrose and put the whisperers in their place. They won't forget who took their side.
+[D29 13h] > give prudence r. a ribbon
+    you give Prudence R. a length of fine ribbon. Prudence R. is touched, and thanks you kindly. (£68.6 left)
+[D29 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 14h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D29 14h] > match elias d. and ezra
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D29 14h] > talk alden
+    you pass the time with Alden; nothing new surfaces.
+[D29 14h] > reconcile elias d. and ezra
+    Elias D. and Ezra bear each other no grudge to mend.
+[D29 14h] > defend ezra
+    there's no talk against Ezra that needs answering just now.
+[D29 15h] > give elias a. a ribbon
+    you give Elias A. a length of fine ribbon. Elias A. is touched, and thanks you kindly. (£64.6 left)
+[D29 15h] > treat elias d.
+    you stand Elias D. a drink; they are glad of your company. (£62.6 left)
+    ! ✦ 'Beloved of the Valley' — you make a true friend.
+    ! ✦ Cornelius reckons you've the makings of it — 'Beloved of the Valley'. Set your heart on it? (aspire beloved)
+    ! ♥ Elias D. is now a friend — they'll pass you the time, and a kindness.
+[D29 15h] > praise ambrose
+    you put in a good word for Ambrose where it will be heard. Their standing rises, and they know whom to thank.
+[D29 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £72.8 in your pocket.
+      the slate never lies: “The tavern's books know: Elias D. lent Prudence R. £17.8 in a hard week.”
+      the slate never lies: “The tavern's books know: Jasper lent Edith £19 in a hard week.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D29 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Whatever Nan intended toward Prudence, the chance for it has slipped away.
+    ! It comes out in the telling: Prudence kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Elias C. takes Elias D. in hand over Elias C. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D30 06h] > eat
+    a hot meal (£1.5). Hunger 49%; £71.3 left.
+[D30 07h] > defend ambrose
+    you stand up for Ambrose and put the whisperers in their place. They won't forget who took their side.
+[D30 09h] > match elias c. and florence l.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D30 09h] > treat elias a.
+    you stand Elias A. a drink; they warm to you. (£69.3 left)
+[D30 09h] > eat
+    a hot meal (£1.5). Hunger 88%; £67.8 left.
+[D30 10h] > chat cornelius about work
+    Cornelius is homemaker — the days keep themselves.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D30 10h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D30 10h] > console edith
+    you sit with Edith and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 12h] > go square
+    you make your way to the Market Square.
+[D30 12h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D30 14h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 17h] > go Tavern
+    you make your way to the Tavern.
+[D30 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £78.0 in your pocket.
+      the slate never lies: “The tavern's books know: Wren F. lent Wren R. £19 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! ♥ Elias D. drew you aside and told you something they'd tell few — they trust you with it. (bonds)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Elias D. takes you aside — they trust you, and they're uneasy: “Wren Sedge has a secret: a private shame near the General Store, Monday night” (about Wren S.)
+    ! word about town: Barnaby Thorn has died in the night.
+[D31 07h] > eat
+    a hot meal (£1.5). Hunger 49%; £76.5 left.
+[D31 08h] > treat wren f.
+    you stand Wren F. a drink; they warm to you. (£74.5 left)
+[D31 08h] > praise alden
+    you put in a good word for Alden where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D31 10h] > reconcile prudence and edith
+    Prudence and Edith bear each other no grudge to mend.
+[D31 10h] > eat
+    a hot meal (£1.5). Hunger 87%; £73.0 left.
+[D31 11h] > console prudence
+    you pass a gentle word with Prudence — a small warmth between you.
+[D31 12h] > defend prudence r.
+    you stand up for Prudence R. and put the whisperers in their place. They won't forget who took their side.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D31 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D31 14h] > match reuben and elias d.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D31 14h] > praise jasper
+    you put in a good word for Jasper where it will be heard. Their standing rises, and they know whom to thank.
+[D31 16h] > chat thaddeus b. about friends
+    Thaddeus B. counts as friends: Elias C., Hattie, Reuben, Josiah, Elias D., Barnaby A., Wren F., Florence L., Thaddeus, Florence A., Barnaby R., Susannah R., Susannah C., Mabel, Prudence, Wren S., Ezra, Jasper, Elias F., Alden, Cornelius, Barnaby T., Prudence R., Wren R., Edith, Verity, Elias A., Ambrose.
+[D31 16h] > talk verity
+    you pass the time with Verity; nothing new surfaces.
+[D31 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £83.2 in your pocket.
+      overheard, from Elias C.: “Horace has broken: says Jasper has been moving against Wren S., and that they had a hand in covering it.”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D31 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 8%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! A letter comes for you, from Elias D.. (letters)
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+    ! ✦ 'A Bond Beyond Words' — you become someone folk write to.
+    ! ✦ Wren F. reckons you've the makings of it — 'A Bond Beyond Words'. Set your heart on it? (aspire kinship)
+[D32 07h] > eat
+    a hot meal (£1.5). Hunger 56%; £81.7 left.
+[D32 07h] > treat cordelia
+    you stand Cordelia a drink; they warm to you. (£79.7 left)
+[D32 08h] > reconcile hattie and nan
+    Hattie and Nan bear each other no grudge to mend.
+[D32 08h] > chat horace about past
+    Horace waves it away. “Old stories, for old friends.”
+[D32 08h] > talk horace
+    you pass the time with Horace; nothing new surfaces.
+[D32 09h] > match elias c. and nan
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D32 09h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 35
+      titles of the line: Master of the Trade, The Case That Haunts Me
+[D32 09h] > give verity a ribbon
+    you give Verity a length of fine ribbon. Verity is touched, and thanks you kindly. (£75.7 left)
+[D32 09h] > treat elias c.
+    you stand Elias C. a drink; they warm to you. (£73.7 left)
+[D32 10h] > praise edith
+    you put in a good word for Edith where it will be heard. Their standing rises, and they know whom to thank.
+[D32 12h] > eat
+    a hot meal (£1.5). Hunger 88%; £72.2 left.
+[D32 12h] > talk ezra
+    you pass the time with Ezra; nothing new surfaces.
+[D32 13h] > console barnaby b.
+    you sit with Barnaby B. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D32 15h] > defend elias d.
+    you stand up for Elias D. and put the whisperers in their place. They won't forget who took their side.
+[D32 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £82.4 in your pocket.
+      the slate never lies: “The tavern's books know: Florence L. lent Ezra £13.8 in a hard week.”
+[D32 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby B. will not forgive Elias D. — and has begun to talk.
+    ! word about town: Elias D. will not forgive Hattie — and has begun to talk.
+    ! You never helped Nan. It is remembered.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Elias D. takes you aside — they trust you, and they're uneasy: “Nan Harrow has a secret: a private shame near the tavern's back room, Monday night” (about Nan)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D33 07h] > eat
+    a hot meal (£1.5). Hunger 63%; £80.9 left.
+[D33 07h] > chat thaddeus about friends
+    Thaddeus counts as friends: Elias C., Hattie, Reuben, Elias D., Barnaby A., Wren F., Florence L., Susannah R., Susannah C., Horace, Wren S., Ezra, Wren B., Jasper, Elias F., Prudence R., Barnaby B., Thaddeus B., Verity, Horace B., Elias A., Ambrose.
+[D33 08h] > talk wren f.
+    you pass the time with Wren F.; nothing new surfaces.
+[D33 08h] > console wren f.
+    you sit with Wren F. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D33 10h] > defend reuben
+    you stand up for Reuben and put the whisperers in their place. They won't forget who took their side.
+[D33 12h] > give verity a ribbon
+    you give Verity a length of fine ribbon. Verity is touched, and thanks you kindly. (£76.9 left)
+[D33 12h] > treat elias c.
+    you stand Elias C. a drink; they are glad of your company. (£74.9 left)
+    ! ✦ 'Beloved of the Valley' — you be counted a friend by three.
+    ! ♥ Elias C. is now a friend — they'll pass you the time, and a kindness.
+[D33 13h] > praise horace b.
+    you put in a good word for Horace B. where it will be heard. Their standing rises, and they know whom to thank.
+[D33 15h] > eat
+    a hot meal (£1.5). Hunger 80%; £73.4 left.
+[D33 15h] > talk elias d.
+    you pass the time with Elias D.; nothing new surfaces.
+[D33 16h] > console elias d.
+    you sit with Elias D. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! ✦ 'The Heart of the Town' — you become someone's confidant.
+    ! ♥ Elias D. is now a confidant — they tell you straight, and bring you what they hear.
+[D33 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £81.6 in your pocket.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D33 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Elias C. takes Nan in hand over Prudence — bound over and watched. The menace is checked before it could come to its worst.
+    ! Ezra asks a kindness: carry a parcel to Barnaby B. when you can. (deliver barnaby b.)
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D34 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £80.1 left.
+[D34 07h] > praise barnaby b.
+    you put in a good word for Barnaby B. where it will be heard. Their standing rises, and they know whom to thank.
+    ! ✦ 'Beloved of the Valley' — you become the heart of the town.
+    ! word about town: Rue is spoken of now as Beloved of the Valley.
+    ! ★ ASPIRATION FULFILLED — you are Beloved of the Valley. The valley will remember it.
+[D34 09h] > chat barnaby b. about life
+    Barnaby B. talks easily of themselves: Barnaby Bram, 11, old family; by nature cheerful, hot_tempered. What they want, if you ask: a family of their own.
+[D34 10h] > talk hattie
+    you pass the time with Hattie; nothing new surfaces.
+[D34 10h] > console wren r.
+    you sit with Wren R. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D34 12h] > defend hattie
+    you stand up for Hattie and put the whisperers in their place. They won't forget who took their side.
+[D34 14h] > eat
+    a hot meal (£1.5). Hunger 87%; £78.6 left.
+[D34 15h] > treat wren s.
+    you stand Wren S. a drink; they warm to you. (£76.6 left)
+[D34 15h] > praise thaddeus
+    you put in a good word for Thaddeus where it will be heard. Their standing rises, and they know whom to thank.
+[D34 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £86.8 in your pocket.
+      overheard, from Edith: “Florence Ashby was heard threatening Wren Sedge near the Market Square, Sunday night”
+      overheard, from Elias C.: “Alden has broken: says Elias D. has been moving against Elias C., and that they had a hand in covering it.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Nan Harrow was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+[D34 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 22%.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! ♥ Elias C. sought you out to ask you along of an evening — glad of you. (bonds)
+[D35 07h] > eat
+    a hot meal (£1.5). Hunger 71%; £85.3 left.
+[D35 08h] > reconcile hattie and elias d.
+    Hattie and Elias D. bear each other no grudge to mend.
+[D35 08h] > give horace b. a ribbon
+    you give Horace B. a length of fine ribbon. Horace B. is touched, and thanks you kindly. (£81.3 left)
+[D35 08h] > treat hattie
+    you stand Hattie a drink; they are glad of your company. (£79.3 left)
+    ! ♥ Hattie is now a friend — they'll pass you the time, and a kindness.
+[D35 08h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D35 08h] > chat alden about past
+    Alden waves it away. “Old stories, for old friends.”
+[D35 09h] > talk alden
+    you pass the time with Alden; nothing new surfaces.
+[D35 09h] > console alden
+    you sit with Alden and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! ♥ Alden is now a friend — they'll pass you the time, and a kindness.
+[D35 11h] > defend elias a.
+    you stand up for Elias A. and put the whisperers in their place. They won't forget who took their side.
+[D35 13h] > match elias c. and elias d.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D35 13h] > treat elias c.
+    you stand Elias C. a drink; they are glad of your company. (£77.3 left)
+[D35 14h] > praise elias d.
+    you put in a good word for Elias D. where it will be heard. Their standing rises, and they know whom to thank.
+[D35 16h] > eat
+    a hot meal (£1.5). Hunger 86%; £75.8 left.
+[D35 16h] > talk edith
+    you pass the time with Edith; nothing new surfaces.
+    ! word about town: Hattie betrayed a secret Susannah R. had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D35 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £86.0 in your pocket.
+      the slate never lies: “The tavern's books know: Horace lent Hattie £15.7 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias D. lent Thaddeus B. £9 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias D. lent Wren R. £13 in a hard week.”
+    ! uneasy talk: There is worried talk about Prudence: hard words thrown in public, and those who wish them well are uneasy.
+[D35 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 29%.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Florence L. is ruined for weeks. By whom, no one saw.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Susannah R. will not forgive Hattie — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £78.0 left.
+[D36 07h] > eat
+    a hot meal (£1.5). Hunger 77%; £76.5 left.
+[D36 07h] > treat edith
+    you stand Edith a drink; they are glad of your company. (£74.5 left)
+[D36 08h] > praise ambrose
+    you put in a good word for Ambrose where it will be heard. Their standing rises, and they know whom to thank.
+[D36 10h] > chat alden about life
+    Alden talks easily of themselves: Alden Harrow, 50, newcomer; by nature curious, cheerful. What they want, if you ask: to be loved by the whole valley.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D36 10h] > match alden and ambrose
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D36 10h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D36 10h] > defend alden
+    you stand up for Alden and put the whisperers in their place. They won't forget who took their side.
+[D36 12h] > give verity a ribbon
+    you give Verity a length of fine ribbon. Verity is touched, and thanks you kindly. (£70.5 left)
+[D36 12h] > treat verity
+    you stand Verity a drink; they are glad of your company. (£68.5 left)
+[D36 13h] > praise jasper
+    you put in a good word for Jasper where it will be heard. Their standing rises, and they know whom to thank.
+    ! ♥ Jasper is now a friend — they'll pass you the time, and a kindness.
+[D36 15h] > chat elias d. about work
+    Elias D. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D36 15h] > reconcile elias c. and elias d.
+    patient words, a hand on each shoulder — Elias C. and Elias D. shake on it at last. The valley thinks the better of you for it.
+    ! word about town: Elias C. and Elias D. have made their peace — Rue between them.
+[D36 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £76.7 in your pocket.
+      the slate never lies: “The tavern's books know: Florence L. lent Horace B. £20.9 in a hard week.”
+      the slate never lies: “The tavern's books know: Elias D. lent Barnaby B. £10.7 in a hard week.”
+[D36 22h] > sleep
+    you sleep 4 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Alden has learned of Elias D. and Wren S. — and the whole valley soon will.
+    ! word about town: Susannah R. has learned of Wren S. and Elias D. — and the whole valley soon will.
+[D37 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D37 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D37 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D37 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £75.2 left.
+[D37 06h] > go tavern
+    you make your way to the Tavern.
+[D37 06h] > folklore
+    THE VALLEY'S LEGENDS  (0/6 known)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+[D37 06h] > go church
+    you make your way to the Church.
+[D37 06h] > go store
+    you make your way to the General Store.
+[D37 06h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D37 06h] > go square
+    you make your way to the Market Square.
+[D37 07h] > reconcile barnaby b. and verity
+    Barnaby B. and Verity bear each other no grudge to mend.
+[D37 07h] > talk verity
+    you pass the time with Verity; nothing new surfaces.
+[D37 07h] > match hattie and cordelia
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D37 07h] > defend cordelia
+    you stand up for Cordelia and put the whisperers in their place. They won't forget who took their side.
+[D37 09h] > go tavern
+    you make your way to the Tavern.
+[D37 09h] > eat
+    a hot meal (£1.5). Hunger 82%; £73.7 left.
+[D37 10h] > praise thaddeus
+    you put in a good word for Thaddeus where it will be heard. Their standing rises, and they know whom to thank.
+[D37 12h] > chat elias d. about friends
+    Elias D. counts as friends: Josiah, Wren F., Thaddeus, Barnaby R., Susannah R., Susannah C., Wren S., Ezra, Wren B., Jasper, Elias F., Cornelius, Barnaby T., Prudence R., Wren R., Barnaby B., Thaddeus B., Edith, Verity, Horace B., Elias A., Ambrose.
+[D37 12h] > talk thaddeus
+    you pass the time with Thaddeus; nothing new surfaces.
+[D37 13h] > console elias d.
+    you sit with Elias D. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: Bad blood hardens: Elias D. and Elias C. are enemies now.
+    ! ♥ Elias D. is now a bosom friend — they'll vouch for you, and warn you of harm.
+[D37 15h] > defend prudence r.
+    you stand up for Prudence R. and put the whisperers in their place. They won't forget who took their side.
+[D37 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £83.9 in your pocket.
+      the slate never lies: “The tavern's books know: Elias D. lent Thaddeus B. £17.6 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D37 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Susannah R. will not forgive Hattie — and has begun to talk.
+    ! word about town: Susannah R. has learned of Wren S. and Thaddeus B. — and the whole valley soon will.
+    ! A letter comes for you, from Elias D.. (letters)
+    ! You never helped Ezra. It is remembered.
+[D38 06h] > eat
+    a hot meal (£1.5). Hunger 50%; £82.4 left.
+[D38 06h] > chat hattie about past
+    Hattie tells it slowly: “Hattie and Susannah R. once courted; it ended badly.”
+[D38 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D38 07h] > console hattie
+    you sit with Hattie and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D38 09h] > defend horace b.
+    there's no talk against Horace B. that needs answering just now.
+[D38 09h] > eat
+    a hot meal (£1.5). Hunger 88%; £80.9 left.
+[D38 10h] > treat edith
+    you stand Edith a drink; they are glad of your company. (£78.9 left)
+[D38 10h] > praise thaddeus b.
+    you put in a good word for Thaddeus B. where it will be heard. Their standing rises, and they know whom to thank.
+[D38 12h] > chat florence l. about family
+    Florence L. speaks of their own: partner — Cornelius; family — Verity; family — Elias A..
+[D38 12h] > talk alden
+    you pass the time with Alden; nothing new surfaces.
+[D38 13h] > console elias c.
+    you sit with Elias C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! ♥ Elias C. is now a confidant — they tell you straight, and bring you what they hear.
+[D38 15h] > match elias c. and reuben
+    you steer Elias C. and Reuben into each other's company, and something kindles — a glance held a beat too long. The valley will see where it goes; you lit it.
+[D38 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £87.1 in your pocket.
+      the slate never lies: “The tavern's books know: Mabel lent Cordelia £14.5 in a hard week.”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Verity and Hattie danced every dance at the dance; the town noted it.
+[D38 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+    ! word about town: Elias D. will not forgive Hattie — and has begun to talk.
+    ! word about town: Elias C. takes Jasper in hand over Wren S. — bound over and watched. The menace is checked before it could come to its worst.
+    ! ♥ Elias D. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+    ! Barnaby R. asks a kindness: carry a parcel to Reuben when you can. (deliver reuben)
+[D39 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £85.6 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D39 07h] > chat thaddeus about past
+    Thaddeus waves it away. “Old stories, for old friends.”
+[D39 08h] > talk elias d.
+    you pass the time with Elias D.; nothing new surfaces.
+[D39 08h] > console wren r.
+    you sit with Wren R. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D39 10h] > eat
+    a hot meal (£1.5). Hunger 87%; £84.1 left.
+[D39 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D39 11h] > treat prudence r.
+    you stand Prudence R. a drink; they are glad of your company. (£82.1 left)
+[D39 11h] > praise elias d.
+    you put in a good word for Elias D. where it will be heard. Their standing rises, and they know whom to thank.
+[D39 13h] > match elias c. and reuben
+    you steer Elias C. and Reuben into each other's company, and something kindles — a glance held a beat too long. The valley will see where it goes; you lit it.
+[D39 16h] > talk elias d.
+    Elias D. leans in: “Jasper Pike came to blows with Wren Sedge near the General Store, some while ago”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D39 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £92.3 in your pocket.
+      overheard, from Elias D.: “Horace Pike came to blows with Florence Ashby near the Tavern, on market day”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Florence L. is ruined for weeks. By whom, no one saw.
+[D39 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Whatever there was between Wren S. and Thaddeus B. has curdled — they cannot bear the sight of one another now.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Elias C. takes you aside — they trust you, and they're uneasy: “Barnaby Bram has a secret: a private shame near Wren Bram's cottage, once” (about Barnaby B.)
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Nan is ruined for weeks. By whom, no one saw.
+[D40 07h] > eat
+    a hot meal (£1.5). Hunger 57%; £90.8 left.
+[D40 07h] > treat barnaby b.
+    you stand Barnaby B. a drink; they are glad of your company. (£88.8 left)
+[D40 08h] > board
+    THE BOARD
+      This case turns on: motive, confession.
+      The physical evidence is thin. Build the MOTIVE, then press the weak link — a CONFESSION is what will name them here.
+      Nan            motive ✔   confession ·
+[D40 08h] > chat reuben about past
+    Reuben waves it away. “Old stories, for old friends.”
+[D40 08h] > talk hattie
+    you pass the time with Hattie; nothing new surfaces.
+[D40 09h] > console barnaby a.
+    you sit with Barnaby A. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D40 11h] > defend thaddeus b.
+    you stand up for Thaddeus B. and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D40 13h] > eat
+    a hot meal (£1.5). Hunger 84%; £87.3 left.
+[D40 13h] > go square
+    you make your way to the Market Square.
+[D40 13h] > compete
+    You throw yourself into the harvest-home contest — and win! The square cheers; folk think the better of you. And Elias C., watching, catches your eye across the square.
+    ! word about town: Rue carried the day at the harvest-home contest.
+[D40 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 17h] > go Tavern
+    you make your way to the Tavern.
+[D40 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £97.5 in your pocket.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D40 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Whatever Nan intended toward Prudence, the chance for it has slipped away.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Susannah R. will not forgive Hattie — and has begun to talk.
+    ! ♥ Alden drew you aside and told you something they'd tell few — they trust you with it. (bonds)
+[D41 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £96.0 left.
+[D41 08h] > praise florence l.
+    you put in a good word for Florence L. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D41 10h] > chat verity about family
+    Verity speaks of their own: family — Florence L.; family — Cornelius; family — Elias A..
+[D41 10h] > match elias c. and jasper
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D41 10h] > console thaddeus b.
+    you sit with Thaddeus B. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D41 12h] > defend verity
+    you stand up for Verity and put the whisperers in their place. They won't forget who took their side.
+[D41 14h] > eat
+    a hot meal (£1.5). Hunger 82%; £94.5 left.
+[D41 15h] > treat cornelius
+    you stand Cornelius a drink; they are glad of your company. (£92.5 left)
+    ! ♥ Cornelius is now a friend — they'll pass you the time, and a kindness.
+[D41 15h] > praise barnaby b.
+    you put in a good word for Barnaby B. where it will be heard. Their standing rises, and they know whom to thank.
+[D41 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £102.7 in your pocket.
+[D41 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Draper's.
+    ! word about town: Elias C. takes Wren S. in hand over Jasper — bound over and watched. The menace is checked before it could come to its worst.
+    ! Elias C. asks a kindness: carry a parcel to Reuben when you can. (deliver reuben)
+[D42 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £101.2 left.
+[D42 08h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D42 08h] > give wren f. a ribbon
+    you give Wren F. a length of fine ribbon. Wren F. is touched, and thanks you kindly. (£97.2 left)
+    ! ♥ Wren F. is now a friend — they'll pass you the time, and a kindness.
+[D42 08h] > match elias c. and elias a.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D42 08h] > praise elias c.
+    you put in a good word for Elias C. where it will be heard. Their standing rises, and they know whom to thank.
+[D42 10h] > chat verity about family
+    Verity speaks of their own: family — Florence L.; family — Cornelius; family — Elias A..
+[D42 11h] > talk verity
+    you pass the time with Verity; nothing new surfaces.
+[D42 11h] > console elias c.
+    you sit with Elias C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D42 13h] > defend hattie
+    you stand up for Hattie and put the whisperers in their place. They won't forget who took their side.
+    ! ♥ Hattie is now a confidant — they tell you straight, and bring you what they hear.
+[D42 15h] > eat
+    a hot meal (£1.5). Hunger 84%; £95.7 left.
+[D42 16h] > treat prudence r.
+    you stand Prudence R. a drink; they are glad of your company. (£93.7 left)
+[D42 16h] > praise prudence r.
+    you put in a good word for Prudence R. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D42 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £101.9 in your pocket.
+    ! word about town: Hattie betrayed a secret Susannah C. had confided.
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Barnaby A. is ruined for weeks. By whom, no one saw.
+[D42 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 23%.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+    ! A letter comes for you, from Elias C.. (letters)
+    ! ♥ Elias C. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+    ! Rent day: £8 to the tavern keeper. £93.9 left.
+    ! You never helped Barnaby R.. It is remembered.
+    ! word about town: Susannah V. has come to the valley. New face, new talk.
+    ! word about town: Susannah V. has arrived in the valley — a stranger, lodging where the last life left off.
+[D43 07h] > eat
+    a hot meal (£1.5). Hunger 71%; £92.4 left.
+    ! ✦ 'A Life Worth Remembering' — you fill it with a life's moments.
+[D43 07h] > defend prudence r.
+    you stand up for Prudence R. and put the whisperers in their place. They won't forget who took their side.
+[D43 09h] > give verity a ribbon
+    you give Verity a length of fine ribbon. Verity is touched, and thanks you kindly. (£88.4 left)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D43 10h] > treat verity
+    you stand Verity a drink; they are glad of your company. (£86.4 left)
+[D43 10h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D43 10h] > chat prudence r. about work
+    Prudence R. is child — the days keep themselves.
+[D43 11h] > talk edith
+    you pass the time with Edith; nothing new surfaces.
+[D43 11h] > console thaddeus b.
+    you sit with Thaddeus B. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D43 13h] > rooms
+    you lodge at the Tavern — no rooms of your own yet.
+[D43 13h] > give edith a ribbon
+    you give Edith a length of fine ribbon. Edith's face lights up — it is just the thing. They will keep it. (£82.4 left)
+[D43 13h] > treat prudence
+    you stand Prudence a drink; they warm to you. (£80.4 left)
+[D43 14h] > match barnaby a. and ezra
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D43 14h] > reconcile barnaby a. and ezra
+    Barnaby A. and Ezra bear each other no grudge to mend.
+[D43 14h] > talk jasper
+    you pass the time with Jasper; nothing new surfaces.
+[D43 14h] > console wren r.
+    you pass a gentle word with Wren R. — a small warmth between you.
+[D43 15h] > eat
+    a hot meal (£1.5). Hunger 88%; £78.9 left.
+    ! word about town: Prudence and Wren F. are to be married!
+[D43 16h] > give edith a ribbon
+    you give Edith a length of fine ribbon. Edith's face lights up — it is just the thing. They will keep it. (£74.9 left)
+[D43 16h] > treat prudence
+    you stand Prudence a drink; they warm to you. (£72.9 left)
+[D43 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £83.1 in your pocket.
+[D43 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 29%.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Cornelius will not forgive Verity — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: Edith will not forgive Mabel — and has begun to talk.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Florence L. is ruined for weeks. By whom, no one saw.
+[D44 07h] > eat
+    a hot meal (£1.5). Hunger 77%; £81.6 left.
+[D44 07h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D44 07h] > match hattie and barnaby b.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D44 07h] > give hattie a ribbon
+    you give Hattie a length of fine ribbon. Hattie is touched, and thanks you kindly. (£77.6 left)
+[D44 07h] > treat hattie
+    you stand Hattie a drink; they are glad of your company. (£75.6 left)
+[D44 08h] > go church
+    you make your way to the Church.
+[D44 08h] > chat alden about family
+    Alden speaks of their own: partner — Elias D..
+[D44 08h] > talk susannah c.
+    you pass the time with Susannah C.; nothing new surfaces.
+[D44 09h] > console susannah c.
+    you sit with Susannah C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D44 11h] > defend susannah c.
+    you stand up for Susannah C. and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Hattie betrayed a secret Verity had confided.
+[D44 13h] > give horace b. a ribbon
+    you give Horace B. a length of fine ribbon. Horace B. is touched, and thanks you kindly. (£71.6 left)
+[D44 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D44 13h] > praise horace b.
+    you put in a good word for Horace B. where it will be heard. Their standing rises, and they know whom to thank.
+[D44 15h] > match susannah c. and barnaby b.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D44 15h] > talk elias a.
+    you pass the time with Elias A.; nothing new surfaces.
+[D44 16h] > console susannah r.
+    you sit with Susannah R. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D44 18h] > go Tavern
+    you make your way to the Tavern.
+[D44 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £79.8 in your pocket.
+[D44 22h] > sleep
+    you sleep 4 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Draper's.
+    ! word about town: Susannah C. will not forgive Hattie — and has begun to talk.
+    ! word about town: Elias C. takes Verity in hand over Prudence — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D45 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D45 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D45 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D45 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £78.3 left.
+[D45 05h] > go tavern
+    you make your way to the Tavern.
+[D45 06h] > go square
+    you make your way to the Market Square.
+[D45 06h] > go church
+    you make your way to the Church.
+[D45 06h] > go store
+    you make your way to the General Store.
+[D45 06h] > chat alden about family
+    Alden speaks of their own: partner — Elias D..
+    ! ✦ 'The Heart of the Town' — you hold three confidants at once.
+    ! word about town: Rue is spoken of now as The Heart of the Town.
+    ! ★ ASPIRATION FULFILLED — you are The Heart of the Town. The valley will remember it.
+    ! ♥ Alden is now a confidant — they tell you straight, and bring you what they hear.
+[D45 07h] > talk hattie
+    you pass the time with Hattie; nothing new surfaces.
+[D45 07h] > console hattie
+    you sit with Hattie and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! ♥ Hattie is now a bosom friend — they'll vouch for you, and warn you of harm.
+[D45 09h] > go tavern
+    you make your way to the Tavern.
+[D45 10h] > eat
+    a hot meal (£1.5). Hunger 80%; £76.8 left.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D45 10h] > treat alden
+    you stand Alden a drink; they are glad of your company. (£74.8 left)
+[D45 10h] > praise wren r.
+    you put in a good word for Wren R. where it will be heard. Their standing rises, and they know whom to thank.
+[D45 12h] > favors
+    ASKED OF YOU
+      carry Elias C.'s parcel to Reuben (by day 45)
+[D45 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D45 12h] > console cornelius
+    you sit with Cornelius and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D45 14h] > defend cornelius
+    you stand up for Cornelius and put the whisperers in their place. They won't forget who took their side.
+    ! ♥ Cornelius is now a confidant — they tell you straight, and bring you what they hear.
+[D45 16h] > give elias a. a ribbon
+    you give Elias A. a length of fine ribbon. Elias A. is touched, and thanks you kindly. (£70.8 left)
+[D45 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £81.0 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Reuben and Horace B. danced every dance at the dance; the town noted it.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Prudence R. and Horace B. danced every dance at the dance; the town noted it.
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Barnaby A. is ruined for weeks. By whom, no one saw.
+    ! word about town: Thaddeus B. and Hattie danced every dance at the dance; the town noted it.
+[D45 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! A letter comes for you, from Hattie. (letters)
+    ! You never helped Elias C.. It is remembered.
+    ! Thaddeus B. takes you aside: a hard week — could you lend £11.6? (lend thaddeus b.)
+    ! Verity takes you aside — they trust you, and they're uneasy: “Cornelius Ashby has a secret: a private shame near Florence Larch's cottage, once” (about Cornelius)
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 46 Thu 06:10 (winter) — the Tavern
+  energy 100%  hunger 2%  spirits 0%  (worn down — your memory for detail suffers)
+  £81.0; standing 65; trade: master barkeep (17–22 at the Tavern)
+  living in a room at the Tavern
+  rent £8 due in 4 day(s)
+  known as: Master of the Trade, The Case That Haunts Me, Beloved of the Valley, The Heart of the Town
+
+## town chronicle (events)
+  Day 37 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 38 Wed 00:00 [event] Edith will not forgive Mabel — and has begun to talk.
+  Day 38 Wed 00:00 [event] Susannah R. will not forgive Hattie — and has begun to talk.
+  Day 38 Wed 00:00 [betrayal] Susannah R. has learned of Wren S. and Thaddeus B. — and the whole valley soon will.
+  Day 38 Wed 10:20 [care] Rue speaks warmly of Thaddeus B. about the town.
+  Day 38 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 38 Wed 19:40 [event] Verity and Hattie danced every dance at the dance; the town noted it.
+  Day 39 Thu 00:00 [event] Cornelius will not forgive Verity — and has begun to talk.
+  Day 39 Thu 00:00 [event] Edith will not forgive Mabel — and has begun to talk.
+  Day 39 Thu 00:00 [event] Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+  Day 39 Thu 00:00 [event] Elias D. will not forgive Hattie — and has begun to talk.
+  Day 39 Thu 00:00 [event] Elias C. takes Jasper in hand over Wren S. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 39 Thu 11:40 [care] Rue speaks warmly of Elias D. about the town.
+  Day 40 Fri 00:00 [event] Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Mill.
+  Day 40 Fri 00:00 [event] Cornelius will not forgive Verity — and has begun to talk.
+  Day 40 Fri 00:00 [feud] Whatever there was between Wren S. and Thaddeus B. has curdled — they cannot bear the sight of one another now.
+  Day 40 Fri 11:00 [care] Rue spoke up for Thaddeus B. against the talk going round.
+  Day 40 Fri 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 40 Fri 13:40 [event] Rue carried the day at the harvest-home contest.
+  Day 40 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 41 Sat 00:00 [event] Whatever Nan intended toward Prudence, the chance for it has slipped away.
+  Day 41 Sat 00:00 [event] Cornelius will not forgive Verity — and has begun to talk.
+  Day 41 Sat 00:00 [event] Susannah R. will not forgive Hattie — and has begun to talk.
+  Day 41 Sat 08:20 [care] Rue speaks warmly of Florence L. about the town.
+  Day 41 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 41 Sat 12:50 [care] Rue spoke up for Verity against the talk going round.
+  Day 41 Sat 15:40 [care] Rue speaks warmly of Barnaby B. about the town.
+  Day 42 Sun 00:00 [event] Edith will not forgive Mabel — and has begun to talk.
+  Day 42 Sun 00:00 [event] Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Draper's.
+  Day 42 Sun 00:00 [event] Elias C. takes Wren S. in hand over Jasper — bound over and watched. The menace is checked before it could come to its worst.
+  Day 42 Sun 08:30 [care] Rue speaks warmly of Elias C. about the town.
+  Day 42 Sun 13:30 [care] Rue spoke up for Hattie against the talk going round.
+  Day 42 Sun 16:20 [care] Rue speaks warmly of Prudence R. about the town.
+  Day 42 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 42 Sun 21:20 [betrayal] Hattie betrayed a secret Susannah C. had confided.
+  Day 43 Mon 00:00 [event] Cornelius will not forgive Verity — and has begun to talk.
+  Day 43 Mon 00:00 [event] Humiliation sits ill with Susannah C.; their eye keeps drifting to the General Store.
+  Day 43 Mon 06:00 [event] Susannah V. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 43 Mon 07:50 [care] Rue spoke up for Prudence R. against the talk going round.
+  Day 43 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 44 Tue 00:00 [event] Cornelius will not forgive Verity — and has begun to talk.
+  Day 44 Tue 00:00 [event] Cornelius will not forgive Verity — and has begun to talk.
+  Day 44 Tue 00:00 [event] Edith will not forgive Mabel — and has begun to talk.
+  Day 44 Tue 00:00 [event] Edith will not forgive Mabel — and has begun to talk.
+  Day 44 Tue 11:20 [care] Rue spoke up for Susannah C. against the talk going round.
+  Day 44 Tue 11:30 [betrayal] Hattie betrayed a secret Verity had confided.
+  Day 44 Tue 13:40 [care] Rue speaks warmly of Horace B. about the town.
+  Day 44 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 45 Wed 00:00 [event] Humiliation sits ill with Barnaby B.; their eye keeps drifting to the Draper's.
+  Day 45 Wed 00:00 [event] Susannah C. will not forgive Hattie — and has begun to talk.
+  Day 45 Wed 00:00 [event] Elias C. takes Verity in hand over Prudence — bound over and watched. The menace is checked before it could come to its worst.
+  Day 45 Wed 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 45 Wed 07:20 [event] Rue is spoken of now as The Heart of the Town.
+  Day 45 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 45 Wed 10:50 [care] Rue speaks warmly of Wren R. about the town.
+  Day 45 Wed 14:50 [care] Rue spoke up for Cornelius against the talk going round.
+  Day 45 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 45 Wed 19:30 [event] Reuben and Horace B. danced every dance at the dance; the town noted it.
+  Day 45 Wed 20:30 [event] Prudence R. and Horace B. danced every dance at the dance; the town noted it.
+  Day 45 Wed 21:40 [event] Thaddeus B. and Hattie danced every dance at the dance; the town noted it.

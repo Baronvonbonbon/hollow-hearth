@@ -1,0 +1,881 @@
+# e34 — watcher: play, eat, sleep
+seed 334 · days 45 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > (play ▶ 6×10min)
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 08h] > (play ▶ 6×10min)
+[D01 09h] > (play ▶ 6×10min)
+[D01 10h] > (play ▶ 6×10min)
+[D01 11h] > (play ▶ 6×10min)
+[D01 12h] > (play ▶ 6×10min)
+[D01 13h] > (play ▶ 6×10min)
+[D01 14h] > eat
+    a hot meal (£1.5). Hunger 83%; £18.5 left.
+[D01 14h] > (play ▶ 6×10min)
+[D01 15h] > (play ▶ 6×10min)
+[D01 16h] > (play ▶ 6×10min)
+[D01 17h] > (play ▶ 6×10min)
+[D01 18h] > (play ▶ 6×10min)
+[D01 19h] > (play ▶ 6×10min)
+[D01 20h] > (play ▶ 6×10min)
+[D01 21h] > (play ▶ 6×10min)
+[D01 22h] > (play ▶ 6×10min)
+[D01 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > eat
+    a hot meal (£1.5). Hunger 63%; £17.0 left.
+[D02 08h] > (play ▶ 6×10min)
+    ! word about town: Amos Ashby has taken ill and keeps to bed.
+[D02 09h] > (play ▶ 6×10min)
+    ! word about town: Bad blood hardens: Florence and Cornelius are enemies now.
+[D02 10h] > (play ▶ 6×10min)
+[D02 11h] > (play ▶ 6×10min)
+[D02 12h] > (play ▶ 6×10min)
+[D02 13h] > (play ▶ 6×10min)
+[D02 14h] > (play ▶ 6×10min)
+[D02 15h] > (play ▶ 6×10min)
+[D02 16h] > eat
+    a hot meal (£1.5). Hunger 80%; £15.5 left.
+[D02 16h] > (play ▶ 6×10min)
+[D02 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 18h] > (play ▶ 6×10min)
+    ! word about town: Words were had between Lottie A. and Opal at the grange supper — the room went quiet.
+[D02 19h] > (play ▶ 6×10min)
+[D02 20h] > (play ▶ 6×10min)
+[D02 21h] > (play ▶ 6×10min)
+[D02 22h] > (play ▶ 6×10min)
+[D02 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 20%.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+    ! word about town: Amos Ashby has died in the night.
+[D03 07h] > eat
+    a hot meal (£1.5). Hunger 68%; £14.0 left.
+[D03 08h] > (play ▶ 6×10min)
+[D03 09h] > (play ▶ 6×10min)
+[D03 10h] > (play ▶ 6×10min)
+[D03 11h] > (play ▶ 6×10min)
+[D03 12h] > (play ▶ 6×10min)
+[D03 13h] > (play ▶ 6×10min)
+[D03 14h] > (play ▶ 6×10min)
+[D03 15h] > (play ▶ 6×10min)
+[D03 16h] > (play ▶ 6×10min)
+[D03 17h] > eat
+    a hot meal (£1.5). Hunger 81%; £12.5 left.
+[D03 17h] > (play ▶ 6×10min)
+[D03 18h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 19h] > (play ▶ 6×10min)
+[D03 20h] > (play ▶ 6×10min)
+[D03 21h] > (play ▶ 6×10min)
+[D03 22h] > (play ▶ 6×10min)
+[D03 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 25%.
+    ! You missed yesterday's shift (2 of 3 before dismissal).
+[D04 07h] > eat
+    a hot meal (£1.5). Hunger 73%; £11.0 left.
+[D04 08h] > (play ▶ 6×10min)
+[D04 09h] > (play ▶ 6×10min)
+[D04 10h] > (play ▶ 6×10min)
+[D04 11h] > (play ▶ 6×10min)
+[D04 12h] > (play ▶ 6×10min)
+[D04 13h] > (play ▶ 6×10min)
+[D04 14h] > (play ▶ 6×10min)
+[D04 15h] > (play ▶ 6×10min)
+[D04 16h] > (play ▶ 6×10min)
+    ! word about town: Agnes betrayed a secret Ezra had confided.
+[D04 17h] > (play ▶ 6×10min)
+[D04 18h] > eat
+    a hot meal (£1.5). Hunger 82%; £9.5 left.
+[D04 18h] > (play ▶ 6×10min)
+[D04 19h] > (play ▶ 6×10min)
+[D04 20h] > (play ▶ 6×10min)
+[D04 21h] > (play ▶ 6×10min)
+[D04 22h] > (play ▶ 6×10min)
+[D04 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 30%.
+    ! word about town: Rue has been dismissed — the barkeep's work went undone once too often.
+    ! You are dismissed from your post as barkeep. The wage stops; the rent will not. (In 7 days, hat in hand, they may take you back.)
+[D05 07h] > eat
+    a hot meal (£1.5). Hunger 78%; £8.0 left.
+[D05 08h] > (play ▶ 6×10min)
+[D05 09h] > (play ▶ 6×10min)
+[D05 10h] > (play ▶ 6×10min)
+[D05 11h] > (play ▶ 6×10min)
+[D05 12h] > (play ▶ 6×10min)
+[D05 13h] > (play ▶ 6×10min)
+[D05 14h] > (play ▶ 6×10min)
+[D05 15h] > (play ▶ 6×10min)
+    ! word about town: Florence betrayed a secret Ezra had confided.
+[D05 16h] > (play ▶ 6×10min)
+[D05 17h] > (play ▶ 6×10min)
+[D05 18h] > (play ▶ 6×10min)
+[D05 19h] > eat
+    a hot meal (£1.5). Hunger 83%; £6.5 left.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 19h] > (play ▶ 6×10min)
+[D05 20h] > (play ▶ 6×10min)
+[D05 21h] > (play ▶ 6×10min)
+[D05 22h] > (play ▶ 6×10min)
+[D05 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 35%.
+[D06 07h] > (play ▶ 6×10min)
+[D06 08h] > eat
+    a hot meal (£1.5). Hunger 79%; £5.0 left.
+[D06 09h] > (play ▶ 6×10min)
+[D06 10h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D06 11h] > (play ▶ 6×10min)
+[D06 12h] > (play ▶ 6×10min)
+[D06 13h] > (play ▶ 6×10min)
+[D06 14h] > (play ▶ 6×10min)
+[D06 15h] > (play ▶ 6×10min)
+    ! word about town: Bad blood hardens: Alden and Horace L. are enemies now.
+[D06 16h] > (play ▶ 6×10min)
+    ! word about town: Cordelia betrayed a secret Reuben C. had confided.
+[D06 17h] > (play ▶ 6×10min)
+[D06 18h] > (play ▶ 6×10min)
+    ! word about town: Lottie F. betrayed a secret Amos R. had confided.
+[D06 19h] > (play ▶ 6×10min)
+[D06 20h] > (play ▶ 6×10min)
+[D06 21h] > eat
+    a hot meal (£1.5). Hunger 80%; £3.5 left.
+[D06 21h] > (play ▶ 6×10min)
+[D06 22h] > (play ▶ 6×10min)
+[D06 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D07 22h] > eat
+    a hot meal (£1.5). Hunger 48%; £7.0 left.
+    ! word about town: Bad blood hardens: Alden and Lottie A. are enemies now.
+    ! word about town: Reuben C. betrayed a secret Cordelia had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Thaddeus betrayed a secret Amos R. had confided.
+[D07 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Rue cannot make the rent; the room at the Tavern is let to another.
+    ! You cannot make the rent (£8 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+[D08 07h] > eat
+    a hot meal (£1.5). Hunger 64%; £5.5 left.
+[D08 07h] > (play ▶ 6×10min)
+[D08 08h] > (play ▶ 6×10min)
+[D08 09h] > (play ▶ 6×10min)
+[D08 10h] > (play ▶ 6×10min)
+[D08 11h] > (play ▶ 6×10min)
+[D08 12h] > (play ▶ 6×10min)
+[D08 13h] > (play ▶ 6×10min)
+[D08 14h] > (play ▶ 6×10min)
+[D08 15h] > eat
+    a hot meal (£1.5). Hunger 81%; £4.0 left.
+[D08 16h] > (play ▶ 6×10min)
+[D08 17h] > (play ▶ 6×10min)
+[D08 18h] > (play ▶ 6×10min)
+[D08 19h] > (play ▶ 6×10min)
+[D08 20h] > (play ▶ 6×10min)
+[D08 21h] > (play ▶ 6×10min)
+[D08 22h] > (play ▶ 6×10min)
+[D08 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 21%.
+[D09 07h] > eat
+    a hot meal (£1.5). Hunger 69%; £2.5 left.
+[D09 07h] > (play ▶ 6×10min)
+    ! word about town: Reuben M. betrayed a secret Horace L. had confided.
+[D09 08h] > (play ▶ 6×10min)
+    ! word about town: Reuben C. betrayed a secret Cordelia had confided.
+[D09 09h] > (play ▶ 6×10min)
+[D09 10h] > (play ▶ 6×10min)
+[D09 11h] > (play ▶ 6×10min)
+[D09 12h] > (play ▶ 6×10min)
+[D09 13h] > (play ▶ 6×10min)
+[D09 14h] > (play ▶ 6×10min)
+[D09 15h] > (play ▶ 6×10min)
+[D09 16h] > eat
+    a hot meal (£1.5). Hunger 82%; £1.0 left.
+[D09 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Amos R. betrayed a secret Hattie had confided.
+[D09 18h] > (play ▶ 6×10min)
+[D09 19h] > (play ▶ 6×10min)
+[D09 20h] > (play ▶ 6×10min)
+    ! word about town: Florence betrayed a secret Ezra had confided.
+[D09 21h] > (play ▶ 6×10min)
+[D09 22h] > (play ▶ 6×10min)
+[D09 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 26%.
+[D10 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 44%.
+[D10 07h] > (play ▶ 6×10min)
+[D10 08h] > (play ▶ 6×10min)
+[D10 09h] > (play ▶ 6×10min)
+[D10 10h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D10 11h] > (play ▶ 6×10min)
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > (play ▶ 6×10min)
+[D10 13h] > (play ▶ 6×10min)
+[D10 14h] > (play ▶ 6×10min)
+[D10 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 53%.
+[D10 15h] > (play ▶ 6×10min)
+[D10 16h] > (play ▶ 6×10min)
+[D10 17h] > (play ▶ 6×10min)
+[D10 18h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > (play ▶ 6×10min)
+[D10 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D10 21h] > (play ▶ 6×10min)
+[D10 22h] > (play ▶ 6×10min)
+[D10 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £4.5 left.
+    ! word about town: Prudence betrayed a secret Susannah had confided.
+[D11 07h] > (play ▶ 6×10min)
+[D11 08h] > (play ▶ 6×10min)
+[D11 09h] > (play ▶ 6×10min)
+[D11 10h] > (play ▶ 6×10min)
+[D11 11h] > (play ▶ 6×10min)
+[D11 12h] > (play ▶ 6×10min)
+[D11 13h] > (play ▶ 6×10min)
+[D11 14h] > eat
+    a hot meal (£1.5). Hunger 80%; £3.0 left.
+[D11 15h] > (play ▶ 6×10min)
+[D11 16h] > (play ▶ 6×10min)
+[D11 17h] > (play ▶ 6×10min)
+[D11 18h] > (play ▶ 6×10min)
+    ! word about town: Thaddeus betrayed a secret Reuben R. had confided.
+[D11 19h] > (play ▶ 6×10min)
+[D11 20h] > (play ▶ 6×10min)
+    ! word about town: Reuben M. betrayed a secret Horace L. had confided.
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Lottie F. is ruined for weeks. By whom, no one saw.
+[D11 21h] > (play ▶ 6×10min)
+[D11 22h] > (play ▶ 6×10min)
+[D11 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben R. will not forgive Thaddeus — and has begun to talk.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 64%; £1.5 left.
+[D12 07h] > (play ▶ 6×10min)
+[D12 08h] > (play ▶ 6×10min)
+[D12 09h] > (play ▶ 6×10min)
+[D12 10h] > (play ▶ 6×10min)
+[D12 11h] > (play ▶ 6×10min)
+[D12 12h] > (play ▶ 6×10min)
+[D12 13h] > (play ▶ 6×10min)
+[D12 14h] > (play ▶ 6×10min)
+[D12 15h] > eat
+    a hot meal (£1.5). Hunger 81%; £0.0 left.
+[D12 16h] > (play ▶ 6×10min)
+[D12 17h] > (play ▶ 6×10min)
+    ! word about town: Silas B. betrayed a secret Susannah had confided.
+[D12 18h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > (play ▶ 6×10min)
+[D12 20h] > (play ▶ 6×10min)
+[D12 21h] > (play ▶ 6×10min)
+[D12 22h] > (play ▶ 6×10min)
+[D12 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 21%.
+[D13 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 39%.
+[D13 07h] > (play ▶ 6×10min)
+[D13 08h] > (play ▶ 6×10min)
+[D13 09h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D13 10h] > (play ▶ 6×10min)
+[D13 11h] > (play ▶ 6×10min)
+[D13 12h] > (play ▶ 6×10min)
+[D13 13h] > (play ▶ 6×10min)
+[D13 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D13 14h] > (play ▶ 6×10min)
+[D13 15h] > (play ▶ 6×10min)
+[D13 16h] > (play ▶ 6×10min)
+[D13 17h] > (play ▶ 6×10min)
+[D13 18h] > (play ▶ 6×10min)
+[D13 19h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D13 20h] > (play ▶ 6×10min)
+[D13 21h] > (play ▶ 6×10min)
+[D13 22h] > (play ▶ 6×10min)
+[D13 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 6%.
+      you wake hungry — best eat before the day runs you down.
+[D14 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 24%.
+[D14 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 42%.
+[D14 08h] > (play ▶ 6×10min)
+[D14 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D14 10h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D14 10h] > (play ▶ 6×10min)
+[D14 11h] > (play ▶ 6×10min)
+[D14 12h] > (play ▶ 6×10min)
+[D14 13h] > (play ▶ 6×10min)
+[D14 14h] > (play ▶ 6×10min)
+[D14 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D14 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > (play ▶ 6×10min)
+[D14 18h] > (play ▶ 6×10min)
+[D14 19h] > (play ▶ 6×10min)
+[D14 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 53%.
+[D14 20h] > (play ▶ 6×10min)
+[D14 21h] > (play ▶ 6×10min)
+[D14 22h] > (play ▶ 6×10min)
+[D14 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+    ! word about town: Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+    ! word about town: Horace L., 60 now, has taken ill and keeps to bed.
+[D15 07h] > eat
+    a hot meal (£1.5). Hunger 57%; £3.5 left.
+[D15 08h] > (play ▶ 6×10min)
+[D15 09h] > (play ▶ 6×10min)
+[D15 10h] > (play ▶ 6×10min)
+[D15 11h] > (play ▶ 6×10min)
+[D15 12h] > (play ▶ 6×10min)
+[D15 13h] > (play ▶ 6×10min)
+[D15 14h] > eat
+    a hot meal (£1.5). Hunger 81%; £2.0 left.
+[D15 14h] > (play ▶ 6×10min)
+    ! word about town: Edith W. betrayed a secret Horace W. had confided.
+[D15 15h] > (play ▶ 6×10min)
+[D15 16h] > (play ▶ 6×10min)
+[D15 17h] > (play ▶ 6×10min)
+[D15 18h] > (play ▶ 6×10min)
+[D15 19h] > (play ▶ 6×10min)
+[D15 20h] > (play ▶ 6×10min)
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Lottie F. is ruined for weeks. By whom, no one saw.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Opal is ruined for weeks. By whom, no one saw.
+[D15 21h] > (play ▶ 6×10min)
+[D15 22h] > (play ▶ 6×10min)
+[D15 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben R. will not forgive Thaddeus — and has begun to talk.
+[D16 07h] > eat
+    a hot meal (£1.5). Hunger 62%; £0.5 left.
+[D16 08h] > (play ▶ 6×10min)
+    ! word about town: Lottie A. betrayed a secret Prudence had confided.
+[D16 09h] > (play ▶ 6×10min)
+[D16 10h] > (play ▶ 6×10min)
+[D16 11h] > (play ▶ 6×10min)
+[D16 12h] > (play ▶ 6×10min)
+[D16 13h] > (play ▶ 6×10min)
+[D16 14h] > (play ▶ 6×10min)
+[D16 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D16 15h] > (play ▶ 6×10min)
+[D16 16h] > (play ▶ 6×10min)
+[D16 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Verity betrayed a secret Susannah had confided.
+[D16 18h] > (play ▶ 6×10min)
+[D16 19h] > (play ▶ 6×10min)
+[D16 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D16 21h] > (play ▶ 6×10min)
+[D16 22h] > (play ▶ 6×10min)
+[D16 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+    ! word about town: Prudence will not forgive Lottie A. — and has begun to talk.
+    ! word about town: Ambrose A. takes Lottie A. in hand over Opal — bound over and watched. The menace is checked before it could come to its worst.
+[D17 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 29%.
+[D17 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 47%.
+[D17 08h] > (play ▶ 6×10min)
+[D17 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D17 10h] > (play ▶ 6×10min)
+[D17 11h] > (play ▶ 6×10min)
+[D17 12h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D17 12h] > (play ▶ 6×10min)
+[D17 13h] > (play ▶ 6×10min)
+[D17 14h] > (play ▶ 6×10min)
+[D17 15h] > (play ▶ 6×10min)
+[D17 16h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D17 17h] > (play ▶ 6×10min)
+[D17 18h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 19h] > (play ▶ 6×10min)
+[D17 20h] > (play ▶ 6×10min)
+[D17 21h] > (play ▶ 6×10min)
+    ! word about town: Ezra and Florence danced every dance at the dance; the town noted it.
+[D17 22h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D17 22h] > (play ▶ 6×10min)
+[D17 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben R. will not forgive Thaddeus — and has begun to talk.
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Lottie F. is ruined for weeks. By whom, no one saw.
+[D18 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 32%.
+[D18 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D18 08h] > (play ▶ 6×10min)
+[D18 09h] > (play ▶ 6×10min)
+[D18 10h] > (play ▶ 6×10min)
+[D18 11h] > (play ▶ 6×10min)
+[D18 12h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D18 13h] > (play ▶ 6×10min)
+[D18 14h] > (play ▶ 6×10min)
+[D18 15h] > (play ▶ 6×10min)
+[D18 16h] > (play ▶ 6×10min)
+[D18 17h] > (play ▶ 6×10min)
+[D18 18h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D18 18h] > (play ▶ 6×10min)
+[D18 19h] > (play ▶ 6×10min)
+[D18 20h] > (play ▶ 6×10min)
+[D18 21h] > (play ▶ 6×10min)
+[D18 22h] > eat
+    no coin — you make do with scraps and charity. Hunger 53%.
+[D18 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 21%.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 69%; £4.0 left.
+[D19 07h] > (play ▶ 6×10min)
+[D19 08h] > (play ▶ 6×10min)
+[D19 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D19 10h] > (play ▶ 6×10min)
+[D19 11h] > (play ▶ 6×10min)
+[D19 12h] > (play ▶ 6×10min)
+[D19 13h] > (play ▶ 6×10min)
+[D19 14h] > (play ▶ 6×10min)
+[D19 15h] > (play ▶ 6×10min)
+[D19 16h] > eat
+    a hot meal (£1.5). Hunger 81%; £2.5 left.
+[D19 17h] > (play ▶ 6×10min)
+[D19 18h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 19h] > (play ▶ 6×10min)
+[D19 20h] > (play ▶ 6×10min)
+[D19 21h] > (play ▶ 6×10min)
+[D19 22h] > (play ▶ 6×10min)
+[D19 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 26%.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+    ! word about town: Prudence will not forgive Lottie A. — and has begun to talk.
+[D20 07h] > eat
+    a hot meal (£1.5). Hunger 74%; £1.0 left.
+[D20 07h] > (play ▶ 6×10min)
+[D20 08h] > (play ▶ 6×10min)
+[D20 09h] > (play ▶ 6×10min)
+[D20 10h] > (play ▶ 6×10min)
+[D20 11h] > (play ▶ 6×10min)
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > (play ▶ 6×10min)
+[D20 13h] > (play ▶ 6×10min)
+[D20 14h] > (play ▶ 6×10min)
+[D20 15h] > (play ▶ 6×10min)
+[D20 16h] > (play ▶ 6×10min)
+[D20 17h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D20 18h] > (play ▶ 6×10min)
+[D20 19h] > (play ▶ 6×10min)
+[D20 20h] > (play ▶ 6×10min)
+[D20 21h] > (play ▶ 6×10min)
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Lottie F. is ruined for weeks. By whom, no one saw.
+[D20 22h] > (play ▶ 6×10min)
+[D20 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+[D21 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 19%.
+[D21 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 37%.
+[D21 08h] > (play ▶ 6×10min)
+[D21 09h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D21 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D21 10h] > (play ▶ 6×10min)
+[D21 11h] > (play ▶ 6×10min)
+[D21 12h] > (play ▶ 6×10min)
+[D21 13h] > (play ▶ 6×10min)
+[D21 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D21 15h] > (play ▶ 6×10min)
+[D21 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > (play ▶ 6×10min)
+[D21 18h] > (play ▶ 6×10min)
+[D21 19h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D21 19h] > (play ▶ 6×10min)
+[D21 20h] > (play ▶ 6×10min)
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Opal is ruined for weeks. By whom, no one saw.
+[D21 21h] > (play ▶ 6×10min)
+[D21 22h] > (play ▶ 6×10min)
+[D21 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Reuben M. is ruined for weeks. By whom, no one saw.
+[D22 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 22%.
+[D22 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 40%.
+[D22 08h] > (play ▶ 6×10min)
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 09h] > (play ▶ 6×10min)
+[D22 10h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D22 11h] > (play ▶ 6×10min)
+[D22 12h] > (play ▶ 6×10min)
+[D22 13h] > (play ▶ 6×10min)
+[D22 14h] > (play ▶ 6×10min)
+[D22 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D22 15h] > (play ▶ 6×10min)
+[D22 16h] > (play ▶ 6×10min)
+[D22 17h] > (play ▶ 6×10min)
+[D22 18h] > (play ▶ 6×10min)
+[D22 19h] > (play ▶ 6×10min)
+[D22 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D22 21h] > (play ▶ 6×10min)
+[D22 22h] > (play ▶ 6×10min)
+[D22 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D23 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £4.5 left.
+[D23 07h] > (play ▶ 6×10min)
+[D23 08h] > (play ▶ 6×10min)
+[D23 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D23 10h] > (play ▶ 6×10min)
+[D23 11h] > (play ▶ 6×10min)
+[D23 12h] > (play ▶ 6×10min)
+[D23 13h] > eat
+    a hot meal (£1.5). Hunger 83%; £3.0 left.
+[D23 14h] > (play ▶ 6×10min)
+[D23 15h] > (play ▶ 6×10min)
+[D23 16h] > (play ▶ 6×10min)
+[D23 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > (play ▶ 6×10min)
+[D23 19h] > (play ▶ 6×10min)
+[D23 20h] > (play ▶ 6×10min)
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Reuben M. is ruined for weeks. By whom, no one saw.
+[D23 21h] > (play ▶ 6×10min)
+[D23 22h] > (play ▶ 6×10min)
+[D23 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+[D24 07h] > eat
+    a hot meal (£1.5). Hunger 64%; £1.5 left.
+[D24 07h] > (play ▶ 6×10min)
+[D24 08h] > (play ▶ 6×10min)
+[D24 09h] > (play ▶ 6×10min)
+[D24 10h] > (play ▶ 6×10min)
+[D24 11h] > (play ▶ 6×10min)
+[D24 12h] > (play ▶ 6×10min)
+[D24 13h] > (play ▶ 6×10min)
+[D24 14h] > (play ▶ 6×10min)
+[D24 15h] > eat
+    a hot meal (£1.5). Hunger 80%; £0.0 left.
+[D24 16h] > (play ▶ 6×10min)
+[D24 17h] > (play ▶ 6×10min)
+[D24 18h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 19h] > (play ▶ 6×10min)
+[D24 20h] > (play ▶ 6×10min)
+    ! word about town: Amos R. and Horace W. danced every dance at the dance; the town noted it.
+[D24 21h] > (play ▶ 6×10min)
+[D24 22h] > (play ▶ 6×10min)
+[D24 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 21%.
+    ! word about town: Reuben R. will not forgive Thaddeus — and has begun to talk.
+    ! word about town: Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+    ! word about town: Ambrose A. takes Cornelius in hand over Florence — bound over and watched. The menace is checked before it could come to its worst.
+[D25 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 39%.
+[D25 07h] > (play ▶ 6×10min)
+[D25 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 53%.
+[D25 09h] > (play ▶ 6×10min)
+[D25 10h] > (play ▶ 6×10min)
+[D25 11h] > (play ▶ 6×10min)
+[D25 12h] > (play ▶ 6×10min)
+[D25 13h] > (play ▶ 6×10min)
+[D25 14h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D25 14h] > (play ▶ 6×10min)
+[D25 15h] > (play ▶ 6×10min)
+[D25 16h] > (play ▶ 6×10min)
+[D25 17h] > (play ▶ 6×10min)
+[D25 18h] > (play ▶ 6×10min)
+[D25 19h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D25 20h] > (play ▶ 6×10min)
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Opal is ruined for weeks. By whom, no one saw.
+[D25 21h] > (play ▶ 6×10min)
+[D25 22h] > (play ▶ 6×10min)
+[D25 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 6%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben R. will not forgive Thaddeus — and has begun to talk.
+    ! word about town: Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+[D26 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 24%.
+[D26 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 42%.
+[D26 08h] > (play ▶ 6×10min)
+[D26 09h] > (play ▶ 6×10min)
+[D26 10h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D26 10h] > (play ▶ 6×10min)
+[D26 11h] > (play ▶ 6×10min)
+[D26 12h] > (play ▶ 6×10min)
+[D26 13h] > (play ▶ 6×10min)
+[D26 14h] > (play ▶ 6×10min)
+[D26 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D26 16h] > (play ▶ 6×10min)
+[D26 17h] > (play ▶ 6×10min)
+[D26 18h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 19h] > (play ▶ 6×10min)
+[D26 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Reuben M. is ruined for weeks. By whom, no one saw.
+[D26 20h] > (play ▶ 6×10min)
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Opal is ruined for weeks. By whom, no one saw.
+[D26 21h] > (play ▶ 6×10min)
+[D26 22h] > (play ▶ 6×10min)
+[D26 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 57%; £3.5 left.
+[D27 08h] > (play ▶ 6×10min)
+[D27 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D27 10h] > (play ▶ 6×10min)
+[D27 11h] > (play ▶ 6×10min)
+[D27 12h] > (play ▶ 6×10min)
+[D27 13h] > (play ▶ 6×10min)
+[D27 14h] > eat
+    a hot meal (£1.5). Hunger 81%; £2.0 left.
+[D27 14h] > (play ▶ 6×10min)
+[D27 15h] > (play ▶ 6×10min)
+[D27 16h] > (play ▶ 6×10min)
+[D27 17h] > (play ▶ 6×10min)
+[D27 18h] > (play ▶ 6×10min)
+[D27 19h] > (play ▶ 6×10min)
+[D27 20h] > (play ▶ 6×10min)
+[D27 21h] > (play ▶ 6×10min)
+[D27 22h] > (play ▶ 6×10min)
+[D27 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Smithy.
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Thaddeus is ruined for weeks. By whom, no one saw.
+[D28 07h] > eat
+    a hot meal (£1.5). Hunger 62%; £0.5 left.
+[D28 08h] > (play ▶ 6×10min)
+[D28 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D28 10h] > (play ▶ 6×10min)
+    ! word about town: Lottie F. betrayed a secret Hattie had confided.
+[D28 11h] > (play ▶ 6×10min)
+[D28 12h] > (play ▶ 6×10min)
+[D28 13h] > (play ▶ 6×10min)
+[D28 14h] > (play ▶ 6×10min)
+[D28 15h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D28 15h] > (play ▶ 6×10min)
+[D28 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > (play ▶ 6×10min)
+[D28 18h] > (play ▶ 6×10min)
+[D28 19h] > (play ▶ 6×10min)
+[D28 20h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D28 21h] > (play ▶ 6×10min)
+[D28 22h] > (play ▶ 6×10min)
+    ! word about town: the Smithy was WRECKED in the night — Thaddeus is ruined for weeks. By whom, no one saw.
+[D28 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+    ! word about town: Humiliation sits ill with Lottie F.; their eye keeps drifting to the Mill.
+    ! word about town: Ambrose A. takes Thaddeus in hand over Lottie F. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Rue's room at the Tavern is let for good — the keeper writes off the debt, and mutters about it to whoever will listen.
+    ! The tavern keeper has given up on you as a lodger and written off the £32 — you owe nothing now, though the town knows you skipped it. A cottage of your own is the only roof left to seek ('home rent').
+    ! word about town: Prudence, 65 now, has taken ill and keeps to bed.
+    ! word about town: Verity, 78 now, has taken ill and keeps to bed.
+    ! word about town: Hattie has come of age — a child of the valley no longer.
+    ! word about town: Barnaby has come to the valley. New face, new talk.
+    ! word about town: Barnaby has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 29%.
+[D29 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 47%.
+[D29 08h] > (play ▶ 6×10min)
+[D29 09h] > (play ▶ 6×10min)
+[D29 10h] > (play ▶ 6×10min)
+[D29 11h] > eat
+    no coin — you make do with scraps and charity. Hunger 53%.
+[D29 11h] > (play ▶ 6×10min)
+[D29 12h] > (play ▶ 6×10min)
+[D29 13h] > (play ▶ 6×10min)
+[D29 14h] > (play ▶ 6×10min)
+[D29 15h] > (play ▶ 6×10min)
+[D29 16h] > eat
+    no coin — you make do with scraps and charity. Hunger 51%.
+[D29 17h] > (play ▶ 6×10min)
+[D29 18h] > (play ▶ 6×10min)
+[D29 19h] > (play ▶ 6×10min)
+[D29 20h] > (play ▶ 6×10min)
+[D29 21h] > (play ▶ 6×10min)
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Edith W. is ruined for weeks. By whom, no one saw.
+[D29 22h] > eat
+    no coin — you make do with scraps and charity. Hunger 49%.
+[D29 22h] > (play ▶ 6×10min)
+[D29 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben R. will not forgive Thaddeus — and has begun to talk.
+    ! word about town: Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Reuben M. is ruined for weeks. By whom, no one saw.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Opal is ruined for weeks. By whom, no one saw.
+[D30 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 31%.
+[D30 08h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D30 08h] > (play ▶ 6×10min)
+[D30 09h] > (play ▶ 6×10min)
+[D30 10h] > (play ▶ 6×10min)
+[D30 11h] > (play ▶ 6×10min)
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 12h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D30 13h] > (play ▶ 6×10min)
+[D30 14h] > (play ▶ 6×10min)
+[D30 15h] > (play ▶ 6×10min)
+[D30 16h] > (play ▶ 6×10min)
+[D30 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > eat
+    no coin — you make do with scraps and charity. Hunger 50%.
+[D30 18h] > (play ▶ 6×10min)
+[D30 19h] > (play ▶ 6×10min)
+[D30 20h] > (play ▶ 6×10min)
+[D30 21h] > (play ▶ 6×10min)
+[D30 22h] > eat
+    no coin — you make do with scraps and charity. Hunger 52%.
+[D30 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 20%.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Smithy.
+    ! word about town: Ambrose A. takes Florence in hand over Ezra — bound over and watched. The menace is checked before it could come to its worst.
+    ! Agnes presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Thaddeus is ruined for weeks. By whom, no one saw.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 07:10 (autumn) — the Tavern
+  energy 100%  hunger 20%  spirits 76%
+  £5.5; standing 35; trade: barkeep (17–22 at the Tavern) — DISMISSED
+  living in a room at the Tavern
+  rent £8 due in 5 day(s); ARREARS £0 — you sleep rough
+
+## town chronicle (events)
+  Day 12 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 13 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 14 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 14 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 15 Mon 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+  Day 15 Mon 00:00 [event] Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+  Day 15 Mon 06:00 [event] Horace L., 60 now, has taken ill and keeps to bed.
+  Day 15 Mon 15:20 [betrayal] Edith W. betrayed a secret Horace W. had confided.
+  Day 16 Tue 00:00 [event] Reuben R. will not forgive Thaddeus — and has begun to talk.
+  Day 16 Tue 08:50 [betrayal] Lottie A. betrayed a secret Prudence had confided.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 16 Tue 18:10 [betrayal] Verity betrayed a secret Susannah had confided.
+  Day 17 Wed 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+  Day 17 Wed 00:00 [event] Prudence will not forgive Lottie A. — and has begun to talk.
+  Day 17 Wed 00:00 [event] Ambrose A. takes Lottie A. in hand over Opal — bound over and watched. The menace is checked before it could come to its worst.
+  Day 17 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 17 Wed 21:10 [event] Ezra and Florence danced every dance at the dance; the town noted it.
+  Day 18 Thu 00:00 [event] Reuben R. will not forgive Thaddeus — and has begun to talk.
+  Day 19 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 20 Sat 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the Draper's.
+  Day 20 Sat 00:00 [event] Prudence will not forgive Lottie A. — and has begun to talk.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 21 Sun 00:00 [event] Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+  Day 21 Sun 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+  Day 21 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 23 Tue 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+  Day 23 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 24 Wed 20:50 [event] Amos R. and Horace W. danced every dance at the dance; the town noted it.
+  Day 25 Thu 00:00 [event] Reuben R. will not forgive Thaddeus — and has begun to talk.
+  Day 25 Thu 00:00 [event] Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+  Day 25 Thu 00:00 [event] Ambrose A. takes Cornelius in hand over Florence — bound over and watched. The menace is checked before it could come to its worst.
+  Day 26 Fri 00:00 [event] Reuben R. will not forgive Thaddeus — and has begun to talk.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the Smithy.
+  Day 28 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 10:20 [betrayal] Lottie F. betrayed a secret Hattie had confided.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the General Store.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Lottie F.; their eye keeps drifting to the Mill.
+  Day 29 Mon 00:00 [event] Ambrose A. takes Thaddeus in hand over Lottie F. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 29 Mon 00:00 [event] Rue's room at the Tavern is let for good — the keeper writes off the debt, and mutters about it to whoever will listen.
+  Day 29 Mon 06:00 [event] Prudence, 65 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Verity, 78 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Hattie has come of age — a child of the valley no longer.
+  Day 29 Mon 06:00 [event] Barnaby has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 30 Tue 00:00 [event] Reuben R. will not forgive Thaddeus — and has begun to talk.
+  Day 30 Tue 00:00 [event] Humiliation sits ill with Elias; their eye keeps drifting to the Bakery.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 31 Wed 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the Smithy.
+  Day 31 Wed 00:00 [event] Ambrose A. takes Florence in hand over Ezra — bound over and watched. The menace is checked before it could come to its worst.

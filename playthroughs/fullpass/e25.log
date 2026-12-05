@@ -1,0 +1,4589 @@
+# e25 — homemaker (rent, furnish, host)
+seed 325 · days 45 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > home rent
+    the cottage is yours to rent (£12/week). Four walls, a fence, and a patch for a garden.
+    ! word about town: Rue has taken the little cottage — a newcomer no longer, maybe.
+    ! ✦ 'A Roof of My Own' — you take a cottage of your own.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Roof of My Own'. Set your heart on it? (aspire roots)
+[D01 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D01 09h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D01 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D01 09h] > invite josiah
+    they are not here to invite.
+[D01 10h] > status
+    Day 1 Mon 10:00 (spring) — Rue Vessel's cottage
+      energy 87%  hunger 50%  spirits 66%
+      £20.0; standing 46; trade: barkeep (17–22 at the Tavern)
+      living in your rented cottage
+      rent £12 due in 7 day(s)
+[D01 10h] > decorate
+    you set it just so — charm 1/5. The place feels more like yours every day. (£2.0 left)
+[D01 10h] > garden
+    you turn the ground and set the rows. Tend it every day or two; in 4 days it feeds you.
+    ! ✦ 'A Roof of My Own' — you make it snug — a fire, a garden.
+    ! ✦ 'A Living off the Land' — you turn your first soil.
+    ! ✦ Folk are saying you've the makings of it — 'A Living off the Land'. Set your heart on it? (aspire land)
+[D01 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 0)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D01 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D01 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D01 11h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D01 12h] > furnish
+    good furnishings cost £15.
+[D01 12h] > decorate
+    a fine piece for the home costs £18.
+[D01 12h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D01 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D01 17h] > go Tavern
+    you make your way to the Tavern.
+[D01 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £6.0 in your pocket.
+      overheard, from Elias P.: “Josiah Pike was heard threatening Cordelia Larch near the churchyard, Sunday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D01 22h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 58%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D01 23h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 80%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 00h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 01h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £4.5 left.
+[D02 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+    ! word about town: Nan Bram has taken ill and keeps to bed.
+[D02 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D02 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 17h] > go Tavern
+    you make your way to the Tavern.
+[D02 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £10.5 in your pocket.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Lottie betrayed a secret Silas B. had confided.
+    ! word about town: Words were had between Florence and Reuben at the grange supper — the room went quiet.
+[D02 22h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 51%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D02 23h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 74%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+[D03 00h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 97%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 01h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £9.0 left.
+[D03 06h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D03 06h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D03 07h] > rooms
+    YOUR HOME  — bare  (aesthetic 0)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D03 07h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D03 07h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D03 07h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D03 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > go Tavern
+    you make your way to the Tavern.
+[D03 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £15.0 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 22h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 51%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 23h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 74%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 00h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 97%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 01h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £13.5 left.
+[D04 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D04 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D04 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Alden M. betrayed a secret Barnaby had confided.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > go Tavern
+    you make your way to the Tavern.
+[D04 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £19.5 in your pocket.
+      overheard, from Mabel: “Silas Bram has a secret: a private shame near the crossroads, on market day”
+[D04 22h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 51%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 23h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 74%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+[D05 00h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 97%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 01h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £18.0 left.
+[D05 06h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D05 06h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D05 07h] > furnish
+    a proper bed, a rug, a chair by the window — comfort 1/3. You sleep better here now. (£3.0 left)
+[D05 08h] > invite josiah
+    they are not here to invite.
+[D05 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 08h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 09h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 10h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 11h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 12h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 13h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Alden M. betrayed a secret Barnaby had confided.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 14h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 15h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D05 17h] > go Tavern
+    you make your way to the Tavern.
+[D05 17h] > work
+    you work the barkeep's shift (5h) and earn £6. £9.0 in your pocket.
+      you are TRUSTED at the barkeep's work now — better wages, and doors open a little wider.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 22h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 51%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 23h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 74%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! The garden has come in: greens, roots, and enough to eat free at your own table.
+[D06 00h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 97%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 01h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D06 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £7.5 left.
+[D06 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D06 08h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+    ! word about town: Bad blood hardens: Mabel and Alden M. are enemies now.
+[D06 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D06 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! ✦ your farming is now level 2 — fuller harvests, and your garden feeds you better.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D06 10h] > furnish
+    good furnishings cost £15.
+[D06 10h] > decorate
+    a fine piece for the home costs £18.
+[D06 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D06 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D06 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D06 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D06 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D06 12h] > furnish
+    good furnishings cost £15.
+[D06 12h] > decorate
+    a fine piece for the home costs £18.
+[D06 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D06 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D06 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D06 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D06 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D06 14h] > larder
+    Your holding (spring):
+      larder: bare
+[D06 14h] > invite josiah
+    they are not here to invite.
+[D06 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D06 15h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D06 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D06 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D06 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! ✦ your farming is now level 3 — fuller harvests, and your garden feeds you better.
+[D06 16h] > furnish
+    good furnishings cost £15.
+[D06 16h] > decorate
+    a fine piece for the home costs £18.
+[D06 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D06 17h] > go Tavern
+    you make your way to the Tavern.
+[D06 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £15.6 in your pocket.
+      overheard, from Elias P.: “Ezra Dell came to blows with Clara S. near the mill, after dark”
+[D06 22h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £22.1 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Clara S. betrayed a secret Reuben had confided.
+    ! word about town: Bad blood hardens: Elias C. and Agnes R. are enemies now.
+    ! word about town: Amos betrayed a secret Agnes R. had confided.
+[D07 22h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 80%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D07 23h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! word about town: Agnes R. will not forgive Amos — and has begun to talk.
+    ! Rent day: £12 to the tavern keeper. £10.1 left.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+[D08 00h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 01h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £8.6 left.
+[D08 05h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D08 06h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 06h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 06h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 06h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 06h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 07h] > furnish
+    good furnishings cost £15.
+[D08 07h] > decorate
+    a fine piece for the home costs £18.
+[D08 07h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 08h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D08 08h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 09h] > furnish
+    good furnishings cost £15.
+[D08 09h] > decorate
+    a fine piece for the home costs £18.
+[D08 09h] > invite josiah
+    they are not here to invite.
+[D08 09h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 09h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 10h] > furnish
+    good furnishings cost £15.
+[D08 10h] > decorate
+    a fine piece for the home costs £18.
+[D08 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! ✦ your farming is now level 4 — fuller harvests, and your garden feeds you better.
+[D08 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 12h] > furnish
+    good furnishings cost £15.
+[D08 12h] > decorate
+    a fine piece for the home costs £18.
+[D08 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 13h] > invite josiah
+    they are not here to invite.
+[D08 13h] > furnish
+    good furnishings cost £15.
+[D08 13h] > decorate
+    a fine piece for the home costs £18.
+[D08 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 14h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 15h] > furnish
+    good furnishings cost £15.
+[D08 15h] > decorate
+    a fine piece for the home costs £18.
+[D08 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D08 16h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D08 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D08 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D08 16h] > favors
+    no one is waiting on your kindness just now.
+[D08 16h] > furnish
+    good furnishings cost £15.
+[D08 16h] > decorate
+    a fine piece for the home costs £18.
+[D08 16h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D08 19h] > go Tavern
+    you make your way to the Tavern.
+[D08 20h] > work
+    you work the barkeep's shift (2h) and earn £3.2. £11.8 in your pocket.
+[D08 22h] > sleep
+    you sleep 7 hour(s) rough, at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Alden M.; their eye keeps drifting to the Smithy.
+[D09 05h] > eat
+    a hot meal (£1.5). Hunger 52%; £10.3 left.
+[D09 05h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 07h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D09 08h] > invite josiah
+    they are not here to invite.
+[D09 08h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D09 08h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D09 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D09 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! ✦ your farming is now level 5 — fuller harvests, and your garden feeds you better.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D09 09h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 85%.
+[D09 10h] > decorate
+    a fine piece for the home costs £18.
+[D09 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D09 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D09 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D09 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 12h] > furnish
+    good furnishings cost £15.
+[D09 12h] > letters
+    No letters yet. Folk write to those they've come to trust.
+[D09 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D09 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D09 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D09 13h] > invite josiah
+    they are not here to invite.
+[D09 13h] > furnish
+    good furnishings cost £15.
+[D09 13h] > decorate
+    a fine piece for the home costs £18.
+[D09 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 14h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D09 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D09 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D09 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 15h] > furnish
+    good furnishings cost £15.
+[D09 15h] > decorate
+    a fine piece for the home costs £18.
+[D09 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 16h] > rooms
+    YOUR HOME  — bare  (aesthetic 1)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D09 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D09 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D09 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D09 17h] > go Tavern
+    you make your way to the Tavern.
+[D09 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £18.4 in your pocket.
+      overheard, from Susannah: “Florence Rooke came to blows with Elias C. near the mill, late one evening”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Clara Y. is ruined for weeks. By whom, no one saw.
+[D09 22h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! word about town: Ezra takes Alden M. in hand over Mabel — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Clara L. betrayed a secret Thaddeus L. had confided.
+[D10 06h] > eat
+    a hot meal (£1.5). Hunger 51%; £16.9 left.
+[D10 07h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D10 07h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D10 07h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D10 08h] > furnish
+    a proper bed, a rug, a chair by the window — comfort 2/3. You sleep better here now. (£1.9 left)
+[D10 09h] > decorate
+    a fine piece for the home costs £18.
+[D10 09h] > invite josiah
+    they are not here to invite.
+[D10 09h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D10 09h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D10 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D10 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D10 10h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 87%.
+[D10 10h] > decorate
+    a fine piece for the home costs £18.
+[D10 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D10 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D10 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D10 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D10 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go square
+    you make your way to the Market Square.
+[D10 13h] > compete
+    You take your turn at the maypole dance. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D10 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 17h] > go Tavern
+    you make your way to the Tavern.
+[D10 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £10.0 in your pocket.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 6%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 54%; £8.5 left.
+[D11 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D11 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D11 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D11 10h] > invite josiah
+    they are not here to invite.
+[D11 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D11 11h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 87%.
+[D11 12h] > decorate
+    a fine piece for the home costs £18.
+[D11 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D11 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D11 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D11 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D11 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D11 14h] > furnish
+    good furnishings cost £15.
+[D11 14h] > decorate
+    a fine piece for the home costs £18.
+[D11 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D11 15h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D11 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D11 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D11 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D11 16h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      (no one yet above a passing acquaintance. Warmth and time will change that.)
+[D11 16h] > decorate
+    a fine piece for the home costs £18.
+[D11 16h] > invite josiah
+    they are not here to invite.
+[D11 16h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D11 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D11 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D11 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D11 17h] > go Tavern
+    you make your way to the Tavern.
+[D11 17h] > work
+    you work the barkeep's shift (5h) and earn £8.1. £16.6 in your pocket.
+      overheard, from Alden F.: “Ezra Dell came to blows with Silas Y. near the tavern's back room, late one evening”
+[D11 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Agnes R. will not forgive Amos — and has begun to talk.
+    ! word about town: Humiliation sits ill with Alden M.; their eye keeps drifting to the Smithy.
+    ! word about town: Nan Bram has died in the night.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 57%; £15.1 left.
+[D12 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D12 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D12 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D12 09h] > furnish
+    a proper bed, a rug, a chair by the window — comfort 3/3. You sleep better here now. (£0.1 left)
+[D12 10h] > decorate
+    a fine piece for the home costs £18.
+[D12 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D12 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D12 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D12 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D12 11h] > invite josiah
+    they are not here to invite.
+[D12 11h] > furnish
+    the cottage is as snug as it will get.
+[D12 11h] > decorate
+    a fine piece for the home costs £18.
+[D12 11h] > aspirations
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (2/3)  — Stop being a lodger; put down roots in the valley.
+          ✔ take a cottage of your own
+          ✔ make it snug — a fire, a garden
+          · own it outright, no rent again
+       Master of the Trade  (2/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          · master it
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (1/4)  — Coax a living out of your own dirt.
+          ✔ turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (0/3)  — There is something wrong in the valley. See it through.
+          · a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+[D12 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D12 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D12 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D12 11h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D12 14h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 81%.
+[D12 14h] > decorate
+    a fine piece for the home costs £18.
+[D12 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D12 15h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D12 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D12 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D12 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D12 16h] > furnish
+    the cottage is as snug as it will get.
+[D12 16h] > decorate
+    a fine piece for the home costs £18.
+[D12 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D12 17h] > go Tavern
+    you make your way to the Tavern.
+[D12 18h] > work
+    you work the barkeep's shift (4h) and earn £6.5. £6.6 in your pocket.
+      you have MASTERED the barkeep's trade — the wage of it, and everything the work lets you see.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Clara Y. is ruined for weeks. By whom, no one saw.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D12 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+[D13 07h] > eat
+    a hot meal (£1.5). Hunger 64%; £5.1 left.
+[D13 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D13 10h] > invite josiah
+    they are not here to invite.
+[D13 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D13 10h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 12: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+[D13 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D13 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D13 11h] > furnish
+    the cottage is as snug as it will get.
+[D13 11h] > decorate
+    a fine piece for the home costs £18.
+[D13 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D13 12h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D13 12h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D13 12h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D13 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D13 13h] > furnish
+    the cottage is as snug as it will get.
+[D13 13h] > decorate
+    a fine piece for the home costs £18.
+[D13 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D13 14h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 85%.
+[D13 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D13 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D13 15h] > invite josiah
+    they are not here to invite.
+[D13 15h] > furnish
+    the cottage is as snug as it will get.
+[D13 15h] > decorate
+    a fine piece for the home costs £18.
+[D13 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D13 16h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D13 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D13 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D13 16h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D13 16h] > furnish
+    the cottage is as snug as it will get.
+[D13 16h] > decorate
+    a fine piece for the home costs £18.
+[D13 16h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D13 19h] > go Tavern
+    you make your way to the Tavern.
+[D13 19h] > work
+    you work the barkeep's shift (3h) and earn £6.1. £11.2 in your pocket.
+      the slate never lies: “The tavern's books know: Alden M. lent Amos £13.5 in a hard week.”
+      the slate never lies: “The tavern's books know: Thaddeus V. lent Alden F. £22.1 in a hard week.”
+[D13 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! word about town: Barnaby will not forgive Alden M. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Alden M.; their eye keeps drifting to the Smithy.
+    ! word about town: Ezra takes Agnes R. in hand over Ezra — bound over and watched. The menace is checked before it could come to its worst.
+[D14 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £9.7 left.
+[D14 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D14 08h] > decorate
+    a fine piece for the home costs £18.
+[D14 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D14 09h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D14 09h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D14 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D14 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D14 10h] > furnish
+    the cottage is as snug as it will get.
+[D14 10h] > decorate
+    a fine piece for the home costs £18.
+[D14 10h] > invite josiah
+    they are not here to invite.
+[D14 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D14 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D14 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D14 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D14 11h] > furnish
+    the cottage is as snug as it will get.
+[D14 11h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D14 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D14 12h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D14 12h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D14 12h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D14 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D14 13h] > furnish
+    the cottage is as snug as it will get.
+[D14 13h] > decorate
+    a fine piece for the home costs £18.
+[D14 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D14 14h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D14 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D14 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D14 14h] > invite josiah
+    they are not here to invite.
+[D14 15h] > furnish
+    the cottage is as snug as it will get.
+[D14 15h] > decorate
+    a fine piece for the home costs £18.
+[D14 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D14 16h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 84%.
+[D14 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D14 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D14 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > go Tavern
+    you make your way to the Tavern.
+[D14 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £17.9 in your pocket.
+      overheard, from Agnes T.: “Agnes Rooke came to blows with Ezra Dell near the crossroads, by an unsigned note”
+      the slate never lies: “The tavern's books know: Susannah lent Jasper V. £16.1 in a hard week.”
+      the slate never lies: “The tavern's books know: Susannah lent Jasper V. £18.4 in a hard week.”
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Clara Y. is ruined for weeks. By whom, no one saw.
+[D14 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 27%.
+    ! Rent day: £12 to the tavern keeper. £5.9 left.
+    ! word about town: Elias C., 79 now, has taken ill and keeps to bed.
+    ! word about town: Amos has come of age — a child of the valley no longer.
+[D15 07h] > eat
+    a hot meal (£1.5). Hunger 75%; £4.4 left.
+[D15 07h] > chat cordelia l. about work
+    Cordelia L. is retired — the days keep themselves.
+[D15 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D15 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 09h] > furnish
+    the cottage is as snug as it will get.
+[D15 09h] > decorate
+    a fine piece for the home costs £18.
+[D15 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D15 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D15 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D15 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 11h] > furnish
+    the cottage is as snug as it will get.
+[D15 11h] > decorate
+    a fine piece for the home costs £18.
+[D15 11h] > invite cordelia l.
+    they are not here to invite.
+[D15 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D15 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D15 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D15 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 12h] > furnish
+    the cottage is as snug as it will get.
+[D15 12h] > decorate
+    a fine piece for the home costs £18.
+[D15 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D15 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D15 13h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 27
+      titles of the line: Master of the Trade
+[D15 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 14h] > furnish
+    the cottage is as snug as it will get.
+[D15 14h] > decorate
+    a fine piece for the home costs £18.
+[D15 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 15h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D15 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D15 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D15 15h] > invite cordelia l.
+    they are not here to invite.
+[D15 15h] > furnish
+    the cottage is as snug as it will get.
+[D15 15h] > decorate
+    a fine piece for the home costs £18.
+[D15 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D15 16h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D15 17h] > go Tavern
+    you make your way to the Tavern.
+[D15 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £14.6 in your pocket.
+[D15 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 28%.
+    ! Cordelia L. asks a kindness: carry a parcel to Amos when you can. (deliver amos)
+[D16 07h] > eat
+    a hot meal (£1.5). Hunger 76%; £13.1 left.
+[D16 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D16 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D16 09h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D16 09h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D16 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D16 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D16 10h] > treasures
+    you keep nothing you'd call a treasure — yet. (folk give tokens to those they're fond of; try 'give' in turn)
+[D16 10h] > decorate
+    a fine piece for the home costs £18.
+[D16 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D16 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D16 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D16 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D16 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D16 12h] > furnish
+    the cottage is as snug as it will get.
+[D16 12h] > decorate
+    a fine piece for the home costs £18.
+[D16 12h] > invite cordelia l.
+    they are not here to invite.
+[D16 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D16 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D16 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D16 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D16 14h] > furnish
+    the cottage is as snug as it will get.
+[D16 14h] > decorate
+    a fine piece for the home costs £18.
+[D16 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D16 15h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D16 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D16 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D16 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D16 16h] > furnish
+    the cottage is as snug as it will get.
+[D16 16h] > decorate
+    a fine piece for the home costs £18.
+[D16 16h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: summer
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D16 16h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D16 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D16 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D16 16h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 19h] > go Tavern
+    you make your way to the Tavern.
+[D16 19h] > work
+    you work the barkeep's shift (3h) and earn £6.1. £19.2 in your pocket.
+      the slate never lies: “The tavern's books know: Thaddeus V. lent Jasper £9.2 in a hard week.”
+[D16 22h] > sleep
+    you sleep 5 hour(s) rough, at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D17 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D17 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £17.7 left.
+[D17 06h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D17 06h] > furnish
+    the cottage is as snug as it will get.
+[D17 06h] > decorate
+    a fine piece for the home costs £18.
+[D17 06h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 07h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D17 07h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D17 07h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D17 07h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 08h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D17 09h] > decorate
+    a fine piece for the home costs £18.
+[D17 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D17 10h] > folklore
+    THE VALLEY'S LEGENDS  (0/6 known)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+[D17 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D17 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D17 11h] > furnish
+    the cottage is as snug as it will get.
+[D17 11h] > decorate
+    a fine piece for the home costs £18.
+[D17 11h] > invite cordelia l.
+    they are not here to invite.
+[D17 11h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D17 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D17 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D17 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 12h] > furnish
+    the cottage is as snug as it will get.
+[D17 12h] > decorate
+    a fine piece for the home costs £18.
+[D17 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 13h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D17 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D17 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D17 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 14h] > furnish
+    the cottage is as snug as it will get.
+[D17 14h] > decorate
+    a fine piece for the home costs £18.
+[D17 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D17 15h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D17 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D17 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D17 15h] > casebook
+    CASEBOOK
+    — Jasper Vane:
+        “Jasper Vane came to blows with Elias C. near the crossroads, after dark” (per Amos) [midday of day 8]
+        “The tavern's books know: Susannah lent Jasper V. £16.1 in a hard week.” (witnessed) [evening of day 14]
+        “The tavern's books know: Susannah lent Jasper V. £18.4 in a hard week.” (witnessed) [evening of day 14]
+    — Agnes Rooke:
+        “Agnes Rooke came to blows with Ezra Dell near the churchyard, by an unsigned note” (per Susannah) [morning of day 12]
+    — Josiah Pike:
+        “Josiah Pike came to blows with Cordelia Larch near the mill, late one evening” (per Susannah) [night of day 2]
+    — Ezra Dell:
+        “Ezra Dell came to blows with Silas Y. near the tavern's back room, late one evening” (per Alden F.) [morning of day 10]
+        “Ezra Dell came to blows with Clara S. near the mill, after dark” (per Elias P.) [evening of day 2]
+    — Silas Bram:
+        “Silas Bram had a bitter quarrel with a private shame near the Market Square, once” (per Susannah) [midday of day 1]
+    — Lottie Bram:
+        “Lottie Bram was heard threatening Clara Y. near the crossroads, late one evening” (per Silas B.) [morning of day 4]
+        “Lottie Bram was heard threatening Silas B. near the tavern's back room, late one evening” (per Silas B.) [evening of day 10]
+    — Alden Marsh:
+        “Alden Marsh was heard threatening Thaddeus V. near the mill, late one evening” (per Barnaby) [morning of day 7]
+    — (unclear):
+        “the Smithy was wrecked in the night — by someone.” (witnessed) [evening of day 9]
+        “the Smithy was wrecked in the night — by someone.” (witnessed) [evening of day 12]
+        “the Smithy was wrecked in the night — by someone.” (witnessed) [evening of day 14]
+    — Jasper Marsh:
+        “Jasper Marsh quarrelled with Elias Culpepper near the tavern's back room, Sun day” (witnessed) [midday of day 7]
+        “The tavern's books know: Thaddeus V. lent Jasper £9.2 in a hard week.” (witnessed) [evening of day 16]
+    — Amos Larch:
+        “Amos Larch was seen loitering near Cordelia Larch near the Tavern, again” (witnessed) [morning of day 15]
+        “The tavern's books know: Alden M. lent Amos £13.5 in a hard week.” (witnessed) [evening of day 13]
+    — Alden Fenwick:
+        “The tavern's books know: Thaddeus V. lent Alden F. £22.1 in a hard week.” (witnessed) [evening of day 13]
+[D17 15h] > furnish
+    the cottage is as snug as it will get.
+[D17 15h] > decorate
+    a fine piece for the home costs £18.
+[D17 15h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D17 18h] > go Tavern
+    you make your way to the Tavern.
+[D17 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £25.9 in your pocket.
+      the slate never lies: “The tavern's books know: Cordelia L. lent Wren £15.7 in a hard week.”
+      the slate never lies: “The tavern's books know: Reuben lent Cordelia H. £16.8 in a hard week.”
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 22h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D18 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £24.4 left.
+[D18 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D18 09h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D18 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D18 10h] > invite cordelia l.
+    they are not here to invite.
+[D18 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D18 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D18 11h] > furnish
+    the cottage is as snug as it will get.
+[D18 11h] > decorate
+    you set it just so — charm 2/5. The place feels more like yours every day. (£6.4 left)
+[D18 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D18 12h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D18 12h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D18 12h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D18 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D18 13h] > furnish
+    the cottage is as snug as it will get.
+[D18 13h] > board
+    no case on the board.
+[D18 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D18 14h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D18 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D18 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D18 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D18 15h] > furnish
+    the cottage is as snug as it will get.
+[D18 15h] > invite cordelia l.
+    they are not here to invite.
+[D18 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D18 17h] > go Tavern
+    you make your way to the Tavern.
+[D18 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £16.6 in your pocket.
+      the slate never lies: “The tavern's books know: Reuben lent Alden F. £12.5 in a hard week.”
+      overheard, from Susannah: “Amos has broken: says Agnes R. has been moving against Ezra, and that they had a hand in covering it.”
+      the slate never lies: “The tavern's books know: Thaddeus V. lent Silas B. £9.6 in a hard week.”
+      the slate never lies: “The tavern's books know: Cordelia L. lent Thaddeus L. £14.1 in a hard week.”
+[D18 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Agnes R. will not forgive Amos — and has begun to talk.
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £15.1 left.
+[D19 08h] > chat agnes t. about life
+    Agnes T. talks easily of themselves: Agnes Thorn, 44, old family; by nature gloomy, proud; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D19 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D19 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 10h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D19 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D19 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D19 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 11h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D19 11h] > decorate
+    a fine piece for the home costs £18.
+[D19 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 12h] > larder
+    Your holding (summer):
+      larder: bare
+[D19 12h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D19 12h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D19 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 13h] > furnish
+    the cottage is as snug as it will get.
+[D19 13h] > decorate
+    a fine piece for the home costs £18.
+[D19 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 14h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D19 14h] > invite agnes t.
+    they are not here to invite.
+[D19 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D19 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Agnes R. betrayed a secret Amos had confided.
+[D19 15h] > furnish
+    the cottage is as snug as it will get.
+[D19 15h] > decorate
+    a fine piece for the home costs £18.
+[D19 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 16h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D19 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D19 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D19 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D19 17h] > go Tavern
+    you make your way to the Tavern.
+[D19 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £23.3 in your pocket.
+      the slate never lies: “The tavern's books know: Clara Y. lent Josiah £17.5 in a hard week.”
+      the slate never lies: “The tavern's books know: Barnaby lent Silas Y. £23.7 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 8%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Agnes R. will not forgive Amos — and has begun to talk.
+    ! You never helped Cordelia L.. It is remembered.
+    ! Agnes T. asks a kindness: carry a parcel to Jasper when you can. (deliver jasper)
+[D20 07h] > eat
+    a hot meal (£1.5). Hunger 56%; £21.8 left.
+[D20 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 09h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D20 09h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D20 11h] > go cottage
+    you make your way to Rue Vessel's cottage.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D20 12h] > go square
+    you make your way to the Market Square.
+[D20 13h] > compete
+    You throw yourself into the produce show — and win! The square cheers; folk think the better of you.
+    ! word about town: Rue carried the day at the produce show.
+[D20 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 17h] > go Tavern
+    you make your way to the Tavern.
+[D20 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £32.0 in your pocket.
+      overheard, from Alden F.: “Jasper Marsh came to blows with Elias Culpepper near the General Store, late one evening”
+      the slate never lies: “The tavern's books know: Alden M. lent Clara Y. £8.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Alden F. lent Florence £11.6 in a hard week.”
+[D20 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 13%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra takes Amos in hand over Cordelia L. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+[D21 07h] > eat
+    a hot meal (£1.5). Hunger 61%; £30.5 left.
+[D21 07h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D21 08h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D21 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D21 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 09h] > furnish
+    the cottage is as snug as it will get.
+[D21 09h] > decorate
+    you set it just so — charm 3/5. The place feels more like yours every day. (£12.5 left)
+[D21 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 10h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D21 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D21 10h] > invite agnes t.
+    they are not here to invite.
+[D21 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D21 11h] > decorate
+    a fine piece for the home costs £18.
+[D21 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 12h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D21 12h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D21 12h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D21 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 13h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 85%.
+[D21 14h] > decorate
+    a fine piece for the home costs £18.
+[D21 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 15h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D21 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D21 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D21 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D21 16h] > furnish
+    the cottage is as snug as it will get.
+[D21 16h] > decorate
+    a fine piece for the home costs £18.
+[D21 16h] > invite agnes t.
+    they are not here to invite.
+[D21 16h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D21 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D21 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D21 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > go Tavern
+    you make your way to the Tavern.
+[D21 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £20.7 in your pocket.
+      the slate never lies: “The tavern's books know: Wren lent Cordelia H. £24.4 in a hard week.”
+      the slate never lies: “The tavern's books know: Reuben lent Clara Y. £19 in a hard week.”
+[D21 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! Rent day: £12 to the tavern keeper. £8.7 left.
+    ! Agnes T. asks a kindness: carry a parcel to Barnaby when you can. (deliver barnaby)
+    ! word about town: Elias Culpepper has died in the night.
+[D22 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £7.2 left.
+[D22 07h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D22 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D22 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Thaddeus L. betrayed a secret Agnes R. had confided.
+[D22 09h] > furnish
+    the cottage is as snug as it will get.
+[D22 09h] > decorate
+    a fine piece for the home costs £18.
+[D22 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 10h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D22 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D22 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D22 10h] > invite agnes t.
+    they are not here to invite.
+[D22 10h] > furnish
+    the cottage is as snug as it will get.
+[D22 10h] > decorate
+    a fine piece for the home costs £18.
+[D22 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D22 11h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D22 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D22 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D22 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Susannah betrayed a secret Jasper V. had confided.
+[D22 12h] > furnish
+    the cottage is as snug as it will get.
+[D22 12h] > decorate
+    a fine piece for the home costs £18.
+[D22 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D22 13h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D22 13h] > letters
+    No letters yet. Folk write to those they've come to trust.
+[D22 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D22 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D22 14h] > furnish
+    the cottage is as snug as it will get.
+[D22 14h] > decorate
+    a fine piece for the home costs £18.
+[D22 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D22 15h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 85%.
+[D22 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D22 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D22 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D22 16h] > furnish
+    the cottage is as snug as it will get.
+[D22 16h] > decorate
+    a fine piece for the home costs £18.
+[D22 16h] > invite agnes t.
+    they are not here to invite.
+[D22 16h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D22 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D22 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D22 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D22 17h] > go Tavern
+    you make your way to the Tavern.
+[D22 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £15.4 in your pocket.
+      overheard, from Wren: “Silas Bram came to blows with Thaddeus Larch near the Market Square, at first light”
+      the slate never lies: “The tavern's books know: Barnaby lent Jasper £14.1 in a hard week.”
+      the slate never lies: “The tavern's books know: Alden M. lent Josiah £19.7 in a hard week.”
+      the slate never lies: “The tavern's books know: Susannah lent Jasper V. £9.8 in a hard week.”
+[D22 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 22%.
+    ! word about town: Agnes R. will not forgive Amos — and has begun to talk.
+    ! word about town: Agnes R. will not forgive Thaddeus L. — and has begun to talk.
+[D23 07h] > eat
+    a hot meal (£1.5). Hunger 71%; £13.9 left.
+[D23 07h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D23 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D23 08h] > status
+    Day 23 Tue 08:20 (summer) — Rue Vessel's cottage
+      energy 96%  hunger 69%  spirits 64%
+      £13.9; standing 63; trade: master barkeep (17–22 at the Tavern)
+      living in your rented cottage
+      rent £12 due in 6 day(s)
+      known as: Master of the Trade
+[D23 08h] > furnish
+    the cottage is as snug as it will get.
+[D23 08h] > decorate
+    a fine piece for the home costs £18.
+[D23 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 09h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D23 09h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D23 09h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D23 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Alden F. betrayed a secret Reuben had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D23 10h] > furnish
+    the cottage is as snug as it will get.
+[D23 10h] > decorate
+    a fine piece for the home costs £18.
+[D23 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 11h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D23 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D23 11h] > invite agnes t.
+    they are not here to invite.
+[D23 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 12h] > furnish
+    the cottage is as snug as it will get.
+[D23 12h] > decorate
+    a fine piece for the home costs £18.
+[D23 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 13h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D23 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D23 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D23 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 14h] > furnish
+    the cottage is as snug as it will get.
+[D23 14h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▰▰▰▰ lvl 5  (mastered)
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▱▱▱▱ lvl 1  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▱▱▱▱ lvl 1  2/6 to next
+[D23 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 15h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D23 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D23 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D23 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D23 16h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 84%.
+[D23 17h] > go Tavern
+    you make your way to the Tavern.
+[D23 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £24.1 in your pocket.
+      the slate never lies: “The tavern's books know: Ezra lent Mabel £22.7 in a hard week.”
+      the slate never lies: “The tavern's books know: Cordelia L. lent Clara L. £11.5 in a hard week.”
+      the slate never lies: “The tavern's books know: Cordelia L. lent Amos £21.5 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 27%.
+    ! You never helped Agnes T.. It is remembered.
+[D24 07h] > eat
+    a hot meal (£1.5). Hunger 75%; £22.6 left.
+[D24 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D24 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D24 09h] > furnish
+    the cottage is as snug as it will get.
+[D24 09h] > invite agnes t.
+    they are not here to invite.
+[D24 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D24 10h] > rooms
+    YOUR HOME  — snug  (aesthetic 3)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D24 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D24 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D24 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Susannah betrayed a secret Florence had confided.
+[D24 11h] > furnish
+    the cottage is as snug as it will get.
+[D24 11h] > decorate
+    you set it just so — charm 4/5. The place feels more like yours every day. (£4.6 left)
+[D24 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D24 13h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      (no one yet above a passing acquaintance. Warmth and time will change that.)
+[D24 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D24 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D24 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D24 14h] > furnish
+    the cottage is as snug as it will get.
+[D24 14h] > decorate
+    a fine piece for the home costs £18.
+[D24 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D24 15h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D24 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D24 15h] > invite agnes t.
+    they are not here to invite.
+[D24 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D24 16h] > furnish
+    the cottage is as snug as it will get.
+[D24 16h] > decorate
+    a fine piece for the home costs £18.
+[D24 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D24 17h] > go Tavern
+    you make your way to the Tavern.
+[D24 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £14.8 in your pocket.
+      the slate never lies: “The tavern's books know: Alden F. lent Josiah £12.2 in a hard week.”
+      the slate never lies: “The tavern's books know: Alden M. lent Clara Y. £15.7 in a hard week.”
+      the slate never lies: “The tavern's books know: Ezra lent Mabel £12 in a hard week.”
+    ! word about town: Thaddeus L. betrayed a secret Amos had confided.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Lottie and Susannah danced every dance at the dance; the town noted it.
+[D24 22h] > sleep
+    you sleep 4 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+[D25 02h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D25 03h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D25 04h] > sleep
+    you sleep 1 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D25 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £13.3 left.
+[D25 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D25 08h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+    ! word about town: Susannah betrayed a secret Elias P. had confided.
+[D25 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D25 10h] > furnish
+    the cottage is as snug as it will get.
+[D25 10h] > decorate
+    a fine piece for the home costs £18.
+[D25 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 11h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D25 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D25 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D25 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 12h] > furnish
+    the cottage is as snug as it will get.
+[D25 12h] > invite agnes t.
+    they are not here to invite.
+[D25 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 13h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D25 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D25 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D25 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 14h] > furnish
+    the cottage is as snug as it will get.
+[D25 14h] > decorate
+    a fine piece for the home costs £18.
+[D25 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 15h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D25 15h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D25 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D25 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 16h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 12: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+[D25 16h] > decorate
+    a fine piece for the home costs £18.
+[D25 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D25 17h] > go Tavern
+    you make your way to the Tavern.
+[D25 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £21.5 in your pocket.
+      overheard, from Wren: “Ezra Dell came to blows with Silas Y. near the churchyard, at first light”
+      the slate never lies: “The tavern's books know: Cordelia H. lent Alden V. £17.8 in a hard week.”
+[D25 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Agnes R. will not forgive Amos — and has begun to talk.
+    ! You never helped Agnes T.. It is remembered.
+[D26 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £20.0 left.
+[D26 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D26 10h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 86%.
+[D26 10h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D26 10h] > invite agnes t.
+    they are not here to invite.
+[D26 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D26 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D26 11h] > furnish
+    the cottage is as snug as it will get.
+[D26 11h] > decorate
+    you set it just so — charm 5/5. The place feels more like yours every day. (£2.0 left)
+[D26 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D26 13h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D26 13h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D26 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D26 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D26 14h] > furnish
+    the cottage is as snug as it will get.
+[D26 14h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D26 14h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D26 14h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D26 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D26 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D26 14h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D26 17h] > go Tavern
+    you make your way to the Tavern.
+[D26 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £12.2 in your pocket.
+      the slate never lies: “The tavern's books know: Alden F. lent Clara Y. £16.4 in a hard week.”
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! word about town: Agnes R. will not forgive Thaddeus L. — and has begun to talk.
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £10.7 left.
+[D27 08h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D27 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D27 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D27 09h] > invite agnes t.
+    they are not here to invite.
+[D27 09h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D27 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D27 10h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D27 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D27 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D27 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D27 11h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 84%.
+[D27 12h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D27 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D27 13h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D27 13h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D27 13h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D27 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D27 14h] > furnish
+    the cottage is as snug as it will get.
+[D27 14h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D27 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Susannah betrayed a secret Clara Y. had confided.
+[D27 15h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D27 15h] > invite agnes t.
+    they are not here to invite.
+[D27 15h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D27 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D27 16h] > furnish
+    the cottage is as snug as it will get.
+[D27 16h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D27 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D27 17h] > go Tavern
+    you make your way to the Tavern.
+[D27 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £18.9 in your pocket.
+      the slate never lies: “The tavern's books know: Mabel lent Clara Y. £12.1 in a hard week.”
+    ! word about town: Lottie betrayed a secret Barnaby had confided.
+[D27 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 10%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby will not forgive Lottie — and has begun to talk.
+[D28 07h] > eat
+    a hot meal (£1.5). Hunger 58%; £17.4 left.
+[D28 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D28 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D28 11h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D28 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D28 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D28 11h] > family
+    YOUR HOUSEHOLD
+      no spouse yet (court / propose)
+      no children yet — you'd want a spouse to raise a child with, first.
+[D28 11h] > furnish
+    the cottage is as snug as it will get.
+[D28 11h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D28 11h] > wait 3
+    you let 3 hour(s) pass, watching the town move.
+[D28 14h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 81%.
+[D28 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D28 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D28 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D28 15h] > invite agnes t.
+    they are not here to invite.
+[D28 15h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D28 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D28 16h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D28 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D28 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D28 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > go Tavern
+    you make your way to the Tavern.
+[D28 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £25.6 in your pocket.
+[D28 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 15%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Silas B. will not forgive Lottie — and has begun to talk.
+    ! word about town: Agnes R. will not forgive Thaddeus L. — and has begun to talk.
+    ! word about town: Barnaby will not forgive Lottie — and has begun to talk.
+    ! Rent day: £12 to the tavern keeper. £13.6 left.
+    ! word about town: Reuben, 65 now, has taken ill and keeps to bed.
+    ! word about town: Cordelia L., 78 now, has taken ill and keeps to bed.
+    ! word about town: Cornelius has come to the valley. New face, new talk.
+    ! word about town: Cornelius has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 07h] > eat
+    a hot meal (£1.5). Hunger 63%; £12.1 left.
+[D29 07h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D29 08h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D29 08h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 09h] > furnish
+    the cottage is as snug as it will get.
+[D29 09h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 28
+      titles of the line: Master of the Trade
+[D29 09h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 10h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D29 10h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D29 10h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D29 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 11h] > furnish
+    the cottage is as snug as it will get.
+[D29 11h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D29 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 12h] > invite cornelius
+    they are not here to invite.
+[D29 12h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D29 12h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D29 12h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 13h] > furnish
+    the cottage is as snug as it will get.
+[D29 13h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D29 13h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 14h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 84%.
+[D29 14h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D29 14h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D29 14h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 15h] > furnish
+    the cottage is as snug as it will get.
+[D29 15h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D29 15h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D29 16h] > treasures
+    you keep nothing you'd call a treasure — yet. (folk give tokens to those they're fond of; try 'give' in turn)
+[D29 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D29 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D29 16h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: Wren betrayed a secret Cordelia H. had confided.
+[D29 17h] > go Tavern
+    you make your way to the Tavern.
+[D29 18h] > work
+    you work the barkeep's shift (4h) and earn £8.2. £20.3 in your pocket.
+      overheard, from Ezra: “Agnes Rooke was heard threatening Ezra Dell near the Fields, by an unsigned note”
+[D29 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 19%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra takes Thaddeus L. in hand over Clara Y. — bound over and watched. The menace is checked before it could come to its worst.
+[D30 07h] > eat
+    a hot meal (£1.5). Hunger 67%; £18.8 left.
+[D30 07h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 09h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D30 10h] > invite cornelius
+    they are not here to invite.
+[D30 10h] > furnish
+    the cottage is as snug as it will get.
+[D30 10h] > decorate
+    your home is as homely as it will get — every corner has its thing.
+[D30 10h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+[D30 11h] > rooms
+    YOUR HOME  — snug  (aesthetic 4)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D30 11h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D30 11h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D30 11h] > garden
+    an hour on your knees in your own dirt — the garden is in full bearing, and your head is quieter for it.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 12h] > go square
+    you make your way to the Market Square.
+    ! word about town: Susannah betrayed a secret Lottie had confided.
+[D30 12h] > compete
+    You throw yourself into the harvest-home contest — and win! The square cheers; folk think the better of you.
+    ! word about town: Rue carried the day at the harvest-home contest.
+    ! word about town: Jasper V. betrayed a secret Thaddeus V. had confided.
+[D30 14h] > go tavern
+    you make your way to the Tavern.
+[D30 15h] > eat
+    a hot meal (£1.5). Hunger 87%; £17.3 left.
+[D30 15h] > go square
+    you make your way to the Market Square.
+[D30 15h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: autumn
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D30 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 17h] > go Tavern
+    you make your way to the Tavern.
+[D30 17h] > work
+    you work the barkeep's shift (5h) and earn £10.2. £27.5 in your pocket.
+      the slate never lies: “The tavern's books know: Alden F. lent Josiah £11.2 in a hard week.”
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 22%.
+    ! word about town: Cordelia Larch has died in the night.
+    ! word about town:   Cordelia Larch's estate (£21.7369) passes to Clara L., Thaddeus L..
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 07:50 (autumn) — the Tavern
+  energy 100%  hunger 22%  spirits 54%
+  £27.5; standing 72; trade: master barkeep (17–22 at the Tavern)
+  living in your rented cottage
+  rent £12 due in 5 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 14 Sun 00:00 [event] Ezra takes Agnes R. in hand over Ezra — bound over and watched. The menace is checked before it could come to its worst.
+  Day 14 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 14 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 15 Mon 06:00 [event] Elias C., 79 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Amos has come of age — a child of the valley no longer.
+  Day 16 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 17 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 19 Fri 00:00 [event] Agnes R. will not forgive Amos — and has begun to talk.
+  Day 19 Fri 15:00 [betrayal] Agnes R. betrayed a secret Amos had confided.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 20 Sat 00:00 [event] Agnes R. will not forgive Amos — and has begun to talk.
+  Day 20 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 20 Sat 13:00 [event] Rue carried the day at the produce show.
+  Day 21 Sun 00:00 [event] Ezra takes Amos in hand over Cordelia L. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 22 Mon 00:00 [event] Silas B. will not forgive Lottie — and has begun to talk.
+  Day 22 Mon 04:00 [death] Elias Culpepper has died in the night.
+  Day 22 Mon 08:10 [betrayal] Thaddeus L. betrayed a secret Agnes R. had confided.
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 22 Mon 11:50 [betrayal] Susannah betrayed a secret Jasper V. had confided.
+  Day 23 Tue 00:00 [event] Agnes R. will not forgive Amos — and has begun to talk.
+  Day 23 Tue 00:00 [event] Agnes R. will not forgive Thaddeus L. — and has begun to talk.
+  Day 23 Tue 09:30 [betrayal] Alden F. betrayed a secret Reuben had confided.
+  Day 23 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 24 Wed 11:30 [betrayal] Susannah betrayed a secret Florence had confided.
+  Day 24 Wed 18:20 [betrayal] Thaddeus L. betrayed a secret Amos had confided.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 24 Wed 20:00 [event] Lottie and Susannah danced every dance at the dance; the town noted it.
+  Day 25 Thu 00:00 [event] Silas B. will not forgive Lottie — and has begun to talk.
+  Day 25 Thu 08:50 [betrayal] Susannah betrayed a secret Elias P. had confided.
+  Day 25 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 26 Fri 00:00 [event] Agnes R. will not forgive Amos — and has begun to talk.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 00:00 [event] Silas B. will not forgive Lottie — and has begun to talk.
+  Day 27 Sat 00:00 [event] Agnes R. will not forgive Thaddeus L. — and has begun to talk.
+  Day 27 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 27 Sat 15:10 [betrayal] Susannah betrayed a secret Clara Y. had confided.
+  Day 27 Sat 21:20 [betrayal] Lottie betrayed a secret Barnaby had confided.
+  Day 28 Sun 00:00 [event] Barnaby will not forgive Lottie — and has begun to talk.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Silas B. will not forgive Lottie — and has begun to talk.
+  Day 29 Mon 00:00 [event] Agnes R. will not forgive Thaddeus L. — and has begun to talk.
+  Day 29 Mon 00:00 [event] Barnaby will not forgive Lottie — and has begun to talk.
+  Day 29 Mon 06:00 [event] Reuben, 65 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Cordelia L., 78 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Cornelius has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 29 Mon 17:10 [betrayal] Wren betrayed a secret Cordelia H. had confided.
+  Day 30 Tue 00:00 [event] Ezra takes Thaddeus L. in hand over Clara Y. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 12:30 [betrayal] Susannah betrayed a secret Lottie had confided.
+  Day 30 Tue 12:50 [event] Rue carried the day at the harvest-home contest.
+  Day 30 Tue 14:20 [betrayal] Jasper V. betrayed a secret Thaddeus V. had confided.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 31 Wed 04:00 [death] Cordelia Larch has died in the night.
+  Day 31 Wed 04:00 [death]   Cordelia Larch's estate (£21.7369) passes to Clara L., Thaddeus L..

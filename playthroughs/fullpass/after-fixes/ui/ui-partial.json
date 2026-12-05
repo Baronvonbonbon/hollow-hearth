@@ -1,0 +1,298 @@
+[
+ {
+  "id": "u02",
+  "title": "point-and-click travel and the place menu",
+  "secs": 60,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "8.8s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Market Square projects inside the view",
+    "ok": true,
+    "detail": "655.1712646484375,321.63398027420044"
+   },
+   {
+    "name": "clicking the square walks you there",
+    "ok": true,
+    "detail": "the Market Square"
+   },
+   {
+    "name": "clicking where you stand opens the place menu",
+    "ok": true,
+    "detail": "the Market Square | look around | search heredocuments/objects | wait / rest… | the market | sell wares… | buy livestock… | lodging | rent a cottage"
+   },
+   {
+    "name": "a place-menu item runs a command",
+    "ok": true,
+    "detail": "look around"
+   },
+   {
+    "name": "menu closes after choosing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "typed go reaches the Tavern",
+    "ok": true,
+    "detail": "the Tavern"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u02-place-menu.jpg",
+   "u02-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen — 8.8s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "PASS Market Square projects inside the view — 655.1712646484375,321.63398027420044",
+   "PASS clicking the square walks you there — the Market Square",
+   "PASS clicking where you stand opens the place menu — the Market Square | look around | search heredocuments/objects | wait / rest… | the market | sell wares… | buy livestock… | lodging | rent a cottage",
+   "PASS a place-menu item runs a command — look around",
+   "PASS menu closes after choosing",
+   "> go tavern",
+   "PASS typed go reaches the Tavern — the Tavern"
+  ]
+ },
+ {
+  "id": "u03",
+  "title": "people: here panel, person menu, dialogue",
+  "secs": 73,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.3s, \"ready\""
+   },
+   {
+    "name": "job \"barkeep\" offered",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the Here panel lists someone",
+    "ok": true,
+    "detail": "Ezra tavern keeperrelax | Clara F. tavern keeperidle | Nan retiredrelax | Lottie retiredsocialize | ~ Amos M. constablebound for the Watch House | ~ Cornelius A. doctorbound for the Market Square | ~ Mabel T. childbound for the Market Square"
+   },
+   {
+    "name": "clicking a name opens the person menu",
+    "ok": true,
+    "detail": "talkpass the time | gossiptrade rumor | ask about… | their routinehabits | give a gift… | courtromance | propose | consolecomfort the low | tendsit with the ill | praiselift their name | defendrebut a rumor | apologizemake amends | invite alonga shared evening | reconcile with…"
+   },
+   {
+    "name": "talk is offered",
+    "ok": true,
+    "detail": "talkpass the time"
+   },
+   {
+    "name": "the answer opens the dialogue window",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the dialogue has text",
+    "ok": true,
+    "detail": "you pass the time with Ezra; nothing new surfaces."
+   },
+   {
+    "name": "Esc closes the dialogue",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a submenu opens with a back button",
+    "ok": true,
+    "detail": "no submenu found → talkpass the time | gossiptrade rumor | ask about… | their routinehabits | give a gift… | courtromance"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u03-person-menu.jpg",
+   "u03-dialogue.jpg",
+   "u03-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen — 9.3s, \"ready\"",
+   "PASS job \"barkeep\" offered",
+   "PASS HUD shows after Begin",
+   "> wait 10",
+   "> go square",
+   "PASS the Here panel lists someone — Ezra tavern keeperrelax | Clara F. tavern keeperidle | Nan retiredrelax | Lottie retiredsocialize | ~ Amos M. constablebound for the Watch House | ~ Cornelius A. doctorbound for the Market Square | ~ ",
+   "PASS clicking a name opens the person menu — talkpass the time | gossiptrade rumor | ask about… | their routinehabits | give a gift… | courtromance | propose | consolecomfort the low | tendsit with the ill | praiselift their name | defendrebut a",
+   "PASS talk is offered — talkpass the time",
+   "PASS the answer opens the dialogue window",
+   "PASS the dialogue has text — you pass the time with Ezra; nothing new surfaces.",
+   "PASS Esc closes the dialogue",
+   "PASS a submenu opens with a back button — no submenu found → talkpass the time | gossiptrade rumor | ask about… | their routinehabits | give a gift… | courtromance"
+  ]
+ },
+ {
+  "id": "u05",
+  "title": "cut-away interiors",
+  "secs": 73,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.5s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "starting at the Tavern opens its room",
+    "ok": true,
+    "detail": "the Tavern"
+   },
+   {
+    "name": "walking to the Church swaps the room",
+    "ok": true,
+    "detail": "the Church"
+   },
+   {
+    "name": "the open square closes the room",
+    "ok": true,
+    "detail": "null"
+   },
+   {
+    "name": "a stranger's cottage stays shut (yard only)",
+    "ok": true,
+    "detail": "Opal Yarrow's cottage: room null"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u05-tavern.jpg",
+   "u05-tavern-rotated.jpg",
+   "u05-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen — 9.5s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "PASS starting at the Tavern opens its room — the Tavern",
+   "> go church",
+   "PASS walking to the Church swaps the room — the Church",
+   "> go square",
+   "PASS the open square closes the room — null",
+   "> go Opal Yarrow's cottage",
+   "PASS a stranger's cottage stays shut (yard only) — Opal Yarrow's cottage: room null"
+  ]
+ },
+ {
+  "id": "u06",
+  "title": "book window and tabs",
+  "secs": 52,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "10.5s, \"ready\""
+   },
+   {
+    "name": "job \"post clerk\" offered",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "\"aspirations\" opens the book page",
+    "ok": true,
+    "detail": "ASPIRATIONS  (✦ set your heart with 'aspire <name>')\n   A Roof of My Own  (0/3)  — Stop being a lodg"
+   },
+   {
+    "name": "\"skills\" opens the book page",
+    "ok": true,
+    "detail": "SKILLS  (they grow with the doing)\n  farming   ▰▱▱▱▱ lvl 1  0/6 to next\n  cooking   ▰▱▱▱▱ lvl 1  0/6"
+   },
+   {
+    "name": "\"bonds\" opens the book page",
+    "ok": false,
+    "detail": "SKILLS  (they grow with the doing)\n  farming   ▰▱▱▱▱ lvl 1  0/6 to next\n  cooking   ▰▱▱▱▱ lvl 1  0/6"
+   },
+   {
+    "name": "\"help\" opens the book page",
+    "ok": true,
+    "detail": "look                       who and what is here — and who passes on the lanes\n  map                 "
+   },
+   {
+    "name": "portrait opens Character with tabs",
+    "ok": true,
+    "detail": "Character | Your life | Holdings | Chronicle | help"
+   },
+   {
+    "name": "tab \"Character\" has content",
+    "ok": true,
+    "detail": "Rue Vesselenergy95%hunger90%social80%fun80%purse & placecoin£20tradepost clerkstanding44ho"
+   },
+   {
+    "name": "tab \"Your life\" has content",
+    "ok": true,
+    "detail": "your lifeaspirationssoft goalsthe memory bookmemoiryour circlefriendship tierspractised sk"
+   },
+   {
+    "name": "tab \"Holdings\" has content",
+    "ok": true,
+    "detail": "larderbarekeepsakesnothing treasured yet"
+   },
+   {
+    "name": "tab \"Chronicle\" has content",
+    "ok": true,
+    "detail": "signs you've read✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. "
+   },
+   {
+    "name": "tab \"help\" has content",
+    "ok": true,
+    "detail": "look                       who and what is here — and who passes on the lanes\n  map       "
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u06-tab.jpg",
+   "u06-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen — 10.5s, \"ready\"",
+   "PASS job \"post clerk\" offered",
+   "PASS HUD shows after Begin",
+   "> casebook",
+   "casebook with no case: ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)",
+   "> aspirations",
+   "PASS \"aspirations\" opens the book page — ASPIRATIONS  (✦ set your heart with 'aspire <name>')\n   A Roof of My Own  (0/3)  — Stop being a lodg",
+   "> skills",
+   "PASS \"skills\" opens the book page — SKILLS  (they grow with the doing)\n  farming   ▰▱▱▱▱ lvl 1  0/6 to next\n  cooking   ▰▱▱▱▱ lvl 1  0/6",
+   "> bonds",
+   "FAIL \"bonds\" opens the book page — SKILLS  (they grow with the doing)\n  farming   ▰▱▱▱▱ lvl 1  0/6 to next\n  cooking   ▰▱▱▱▱ lvl 1  0/6",
+   "> help",
+   "PASS \"help\" opens the book page — look                       who and what is here — and who passes on the lanes\n  map                 ",
+   "PASS portrait opens Character with tabs — Character | Your life | Holdings | Chronicle | help",
+   "PASS tab \"Character\" has content — Rue Vesselenergy95%hunger90%social80%fun80%purse & placecoin£20tradepost clerkstanding44ho",
+   "PASS tab \"Your life\" has content — your lifeaspirationssoft goalsthe memory bookmemoiryour circlefriendship tierspractised sk",
+   "PASS tab \"Holdings\" has content — larderbarekeepsakesnothing treasured yet",
+   "PASS tab \"Chronicle\" has content — signs you've read✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. ",
+   "PASS tab \"help\" has content — look                       who and what is here — and who passes on the lanes\n  map       "
+  ]
+ }
+]

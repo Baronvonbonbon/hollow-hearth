@@ -1,0 +1,972 @@
+# e08 — master a trade (baker's help)
+seed 308 · days 45 · job baker's help
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 06h] > go Bakery
+    you make your way to the Bakery.
+[D01 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £26.0 in your pocket.
+[D01 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D01 11h] > go tavern
+    you make your way to the Tavern.
+[D01 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 13h] > eat
+    a hot meal (£1.5). Hunger 85%; £24.5 left.
+[D01 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Amos betrayed a secret Florence A. had confided.
+[D01 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+[D01 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 01h] > eat
+    a hot meal (£1.5). Hunger 86%; £23.0 left.
+[D02 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 06h] > go Bakery
+    you make your way to the Bakery.
+[D02 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £29.0 in your pocket.
+      overheard, from Reuben: “Cordelia Pike had a bitter quarrel with Elias Rooke near the mill, Sunday night”
+    ! word about town: Susannah Yarrow has taken ill and keeps to bed.
+[D02 11h] > go tavern
+    you make your way to the Tavern.
+[D02 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 15h] > eat
+    a hot meal (£1.5). Hunger 81%; £27.5 left.
+[D02 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D03 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 04h] > eat
+    a hot meal (£1.5). Hunger 81%; £26.0 left.
+[D03 04h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D03 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 06h] > go Bakery
+    you make your way to the Bakery.
+[D03 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £32.0 in your pocket.
+      overheard, from Reuben: “Prudence Dell came to blows with Hattie Larch near the old bridge, Sunday night”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D03 11h] > go tavern
+    you make your way to the Tavern.
+[D03 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 16h] > eat
+    a hot meal (£1.5). Hunger 85%; £30.5 left.
+[D03 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 53%.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D04 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 02h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D04 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 04h] > eat
+    a hot meal (£1.5). Hunger 85%; £29.0 left.
+[D04 05h] > go Bakery
+    you make your way to the Bakery.
+[D04 05h] > work
+    you work the baker's help's shift (6h) and earn £7.2. £36.2 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D04 11h] > go tavern
+    you make your way to the Tavern.
+[D04 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 17h] > eat
+    a hot meal (£1.5). Hunger 84%; £34.7 left.
+[D04 17h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 53%.
+[D05 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Susannah Yarrow has died in the night.
+    ! word about town:   Susannah Yarrow's estate (£54.2) passes to Edith, Verity.
+[D05 05h] > eat
+    a hot meal (£1.5). Hunger 85%; £33.2 left.
+[D05 06h] > go Bakery
+    you make your way to the Bakery.
+[D05 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £39.2 in your pocket.
+      overheard, from Reuben: “Florence Ashby has a secret: a private shame near the churchyard, once”
+      you are TRUSTED at the baker's help's work now — better wages, and doors open a little wider.
+    ! word about town: Reuben betrayed a secret Josiah had confided.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 11h] > go tavern
+    you make your way to the Tavern.
+[D05 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Reuben betrayed a secret Josiah had confided.
+[D05 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 17h] > eat
+    a hot meal (£1.5). Hunger 88%; £37.7 left.
+[D05 18h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 56%.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Words were had between Jasper and Agnes at cards night — the room went quiet.
+[D06 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 06h] > go Bakery
+    you make your way to the Bakery.
+[D06 06h] > go tavern
+    you make your way to the Tavern.
+[D06 06h] > eat
+    a hot meal (£1.5). Hunger 87%; £36.2 left.
+[D06 07h] > go Bakery
+    you make your way to the Bakery.
+[D06 07h] > work
+    you work the baker's help's shift (4h) and earn £6.5. £42.7 in your pocket.
+    ! word about town: Reuben betrayed a secret Clara had confided.
+[D06 11h] > go tavern
+    you make your way to the Tavern.
+[D06 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D06 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Elias betrayed a secret Josiah R. had confided.
+[D06 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Elias betrayed a secret Josiah R. had confided.
+[D06 19h] > eat
+    a hot meal (£1.5). Hunger 86%; £41.2 left.
+[D06 19h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+[D07 22h] > eat
+    a hot meal (£1.5). Hunger 48%; £39.7 left.
+    ! word about town: Elias betrayed a secret Wren had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Lottie B. betrayed a secret Lottie R. had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+[D07 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! Rent day: £8 to the tavern keeper. £31.7 left.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 02h] > eat
+    a hot meal (£1.5). Hunger 80%; £30.2 left.
+[D08 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 05h] > go Bakery
+    you make your way to the Bakery.
+[D08 05h] > work
+    you work the baker's help's shift (6h) and earn £9.7. £39.9 in your pocket.
+      overheard, from Reuben: “Josiah Bram has a secret: a private shame near the Tavern, some while ago”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D08 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby T. betrayed a secret Hattie R. had confided.
+    ! word about town: Hattie L. betrayed a secret Florence L. had confided.
+    ! word about town: Elias betrayed a secret Wren had confided.
+    ! word about town: Josiah betrayed a secret Lottie B. had confided.
+[D08 19h] > go tavern
+    you make your way to the Tavern.
+[D08 19h] > eat
+    a hot meal (£1.5). Hunger 64%; £38.4 left.
+[D08 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+[D08 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+[D09 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 02h] > eat
+    a hot meal (£1.5). Hunger 88%; £36.9 left.
+[D09 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 06h] > go Bakery
+    you make your way to the Bakery.
+[D09 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £45.0 in your pocket.
+[D09 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 20%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Hattie R. betrayed a secret Barnaby T. had confided.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 19h] > go tavern
+    you make your way to the Tavern.
+[D09 19h] > eat
+    a hot meal (£1.5). Hunger 67%; £43.5 left.
+[D09 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+[D10 00h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D10 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+[D10 04h] > eat
+    a hot meal (£1.5). Hunger 84%; £42.0 left.
+[D10 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 06h] > go Bakery
+    you make your way to the Bakery.
+[D10 07h] > work
+    you work the baker's help's shift (4h) and earn £6.5. £48.5 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D10 11h] > go tavern
+    you make your way to the Tavern.
+[D10 11h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 27%.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > eat
+    a hot meal (£1.5). Hunger 75%; £47.0 left.
+[D10 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D10 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Hattie R. will not forgive Barnaby T. — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+[D11 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 05h] > eat
+    a hot meal (£1.5). Hunger 83%; £45.5 left.
+[D11 06h] > go Bakery
+    you make your way to the Bakery.
+[D11 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £53.6 in your pocket.
+      overheard, from Reuben: “Josiah Bram has a secret: a private shame near the millpond, once”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D11 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 31%.
+    ! word about town: Amos betrayed a secret Silas had confided.
+[D11 19h] > go tavern
+    you make your way to the Tavern.
+[D11 19h] > eat
+    a hot meal (£1.5). Hunger 78%; £52.1 left.
+[D11 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+[D11 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+[D12 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 06h] > eat
+    a hot meal (£1.5). Hunger 87%; £50.6 left.
+[D12 06h] > go Bakery
+    you make your way to the Bakery.
+[D12 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £58.7 in your pocket.
+      overheard, from Reuben: “Clara Bram has a secret: a private shame near Reuben Thorn's cottage, some while ago”
+      overheard, from Reuben: “Wren Rooke has a secret: a private shame near Wren Rooke's cottage, some while ago”
+    ! word about town: Amos betrayed a secret Florence A. had confided.
+    ! word about town: Clara betrayed a secret Edith T. had confided.
+[D12 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 35%.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > go tavern
+    you make your way to the Tavern.
+[D12 19h] > eat
+    a hot meal (£1.5). Hunger 82%; £57.2 left.
+[D12 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+[D12 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+[D13 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 06h] > go Bakery
+    you make your way to the Bakery.
+[D13 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £65.3 in your pocket.
+      you have MASTERED the baker's help's trade — the wage of it, and everything the work lets you see.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 11h] > go tavern
+    you make your way to the Tavern.
+[D13 11h] > eat
+    a hot meal (£1.5). Hunger 69%; £63.8 left.
+[D13 12h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 38%.
+[D13 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £62.3 left.
+[D13 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Hattie R. will not forgive Barnaby T. — and has begun to talk.
+[D14 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 06h] > go Bakery
+    you make your way to the Bakery.
+[D14 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £72.5 in your pocket.
+      overheard, from Jasper: “Verity Yarrow came to blows with Lottie M. near the tavern's back room, Sunday night”
+[D14 11h] > go tavern
+    you make your way to the Tavern.
+[D14 12h] > eat
+    a hot meal (£1.5). Hunger 73%; £71.0 left.
+[D14 12h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 41%.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 22h] > eat
+    a hot meal (£1.5). Hunger 81%; £69.5 left.
+[D14 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £61.5 left.
+[D15 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+[D15 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 05h] > go Bakery
+    you make your way to the Bakery.
+[D15 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £73.7 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Wren near the mill, late one evening”
+    ! word about town: Josiah, 80 now, has taken ill and keeps to bed.
+    ! word about town: Hattie L., 80 now, has taken ill and keeps to bed.
+    ! word about town: Edith, 82 now, has taken ill and keeps to bed.
+    ! word about town: Nan, 68 now, has taken ill and keeps to bed.
+    ! word about town: Reuben L. has come to the valley. New face, new talk.
+    ! word about town: Reuben L. has arrived in the valley — a stranger, lodging where the last life left off.
+    ! word about town: Lottie M. betrayed a secret Clara had confided.
+[D15 11h] > go tavern
+    you make your way to the Tavern.
+[D15 11h] > eat
+    a hot meal (£1.5). Hunger 81%; £72.2 left.
+[D15 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 13h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 41%.
+[D15 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 23h] > eat
+    a hot meal (£1.5). Hunger 81%; £70.7 left.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+[D16 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 06h] > go Bakery
+    you make your way to the Bakery.
+[D16 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £80.9 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Lottie B. near the tavern's back room, at first light”
+      overheard, from Jasper: “Agnes Vane was heard threatening Jasper Thorn near the Tavern, to their face”
+[D16 11h] > go tavern
+    you make your way to the Tavern.
+[D16 11h] > eat
+    a hot meal (£1.5). Hunger 84%; £79.4 left.
+[D16 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 45%.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Hattie R. will not forgive Barnaby T. — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! Reuben L. asks a kindness: carry a parcel to Wren when you can. (deliver wren)
+[D17 00h] > eat
+    a hot meal (£1.5). Hunger 85%; £77.9 left.
+[D17 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah Bram has died in the night.
+    ! word about town:   Josiah Bram's estate (£40.9946) passes to Clara, Lottie B..
+[D17 04h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D17 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 06h] > go Bakery
+    you make your way to the Bakery.
+[D17 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £88.1 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Lottie R. near the churchyard, late one evening”
+[D17 11h] > go tavern
+    you make your way to the Tavern.
+[D17 12h] > eat
+    a hot meal (£1.5). Hunger 88%; £86.6 left.
+[D17 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Reuben betrayed a secret Edith T. had confided.
+    ! word about town: Josiah R. and Barnaby T. danced every dance at the dance; the town noted it.
+[D17 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+[D18 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 02h] > eat
+    a hot meal (£1.5). Hunger 80%; £85.1 left.
+[D18 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie Larch has died in the night.
+    ! word about town:   Hattie Larch's estate (£50.9662) passes to Florence L..
+[D18 05h] > go Bakery
+    you make your way to the Bakery.
+[D18 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £97.3 in your pocket.
+      overheard, from Reuben: “Cordelia Pike was seen arguing with Verity Yarrow near the Tavern, some while ago”
+      overheard, from Reuben: “Edith Thorn has a secret: a private shame near the Market Square, Monday night”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D18 11h] > go tavern
+    you make your way to the Tavern.
+[D18 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 13h] > eat
+    a hot meal (£1.5). Hunger 88%; £95.8 left.
+[D18 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+[D18 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+    ! word about town: Prudence D. takes Barnaby T. in hand over Susannah A. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Reuben L. asks a kindness: carry a parcel to Prudence D. when you can. (deliver prudence d.)
+[D19 01h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D19 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 03h] > eat
+    a hot meal (£1.5). Hunger 80%; £94.3 left.
+[D19 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 06h] > go Bakery
+    you make your way to the Bakery.
+[D19 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £104.5 in your pocket.
+      overheard, from Jasper: “Verity Yarrow came to blows with Wren near the tavern's back room, late one evening”
+[D19 11h] > go tavern
+    you make your way to the Tavern.
+[D19 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 15h] > eat
+    a hot meal (£1.5). Hunger 83%; £103.0 left.
+[D19 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 52%.
+    ! word about town: Lottie M. betrayed a secret Clara had confided.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+    ! word about town: Hattie R. will not forgive Barnaby T. — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+[D20 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 04h] > eat
+    a hot meal (£1.5). Hunger 84%; £101.5 left.
+[D20 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 06h] > go Bakery
+    you make your way to the Bakery.
+[D20 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £111.7 in your pocket.
+      overheard, from Jasper: “Nan Rooke was heard threatening Edith T. near the tavern's back room, late one evening”
+      overheard, from Reuben: “Florence Larch has a secret: a private shame near the Tavern, some while ago”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Reuben betrayed a secret Florence L. had confided.
+[D20 11h] > go tavern
+    you make your way to the Tavern.
+[D20 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £110.2 left.
+[D20 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+    ! You never helped Reuben L.. It is remembered.
+[D21 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 04h] > eat
+    a hot meal (£1.5). Hunger 87%; £108.7 left.
+[D21 05h] > go Bakery
+    you make your way to the Bakery.
+[D21 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £120.9 in your pocket.
+      overheard, from Reuben: “Florence Larch has a secret: a private shame near the Tavern, once”
+    ! word about town: Lottie M. betrayed a secret Clara had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Reuben betrayed a secret Florence L. had confided.
+[D21 11h] > go tavern
+    you make your way to the Tavern.
+[D21 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D21 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > eat
+    a hot meal (£1.5). Hunger 87%; £119.4 left.
+[D21 17h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+    ! word about town: Prudence D. takes Lottie M. in hand over Agnes — bound over and watched. The menace is checked before it could come to its worst.
+    ! Rent day: £8 to the tavern keeper. £111.4 left.
+[D22 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 05h] > eat
+    a hot meal (£1.5). Hunger 87%; £109.9 left.
+[D22 06h] > go Bakery
+    you make your way to the Bakery.
+[D22 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £120.1 in your pocket.
+    ! word about town: Market day! The square fills with stalls and gossip.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D22 11h] > go tavern
+    you make your way to the Tavern.
+[D22 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D22 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 17h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+    ! You never helped Reuben L.. It is remembered.
+[D23 01h] > eat
+    a hot meal (£1.5). Hunger 59%; £118.6 left.
+[D23 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 06h] > go Bakery
+    you make your way to the Bakery.
+[D23 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £128.8 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Barnaby Thorn near the crossroads, by an unsigned note”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D23 11h] > go tavern
+    you make your way to the Tavern.
+[D23 11h] > eat
+    a hot meal (£1.5). Hunger 70%; £127.3 left.
+[D23 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Barnaby T. betrayed a secret Florence T. had confided.
+    ! word about town: Hattie R. betrayed a secret Barnaby R. had confided.
+[D23 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 18h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+[D24 02h] > eat
+    a hot meal (£1.5). Hunger 62%; £125.8 left.
+[D24 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 06h] > go Bakery
+    you make your way to the Bakery.
+[D24 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £136.0 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D24 11h] > go tavern
+    you make your way to the Tavern.
+[D24 11h] > eat
+    a hot meal (£1.5). Hunger 73%; £134.5 left.
+[D24 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 18h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Hattie R. and Cordelia danced every dance at the dance; the town noted it.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+    ! word about town: Hattie R. will not forgive Barnaby T. — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Prudence D. takes Verity in hand over Cordelia — bound over and watched. The menace is checked before it could come to its worst.
+[D25 02h] > eat
+    a hot meal (£1.5). Hunger 66%; £133.0 left.
+[D25 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 06h] > go Bakery
+    you make your way to the Bakery.
+[D25 07h] > work
+    you work the baker's help's shift (4h) and earn £8.2. £141.2 in your pocket.
+      overheard, from Reuben: “Florence Larch was seen arguing with a private shame near the Market Square, some while ago”
+      overheard, from Reuben: “Clara Bram has a secret: a private shame near the Tavern, once”
+    ! word about town: Reuben betrayed a secret Florence L. had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Reuben betrayed a secret Clara had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Elias betrayed a secret Florence T. had confided.
+[D25 11h] > go tavern
+    you make your way to the Tavern.
+[D25 11h] > eat
+    a hot meal (£1.5). Hunger 81%; £139.7 left.
+[D25 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Lottie M. betrayed a secret Agnes had confided.
+[D25 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 19h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Agnes will not forgive Lottie M. — and has begun to talk.
+[D26 03h] > eat
+    a hot meal (£1.5). Hunger 66%; £138.2 left.
+[D26 04h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 06h] > go Bakery
+    you make your way to the Bakery.
+[D26 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £148.4 in your pocket.
+      overheard, from Reuben: “Prudence D. has broken: says Cordelia has been moving against Verity, and that they had a hand in covering it.”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D26 11h] > go tavern
+    you make your way to the Tavern.
+[D26 11h] > eat
+    a hot meal (£1.5). Hunger 84%; £146.9 left.
+[D26 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 20h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 21%.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Hattie R. will not forgive Barnaby T. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+[D27 04h] > eat
+    a hot meal (£1.5). Hunger 69%; £145.4 left.
+[D27 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 06h] > go Bakery
+    you make your way to the Bakery.
+[D27 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £155.6 in your pocket.
+      overheard, from Reuben: “Nan has broken: says Susannah A. has been moving against Barnaby T., and that they had a hand in covering it.”
+      overheard, from Reuben: “Edith Thorn has a secret: a private shame near Reuben Thorn's cottage, Sunday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Lottie M. betrayed a secret Clara had confided.
+    ! word about town: Reuben betrayed a secret Edith T. had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D27 11h] > go tavern
+    you make your way to the Tavern.
+[D27 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 13h] > eat
+    a hot meal (£1.5). Hunger 80%; £154.1 left.
+[D27 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Agnes betrayed a secret Clara had confided.
+[D27 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 20h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 25%.
+    ! word about town: Clara will not forgive Agnes — and has begun to talk.
+[D28 04h] > eat
+    a hot meal (£1.5). Hunger 73%; £152.6 left.
+[D28 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 06h] > go Bakery
+    you make your way to the Bakery.
+[D28 07h] > work
+    you work the baker's help's shift (4h) and earn £8.2. £160.8 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D28 11h] > go tavern
+    you make your way to the Tavern.
+[D28 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 13h] > eat
+    a hot meal (£1.5). Hunger 88%; £159.3 left.
+    ! word about town: Elias betrayed a secret Josiah R. had confided.
+[D28 13h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Amos betrayed a secret Florence A. had confided.
+[D28 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 21h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 24%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Clara will not forgive Reuben — and has begun to talk.
+    ! word about town: Clara will not forgive Agnes — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £151.3 left.
+[D29 05h] > eat
+    a hot meal (£1.5). Hunger 72%; £149.8 left.
+    ! word about town: Florence L., 72 now, has taken ill and keeps to bed.
+    ! word about town: Edith, 83 now, has taken ill and keeps to bed.
+    ! word about town: Lottie T. has come of age — a child of the valley no longer.
+    ! word about town: Edith T. has come of age — a child of the valley no longer.
+    ! word about town: Susannah M. has come to the valley. New face, new talk.
+    ! word about town: Susannah M. has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 06h] > go Bakery
+    you make your way to the Bakery.
+[D29 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £160.0 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Clara betrayed a secret Lottie M. had confided.
+[D29 11h] > go tavern
+    you make your way to the Tavern.
+[D29 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Elias betrayed a secret Florence T. had confided.
+[D29 15h] > eat
+    a hot meal (£1.5). Hunger 84%; £158.5 left.
+[D29 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 32%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Verity Yarrow has died in the night.
+    ! word about town:   Verity Yarrow's estate (£41.5) passes to Amos, Edith, Silas, Florence A..
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+    ! word about town: Edith Yarrow has died in the night.
+[D30 05h] > eat
+    a hot meal (£1.5). Hunger 80%; £157.0 left.
+[D30 05h] > go Bakery
+    you make your way to the Bakery.
+[D30 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £169.2 in your pocket.
+[D30 11h] > go tavern
+    you make your way to the Tavern.
+[D30 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 15h] > eat
+    a hot meal (£1.5). Hunger 87%; £167.7 left.
+[D30 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Churchyard was WRECKED in the night — sprung joints, fouled works. Prudence S. is ruined for weeks. By whom, no one saw.
+[D30 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 36%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+    ! word about town: Humiliation sits ill with Agnes; their eye keeps drifting to the Bakery.
+    ! word about town: Humiliation sits ill with Hattie R.; their eye keeps drifting to the Tavern.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Cordelia is ruined for weeks. By whom, no one saw.
+    ! word about town: Florence Larch has died in the night.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 05:20 (autumn) — the Tavern
+  energy 100%  hunger 36%  spirits 25%
+  £167.7; standing 51; trade: master baker's help (05–11 at the Bakery)
+  living in a room at the Tavern
+  rent £8 due in 5 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 22 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 23 Tue 00:00 [event] Clara will not forgive Lottie M. — and has begun to talk.
+  Day 23 Tue 00:00 [event] Clara will not forgive Lottie M. — and has begun to talk.
+  Day 23 Tue 14:10 [betrayal] Barnaby T. betrayed a secret Florence T. had confided.
+  Day 23 Tue 14:10 [betrayal] Hattie R. betrayed a secret Barnaby R. had confided.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 00:00 [event] Clara will not forgive Reuben — and has begun to talk.
+  Day 24 Wed 00:00 [event] Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+  Day 24 Wed 00:00 [event] Wren will not forgive Elias — and has begun to talk.
+  Day 24 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 24 Wed 20:40 [event] Hattie R. and Cordelia danced every dance at the dance; the town noted it.
+  Day 25 Thu 00:00 [event] Hattie R. will not forgive Barnaby T. — and has begun to talk.
+  Day 25 Thu 00:00 [event] Wren will not forgive Elias — and has begun to talk.
+  Day 25 Thu 00:00 [event] Prudence D. takes Verity in hand over Cordelia — bound over and watched. The menace is checked before it could come to its worst.
+  Day 25 Thu 07:30 [betrayal] Reuben betrayed a secret Florence L. had confided.
+  Day 25 Thu 09:00 [betrayal] Reuben betrayed a secret Clara had confided.
+  Day 25 Thu 10:30 [betrayal] Elias betrayed a secret Florence T. had confided.
+  Day 25 Thu 14:00 [betrayal] Lottie M. betrayed a secret Agnes had confided.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+  Day 26 Fri 00:00 [event] Wren will not forgive Elias — and has begun to talk.
+  Day 26 Fri 00:00 [event] Wren will not forgive Elias — and has begun to talk.
+  Day 26 Fri 00:00 [event] Clara will not forgive Lottie M. — and has begun to talk.
+  Day 26 Fri 00:00 [event] Clara will not forgive Reuben — and has begun to talk.
+  Day 26 Fri 00:00 [event] Agnes will not forgive Lottie M. — and has begun to talk.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 00:00 [event] Clara will not forgive Reuben — and has begun to talk.
+  Day 27 Sat 00:00 [event] Hattie R. will not forgive Barnaby T. — and has begun to talk.
+  Day 27 Sat 00:00 [event] Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+  Day 27 Sat 00:00 [event] Clara will not forgive Lottie M. — and has begun to talk.
+  Day 27 Sat 08:40 [betrayal] Lottie M. betrayed a secret Clara had confided.
+  Day 27 Sat 10:10 [betrayal] Reuben betrayed a secret Edith T. had confided.
+  Day 27 Sat 16:00 [betrayal] Agnes betrayed a secret Clara had confided.
+  Day 28 Sun 00:00 [event] Clara will not forgive Agnes — and has begun to talk.
+  Day 28 Sun 13:20 [betrayal] Elias betrayed a secret Josiah R. had confided.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 28 Sun 19:10 [betrayal] Amos betrayed a secret Florence A. had confided.
+  Day 29 Mon 00:00 [event] Wren will not forgive Elias — and has begun to talk.
+  Day 29 Mon 00:00 [event] Wren will not forgive Elias — and has begun to talk.
+  Day 29 Mon 00:00 [event] Clara will not forgive Reuben — and has begun to talk.
+  Day 29 Mon 00:00 [event] Clara will not forgive Agnes — and has begun to talk.
+  Day 29 Mon 06:00 [event] Florence L., 72 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Edith, 83 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Lottie T. has come of age — a child of the valley no longer.
+  Day 29 Mon 06:00 [event] Edith T. has come of age — a child of the valley no longer.
+  Day 29 Mon 06:00 [event] Susannah M. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 29 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 29 Mon 10:50 [betrayal] Clara betrayed a secret Lottie M. had confided.
+  Day 29 Mon 14:50 [betrayal] Elias betrayed a secret Florence T. had confided.
+  Day 29 Mon 23:00 [death] Verity Yarrow has died in the night.
+  Day 29 Mon 23:00 [death]   Verity Yarrow's estate (£41.5) passes to Amos, Edith, Silas, Florence A..
+  Day 30 Tue 00:00 [event] Humiliation sits ill with Jasper; their eye keeps drifting to the Churchyard.
+  Day 30 Tue 04:00 [death] Edith Yarrow has died in the night.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 31 Wed 00:00 [event] Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+  Day 31 Wed 00:00 [event] Humiliation sits ill with Agnes; their eye keeps drifting to the Bakery.
+  Day 31 Wed 00:00 [event] Humiliation sits ill with Hattie R.; their eye keeps drifting to the Tavern.
+  Day 31 Wed 04:00 [death] Florence Larch has died in the night.

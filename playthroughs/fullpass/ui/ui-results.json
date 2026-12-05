@@ -1,0 +1,780 @@
+[
+ {
+  "id": "u01",
+  "title": "start screen and a first look",
+  "secs": 32,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.0s, \"ready\""
+   },
+   {
+    "name": "start screen lists \"no trade\" + six trades",
+    "ok": true,
+    "detail": "no trade, barkeep, post clerk, farmhand, baker's help, gravedigger's help, deputy"
+   },
+   {
+    "name": "days defaults to 45",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "game begins on day 1",
+    "ok": true,
+    "detail": "Day 1 Mon 00:00"
+   },
+   {
+    "name": "the valley is built (places, lamps)",
+    "ok": true,
+    "detail": "43 places, 17 lamps"
+   },
+   {
+    "name": "intro line explains the controls",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u01-start.jpg",
+   "u01-first-look.jpg",
+   "u01-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 9.0s, \"ready\"",
+   "PASS start screen lists \"no trade\" + six trades \u2014 no trade, barkeep, post clerk, farmhand, baker's help, gravedigger's help, deputy",
+   "PASS days defaults to 45",
+   "PASS game begins on day 1 \u2014 Day 1 Mon 00:00",
+   "PASS the valley is built (places, lamps) \u2014 43 places, 17 lamps",
+   "PASS intro line explains the controls"
+  ]
+ },
+ {
+  "id": "u02",
+  "title": "point-and-click travel and the place menu",
+  "secs": 60,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.8s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Market Square projects inside the view",
+    "ok": true,
+    "detail": "655.1712646484375,321.63398027420044"
+   },
+   {
+    "name": "clicking the square walks you there",
+    "ok": false,
+    "detail": "the Tavern"
+   },
+   {
+    "name": "clicking where you stand opens the place menu",
+    "ok": true,
+    "detail": "the Tavern | look around | search heredocuments/objects | wait / rest\u2026 | lodging | rent a cottage"
+   },
+   {
+    "name": "a place-menu item runs a command",
+    "ok": true,
+    "detail": "look around"
+   },
+   {
+    "name": "menu closes after choosing",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "typed go reaches the Tavern",
+    "ok": true,
+    "detail": "the Tavern"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u02-place-menu.jpg",
+   "u02-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 9.8s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "PASS Market Square projects inside the view \u2014 655.1712646484375,321.63398027420044",
+   "FAIL clicking the square walks you there \u2014 the Tavern",
+   "PASS clicking where you stand opens the place menu \u2014 the Tavern | look around | search heredocuments/objects | wait / rest\u2026 | lodging | rent a cottage",
+   "PASS a place-menu item runs a command \u2014 look around",
+   "PASS menu closes after choosing",
+   "> go tavern",
+   "PASS typed go reaches the Tavern \u2014 the Tavern"
+  ],
+  "rerun_after_harness_fix": true
+ },
+ {
+  "id": "u03",
+  "title": "people: here panel, person menu, dialogue",
+  "secs": 112,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "18.3s, \"ready\""
+   },
+   {
+    "name": "job \"barkeep\" offered",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "the Here panel lists someone",
+    "ok": true,
+    "detail": "Edith S. retiredsocialize | Amos T. retiredrelax | Mabel T. childsocialize | Horace W. childsocialize"
+   },
+   {
+    "name": "clicking a name opens the person menu",
+    "ok": true,
+    "detail": "talkpass the time | gossiptrade rumor | ask about\u2026 | their routinehabits | give a gift\u2026 | courtromance | propose | consolecomfort the low | tendsit with the ill | praiselift their name | defendrebut a rumor | apologizemake amends | invite alonga shared evening | reconcile with\u2026"
+   },
+   {
+    "name": "talk is offered",
+    "ok": true,
+    "detail": "talkpass the time"
+   },
+   {
+    "name": "the answer opens the dialogue window",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the dialogue has text",
+    "ok": true,
+    "detail": "you pass the time with Edith S.; nothing new surfaces."
+   },
+   {
+    "name": "Esc closes the dialogue",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a submenu opens with a back button",
+    "ok": true,
+    "detail": "no submenu found \u2192 talkpass the time | gossiptrade rumor | ask about\u2026 | their routinehabits | give a gift\u2026 | courtromance"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u03-person-menu.jpg",
+   "u03-dialogue.jpg",
+   "u03-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 18.3s, \"ready\"",
+   "PASS job \"barkeep\" offered",
+   "FAIL HUD shows after Begin",
+   "> wait 10",
+   "> go square",
+   "PASS the Here panel lists someone \u2014 Edith S. retiredsocialize | Amos T. retiredrelax | Mabel T. childsocialize | Horace W. childsocialize",
+   "PASS clicking a name opens the person menu \u2014 talkpass the time | gossiptrade rumor | ask about\u2026 | their routinehabits | give a gift\u2026 | courtromance | propose | consolecomfort the low | tendsit with the ill | praiselift their name | defendrebut a",
+   "PASS talk is offered \u2014 talkpass the time",
+   "PASS the answer opens the dialogue window",
+   "PASS the dialogue has text \u2014 you pass the time with Edith S.; nothing new surfaces.",
+   "PASS Esc closes the dialogue",
+   "PASS a submenu opens with a back button \u2014 no submenu found \u2192 talkpass the time | gossiptrade rumor | ask about\u2026 | their routinehabits | give a gift\u2026 | courtromance"
+  ]
+ },
+ {
+  "id": "u04",
+  "title": "play / pause, speeds, holds",
+  "secs": 74,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.5s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "\u25b6 advances the clock",
+    "ok": true,
+    "detail": "Day 1 Mon 00:00 \u2192 Day 1 Mon 01:30"
+   },
+   {
+    "name": "header shows playing state",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "speed cycles to 4\u00d7",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "time holds while a book page is open",
+    "ok": true,
+    "detail": "Day 1 Mon 02:00 / Day 1 Mon 02:00"
+   },
+   {
+    "name": "time resumes after closing it",
+    "ok": true,
+    "detail": "Day 1 Mon 04:40"
+   },
+   {
+    "name": "P pauses",
+    "ok": true,
+    "detail": "Day 1 Mon 04:40"
+   },
+   {
+    "name": "play stops itself when hunger runs low",
+    "ok": true,
+    "detail": "aspirations / ASPIRATIONS  (\u2726 set your heart with 'aspire <name>')  (see the open page)"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u04-stopped.jpg",
+   "u04-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 9.5s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "PASS \u25b6 advances the clock \u2014 Day 1 Mon 00:00 \u2192 Day 1 Mon 01:30",
+   "PASS header shows playing state",
+   "PASS speed cycles to 4\u00d7",
+   "> aspirations",
+   "PASS time holds while a book page is open \u2014 Day 1 Mon 02:00 / Day 1 Mon 02:00",
+   "PASS time resumes after closing it \u2014 Day 1 Mon 04:40",
+   "PASS P pauses \u2014 Day 1 Mon 04:40",
+   "PASS play stops itself when hunger runs low \u2014 aspirations / ASPIRATIONS  (\u2726 set your heart with 'aspire <name>')  (see the open page)"
+  ],
+  "rerun_after_harness_fix": true
+ },
+ {
+  "id": "u05",
+  "title": "cut-away interiors",
+  "secs": 75,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "10.2s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "starting at the Tavern opens its room",
+    "ok": true,
+    "detail": "the Tavern"
+   },
+   {
+    "name": "walking to the Church swaps the room",
+    "ok": true,
+    "detail": "the Church"
+   },
+   {
+    "name": "the open square closes the room",
+    "ok": true,
+    "detail": "null"
+   },
+   {
+    "name": "a stranger's cottage stays shut (yard only)",
+    "ok": true,
+    "detail": "Opal Yarrow's cottage: room null"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u05-tavern.jpg",
+   "u05-tavern-rotated.jpg",
+   "u05-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 10.2s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "PASS starting at the Tavern opens its room \u2014 the Tavern",
+   "> go church",
+   "PASS walking to the Church swaps the room \u2014 the Church",
+   "> go square",
+   "PASS the open square closes the room \u2014 null",
+   "> go Opal Yarrow's cottage",
+   "PASS a stranger's cottage stays shut (yard only) \u2014 Opal Yarrow's cottage: room null"
+  ],
+  "rerun_after_harness_fix": true
+ },
+ {
+  "id": "u06",
+  "title": "book window and tabs",
+  "secs": 50,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.3s, \"ready\""
+   },
+   {
+    "name": "job \"post clerk\" offered",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "\"aspirations\" opens the book page",
+    "ok": true,
+    "detail": "ASPIRATIONS  (\u2726 set your heart with 'aspire <name>')\n   A Roof of My Own  (0/3)  \u2014 Stop being a lodg"
+   },
+   {
+    "name": "\"skills\" opens the book page",
+    "ok": true,
+    "detail": "SKILLS  (they grow with the doing)\n  farming   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6 to next\n  cooking   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6"
+   },
+   {
+    "name": "\"bonds\" opens the book page",
+    "ok": false,
+    "detail": "SKILLS  (they grow with the doing)\n  farming   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6 to next\n  cooking   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6"
+   },
+   {
+    "name": "\"help\" opens the book page",
+    "ok": true,
+    "detail": "look                       who and what is here \u2014 and who passes on the lanes\n  map                 "
+   },
+   {
+    "name": "portrait opens Character with tabs",
+    "ok": true,
+    "detail": "Character | Your life | Holdings | Chronicle | help"
+   },
+   {
+    "name": "tab \"Character\" has content",
+    "ok": true,
+    "detail": "Rue Vesselenergy95%hunger90%social80%fun80%purse & placecoin\u00a320tradepost clerkstanding44ho"
+   },
+   {
+    "name": "tab \"Your life\" has content",
+    "ok": true,
+    "detail": "your lifeaspirationssoft goalsthe memory bookmemoiryour circlefriendship tierspractised sk"
+   },
+   {
+    "name": "tab \"Holdings\" has content",
+    "ok": true,
+    "detail": "larderbarekeepsakesnothing treasured yet"
+   },
+   {
+    "name": "tab \"Chronicle\" has content",
+    "ok": true,
+    "detail": "signs you've read\u2726 Folk are saying you've the makings of it \u2014 'A Life Worth Remembering'. "
+   },
+   {
+    "name": "tab \"help\" has content",
+    "ok": true,
+    "detail": "look                       who and what is here \u2014 and who passes on the lanes\n  map       "
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u06-tab.jpg",
+   "u06-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 9.3s, \"ready\"",
+   "PASS job \"post clerk\" offered",
+   "PASS HUD shows after Begin",
+   "> casebook",
+   "casebook with no case: \u2726 Folk are saying you've the makings of it \u2014 'Master of the Trade'. Set your heart on it? (aspire trade)",
+   "> aspirations",
+   "PASS \"aspirations\" opens the book page \u2014 ASPIRATIONS  (\u2726 set your heart with 'aspire <name>')\n   A Roof of My Own  (0/3)  \u2014 Stop being a lodg",
+   "> skills",
+   "PASS \"skills\" opens the book page \u2014 SKILLS  (they grow with the doing)\n  farming   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6 to next\n  cooking   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6",
+   "> bonds",
+   "FAIL \"bonds\" opens the book page \u2014 SKILLS  (they grow with the doing)\n  farming   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6 to next\n  cooking   \u25b0\u25b1\u25b1\u25b1\u25b1 lvl 1  0/6",
+   "> help",
+   "PASS \"help\" opens the book page \u2014 look                       who and what is here \u2014 and who passes on the lanes\n  map                 ",
+   "PASS portrait opens Character with tabs \u2014 Character | Your life | Holdings | Chronicle | help",
+   "PASS tab \"Character\" has content \u2014 Rue Vesselenergy95%hunger90%social80%fun80%purse & placecoin\u00a320tradepost clerkstanding44ho",
+   "PASS tab \"Your life\" has content \u2014 your lifeaspirationssoft goalsthe memory bookmemoiryour circlefriendship tierspractised sk",
+   "PASS tab \"Holdings\" has content \u2014 larderbarekeepsakesnothing treasured yet",
+   "PASS tab \"Chronicle\" has content \u2014 signs you've read\u2726 Folk are saying you've the makings of it \u2014 'A Life Worth Remembering'. ",
+   "PASS tab \"help\" has content \u2014 look                       who and what is here \u2014 and who passes on the lanes\n  map       "
+  ],
+  "rerun_after_harness_fix": true
+ },
+ {
+  "id": "u07",
+  "title": "save, reload, continue, load",
+  "secs": 84,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "16.3s, \"ready\""
+   },
+   {
+    "name": "job \"farmhand\" offered",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "named save reports success",
+    "ok": true,
+    "detail": "saved \u201cpass-test\u201d"
+   },
+   {
+    "name": "Continue offered after reload",
+    "ok": true,
+    "detail": "\u21ba continue \u2014 Rue Vessel, Day 1 Mon 00:50"
+   },
+   {
+    "name": "continue restores the autosave",
+    "ok": true,
+    "detail": "Day 1 Mon 00:50@the Fields vs Day 1 Mon 00:50@the Fields"
+   },
+   {
+    "name": "load list shows autosave and the named save",
+    "ok": true,
+    "detail": "\u21ba autosave | pass-test"
+   },
+   {
+    "name": "loading the named save rewinds the clock",
+    "ok": true,
+    "detail": "Day 1 Mon 00:50"
+   },
+   {
+    "name": "the valley rebuilds after load",
+    "ok": true,
+    "detail": "43"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u07-saves.jpg",
+   "u07-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 16.3s, \"ready\"",
+   "PASS job \"farmhand\" offered",
+   "FAIL HUD shows after Begin",
+   "> go fields",
+   "> work",
+   "PASS named save reports success \u2014 saved \u201cpass-test\u201d",
+   "localStorage: [[\"hh:save:pass-test\",148929],[\"hh:autosave\",148929]]",
+   "PASS Continue offered after reload \u2014 \u21ba continue \u2014 Rue Vessel, Day 1 Mon 00:50",
+   "PASS continue restores the autosave \u2014 Day 1 Mon 00:50@the Fields vs Day 1 Mon 00:50@the Fields",
+   "> wait 5",
+   "PASS load list shows autosave and the named save \u2014 \u21ba autosave | pass-test",
+   "PASS loading the named save rewinds the clock \u2014 Day 1 Mon 00:50",
+   "PASS the valley rebuilds after load \u2014 43"
+  ]
+ },
+ {
+  "id": "u08",
+  "title": "command line, completion, history",
+  "secs": 34,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "12.2s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "` opens the command line",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "typed look answers",
+    "ok": true,
+    "detail": "look / the Tavern (public, drink, loud)\n  no one about"
+   },
+   {
+    "name": "Tab completes a verb",
+    "ok": true,
+    "detail": "aspir"
+   },
+   {
+    "name": "\u2191 recalls history",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "an unknown verb answers politely",
+    "ok": true,
+    "detail": "unknown command 'frobnicate' (try: help)"
+   },
+   {
+    "name": "Esc closes the command line",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u08-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 12.2s, \"ready\"",
+   "FAIL HUD shows after Begin",
+   "PASS ` opens the command line",
+   "PASS typed look answers \u2014 look / the Tavern (public, drink, loud)\n  no one about",
+   "PASS Tab completes a verb \u2014 aspir",
+   "PASS \u2191 recalls history",
+   "PASS an unknown verb answers politely \u2014 unknown command 'frobnicate' (try: help)",
+   "PASS Esc closes the command line"
+  ]
+ },
+ {
+  "id": "u09",
+  "title": "phone width (400\u00d7860, touch)",
+  "secs": 29,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "7.9s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "no horizontal scroll",
+    "ok": true,
+    "detail": "0px over"
+   },
+   {
+    "name": "panels fit the screen width",
+    "ok": true,
+    "detail": "[[\"#hdr\",8,392,8,72],[\"#me-card\",8,158,92,239],[\"#here-card\",222,392,92,176],[\"#bottom\",8,392,602,852],[\"#actions\",18,382,708,838],[\"#camctl\",216,392,560,592]]"
+   },
+   {
+    "name": "action buttons are at least 36px",
+    "ok": true,
+    "detail": "min 40px of 12"
+   },
+   {
+    "name": "tapping an action does something",
+    "ok": true,
+    "detail": "the Tavern (public, drink, loud)\n  no one about"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u09-phone.jpg",
+   "u09-phone-after-tap.jpg",
+   "u09-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 7.9s, \"ready\"",
+   "FAIL HUD shows after Begin",
+   "PASS no horizontal scroll \u2014 0px over",
+   "layout: [[\"#hdr\",8,392,8,72],[\"#me-card\",8,158,92,239],[\"#here-card\",222,392,92,176],[\"#bottom\",8,392,602,852],[\"#actions\",18,382,708,838],[\"#camctl\",216,392,560,592]]",
+   "PASS panels fit the screen width \u2014 [[\"#hdr\",8,392,8,72],[\"#me-card\",8,158,92,239],[\"#here-card\",222,392,92,176],[\"#bottom\",8,392,602,852],[\"#actions\",18,382,708,838],[\"#camctl\",216,392,560,592]]",
+   "PASS action buttons are at least 36px \u2014 min 40px of 12",
+   "PASS tapping an action does something \u2014 the Tavern (public, drink, loud)\n  no one about"
+  ]
+ },
+ {
+  "id": "u10",
+  "title": "night, storm, festival, market (forced)",
+  "secs": 74,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.7s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": false,
+    "detail": ""
+   },
+   {
+    "name": "autumn festival dresses the square",
+    "ok": true,
+    "detail": "{\"season\":\"autumn\",\"dancers\":0,\"seated\":12,\"at\":null}"
+   },
+   {
+    "name": "storm rains",
+    "ok": true,
+    "detail": "rain"
+   },
+   {
+    "name": "header announces the feast",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the feast is cleared away after",
+    "ok": true,
+    "detail": "null"
+   },
+   {
+    "name": "market day puts up stalls",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "at night the lamps are lit",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "name": "stalls come down after five",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u10-feast-in-rain.jpg",
+   "u10-night.jpg",
+   "u10-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 9.7s, \"ready\"",
+   "FAIL HUD shows after Begin",
+   "> go square",
+   "> wait 1",
+   "PASS autumn festival dresses the square \u2014 {\"season\":\"autumn\",\"dancers\":0,\"seated\":12,\"at\":null}",
+   "PASS storm rains \u2014 rain",
+   "PASS header announces the feast",
+   "> wait 1",
+   "PASS the feast is cleared away after \u2014 null",
+   "PASS market day puts up stalls",
+   "> wait 1",
+   "PASS at night the lamps are lit \u2014 1",
+   "PASS stalls come down after five"
+  ]
+ },
+ {
+  "id": "u11",
+  "title": "a short game to its end",
+  "secs": 51,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "9.5s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the game ends",
+    "ok": true,
+    "detail": "The days you gave yourself are spent."
+   },
+   {
+    "name": "the end comes after the days given (3)",
+    "ok": false,
+    "detail": "ended at Day 3 Wed 00:00"
+   },
+   {
+    "name": "the ending card shows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "\"begin again\" returns to the start screen",
+    "ok": false,
+    "detail": "begin again"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u11-over.jpg",
+   "u11-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen \u2014 9.5s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "> sleep",
+   "> wait 8",
+   "> sleep",
+   "> wait 8",
+   "> sleep",
+   "> wait 8",
+   "> sleep",
+   "> wait 8",
+   "PASS the game ends \u2014 The days you gave yourself are spent.",
+   "FAIL the end comes after the days given (3) \u2014 ended at Day 3 Wed 00:00",
+   "PASS the ending card shows",
+   "FAIL \"begin again\" returns to the start screen \u2014 begin again"
+  ],
+  "rerun_after_harness_fix": true
+ },
+ {
+  "id": "u12",
+  "title": "/classic/ text client",
+  "secs": 29,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "classic offers a way to begin",
+    "ok": true,
+    "detail": "begin your days \u2192"
+   },
+   {
+    "name": "classic has a command input",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "classic answers a command",
+    "ok": true,
+    "detail": "onfidants also 1 memories this place public \u2014 drinkloud what you hold larder bare keepsakes nothing treasured yet signs & the chronicle signs you've read nothing amiss\u2026 yet the chronicle quiet, so far"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u12-classic.jpg",
+   "u12-final.jpg"
+  ],
+  "log": [
+   "classic start: HOLLOW HEARTH You arrive a stranger. Something in this town is wrong \u2014 but first, a life must be lived. Take a trade, mind your needs, and watch the lanes after dark. seed days trade no trade \u2014 \u00b7 live on your wits and your purse barkeep 17\u201322 \u00b7 evenings at the taps \u2014 the whole room talks post clerk ",
+   "PASS classic offers a way to begin \u2014 begin your days \u2192",
+   "PASS classic has a command input",
+   "PASS classic answers a command \u2014 onfidants also 1 memories this place public \u2014 drinkloud what you hold larder bare keepsakes nothing treasured yet signs & the chronicle signs you've read nothing amiss\u2026 yet the chronicle quiet, so far"
+  ]
+ }
+]

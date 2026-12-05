@@ -1,0 +1,1516 @@
+# e05 — investigate (gravedigger)
+seed 305 · days 45 · job gravedigger's help
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > chat alden v. about family
+    Alden V. speaks of their own: family — Horace; family — Ambrose V..
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > chat ambrose v. about life
+    Ambrose V. talks easily of themselves: Ambrose Vane, 62, newcomer; by nature warm, devout; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D01 14h] > eat
+    a hot meal (£1.5). Hunger 83%; £18.5 left.
+[D01 14h] > chat elias c. about family
+    Elias C. has no kin in the valley to speak of.
+[D01 15h] > chat cornelius v. about life
+    Cornelius V. talks easily of themselves: Cornelius Vane, 43, old family; by nature lazy, hot_tempered, generous. What they want, if you ask: to be loved by the whole valley.
+[D01 15h] > treat alden f.
+    you stand Alden F. a drink; they warm to you. (£16.5 left)
+[D01 15h] > chat ambrose v. about life
+    Ambrose V. talks easily of themselves: Ambrose Vane, 62, newcomer; by nature warm, devout; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D01 16h] > chat cornelius v. about friends
+    Cornelius V. counts as friends: Reuben Y..
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D01 16h] > treat elias c.
+    you stand Elias C. a drink; they warm to you. (£14.5 left)
+[D01 17h] > chat edith v. about friends
+    Edith V. counts as friends: Ambrose Y..
+[D01 17h] > chat alden h. about work
+    Alden H. is homemaker — the days keep themselves.
+[D01 18h] > treat alden c.
+    you stand Alden C. a drink; they warm to you. (£12.5 left)
+[D01 18h] > chat alden c. about work
+    Alden C. is schoolteacher at the Schoolhouse, 08:00–15:00 most days.
+[D01 19h] > chat alden v. about past
+    Alden V. waves it away. “Old stories, for old friends.”
+[D01 19h] > treat edith v.
+    you stand Edith V. a drink; they warm to you. (£10.5 left)
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+[D01 19h] > chat cornelius m. about past
+    Cornelius M. waves it away. “Old stories, for old friends.”
+[D01 20h] > chat elias c. about family
+    Elias C. has no kin in the valley to speak of.
+    ! word about town: Mabel betrayed a secret Edith P. had confided.
+[D01 20h] > treat thaddeus d.
+    you stand Thaddeus D. a drink; they warm to you. (£8.5 left)
+[D01 21h] > chat mabel about family
+    Mabel speaks of their own: family — Edith P.; family — Alden C..
+[D01 21h] > chat elias c. about life
+    Elias C. talks easily of themselves: Elias Culpepper, 22, old family; by nature generous, timid, diligent; keeps with the Market. What they want, if you ask: a family of their own.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £7.0 left.
+[D02 07h] > chat cornelius m. about life
+    Cornelius M. talks easily of themselves: Cornelius Marsh, 71, old family; by nature greedy, gloomy, diligent. What they want, if you ask: to be loved by the whole valley.
+    ! word about town: Nan Wick has taken ill and keeps to bed.
+[D02 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D02 14h] > eat
+    a hot meal (£1.5). Hunger 88%; £5.5 left.
+[D02 14h] > treat alden h.
+    you stand Alden H. a drink; they warm to you. (£3.5 left)
+[D02 14h] > chat edith p. about friends
+    Edith P. counts as friends: Cornelius M..
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+[D02 15h] > chat reuben f. about work
+    Reuben F. is homemaker — the days keep themselves.
+[D02 15h] > treat susannah a.
+    you stand Susannah A. a drink; they warm to you. (£1.5 left)
+[D02 16h] > chat susannah a. about work
+    Susannah A. is retired — the days keep themselves.
+[D02 16h] > chat alden v. about past
+    Alden V. waves it away. “Old stories, for old friends.”
+[D02 17h] > treat elias c.
+    a round costs £2 — you haven't got it.
+[D02 17h] > chat thaddeus d. about family
+    Thaddeus D. speaks of their own: family — Ezra; family — Barnaby D..
+[D02 17h] > chat horace about life
+    Horace talks easily of themselves: Horace Vane, 50, old family; by nature honest, devout; keeps with the Market and the Church. What they want, if you ask: to make a name at their craft.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 18h] > treat elias t.
+    a round costs £2 — you haven't got it.
+[D02 18h] > chat edith v. about friends
+    Edith V. counts as friends: Ambrose Y., Agnes.
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D02 18h] > chat elias c. about work
+    Elias C. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D02 19h] > treat elias c.
+    a round costs £2 — you haven't got it.
+[D02 19h] > chat verity p. about past
+    Verity P. waves it away. “Old stories, for old friends.”
+[D02 19h] > chat ambrose v. about family
+    Ambrose V. speaks of their own: family — Horace; family — Alden V..
+    ! word about town: Bad blood hardens: Cornelius V. and Alden V. are enemies now.
+    ! word about town: Words were had between Cornelius V. and Alden V. at the grange supper — the room went quiet.
+[D02 20h] > treat ambrose v.
+    a round costs £2 — you haven't got it.
+[D02 20h] > chat cornelius v. about life
+    Cornelius V. talks easily of themselves: Cornelius Vane, 43, old family; by nature lazy, hot_tempered, generous. What they want, if you ask: to be loved by the whole valley.
+[D02 20h] > chat alden c. about friends
+    Alden C. counts as friends: Alden H..
+    ! word about town: Reuben Y. betrayed a secret Agnes had confided.
+[D02 21h] > treat elias t.
+    a round costs £2 — you haven't got it.
+[D02 21h] > chat edith v. about work
+    Edith V. is doctor at the Surgery, 08:00–17:00 most days.
+[D02 21h] > chat edith v. about past
+    Edith V. waves it away. “Old stories, for old friends.”
+[D02 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 22%.
+    ! word about town: Bad blood hardens: Reuben Y. and Elias C. are enemies now.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+    ! Ambrose Y. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+    ! word about town: Nan Wick has died in the night.
+[D03 07h] > eat
+    a hot meal (£1.5). Hunger 70%; £5.0 left.
+[D03 07h] > chat edith p. about past
+    Edith P. waves it away. “Old stories, for old friends.”
+[D03 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 08h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 09h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 10h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 11h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 12h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 13h] > go Churchyard
+    you are not welcome in the Churchyard.
+[D03 14h] > chat susannah s. about family
+    Susannah S. has no kin in the valley to speak of.
+[D03 14h] > treat susannah s.
+    you stand Susannah S. a drink; they warm to you. (£3.0 left)
+[D03 14h] > chat cornelius v. about family
+    Cornelius V. speaks of their own: partner — Elias T..
+    ! word about town: Elias C. betrayed a secret Elias T. had confided.
+[D03 15h] > eat
+    a hot meal (£1.5). Hunger 87%; £1.5 left.
+[D03 15h] > treat reuben f.
+    a round costs £2 — you haven't got it.
+[D03 15h] > chat alden h. about friends
+    Alden H. counts as friends: Alden C..
+[D03 16h] > chat agnes about work
+    Agnes is miller at the Mill, 06:00–16:00 most days.
+[D03 16h] > treat reuben f.
+    a round costs £2 — you haven't got it.
+[D03 16h] > chat edith p. about past
+    Edith P. waves it away. “Old stories, for old friends.”
+[D03 17h] > chat susannah a. about family
+    Susannah A. speaks of their own: family — Verity A..
+[D03 17h] > treat alden v.
+    a round costs £2 — you haven't got it.
+[D03 17h] > chat susannah a. about life
+    Susannah A. talks easily of themselves: Susannah Ashby, 66, old family; by nature lazy, gossipy. What they want, if you ask: to be loved by the whole valley.
+[D03 18h] > chat verity p. about friends
+    Verity P. counts as friends: Elias T..
+[D03 18h] > treat edith p.
+    a round costs £2 — you haven't got it.
+[D03 18h] > chat alden h. about work
+    Alden H. is homemaker — the days keep themselves.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 19h] > chat alden v. about past
+    Alden V. waves it away. “Old stories, for old friends.”
+[D03 19h] > treat thaddeus c.
+    a round costs £2 — you haven't got it.
+[D03 19h] > chat elias t. about family
+    Elias T. speaks of their own: partner — Cornelius V..
+[D03 20h] > chat verity p. about life
+    Verity P. talks easily of themselves: Verity Pike, 47, newcomer; by nature proud, diligent; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D03 20h] > treat elias c.
+    a round costs £2 — you haven't got it.
+[D03 20h] > chat alden v. about friends
+    Alden V. counts as friends: Cornelius M., Nan.
+[D03 21h] > chat alden f. about work
+    Alden F. is doctor at the Surgery, 08:00–17:00 most days.
+[D03 21h] > treat elias c.
+    a round costs £2 — you haven't got it.
+[D03 21h] > chat alden v. about past
+    Alden V. waves it away. “Old stories, for old friends.”
+[D03 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 26%.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! You missed yesterday's shift (2 of 3 before dismissal).
+[D04 07h] > eat
+    a hot meal (£1.5). Hunger 74%; £0.0 left.
+[D04 07h] > chat edith p. about past
+    Edith P. waves it away. “Old stories, for old friends.”
+    ! word about town: Cornelius V. betrayed a secret Reuben Y. had confided.
+[D04 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D04 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £7.2. £7.2 in your pocket.
+      old ground gives up an old story: “Barnaby D. and Susannah A. have feuded for years.”
+      old ground gives up an old story: “Ambrose Y. and Edith V. once courted; it ended badly.”
+[D04 14h] > chat verity p. about life
+    Verity P. talks easily of themselves: Verity Pike, 47, newcomer; by nature proud, diligent; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D04 15h] > chat verity p. about friends
+    Verity P. counts as friends: Elias T., Alden H..
+[D04 15h] > treat verity p.
+    the standing of drinks is done at the Tavern.
+[D04 15h] > chat verity p. about family
+    Verity P. speaks of their own: family — Edith P..
+[D04 16h] > chat verity p. about life
+    Verity P. talks easily of themselves: Verity Pike, 47, newcomer; by nature proud, diligent; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D04 16h] > go tavern
+    you make your way to the Tavern.
+[D04 17h] > eat
+    a hot meal (£1.5). Hunger 85%; £5.7 left.
+[D04 17h] > chat edith v. about friends
+    Edith V. counts as friends: Ambrose Y., Alden F., Agnes, Ambrose V..
+[D04 18h] > treat thaddeus c.
+    you stand Thaddeus C. a drink; they warm to you. (£3.7 left)
+[D04 18h] > chat elias t. about friends
+    Elias T. counts as friends: Verity P., Susannah A., Cornelius M., Reuben F..
+[D04 19h] > chat ezra about work
+    Ezra is shopkeeper at the General Store, 08:00–18:00 most days.
+[D04 19h] > treat horace
+    you stand Horace a drink; they warm to you. (£1.7 left)
+[D04 19h] > chat edith v. about work
+    Edith V. is doctor at the Surgery, 08:00–17:00 most days.
+[D04 20h] > chat susannah a. about past
+    Susannah A. waves it away. “Old stories, for old friends.”
+[D04 20h] > treat horace
+    a round costs £2 — you haven't got it.
+[D04 20h] > chat elias c. about family
+    Elias C. has no kin in the valley to speak of.
+[D04 21h] > chat agnes about life
+    Agnes talks easily of themselves: Agnes Harrow, 31, newcomer; by nature curious, lazy; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D04 21h] > treat susannah a.
+    a round costs £2 — you haven't got it.
+[D04 21h] > chat reuben f. about friends
+    Reuben F. counts as friends: Reuben Y., Elias C., Alden V., Elias T., Cornelius V., Susannah A., Cornelius M., Edith P., Nan.
+[D04 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 31%.
+    ! Elias C. asks a kindness: carry a parcel to Edith V. when you can. (deliver edith v.)
+[D05 07h] > eat
+    a hot meal (£1.5). Hunger 79%; £0.2 left.
+[D05 07h] > chat ambrose v. about friends
+    Ambrose V. counts as friends: Ezra, Barnaby D., Edith V., Alden H., Barnaby C..
+[D05 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D05 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £7.2. £7.4 in your pocket.
+      old ground gives up an old story: “Elias T. and Nan once courted; it ended badly.”
+      old ground gives up an old story: “Alden F. and Verity A. have feuded for years.”
+      old ground gives up an old story: “Agnes moved to the valley 6 years ago.”
+[D05 14h] > chat verity p. about past
+    Verity P. waves it away. “Old stories, for old friends.”
+[D05 15h] > chat verity p. about family
+    Verity P. speaks of their own: family — Edith P..
+[D05 15h] > treat verity p.
+    the standing of drinks is done at the Tavern.
+[D05 15h] > chat verity p. about work
+    Verity P. is gravedigger at the Churchyard, 08:00–16:00 most days.
+[D05 16h] > chat verity p. about past
+    Verity P. waves it away. “Old stories, for old friends.”
+[D05 16h] > go post
+    you make your way to the Post Office.
+[D05 17h] > search
+    you poke around and find dust.
+[D05 18h] > go tavern
+    you make your way to the Tavern.
+[D05 18h] > eat
+    a hot meal (£1.5). Hunger 83%; £5.9 left.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 19h] > chat edith v. about family
+    Edith V. has no kin in the valley to speak of.
+[D05 19h] > chat ambrose v. about life
+    Ambrose V. talks easily of themselves: Ambrose Vane, 62, newcomer; by nature warm, devout; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D05 20h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£3.9 left)
+[D05 20h] > chat edith v. about life
+    Edith V. talks easily of themselves: Edith Vane, 54, newcomer; by nature greedy, diligent, gloomy. What they want, if you ask: to make a name at their craft.
+[D05 21h] > chat susannah s. about friends
+    Susannah S. counts as friends: Alden F., Cornelius V., Susannah A., Cornelius M., Alden H..
+[D05 21h] > treat elias c.
+    you stand Elias C. a drink; they warm to you. (£1.9 left)
+[D05 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 37%.
+    ! Alden H. asks a kindness: carry a parcel to Alden C. when you can. (deliver alden c.)
+[D06 07h] > eat
+    a hot meal (£1.5). Hunger 85%; £0.4 left.
+[D06 07h] > go post
+    you make your way to the Post Office.
+[D06 07h] > search
+    you poke around and find dust.
+[D06 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D06 09h] > work
+    you work the gravedigger's help's shift (5h) and earn £6. £6.4 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D06 14h] > go post
+    you make your way to the Post Office.
+[D06 15h] > search
+    you poke around and find dust.
+[D06 16h] > search
+    you poke around and find dust.
+[D06 17h] > search
+    you poke around and find dust.
+[D06 18h] > search
+    you poke around and find dust.
+[D06 19h] > go tavern
+    you make your way to the Tavern.
+[D06 19h] > eat
+    a hot meal (£1.5). Hunger 86%; £4.9 left.
+[D06 20h] > ask elias c. about case
+    there is no case that you know of.
+[D06 20h] > go post
+    you make your way to the Post Office.
+[D06 20h] > search
+    you poke around and find dust.
+[D06 21h] > search
+    you poke around and find dust.
+[D06 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 39%.
+[D07 23h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 97%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Rue cannot make the rent; the room at the Tavern is let to another.
+    ! You cannot make the rent (£8 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 00h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 01h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 02h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > sleep
+    you sleep 1 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 06h] > go tavern
+    you make your way to the Tavern.
+[D08 06h] > eat
+    a hot meal (£1.5). Hunger 48%; £3.4 left.
+[D08 07h] > ask thaddeus c. about case
+    there is no case that you know of.
+[D08 07h] > go mill
+    you make your way to the Mill.
+[D08 07h] > go store
+    you make your way to the General Store.
+[D08 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D08 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £7.2. £10.6 in your pocket.
+      old ground gives up an old story: “Alden C. moved to the valley 3 years ago.”
+      old ground gives up an old story: “Barnaby C. moved to the valley 16 years ago.”
+      old ground gives up an old story: “Alden C. and Cornelius V. once courted; it ended badly.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D08 14h] > go tavern
+    you make your way to the Tavern.
+[D08 14h] > eat
+    a hot meal (£1.5). Hunger 65%; £9.1 left.
+[D08 15h] > go post
+    you make your way to the Post Office.
+[D08 15h] > search
+    you poke around and find dust.
+[D08 16h] > search
+    you poke around and find dust.
+[D08 17h] > search
+    you poke around and find dust.
+[D08 18h] > search
+    you poke around and find dust.
+[D08 19h] > search
+    you poke around and find dust.
+[D08 20h] > search
+    you poke around and find dust.
+[D08 21h] > go tavern
+    you make your way to the Tavern.
+[D08 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Elias C.. It is remembered.
+    ! Elias T. asks a kindness: carry a parcel to Susannah A. when you can. (deliver susannah a.)
+[D09 07h] > eat
+    a hot meal (£1.5). Hunger 51%; £7.6 left.
+[D09 07h] > go mill
+    you make your way to the Mill.
+[D09 07h] > go store
+    you make your way to the General Store.
+[D09 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D09 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £7.2. £14.8 in your pocket.
+      old ground gives up an old story: “Ambrose V. moved to the valley 13 years ago.”
+      you are TRUSTED at the gravedigger's help's work now — better wages, and doors open a little wider.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D09 14h] > go tavern
+    you make your way to the Tavern.
+[D09 14h] > eat
+    a hot meal (£1.5). Hunger 70%; £13.3 left.
+[D09 15h] > go post
+    you make your way to the Post Office.
+[D09 15h] > search
+    you poke around and find dust.
+    ! word about town: Mabel betrayed a secret Alden C. had confided.
+[D09 16h] > search
+    you poke around and find dust.
+[D09 17h] > search
+    you poke around and find dust.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 18h] > search
+    you poke around and find dust.
+[D09 19h] > search
+    you poke around and find dust.
+[D09 20h] > search
+    you poke around and find dust.
+[D09 21h] > search
+    you poke around and find dust.
+[D09 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! You never helped Alden H.. It is remembered.
+[D10 07h] > go tavern
+    you make your way to the Tavern.
+[D10 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D10 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £9.7. £23.0 in your pocket.
+      old ground gives up an old story: “Verity P. moved to the valley 7 years ago.”
+      old ground gives up an old story: “Ezra and Reuben F. have feuded for years.”
+      old ground gives up an old story: “Edith V. moved to the valley 17 years ago.”
+      old ground gives up an old story: “Barnaby D. moved to the valley 17 years ago.”
+    ! word about town: Reuben F. betrayed a secret Elias T. had confided.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 14h] > go tavern
+    you make your way to the Tavern.
+[D10 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £21.5 left.
+[D10 15h] > go mill
+    you make your way to the Mill.
+    ! word about town: Agnes betrayed a secret Alden H. had confided.
+[D10 15h] > go store
+    you make your way to the General Store.
+[D10 15h] > search
+    you poke around and find dust.
+[D10 16h] > search
+    you poke around and find dust.
+    ! word about town: Edith P. betrayed a secret Verity P. had confided.
+[D10 17h] > go tavern
+    you make your way to the Tavern.
+[D10 17h] > eat
+    a hot meal (£1.5). Hunger 85%; £20.0 left.
+[D10 18h] > go post
+    you make your way to the Post Office.
+[D10 18h] > search
+    you poke around and find dust.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > search
+    you poke around and find dust.
+[D10 20h] > search
+    you poke around and find dust.
+[D10 21h] > search
+    you poke around and find dust.
+[D10 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 33%.
+    ! word about town: Verity P. will not forgive Edith P. — and has begun to talk.
+    ! Edith V. asks a kindness: carry a parcel to Ambrose Y. when you can. (deliver ambrose y.)
+[D11 07h] > go tavern
+    you make your way to the Tavern.
+[D11 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D11 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £9.7. £29.7 in your pocket.
+      old ground gives up an old story: “Verity P. owes Alden H. a debt of £42.”
+      old ground gives up an old story: “Reuben F. tends a grave in the churchyard.”
+      old ground gives up an old story: “Alden H. moved to the valley 12 years ago.”
+[D11 14h] > go tavern
+    you make your way to the Tavern.
+[D11 14h] > eat
+    a hot meal (£1.5). Hunger 53%; £28.2 left.
+[D11 15h] > ask susannah s. about case
+    there is no case that you know of.
+[D11 15h] > go post
+    you make your way to the Post Office.
+[D11 16h] > search
+    you poke around and find dust.
+[D11 17h] > search
+    you poke around and find dust.
+[D11 18h] > search
+    you poke around and find dust.
+[D11 19h] > go tavern
+    you make your way to the Tavern.
+[D11 19h] > eat
+    a hot meal (£1.5). Hunger 84%; £26.7 left.
+[D11 19h] > go mill
+    you make your way to the Mill.
+[D11 20h] > go store
+    you make your way to the General Store.
+[D11 20h] > search
+    you poke around and find dust.
+[D11 21h] > search
+    you poke around and find dust.
+[D11 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store (no room to your name). Energy 100%, hunger 39%.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! word about town: Alden H. will not forgive Agnes — and has begun to talk.
+[D12 07h] > go tavern
+    you make your way to the Tavern.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 86%; £25.2 left.
+[D12 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D12 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £9.7. £34.9 in your pocket.
+      old ground gives up an old story: “Alden V. owes Ambrose V. a debt of £52.”
+      old ground gives up an old story: “Ezra moved to the valley 2 years ago.”
+      old ground gives up an old story: “Thaddeus C. owes Edith P. a debt of £36.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D12 14h] > ask verity p. about case
+    there is no case that you know of.
+[D12 14h] > go post
+    you make your way to the Post Office.
+[D12 15h] > search
+    you poke around and find dust.
+[D12 16h] > search
+    you poke around and find dust.
+[D12 17h] > search
+    you poke around and find dust.
+[D12 18h] > search
+    you poke around and find dust.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > search
+    you poke around and find dust.
+[D12 20h] > go tavern
+    you make your way to the Tavern.
+[D12 20h] > eat
+    a hot meal (£1.5). Hunger 84%; £33.4 left.
+[D12 21h] > go post
+    you make your way to the Post Office.
+[D12 21h] > search
+    you poke around and find dust.
+[D12 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 43%.
+    ! You never helped Elias T.. It is remembered.
+[D13 07h] > search
+    you poke around and find dust.
+[D13 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D13 09h] > work
+    you work the gravedigger's help's shift (5h) and earn £8.1. £41.5 in your pocket.
+      old ground gives up an old story: “Verity A. moved to the valley 13 years ago.”
+      old ground gives up an old story: “Ambrose Y. moved to the valley 16 years ago.”
+      old ground gives up an old story: “Elias T. tends a grave in the churchyard.”
+[D13 14h] > go tavern
+    you make your way to the Tavern.
+[D13 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £40.0 left.
+[D13 15h] > go post
+    you make your way to the Post Office.
+[D13 15h] > search
+    you poke around and find dust.
+[D13 16h] > search
+    you poke around and find dust.
+[D13 17h] > search
+    you poke around and find dust.
+[D13 18h] > search
+    you poke around and find dust.
+[D13 19h] > search
+    you poke around and find dust.
+[D13 20h] > search
+    you poke around and find dust.
+[D13 21h] > go tavern
+    you make your way to the Tavern.
+[D13 21h] > eat
+    a hot meal (£1.5). Hunger 85%; £38.5 left.
+[D13 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 49%.
+    ! word about town: Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Elias C. is ruined for weeks. By whom, no one saw.
+[D14 07h] > go mill
+    you make your way to the Mill.
+[D14 07h] > go store
+    you make your way to the General Store.
+[D14 07h] > search
+    you poke around and find dust.
+[D14 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D14 09h] > work
+    you work the gravedigger's help's shift (5h) and earn £8.1. £46.6 in your pocket.
+[D14 14h] > go tavern
+    you make your way to the Tavern.
+[D14 14h] > eat
+    a hot meal (£1.5). Hunger 68%; £45.1 left.
+[D14 15h] > ask alden f. about case
+    there is no case that you know of.
+[D14 15h] > go mill
+    you make your way to the Mill.
+[D14 16h] > ask agnes about case
+    there is no case that you know of.
+[D14 16h] > go post
+    you make your way to the Post Office.
+[D14 16h] > search
+    you poke around and find dust.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > search
+    you poke around and find dust.
+[D14 18h] > search
+    you poke around and find dust.
+[D14 19h] > search
+    you poke around and find dust.
+[D14 20h] > search
+    you poke around and find dust.
+[D14 21h] > search
+    you poke around and find dust.
+[D14 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Verity P. will not forgive Edith P. — and has begun to talk.
+    ! Arrears settled — your old room at the Tavern is yours again.
+    ! You never helped Edith V.. It is remembered.
+    ! word about town: Clara has come to the valley. New face, new talk.
+    ! word about town: Clara has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 07h] > go tavern
+    you make your way to the Tavern.
+[D15 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D15 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £9.7. £38.8 in your pocket.
+[D15 14h] > go tavern
+    you make your way to the Tavern.
+[D15 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £37.3 left.
+[D15 15h] > ask susannah s. about case
+    there is no case that you know of.
+[D15 15h] > go mill
+    you make your way to the Mill.
+[D15 16h] > go store
+    you make your way to the General Store.
+[D15 16h] > search
+    you poke around and find dust.
+[D15 17h] > search
+    you poke around and find dust.
+[D15 18h] > go tavern
+    you make your way to the Tavern.
+[D15 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £35.8 left.
+[D15 19h] > go post
+    you make your way to the Post Office.
+[D15 19h] > search
+    you poke around and find dust.
+[D15 20h] > search
+    you poke around and find dust.
+[D15 21h] > search
+    you poke around and find dust.
+[D15 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 35%.
+[D16 07h] > go tavern
+    you make your way to the Tavern.
+[D16 07h] > eat
+    a hot meal (£1.5). Hunger 81%; £34.3 left.
+[D16 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D16 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £9.7. £44.0 in your pocket.
+      you have MASTERED the gravedigger's help's trade — the wage of it, and everything the work lets you see.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D16 14h] > ask verity p. about case
+    there is no case that you know of.
+[D16 15h] > go mill
+    you make your way to the Mill.
+[D16 15h] > go store
+    you make your way to the General Store.
+[D16 15h] > search
+    you poke around and find dust.
+[D16 16h] > search
+    you poke around and find dust.
+[D16 17h] > search
+    you poke around and find dust.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 18h] > go tavern
+    you make your way to the Tavern.
+[D16 19h] > eat
+    a hot meal (£1.5). Hunger 86%; £42.5 left.
+[D16 19h] > ask susannah s. about case
+    there is no case that you know of.
+    ! word about town: Reuben F. betrayed a secret Elias T. had confided.
+[D16 20h] > go mill
+    you make your way to the Mill.
+[D16 20h] > go store
+    you make your way to the General Store.
+[D16 20h] > search
+    you poke around and find dust.
+[D16 21h] > search
+    you poke around and find dust.
+[D16 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 39%.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! word about town: Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+    ! Elias C. asks a kindness: carry a parcel to Edith V. when you can. (deliver edith v.)
+[D17 07h] > go tavern
+    you make your way to the Tavern.
+[D17 07h] > eat
+    a hot meal (£1.5). Hunger 86%; £41.0 left.
+[D17 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D17 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £53.2 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D17 14h] > ask verity p. about case
+    there is no case that you know of.
+[D17 15h] > go post
+    you make your way to the Post Office.
+[D17 15h] > search
+    you poke around and find dust.
+[D17 16h] > search
+    you poke around and find dust.
+[D17 17h] > search
+    you poke around and find dust.
+[D17 18h] > search
+    you poke around and find dust.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 19h] > search
+    you poke around and find dust.
+[D17 20h] > go tavern
+    you make your way to the Tavern.
+[D17 21h] > eat
+    a hot meal (£1.5). Hunger 84%; £51.7 left.
+[D17 21h] > go post
+    you make your way to the Post Office.
+[D17 21h] > search
+    you poke around and find dust.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Elias C. is ruined for weeks. By whom, no one saw.
+[D17 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 43%.
+    ! word about town: Alden H. will not forgive Agnes — and has begun to talk.
+    ! Thaddeus C. asks a kindness: carry a parcel to Clara when you can. (deliver clara)
+[D18 07h] > search
+    you poke around and find dust.
+[D18 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D18 09h] > work
+    you work the gravedigger's help's shift (5h) and earn £10.2. £61.9 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D18 14h] > go tavern
+    you make your way to the Tavern.
+[D18 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £60.4 left.
+[D18 15h] > go post
+    you make your way to the Post Office.
+[D18 15h] > search
+    you poke around and find dust.
+[D18 16h] > search
+    you poke around and find dust.
+[D18 17h] > search
+    you poke around and find dust.
+[D18 18h] > search
+    you poke around and find dust.
+[D18 19h] > search
+    you poke around and find dust.
+[D18 20h] > search
+    you poke around and find dust.
+[D18 21h] > go tavern
+    you make your way to the Tavern.
+[D18 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 49%; £58.9 left.
+[D19 07h] > go mill
+    you make your way to the Mill.
+[D19 07h] > go store
+    you make your way to the General Store.
+[D19 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D19 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £71.1 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D19 14h] > go tavern
+    you make your way to the Tavern.
+[D19 14h] > eat
+    a hot meal (£1.5). Hunger 68%; £69.6 left.
+[D19 15h] > go post
+    you make your way to the Post Office.
+[D19 15h] > search
+    you poke around and find dust.
+[D19 16h] > search
+    you poke around and find dust.
+[D19 17h] > search
+    you poke around and find dust.
+[D19 18h] > search
+    you poke around and find dust.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 19h] > search
+    you poke around and find dust.
+[D19 20h] > search
+    you poke around and find dust.
+    ! word about town: Words were had between Barnaby D. and Susannah A. at cards night — the room went quiet.
+[D19 21h] > search
+    you poke around and find dust.
+[D19 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! word about town: Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Elias C. is ruined for weeks. By whom, no one saw.
+[D20 07h] > go tavern
+    you make your way to the Tavern.
+[D20 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D20 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £81.8 in your pocket.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 14h] > go tavern
+    you make your way to the Tavern.
+[D20 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £80.3 left.
+[D20 15h] > go mill
+    you make your way to the Mill.
+[D20 15h] > go store
+    you make your way to the General Store.
+[D20 15h] > search
+    you poke around and find dust.
+[D20 16h] > search
+    you poke around and find dust.
+[D20 17h] > go tavern
+    you make your way to the Tavern.
+[D20 17h] > eat
+    a hot meal (£1.5). Hunger 85%; £78.8 left.
+[D20 18h] > go post
+    you make your way to the Post Office.
+[D20 18h] > search
+    you poke around and find dust.
+[D20 19h] > search
+    you poke around and find dust.
+[D20 20h] > search
+    you poke around and find dust.
+[D20 21h] > search
+    you poke around and find dust.
+[D20 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 33%.
+    ! word about town: Verity P. will not forgive Edith P. — and has begun to talk.
+    ! You never helped Elias C.. It is remembered.
+[D21 07h] > go tavern
+    you make your way to the Tavern.
+[D21 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D21 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £91.0 in your pocket.
+[D21 14h] > go tavern
+    you make your way to the Tavern.
+[D21 14h] > eat
+    a hot meal (£1.5). Hunger 53%; £89.5 left.
+[D21 15h] > ask alden f. about case
+    there is no case that you know of.
+[D21 15h] > go post
+    you make your way to the Post Office.
+[D21 16h] > search
+    you poke around and find dust.
+[D21 17h] > search
+    you poke around and find dust.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 18h] > search
+    you poke around and find dust.
+    ! word about town: Words were had between Thaddeus D. and Ambrose Y. at the choir — the room went quiet.
+[D21 19h] > go tavern
+    you make your way to the Tavern.
+[D21 19h] > eat
+    a hot meal (£1.5). Hunger 84%; £88.0 left.
+[D21 19h] > go mill
+    you make your way to the Mill.
+[D21 20h] > go store
+    you make your way to the General Store.
+[D21 20h] > search
+    you poke around and find dust.
+[D21 21h] > search
+    you poke around and find dust.
+[D21 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 39%.
+    ! word about town: Elias Thorn's cottage was WRECKED in the night — Cornelius V. is ruined for weeks. By whom, no one saw.
+    ! word about town: Alden H. will not forgive Agnes — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £80.0 left.
+    ! You never helped Thaddeus C.. It is remembered.
+[D22 07h] > go tavern
+    you make your way to the Tavern.
+[D22 07h] > eat
+    a hot meal (£1.5). Hunger 86%; £78.5 left.
+[D22 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D22 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £90.7 in your pocket.
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 14h] > ask verity p. about case
+    there is no case that you know of.
+[D22 14h] > go post
+    you make your way to the Post Office.
+[D22 15h] > search
+    you poke around and find dust.
+[D22 16h] > search
+    you poke around and find dust.
+[D22 17h] > search
+    you poke around and find dust.
+[D22 18h] > search
+    you poke around and find dust.
+[D22 19h] > search
+    you poke around and find dust.
+[D22 20h] > go tavern
+    you make your way to the Tavern.
+[D22 20h] > eat
+    a hot meal (£1.5). Hunger 84%; £89.2 left.
+[D22 21h] > go post
+    you make your way to the Post Office.
+[D22 21h] > search
+    you poke around and find dust.
+[D22 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 43%.
+    ! word about town: Alden H. will not forgive Agnes — and has begun to talk.
+    ! word about town: Verity P. will not forgive Edith P. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+    ! word about town: Barnaby D. takes Alden V. in hand over Cornelius V. — bound over and watched. The menace is checked before it could come to its worst.
+[D23 07h] > search
+    you poke around and find dust.
+[D23 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D23 09h] > work
+    you work the gravedigger's help's shift (5h) and earn £10.2. £99.4 in your pocket.
+[D23 14h] > go tavern
+    you make your way to the Tavern.
+[D23 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £97.9 left.
+[D23 15h] > go post
+    you make your way to the Post Office.
+[D23 15h] > search
+    you poke around and find dust.
+[D23 16h] > search
+    you poke around and find dust.
+[D23 17h] > search
+    you poke around and find dust.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > search
+    you poke around and find dust.
+[D23 19h] > search
+    you poke around and find dust.
+[D23 20h] > search
+    you poke around and find dust.
+    ! word about town: Bad blood hardens: Alden V. and Ambrose Y. are enemies now.
+    ! word about town: the Schoolhouse was WRECKED in the night — Alden C. is ruined for weeks. By whom, no one saw.
+[D23 21h] > go tavern
+    you make your way to the Tavern.
+[D23 21h] > eat
+    a hot meal (£1.5). Hunger 85%; £96.4 left.
+[D23 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Elias C. is ruined for weeks. By whom, no one saw.
+[D24 07h] > go mill
+    you make your way to the Mill.
+[D24 07h] > go store
+    you make your way to the General Store.
+[D24 07h] > search
+    you poke around and find dust.
+[D24 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D24 09h] > work
+    you work the gravedigger's help's shift (5h) and earn £10.2. £106.6 in your pocket.
+[D24 14h] > go tavern
+    you make your way to the Tavern.
+[D24 14h] > eat
+    a hot meal (£1.5). Hunger 68%; £105.1 left.
+[D24 15h] > ask elias c. about case
+    there is no case that you know of.
+[D24 15h] > go mill
+    you make your way to the Mill.
+[D24 16h] > ask agnes about case
+    there is no case that you know of.
+[D24 16h] > go post
+    you make your way to the Post Office.
+[D24 16h] > search
+    you poke around and find dust.
+[D24 17h] > search
+    you poke around and find dust.
+[D24 18h] > search
+    you poke around and find dust.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 19h] > search
+    you poke around and find dust.
+    ! word about town: Mabel and Alden H. danced every dance at the dance; the town noted it.
+[D24 20h] > search
+    you poke around and find dust.
+[D24 21h] > search
+    you poke around and find dust.
+    ! word about town: the Schoolhouse was WRECKED in the night — Alden C. is ruined for weeks. By whom, no one saw.
+[D24 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+[D25 07h] > go tavern
+    you make your way to the Tavern.
+[D25 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D25 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £117.3 in your pocket.
+[D25 14h] > go tavern
+    you make your way to the Tavern.
+[D25 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £115.8 left.
+[D25 15h] > chat thaddeus d. about friends
+    Thaddeus D. counts as friends: Susannah S., Alden C., Alden F., Horace, Elias C., Verity P., Alden V., Agnes, Thaddeus C., Elias T., Ambrose V., Verity A., Edith V., Cornelius V., Susannah A., Cornelius M., Reuben F., Edith P., Alden H., Barnaby C., Mabel, Susannah C..
+[D25 15h] > talk reuben f.
+    Reuben F. leans in: “Alden Vane was heard threatening Cornelius Vane near the tavern's back room, some while ago”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D25 16h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+      Day 16: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+[D25 16h] > defend alden h.
+    you stand up for Alden H. and put the whisperers in their place. They won't forget who took their side.
+[D25 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £114.3 left.
+[D25 18h] > match susannah s. and ambrose y.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D25 18h] > praise susannah s.
+    you put in a good word for Susannah S. where it will be heard. Their standing rises, and they know whom to thank.
+[D25 20h] > chat ambrose v. about work
+    Ambrose V. is schoolteacher at the Schoolhouse, 08:00–15:00 most days.
+[D25 21h] > talk ambrose v.
+    you pass the time with Ambrose V.; nothing new surfaces.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D25 21h] > console cornelius v.
+    you sit with Cornelius V. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D25 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 33%.
+    ! word about town: Alden H. will not forgive Agnes — and has begun to talk.
+    ! word about town: Verity P. will not forgive Edith P. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Edith P.; their eye keeps drifting to the General Store.
+    ! Alden C. takes you aside: a hard week — could you lend £7.5? (lend alden c.)
+[D26 07h] > eat
+    a hot meal (£1.5). Hunger 81%; £112.8 left.
+[D26 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D26 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £125.0 in your pocket.
+[D26 14h] > chat verity p. about friends
+    Verity P. counts as friends: Elias C., Alden V., Ezra, Agnes, Thaddeus D., Barnaby D., Elias T., Edith V., Cornelius V., Susannah A., Cornelius M., Reuben F., Alden H., Barnaby C., Mabel, Susannah C..
+[D26 15h] > talk verity p.
+    you pass the time with Verity P.; nothing new surfaces.
+[D26 15h] > console verity p.
+    you sit with Verity P. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D26 17h] > go store
+    you make your way to the General Store.
+[D26 18h] > give susannah a. a ribbon
+    you give Susannah A. a length of fine ribbon. Susannah A. is touched, and thanks you kindly. (£121.0 left)
+[D26 18h] > treat cornelius m.
+    the standing of drinks is done at the Tavern.
+[D26 18h] > go tavern
+    you make your way to the Tavern.
+[D26 18h] > eat
+    a hot meal (£1.5). Hunger 87%; £119.5 left.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 19h] > talk alden h.
+    you pass the time with Alden H.; nothing new surfaces.
+[D26 19h] > console reuben f.
+    you sit with Reuben F. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Ezra is ruined for weeks. By whom, no one saw.
+[D26 21h] > defend cornelius v.
+    you stand up for Cornelius V. and put the whisperers in their place. They won't forget who took their side.
+[D26 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 38%.
+    ! Alden F. asks a kindness: carry a parcel to Edith V. when you can. (deliver edith v.)
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 86%; £118.0 left.
+[D27 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D27 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £130.2 in your pocket.
+    ! word about town: Reuben F. betrayed a secret Verity A. had confided.
+[D27 14h] > talk verity p.
+    you pass the time with Verity P.; nothing new surfaces.
+    ! ✦ 'Beloved of the Valley' — you make a true friend.
+    ! ✦ Verity P. reckons you've the makings of it — 'Beloved of the Valley'. Set your heart on it? (aspire beloved)
+    ! ♥ Verity P. is now a friend — they'll pass you the time, and a kindness.
+[D27 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 15h] > defend verity p.
+    there's no talk against Verity P. that needs answering just now.
+[D27 15h] > give verity p. a ribbon
+    you give Verity P. a length of fine ribbon. Verity P.'s face lights up — it is just the thing. They will keep it. (£126.2 left)
+[D27 15h] > treat verity p.
+    the standing of drinks is done at the Tavern.
+[D27 15h] > praise verity p.
+    you put in a good word for Verity P. where it will be heard. Their standing rises, and they know whom to thank.
+[D27 17h] > go square
+    you make your way to the Market Square.
+[D27 18h] > talk alden f.
+    Alden F. leans in: “Horace has broken: says Alden V. has been moving against Cornelius V., and that they had a hand in covering it.”
+[D27 18h] > console ambrose v.
+    you sit with Ambrose V. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D27 20h] > go tavern
+    you make your way to the Tavern.
+[D27 20h] > eat
+    a hot meal (£1.5). Hunger 84%; £124.7 left.
+[D27 21h] > treat verity a.
+    you stand Verity A. a drink; they warm to you. (£122.7 left)
+[D27 21h] > praise susannah y.
+    you put in a good word for Susannah Y. where it will be heard. Their standing rises, and they know whom to thank.
+[D27 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 43%.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! word about town: Barnaby D. takes Edith P. in hand over Alden C. — bound over and watched. The menace is checked before it could come to its worst.
+    ! A letter comes for you, from Verity P.. (letters)
+    ! ✦ 'A Bond Beyond Words' — you become someone folk write to.
+    ! ✦ Cornelius V. reckons you've the makings of it — 'A Bond Beyond Words'. Set your heart on it? (aspire kinship)
+[D28 07h] > talk reuben f.
+    Reuben F. leans in: “Reuben Yarrow had a bitter quarrel with Ambrose V. near the tavern's back room, some while ago”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D28 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D28 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £134.9 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D28 14h] > go tavern
+    you make your way to the Tavern.
+[D28 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £133.4 left.
+[D28 15h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D28 15h] > match elias c. and agnes
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D28 15h] > talk cornelius v.
+    you pass the time with Cornelius V.; nothing new surfaces.
+[D28 15h] > reconcile elias c. and elias t.
+    Elias C. and Elias T. bear each other no grudge to mend.
+[D28 16h] > defend susannah a.
+    you stand up for Susannah A. and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 18h] > give barnaby c. a ribbon
+    you give Barnaby C. a length of fine ribbon. Barnaby C. is touched, and thanks you kindly. (£129.4 left)
+[D28 18h] > treat alden c.
+    you stand Alden C. a drink; they warm to you. (£127.4 left)
+[D28 18h] > praise edith p.
+    you put in a good word for Edith P. where it will be heard. Their standing rises, and they know whom to thank.
+[D28 20h] > chat ambrose v. about family
+    Ambrose V. speaks of their own: family — Horace; family — Alden V..
+[D28 21h] > eat
+    a hot meal (£1.5). Hunger 88%; £125.9 left.
+[D28 21h] > console barnaby c.
+    you pass a gentle word with Barnaby C. — a small warmth between you.
+[D28 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+    ! word about town: Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+    ! Rent day: £8 to the tavern keeper. £117.9 left.
+    ! Verity P. takes you aside — they trust you, and they're uneasy: “Barnaby Dell came to blows with Susannah C. near the tavern's back room, Monday night” (about Barnaby D.)
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Elias C. is ruined for weeks. By whom, no one saw.
+    ! word about town: Susannah A., 68 now, has taken ill and keeps to bed.
+    ! Word reaches you that Susannah A. has taken ill and keeps to bed at Susannah Ashby's cottage. You could look in on them. (tend susannah a.)
+[D29 07h] > match ambrose y. and horace
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D29 07h] > treat horace
+    you stand Horace a drink; they warm to you. (£115.9 left)
+[D29 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D29 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £128.1 in your pocket.
+    ! word about town: Alden F. and Edith V. are to be married!
+[D29 14h] > go tavern
+    you make your way to the Tavern.
+[D29 14h] > eat
+    a hot meal (£1.5). Hunger 69%; £126.6 left.
+[D29 15h] > defend susannah s.
+    there's no talk against Susannah S. that needs answering just now.
+[D29 15h] > give alden c. a ribbon
+    you give Alden C. a length of fine ribbon. Alden C. is touched, and thanks you kindly. (£122.6 left)
+[D29 15h] > treat alden v.
+    you stand Alden V. a drink; they warm to you. (£120.6 left)
+[D29 16h] > praise agnes
+    you put in a good word for Agnes where it will be heard. Their standing rises, and they know whom to thank.
+[D29 18h] > chat edith v. about life
+    Edith V. talks easily of themselves: Edith Vane, 56, newcomer; by nature greedy, diligent, gloomy. What they want, if you ask: to make a name at their craft.
+[D29 18h] > family
+    YOUR HOUSEHOLD
+      no spouse yet (court / propose)
+      no children yet — you'd want a spouse to raise a child with, first.
+[D29 18h] > console reuben f.
+    you sit with Reuben F. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D29 20h] > defend cornelius m.
+    you stand up for Cornelius M. and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Reuben F. betrayed a secret Elias C. had confided.
+[D29 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith P. will not forgive Mabel — and has begun to talk.
+    ! word about town: Verity P. will not forgive Edith P. — and has begun to talk.
+    ! You never helped Alden C.. It is remembered.
+[D30 07h] > eat
+    a hot meal (£1.5). Hunger 52%; £119.1 left.
+[D30 08h] > go Churchyard
+    you make your way to the Churchyard.
+[D30 08h] > work
+    you work the gravedigger's help's shift (6h) and earn £12.2. £131.3 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 14h] > go tavern
+    you make your way to the Tavern.
+[D30 14h] > eat
+    a hot meal (£1.5). Hunger 73%; £129.8 left.
+[D30 15h] > go square
+    you make your way to the Market Square.
+[D30 15h] > compete
+    You throw yourself into the harvest-home contest — and win! The square cheers; folk think the better of you. And Verity P., watching, catches your eye across the square.
+    ! word about town: Rue carried the day at the harvest-home contest.
+[D30 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > praise barnaby d.
+    you put in a good word for Barnaby D. where it will be heard. Their standing rises, and they know whom to thank.
+[D30 20h] > chat edith p. about friends
+    Edith P. counts as friends: Susannah S., Ambrose Y., Alden F., Reuben Y., Horace, Elias C., Ezra, Agnes, Thaddeus C., Thaddeus D., Elias T., Ambrose V., Verity A., Edith V., Cornelius V., Susannah A., Cornelius M., Reuben F., Alden H., Barnaby C..
+[D30 20h] > talk ezra
+    you pass the time with Ezra; nothing new surfaces.
+[D30 21h] > console edith p.
+    you sit with Edith P. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D30 23h] > sleep
+    you sleep 8 hour(s) rough, at the Market Square. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Cornelius V.; their eye keeps drifting to the General Store.
+    ! word about town: Barnaby D. takes Susannah A. in hand over Barnaby D. — bound over and watched. The menace is checked before it could come to its worst.
+    ! You never helped Alden F.. It is remembered.
+    ! Alden C. takes you aside: a hard week — could you lend £8? (lend alden c.)
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 07:20 (autumn) — the Market Square
+  energy 100%  hunger 9%  spirits 0%  (worn down — your memory for detail suffers)
+  £129.8; standing 56; trade: master gravedigger's help (08–14 at the Churchyard)
+  living in a room at the Tavern
+  rent £8 due in 5 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 15 Mon 06:00 [event] Clara has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 16 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 16 Tue 14:30 [event] Rue is spoken of now as Master of the Trade.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 16 Tue 19:30 [betrayal] Reuben F. betrayed a secret Elias T. had confided.
+  Day 17 Wed 00:00 [event] Edith P. will not forgive Mabel — and has begun to talk.
+  Day 17 Wed 00:00 [event] Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+  Day 17 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 18 Thu 00:00 [event] Alden H. will not forgive Agnes — and has begun to talk.
+  Day 18 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 19 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 19 Fri 21:20 [event] Words were had between Barnaby D. and Susannah A. at cards night — the room went quiet.
+  Day 20 Sat 00:00 [event] Edith P. will not forgive Mabel — and has begun to talk.
+  Day 20 Sat 00:00 [event] Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 21 Sun 00:00 [event] Verity P. will not forgive Edith P. — and has begun to talk.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 21 Sun 18:10 [event] Words were had between Thaddeus D. and Ambrose Y. at the choir — the room went quiet.
+  Day 22 Mon 00:00 [event] Alden H. will not forgive Agnes — and has begun to talk.
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 23 Tue 00:00 [event] Alden H. will not forgive Agnes — and has begun to talk.
+  Day 23 Tue 00:00 [event] Verity P. will not forgive Edith P. — and has begun to talk.
+  Day 23 Tue 00:00 [event] Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+  Day 23 Tue 00:00 [event] Barnaby D. takes Alden V. in hand over Cornelius V. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 23 Tue 21:00 [feud] Bad blood hardens: Alden V. and Ambrose Y. are enemies now.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 24 Wed 20:40 [event] Mabel and Alden H. danced every dance at the dance; the town noted it.
+  Day 25 Thu 16:20 [care] Rue spoke up for Alden H. against the talk going round.
+  Day 25 Thu 18:50 [care] Rue speaks warmly of Susannah S. about the town.
+  Day 26 Fri 00:00 [event] Alden H. will not forgive Agnes — and has begun to talk.
+  Day 26 Fri 00:00 [event] Verity P. will not forgive Edith P. — and has begun to talk.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Edith P.; their eye keeps drifting to the General Store.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 26 Fri 21:50 [care] Rue spoke up for Cornelius V. against the talk going round.
+  Day 27 Sat 12:10 [betrayal] Reuben F. betrayed a secret Verity A. had confided.
+  Day 27 Sat 15:50 [care] Rue speaks warmly of Verity P. about the town.
+  Day 27 Sat 21:40 [care] Rue speaks warmly of Susannah Y. about the town.
+  Day 28 Sun 00:00 [event] Edith P. will not forgive Mabel — and has begun to talk.
+  Day 28 Sun 00:00 [event] Barnaby D. takes Edith P. in hand over Alden C. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 28 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 16:00 [care] Rue spoke up for Susannah A. against the talk going round.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 28 Sun 18:40 [care] Rue speaks warmly of Edith P. about the town.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Cornelius V.; their eye keeps drifting to the Tavern.
+  Day 29 Mon 06:00 [event] Susannah A., 68 now, has taken ill and keeps to bed.
+  Day 29 Mon 16:00 [care] Rue speaks warmly of Agnes about the town.
+  Day 29 Mon 20:30 [care] Rue spoke up for Cornelius M. against the talk going round.
+  Day 29 Mon 21:20 [betrayal] Reuben F. betrayed a secret Elias C. had confided.
+  Day 30 Tue 00:00 [event] Edith P. will not forgive Mabel — and has begun to talk.
+  Day 30 Tue 00:00 [event] Verity P. will not forgive Edith P. — and has begun to talk.
+  Day 30 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 15:20 [event] Rue carried the day at the harvest-home contest.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 30 Tue 18:20 [care] Rue speaks warmly of Barnaby D. about the town.
+  Day 31 Wed 00:00 [event] Humiliation sits ill with Cornelius V.; their eye keeps drifting to the General Store.
+  Day 31 Wed 00:00 [event] Barnaby D. takes Susannah A. in hand over Barnaby D. — bound over and watched. The menace is checked before it could come to its worst.

@@ -1,0 +1,849 @@
+# e33 — idler: play button only
+seed 333 · days 30 · job barkeep
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > (play ▶ 6×10min)
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 01h] > (play ▶ 6×10min)
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 02h] > (play ▶ 6×10min)
+[D01 03h] > (play ▶ 6×10min)
+[D01 04h] > (play ▶ 6×10min)
+[D01 05h] > (play ▶ 6×10min)
+[D01 06h] > (play ▶ 6×10min)
+[D01 07h] > (play ▶ 6×10min)
+[D01 08h] > (play ▶ 6×10min)
+[D01 09h] > (play ▶ 6×10min)
+[D01 10h] > (play ▶ 6×10min)
+[D01 11h] > (play ▶ 6×10min)
+[D01 12h] > (play ▶ 6×10min)
+[D01 13h] > (play ▶ 6×10min)
+[D01 14h] > (play ▶ 6×10min)
+    ! word about town: Amos B. betrayed a secret Susannah B. had confided.
+[D01 15h] > (play ▶ 6×10min)
+    ! word about town: Jasper betrayed a secret Horace V. had confided.
+[D01 16h] > (play ▶ 6×10min)
+[D01 17h] > (play ▶ 6×10min)
+[D01 18h] > (play ▶ 6×10min)
+    ! word about town: Bad blood hardens: Ambrose L. and Amos B. are enemies now.
+[D01 19h] > (play ▶ 6×10min)
+[D01 20h] > (play ▶ 6×10min)
+[D01 21h] > (play ▶ 6×10min)
+[D01 22h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 2 Tue 04:10)
+[D02 05h] > (play ▶ 6×10min)
+[D02 06h] > (play ▶ 6×10min)
+[D02 07h] > (play ▶ 6×10min)
+[D02 08h] > (play ▶ 6×10min)
+    ! word about town: Amos Larch has taken ill and keeps to bed.
+[D02 09h] > (play ▶ 6×10min)
+[D02 10h] > (play ▶ 6×10min)
+[D02 11h] > (play ▶ 6×10min)
+[D02 12h] > (play ▶ 6×10min)
+[D02 13h] > (play ▶ 6×10min)
+[D02 14h] > (play ▶ 6×10min)
+[D02 15h] > (play ▶ 6×10min)
+[D02 16h] > (play ▶ 6×10min)
+[D02 17h] > (play ▶ 6×10min)
+[D02 18h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: Words were had between Susannah P. and Lottie at the grange supper — the room went quiet.
+[D02 19h] > (play ▶ 6×10min)
+[D02 20h] > (play ▶ 6×10min)
+[D02 21h] > (play ▶ 6×10min)
+[D02 22h] > (play ▶ 6×10min)
+[D02 23h] > (play ▶ 6×10min)
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D03 00h] > (play ▶ 6×10min)
+[D03 01h] > (play ▶ 6×10min)
+[D03 02h] > (play ▶ 6×10min)
+[D03 03h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 3 Wed 09:30)
+[D03 10h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Jasper betrayed a secret Amos V. had confided.
+[D03 11h] > (play ▶ 6×10min)
+[D03 12h] > (play ▶ 6×10min)
+[D03 13h] > (play ▶ 6×10min)
+[D03 14h] > (play ▶ 6×10min)
+[D03 15h] > (play ▶ 6×10min)
+[D03 16h] > (play ▶ 6×10min)
+[D03 17h] > (play ▶ 6×10min)
+[D03 18h] > (play ▶ 6×10min)
+[D03 19h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 20h] > (play ▶ 6×10min)
+[D03 21h] > (play ▶ 6×10min)
+[D03 22h] > (play ▶ 6×10min)
+[D03 23h] > (play ▶ 6×10min)
+    ! You missed yesterday's shift (2 of 3 before dismissal).
+[D04 00h] > (play ▶ 6×10min)
+[D04 01h] > (play ▶ 6×10min)
+[D04 02h] > (play ▶ 6×10min)
+[D04 03h] > (play ▶ 6×10min)
+[D04 04h] > (play ▶ 6×10min)
+    ! word about town: Amos Larch has died in the night.
+    ! word about town:   Amos Larch's estate (£33) passes to Ambrose L..
+    ! word about town: Amos L.'s estate has set kin against kin — Wren D. will not soon forgive Ambrose L. for what the will left them.
+[D04 05h] > (play ▶ 6×10min)
+[D04 06h] > (play ▶ 6×10min)
+[D04 07h] > (play ▶ 6×10min)
+[D04 08h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 4 Thu 14:50)
+[D04 15h] > (play ▶ 6×10min)
+[D04 16h] > (play ▶ 6×10min)
+[D04 17h] > (play ▶ 6×10min)
+[D04 18h] > (play ▶ 6×10min)
+[D04 19h] > (play ▶ 6×10min)
+[D04 20h] > (play ▶ 6×10min)
+[D04 21h] > (play ▶ 6×10min)
+[D04 22h] > (play ▶ 6×10min)
+[D04 23h] > (play ▶ 6×10min)
+    ! word about town: Rue has been dismissed — the barkeep's work went undone once too often.
+    ! You are dismissed from your post as barkeep. The wage stops; the rent will not. (In 7 days, hat in hand, they may take you back.)
+[D05 00h] > (play ▶ 6×10min)
+[D05 01h] > (play ▶ 6×10min)
+[D05 02h] > (play ▶ 6×10min)
+[D05 03h] > (play ▶ 6×10min)
+[D05 04h] > (play ▶ 6×10min)
+[D05 05h] > (play ▶ 6×10min)
+[D05 06h] > (play ▶ 6×10min)
+[D05 07h] > (play ▶ 6×10min)
+[D05 08h] > (play ▶ 6×10min)
+[D05 09h] > (play ▶ 6×10min)
+[D05 10h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D05 11h] > (play ▶ 6×10min)
+    ! word about town: Nan Y. betrayed a secret Edith had confided.
+[D05 12h] > (play ▶ 6×10min)
+    ! word about town: Susannah B. betrayed a secret Opal H. had confided.
+[D05 13h] > (play ▶ 6×10min)
+[D05 14h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 5 Fri 20:10)
+[D05 21h] > (play ▶ 6×10min)
+[D05 22h] > (play ▶ 6×10min)
+[D05 23h] > (play ▶ 6×10min)
+[D06 00h] > (play ▶ 6×10min)
+[D06 01h] > (play ▶ 6×10min)
+[D06 02h] > (play ▶ 6×10min)
+[D06 03h] > (play ▶ 6×10min)
+[D06 04h] > (play ▶ 6×10min)
+[D06 05h] > (play ▶ 6×10min)
+[D06 06h] > (play ▶ 6×10min)
+[D06 07h] > (play ▶ 6×10min)
+[D06 08h] > (play ▶ 6×10min)
+[D06 09h] > (play ▶ 6×10min)
+[D06 10h] > (play ▶ 6×10min)
+[D06 11h] > (play ▶ 6×10min)
+[D06 12h] > (play ▶ 6×10min)
+[D06 13h] > (play ▶ 6×10min)
+[D06 14h] > (play ▶ 6×10min)
+[D06 15h] > (play ▶ 6×10min)
+[D06 16h] > (play ▶ 6×10min)
+    ! word about town: Lottie betrayed a secret Barnaby P. had confided.
+[D06 17h] > (play ▶ 6×10min)
+[D06 18h] > (play ▶ 6×10min)
+[D06 19h] > (play ▶ 6×10min)
+    ! word about town: Barnaby P. will not forgive Lottie — and has begun to talk.
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 7 Sun 01:30)
+[D07 13h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! you catch Horace V. watching you — and looking away a beat too late.
+    ! word about town: Cornelius P. betrayed a secret Edith had confided.
+[D07 14h] > (play ▶ 6×10min)
+[D07 15h] > (play ▶ 6×10min)
+    ! word about town: Cordelia betrayed a secret Ambrose S. had confided.
+[D07 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 17h] > (play ▶ 6×10min)
+    ! word about town: Agnes betrayed a secret Horace had confided.
+[D07 18h] > (play ▶ 6×10min)
+    ! word about town: Jasper betrayed a secret Opal T. had confided.
+[D07 19h] > (play ▶ 6×10min)
+    ! word about town: Amos B. betrayed a secret Nan H. had confided.
+[D07 20h] > (play ▶ 6×10min)
+[D07 21h] > (play ▶ 6×10min)
+[D07 22h] > (play ▶ 6×10min)
+[D07 23h] > (play ▶ 6×10min)
+    ! Rent day: £8 to the tavern keeper. £12.0 left.
+[D08 00h] > (play ▶ 6×10min)
+[D08 01h] > (play ▶ 6×10min)
+[D08 02h] > (play ▶ 6×10min)
+[D08 03h] > (play ▶ 6×10min)
+[D08 04h] > (play ▶ 6×10min)
+[D08 05h] > (play ▶ 6×10min)
+[D08 06h] > (play ▶ 6×10min)
+    ! you catch Horace V. watching you — and looking away a beat too late.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 8 Mon 12:30)
+[D08 13h] > (play ▶ 6×10min)
+[D08 14h] > (play ▶ 6×10min)
+[D08 15h] > (play ▶ 6×10min)
+[D08 16h] > (play ▶ 6×10min)
+[D08 17h] > (play ▶ 6×10min)
+[D08 18h] > (play ▶ 6×10min)
+    ! word about town: Silas H. betrayed a secret Horace had confided.
+    ! word about town: Ambrose S. betrayed a secret Reuben S. had confided.
+[D08 19h] > (play ▶ 6×10min)
+[D08 20h] > (play ▶ 6×10min)
+[D08 21h] > (play ▶ 6×10min)
+[D08 22h] > (play ▶ 6×10min)
+[D08 23h] > (play ▶ 6×10min)
+    ! word about town: Barnaby P. will not forgive Lottie — and has begun to talk.
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+[D09 00h] > (play ▶ 6×10min)
+[D09 01h] > (play ▶ 6×10min)
+[D09 02h] > (play ▶ 6×10min)
+[D09 03h] > (play ▶ 6×10min)
+[D09 04h] > (play ▶ 6×10min)
+[D09 05h] > (play ▶ 6×10min)
+[D09 06h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D09 07h] > (play ▶ 6×10min)
+    ! Horace V. is near your door again — the third time this week, and no reason for it.
+[D09 08h] > (play ▶ 6×10min)
+[D09 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D09 10h] > (play ▶ 6×10min)
+[D09 11h] > (play ▶ 6×10min)
+    ! word about town: Amos V. betrayed a secret Opal V. had confided.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 9 Tue 17:50)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 18h] > (play ▶ 6×10min)
+[D09 19h] > (play ▶ 6×10min)
+[D09 20h] > (play ▶ 6×10min)
+[D09 21h] > (play ▶ 6×10min)
+[D09 22h] > (play ▶ 6×10min)
+[D09 23h] > (play ▶ 6×10min)
+[D10 00h] > (play ▶ 6×10min)
+[D10 01h] > (play ▶ 6×10min)
+[D10 02h] > (play ▶ 6×10min)
+[D10 03h] > (play ▶ 6×10min)
+[D10 04h] > (play ▶ 6×10min)
+[D10 05h] > (play ▶ 6×10min)
+[D10 06h] > (play ▶ 6×10min)
+    ! Horace V. is near your door again — the third time this week, and no reason for it.
+[D10 07h] > (play ▶ 6×10min)
+[D10 08h] > (play ▶ 6×10min)
+[D10 09h] > (play ▶ 6×10min)
+[D10 10h] > (play ▶ 6×10min)
+[D10 11h] > (play ▶ 6×10min)
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > (play ▶ 6×10min)
+[D10 13h] > (play ▶ 6×10min)
+[D10 14h] > (play ▶ 6×10min)
+[D10 15h] > (play ▶ 6×10min)
+[D10 16h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 10 Wed 23:10)
+[D10 23h] > (play ▶ 6×10min)
+    ! word about town: Barnaby P. will not forgive Lottie — and has begun to talk.
+[D11 00h] > (play ▶ 6×10min)
+[D11 01h] > (play ▶ 6×10min)
+[D11 02h] > (play ▶ 6×10min)
+[D11 03h] > (play ▶ 6×10min)
+[D11 04h] > (play ▶ 6×10min)
+[D11 05h] > (play ▶ 6×10min)
+[D11 06h] > (play ▶ 6×10min)
+[D11 07h] > (play ▶ 6×10min)
+    ! someone says Horace V. has been asking where you go, and when.
+[D11 08h] > (play ▶ 6×10min)
+[D11 09h] > (play ▶ 6×10min)
+[D11 10h] > (play ▶ 6×10min)
+[D11 11h] > (play ▶ 6×10min)
+    ! word about town: Nan H. betrayed a secret Opal H. had confided.
+[D11 12h] > (play ▶ 6×10min)
+[D11 13h] > (play ▶ 6×10min)
+[D11 14h] > (play ▶ 6×10min)
+[D11 15h] > (play ▶ 6×10min)
+[D11 16h] > (play ▶ 6×10min)
+    ! word about town: Wren P. betrayed a secret Florence had confided.
+[D11 17h] > (play ▶ 6×10min)
+    ! word about town: Silas Y. betrayed a secret Lottie had confided.
+[D11 18h] > (play ▶ 6×10min)
+[D11 19h] > (play ▶ 6×10min)
+[D11 20h] > (play ▶ 6×10min)
+[D11 21h] > (play ▶ 6×10min)
+[D11 22h] > (play ▶ 6×10min)
+    ! word about town: Susannah F. takes Lottie in hand over Susannah P. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+    ! word about town: Wren Pike was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 12 Fri 04:30)
+[D12 05h] > (play ▶ 6×10min)
+[D12 06h] > (play ▶ 6×10min)
+    ! someone says Horace V. has been asking where you go, and when.
+[D12 07h] > (play ▶ 6×10min)
+[D12 08h] > (play ▶ 6×10min)
+[D12 09h] > (play ▶ 6×10min)
+[D12 10h] > (play ▶ 6×10min)
+[D12 11h] > (play ▶ 6×10min)
+[D12 12h] > (play ▶ 6×10min)
+[D12 13h] > (play ▶ 6×10min)
+[D12 14h] > (play ▶ 6×10min)
+    ! word about town: Wren P. betrayed a secret Florence had confided.
+[D12 15h] > (play ▶ 6×10min)
+[D12 16h] > (play ▶ 6×10min)
+    ! word about town: Wren P. betrayed a secret Barnaby P. had confided.
+[D12 17h] > (play ▶ 6×10min)
+[D12 18h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > (play ▶ 6×10min)
+[D12 20h] > (play ▶ 6×10min)
+[D12 21h] > (play ▶ 6×10min)
+[D12 22h] > (play ▶ 6×10min)
+[D12 23h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Florence will not forgive Wren P. — and has begun to talk.
+    ! word about town: Florence will not forgive Wren P. — and has begun to talk.
+[D13 00h] > (play ▶ 6×10min)
+[D13 01h] > (play ▶ 6×10min)
+[D13 02h] > (play ▶ 6×10min)
+[D13 03h] > (play ▶ 6×10min)
+    ! word about town: Wren D. betrayed a secret Amos B. had confided.
+    ! uneasy talk: There is worried talk about Nan Y.: hard words thrown in public, and those who wish them well are uneasy.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 13 Sat 09:50)
+[D13 10h] > (play ▶ 6×10min)
+[D13 11h] > (play ▶ 6×10min)
+[D13 12h] > (play ▶ 6×10min)
+    ! an ugly story about you is going round — it traces back to Horace V..
+[D13 13h] > (play ▶ 6×10min)
+[D13 14h] > (play ▶ 6×10min)
+[D13 15h] > (play ▶ 6×10min)
+[D13 16h] > (play ▶ 6×10min)
+[D13 17h] > (play ▶ 6×10min)
+[D13 18h] > (play ▶ 6×10min)
+[D13 19h] > (play ▶ 6×10min)
+[D13 20h] > (play ▶ 6×10min)
+[D13 21h] > (play ▶ 6×10min)
+[D13 22h] > (play ▶ 6×10min)
+[D13 23h] > (play ▶ 6×10min)
+    ! word about town: Barnaby P. will not forgive Lottie — and has begun to talk.
+    ! word about town: Florence will not forgive Wren P. — and has begun to talk.
+[D14 00h] > (play ▶ 6×10min)
+[D14 01h] > (play ▶ 6×10min)
+[D14 02h] > (play ▶ 6×10min)
+[D14 03h] > (play ▶ 6×10min)
+[D14 04h] > (play ▶ 6×10min)
+[D14 05h] > (play ▶ 6×10min)
+[D14 06h] > (play ▶ 6×10min)
+[D14 07h] > (play ▶ 6×10min)
+    ! an ugly story about you is going round — it traces back to Horace V..
+[D14 08h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 14 Sun 15:10)
+[D14 15h] > (play ▶ 6×10min)
+[D14 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > (play ▶ 6×10min)
+[D14 18h] > (play ▶ 6×10min)
+[D14 19h] > (play ▶ 6×10min)
+[D14 20h] > (play ▶ 6×10min)
+[D14 21h] > (play ▶ 6×10min)
+[D14 22h] > (play ▶ 6×10min)
+[D14 23h] > (play ▶ 6×10min)
+    ! word about town: Barnaby P. will not forgive Wren P. — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £4.0 left.
+    ! Nan H. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D15 00h] > (play ▶ 6×10min)
+[D15 01h] > (play ▶ 6×10min)
+[D15 02h] > (play ▶ 6×10min)
+[D15 03h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D15 04h] > (play ▶ 6×10min)
+[D15 05h] > (play ▶ 6×10min)
+    ! word about town: Cornelius S., 79 now, has taken ill and keeps to bed.
+    ! word about town: Barnaby H., 75 now, has taken ill and keeps to bed.
+    ! word about town: Winifred has come to the valley. New face, new talk.
+    ! word about town: Winifred has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 06h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D15 07h] > (play ▶ 6×10min)
+    ! a note, no name to it: that you should watch yourself. The hand looks like Horace V.'s.
+[D15 08h] > (play ▶ 6×10min)
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D15 09h] > (play ▶ 6×10min)
+[D15 10h] > (play ▶ 6×10min)
+[D15 11h] > (play ▶ 6×10min)
+[D15 12h] > (play ▶ 6×10min)
+[D15 13h] > (play ▶ 6×10min)
+[D15 14h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 15 Mon 20:30)
+[D15 21h] > (play ▶ 6×10min)
+[D15 22h] > (play ▶ 6×10min)
+[D15 23h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Amos B. will not forgive Wren D. — and has begun to talk.
+    ! word about town: Susannah F. takes Wren P. in hand over Nan Y. — bound over and watched. The menace is checked before it could come to its worst.
+[D16 00h] > (play ▶ 6×10min)
+[D16 01h] > (play ▶ 6×10min)
+[D16 02h] > (play ▶ 6×10min)
+[D16 03h] > (play ▶ 6×10min)
+    ! word about town: Cornelius Sedge has died in the night.
+    ! word about town:   Cornelius Sedge's estate (£42.6) passes to Ambrose S., Agnes.
+[D16 04h] > (play ▶ 6×10min)
+[D16 05h] > (play ▶ 6×10min)
+[D16 06h] > (play ▶ 6×10min)
+[D16 07h] > (play ▶ 6×10min)
+    ! a note, no name to it: that you should watch yourself. The hand looks like Horace V.'s.
+[D16 08h] > (play ▶ 6×10min)
+[D16 09h] > (play ▶ 6×10min)
+[D16 10h] > (play ▶ 6×10min)
+[D16 11h] > (play ▶ 6×10min)
+[D16 12h] > (play ▶ 6×10min)
+[D16 13h] > (play ▶ 6×10min)
+[D16 14h] > (play ▶ 6×10min)
+[D16 15h] > (play ▶ 6×10min)
+[D16 16h] > (play ▶ 6×10min)
+[D16 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 18h] > (play ▶ 6×10min)
+[D16 19h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Barnaby P. will not forgive Wren P. — and has begun to talk.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 17 Wed 01:50)
+[D17 02h] > (play ▶ 6×10min)
+[D17 03h] > (play ▶ 6×10min)
+[D17 04h] > (play ▶ 6×10min)
+[D17 05h] > (play ▶ 6×10min)
+[D17 06h] > (play ▶ 6×10min)
+    ! a note, no name to it: that you should watch yourself. The hand looks like Horace V.'s.
+[D17 07h] > (play ▶ 6×10min)
+[D17 08h] > (play ▶ 6×10min)
+[D17 09h] > (play ▶ 6×10min)
+[D17 10h] > (play ▶ 6×10min)
+[D17 11h] > (play ▶ 6×10min)
+    ! word about town: Mabel betrayed a secret Agnes had confided.
+[D17 12h] > (play ▶ 6×10min)
+[D17 13h] > (play ▶ 6×10min)
+[D17 14h] > (play ▶ 6×10min)
+[D17 15h] > (play ▶ 6×10min)
+[D17 16h] > (play ▶ 6×10min)
+[D17 17h] > (play ▶ 6×10min)
+[D17 18h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 19h] > (play ▶ 6×10min)
+[D17 20h] > (play ▶ 6×10min)
+[D17 21h] > (play ▶ 6×10min)
+[D17 22h] > (play ▶ 6×10min)
+[D17 23h] > (play ▶ 6×10min)
+    ! word about town: Barnaby P. will not forgive Lottie — and has begun to talk.
+    ! word about town: Amos B. will not forgive Wren D. — and has begun to talk.
+    ! Susannah F. stops you, hard-eyed: what takes you prowling about Nan Y.'s place, with everyone on edge? A stranger seen where trouble is brewing is the first the town will blame if it comes. Mind how it looks.
+[D18 00h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Barnaby Harrow has died in the night.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 18 Thu 07:10)
+[D18 07h] > (play ▶ 6×10min)
+[D18 08h] > (play ▶ 6×10min)
+    ! a note, no name to it: that you should watch yourself. The hand looks like Horace V.'s.
+[D18 09h] > (play ▶ 6×10min)
+    ! word about town: Cornelius P. betrayed a secret Edith had confided.
+[D18 10h] > (play ▶ 6×10min)
+[D18 11h] > (play ▶ 6×10min)
+[D18 12h] > (play ▶ 6×10min)
+[D18 13h] > (play ▶ 6×10min)
+[D18 14h] > (play ▶ 6×10min)
+[D18 15h] > (play ▶ 6×10min)
+[D18 16h] > (play ▶ 6×10min)
+[D18 17h] > (play ▶ 6×10min)
+[D18 18h] > (play ▶ 6×10min)
+[D18 19h] > (play ▶ 6×10min)
+[D18 20h] > (play ▶ 6×10min)
+[D18 21h] > (play ▶ 6×10min)
+[D18 22h] > (play ▶ 6×10min)
+[D18 23h] > (play ▶ 6×10min)
+    ! word about town: Whatever Wren P. intended toward Nan Y., the chance for it has slipped away.
+    ! word reaches you: Amos V. has cracked, and names Horace V. — with a hand in it themselves.
+[D19 00h] > (play ▶ 6×10min)
+[D19 01h] > (play ▶ 6×10min)
+    ! footsteps behind you in the dark, keeping your pace. When you turn, the lane is empty.
+[D19 02h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D19 03h] > (play ▶ 6×10min)
+[D19 04h] > (play ▶ 6×10min)
+[D19 05h] > (play ▶ 6×10min)
+[D19 06h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 19 Fri 12:30)
+[D19 13h] > (play ▶ 6×10min)
+[D19 14h] > (play ▶ 6×10min)
+[D19 15h] > (play ▶ 6×10min)
+[D19 16h] > (play ▶ 6×10min)
+[D19 17h] > (play ▶ 6×10min)
+[D19 18h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 19h] > (play ▶ 6×10min)
+[D19 20h] > (play ▶ 6×10min)
+[D19 21h] > (play ▶ 6×10min)
+[D19 22h] > (play ▶ 6×10min)
+[D19 23h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Florence will not forgive Wren P. — and has begun to talk.
+    ! word about town: Barnaby P. will not forgive Wren P. — and has begun to talk.
+    ! Winifred takes you aside: a hard week — could you lend £6? (lend winifred)
+[D20 00h] > (play ▶ 6×10min)
+[D20 01h] > (play ▶ 6×10min)
+[D20 02h] > (play ▶ 6×10min)
+    ! footsteps behind you in the dark, keeping your pace. When you turn, the lane is empty.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D20 03h] > (play ▶ 6×10min)
+[D20 04h] > (play ▶ 6×10min)
+[D20 05h] > (play ▶ 6×10min)
+[D20 06h] > (play ▶ 6×10min)
+[D20 07h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! you catch Ezra watching you — and looking away a beat too late.
+[D20 08h] > (play ▶ 6×10min)
+[D20 09h] > (play ▶ 6×10min)
+[D20 10h] > (play ▶ 6×10min)
+[D20 11h] > (play ▶ 6×10min)
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 20 Sat 17:50)
+[D20 18h] > (play ▶ 6×10min)
+[D20 19h] > (play ▶ 6×10min)
+[D20 20h] > (play ▶ 6×10min)
+[D20 21h] > (play ▶ 6×10min)
+[D20 22h] > (play ▶ 6×10min)
+[D20 23h] > (play ▶ 6×10min)
+    ! word about town: Florence will not forgive Wren P. — and has begun to talk.
+    ! Winifred takes you aside: a hard week — could you lend £9.5? (lend winifred)
+[D21 00h] > (play ▶ 6×10min)
+[D21 01h] > (play ▶ 6×10min)
+[D21 02h] > (play ▶ 6×10min)
+[D21 03h] > (play ▶ 6×10min)
+[D21 04h] > (play ▶ 6×10min)
+[D21 05h] > (play ▶ 6×10min)
+[D21 06h] > (play ▶ 6×10min)
+[D21 07h] > (play ▶ 6×10min)
+    ! you catch Ezra watching you — and looking away a beat too late.
+[D21 08h] > (play ▶ 6×10min)
+[D21 09h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D21 10h] > (play ▶ 6×10min)
+[D21 11h] > (play ▶ 6×10min)
+[D21 12h] > (play ▶ 6×10min)
+[D21 13h] > (play ▶ 6×10min)
+[D21 14h] > (play ▶ 6×10min)
+[D21 15h] > (play ▶ 6×10min)
+[D21 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 21 Sun 23:10)
+[D21 23h] > (play ▶ 6×10min)
+    ! Rent day: £8 to the tavern keeper. £1.0 left.
+    ! Nan H. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D22 00h] > (play ▶ 6×10min)
+[D22 01h] > (play ▶ 6×10min)
+    ! your shutter's been forced and your things disturbed — someone was inside while you slept out.
+[D22 02h] > (play ▶ 6×10min)
+[D22 03h] > (play ▶ 6×10min)
+[D22 04h] > (play ▶ 6×10min)
+[D22 05h] > (play ▶ 6×10min)
+[D22 06h] > (play ▶ 6×10min)
+[D22 07h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D22 08h] > (play ▶ 6×10min)
+[D22 09h] > (play ▶ 6×10min)
+[D22 10h] > (play ▶ 6×10min)
+[D22 11h] > (play ▶ 6×10min)
+[D22 12h] > (play ▶ 6×10min)
+[D22 13h] > (play ▶ 6×10min)
+[D22 14h] > (play ▶ 6×10min)
+[D22 15h] > (play ▶ 6×10min)
+[D22 16h] > (play ▶ 6×10min)
+[D22 17h] > (play ▶ 6×10min)
+[D22 18h] > (play ▶ 6×10min)
+[D22 19h] > (play ▶ 6×10min)
+[D22 20h] > (play ▶ 6×10min)
+[D22 21h] > (play ▶ 6×10min)
+[D22 22h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Amos B. will not forgive Wren D. — and has begun to talk.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 23 Tue 04:30)
+[D23 05h] > (play ▶ 6×10min)
+[D23 06h] > (play ▶ 6×10min)
+[D23 07h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D23 08h] > (play ▶ 6×10min)
+[D23 09h] > (play ▶ 6×10min)
+[D23 10h] > (play ▶ 6×10min)
+[D23 11h] > (play ▶ 6×10min)
+[D23 12h] > (play ▶ 6×10min)
+[D23 13h] > (play ▶ 6×10min)
+[D23 14h] > (play ▶ 6×10min)
+[D23 15h] > (play ▶ 6×10min)
+    ! word about town: Amos B. betrayed a secret Susannah B. had confided.
+[D23 16h] > (play ▶ 6×10min)
+    ! word about town: Silas Harrow was seen buying a paper of rat-bane at the store — an odd purchase, folk thought.
+[D23 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > (play ▶ 6×10min)
+[D23 19h] > (play ▶ 6×10min)
+[D23 20h] > (play ▶ 6×10min)
+[D23 21h] > (play ▶ 6×10min)
+[D23 22h] > (play ▶ 6×10min)
+[D23 23h] > (play ▶ 6×10min)
+    ! word about town: Humiliation sits ill with Amos B.; their eye keeps drifting to the Smithy.
+    ! word about town: Susannah F. takes Wren D. in hand over Susannah P. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Susannah F. takes Cordelia in hand over Ambrose S. — bound over and watched. The menace is checked before it could come to its worst.
+    ! You never helped Winifred. It is remembered.
+[D24 00h] > (play ▶ 6×10min)
+[D24 01h] > (play ▶ 6×10min)
+[D24 02h] > (play ▶ 6×10min)
+    ! word about town: the Tavern was WRECKED in the night — Rue is ruined for weeks. By whom, no one saw.
+    ! your livelihood's been wrecked in the night — ruinous, deliberate.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D24 03h] > (play ▶ 6×10min)
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 24 Wed 09:50)
+[D24 10h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D24 11h] > (play ▶ 6×10min)
+[D24 12h] > (play ▶ 6×10min)
+[D24 13h] > (play ▶ 6×10min)
+[D24 14h] > (play ▶ 6×10min)
+[D24 15h] > (play ▶ 6×10min)
+[D24 16h] > (play ▶ 6×10min)
+[D24 17h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! uneasy talk: There is worried talk about Cornelius P.: hard words thrown in public, and those who wish them well are uneasy.
+[D24 18h] > (play ▶ 6×10min)
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 19h] > (play ▶ 6×10min)
+[D24 20h] > (play ▶ 6×10min)
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Cornelius P. is ruined for weeks. By whom, no one saw.
+[D24 21h] > (play ▶ 6×10min)
+[D24 22h] > (play ▶ 6×10min)
+[D24 23h] > (play ▶ 6×10min)
+    ! You never helped Winifred. It is remembered.
+[D25 00h] > (play ▶ 6×10min)
+[D25 01h] > (play ▶ 6×10min)
+[D25 02h] > (play ▶ 6×10min)
+[D25 03h] > (play ▶ 6×10min)
+[D25 04h] > (play ▶ 6×10min)
+[D25 05h] > (play ▶ 6×10min)
+[D25 06h] > (play ▶ 6×10min)
+[D25 07h] > (play ▶ 6×10min)
+[D25 08h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 25 Thu 15:10)
+[D25 15h] > (play ▶ 6×10min)
+[D25 16h] > (play ▶ 6×10min)
+[D25 17h] > (play ▶ 6×10min)
+[D25 18h] > (play ▶ 6×10min)
+[D25 19h] > (play ▶ 6×10min)
+[D25 20h] > (play ▶ 6×10min)
+[D25 21h] > (play ▶ 6×10min)
+[D25 22h] > (play ▶ 6×10min)
+[D25 23h] > (play ▶ 6×10min)
+    ! word about town: Amos B. will not forgive Wren D. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Amos B.; their eye keeps drifting to the Smithy.
+    ! Nan H. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D26 00h] > (play ▶ 6×10min)
+[D26 01h] > (play ▶ 6×10min)
+[D26 02h] > (play ▶ 6×10min)
+[D26 03h] > (play ▶ 6×10min)
+[D26 04h] > (play ▶ 6×10min)
+[D26 05h] > (play ▶ 6×10min)
+[D26 06h] > (play ▶ 6×10min)
+[D26 07h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D26 08h] > (play ▶ 6×10min)
+[D26 09h] > (play ▶ 6×10min)
+[D26 10h] > (play ▶ 6×10min)
+[D26 11h] > (play ▶ 6×10min)
+[D26 12h] > (play ▶ 6×10min)
+[D26 13h] > (play ▶ 6×10min)
+[D26 14h] > (play ▶ 6×10min)
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 26 Fri 20:30)
+[D26 21h] > (play ▶ 6×10min)
+[D26 22h] > (play ▶ 6×10min)
+[D26 23h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Susannah F. takes Silas Y. in hand over Ambrose L. — bound over and watched. The menace is checked before it could come to its worst.
+[D27 00h] > (play ▶ 6×10min)
+[D27 01h] > (play ▶ 6×10min)
+[D27 02h] > (play ▶ 6×10min)
+    ! your shutter's been forced and your things disturbed — someone was inside while you slept out.
+[D27 03h] > (play ▶ 6×10min)
+[D27 04h] > (play ▶ 6×10min)
+[D27 05h] > (play ▶ 6×10min)
+[D27 06h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D27 07h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D27 08h] > (play ▶ 6×10min)
+[D27 09h] > (play ▶ 6×10min)
+[D27 10h] > (play ▶ 6×10min)
+[D27 11h] > (play ▶ 6×10min)
+[D27 12h] > (play ▶ 6×10min)
+[D27 13h] > (play ▶ 6×10min)
+[D27 14h] > (play ▶ 6×10min)
+[D27 15h] > (play ▶ 6×10min)
+[D27 16h] > (play ▶ 6×10min)
+[D27 17h] > (play ▶ 6×10min)
+[D27 18h] > (play ▶ 6×10min)
+[D27 19h] > (play ▶ 6×10min)
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Cornelius P. is ruined for weeks. By whom, no one saw.
+    ! word about town: Amos Vane has died in the night.
+    ! word about town:   Amos Vane's estate (£32.2204) passes to Opal T., Cornelius V., Horace V., Jasper, Opal V..
+    ! word about town: Amos V.'s estate has set kin against kin — Susannah P. will not soon forgive Opal T. for what the will left them.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 28 Sun 01:50)
+[D28 02h] > (play ▶ 6×10min)
+[D28 03h] > (play ▶ 6×10min)
+[D28 04h] > (play ▶ 6×10min)
+[D28 05h] > (play ▶ 6×10min)
+[D28 06h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D28 07h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D28 08h] > (play ▶ 6×10min)
+[D28 09h] > (play ▶ 6×10min)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D28 10h] > (play ▶ 6×10min)
+[D28 11h] > (play ▶ 6×10min)
+[D28 12h] > (play ▶ 6×10min)
+[D28 13h] > (play ▶ 6×10min)
+[D28 14h] > (play ▶ 6×10min)
+[D28 15h] > (play ▶ 6×10min)
+[D28 16h] > (play ▶ 6×10min)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > (play ▶ 6×10min)
+[D28 18h] > (play ▶ 6×10min)
+[D28 19h] > (play ▶ 6×10min)
+[D28 20h] > (play ▶ 6×10min)
+[D28 21h] > (play ▶ 6×10min)
+[D28 22h] > (play ▶ 6×10min)
+[D28 23h] > (play ▶ 6×10min)
+    ! word about town: Ambrose S. will not forgive Cordelia — and has begun to talk.
+    ! word about town: Amos B. will not forgive Wren D. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Amos B.; their eye keeps drifting to the Smithy.
+    ! word about town: Rue cannot make the rent; the room at the Tavern is let to another.
+    ! You cannot make the rent (£8 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+[D29 00h] > (play ▶ 6×10min)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: the Schoolhouse was WRECKED in the night — Ambrose L. is ruined for weeks. By whom, no one saw.
+    ! word about town: Cornelius V., 79 now, has taken ill and keeps to bed.
+    ! word about town: Wren D., 69 now, has taken ill and keeps to bed.
+    ! word about town: Horace L. has come to the valley. New face, new talk.
+    ! word about town: Horace L. has arrived in the valley — a stranger, lodging where the last life left off.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 29 Mon 07:10)
+[D29 07h] > (play ▶ 6×10min)
+[D29 08h] > (play ▶ 6×10min)
+[D29 09h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D29 10h] > (play ▶ 6×10min)
+[D29 11h] > (play ▶ 6×10min)
+[D29 12h] > (play ▶ 6×10min)
+[D29 13h] > (play ▶ 6×10min)
+[D29 14h] > (play ▶ 6×10min)
+[D29 15h] > (play ▶ 6×10min)
+[D29 16h] > (play ▶ 6×10min)
+[D29 17h] > (play ▶ 6×10min)
+[D29 18h] > (play ▶ 6×10min)
+[D29 19h] > (play ▶ 6×10min)
+[D29 20h] > (play ▶ 6×10min)
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Cornelius P. is ruined for weeks. By whom, no one saw.
+[D29 21h] > (play ▶ 6×10min)
+[D29 22h] > (play ▶ 6×10min)
+[D29 23h] > (play ▶ 6×10min)
+    ! word about town: Whatever Silas H. intended toward Cornelius P., the chance for it has slipped away.
+[D30 00h] > (play ▶ 6×10min)
+[D30 01h] > (play ▶ 6×10min)
+[D30 02h] > (play ▶ 6×10min)
+[D30 03h] > (play ▶ 6×10min)
+    ! word about town: Cornelius Vane has died in the night.
+[D30 04h] > (play ▶ 6×10min)
+[D30 05h] > (play ▶ 6×10min)
+[D30 06h] > (play ▶ 6×10min)
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+    ! Exhaustion took you — you dropped where you stood and lost 6 hours. (Day 30 Tue 12:30)
+[D30 13h] > (play ▶ 6×10min)
+[D30 14h] > (play ▶ 6×10min)
+[D30 15h] > (play ▶ 6×10min)
+[D30 16h] > (play ▶ 6×10min)
+[D30 17h] > (play ▶ 6×10min)
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > (play ▶ 6×10min)
+    ! Ezra is near your door again — the third time this week, and no reason for it.
+[D30 19h] > (play ▶ 6×10min)
+[D30 20h] > (play ▶ 6×10min)
+[D30 21h] > (play ▶ 6×10min)
+[D30 22h] > (play ▶ 6×10min)
+[D30 23h] > (play ▶ 6×10min)
+    ! Horace L. asks a kindness: carry a parcel to Amos B. when you can. (deliver amos b.)
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 31 Wed 00:10 (autumn) — the Tavern
+  energy 51%  hunger 0%  spirits 98%
+  £5.0; standing 19; trade: barkeep (17–22 at the Tavern) — DISMISSED
+  living in a room at the Tavern
+  rent £8 due in 5 day(s); ARREARS £8 — you sleep rough
+
+## town chronicle (events)
+  Day 14 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 15 Mon 00:00 [event] Barnaby P. will not forgive Wren P. — and has begun to talk.
+  Day 15 Mon 06:00 [event] Cornelius S., 79 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Barnaby H., 75 now, has taken ill and keeps to bed.
+  Day 15 Mon 06:00 [event] Winifred has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 15 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 16 Tue 00:00 [event] Ambrose S. will not forgive Cordelia — and has begun to talk.
+  Day 16 Tue 00:00 [event] Amos B. will not forgive Wren D. — and has begun to talk.
+  Day 16 Tue 00:00 [event] Susannah F. takes Wren P. in hand over Nan Y. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 16 Tue 04:00 [death] Cornelius Sedge has died in the night.
+  Day 16 Tue 04:00 [death]   Cornelius Sedge's estate (£42.6) passes to Ambrose S., Agnes.
+  Day 16 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 17 Wed 00:00 [event] Ambrose S. will not forgive Cordelia — and has begun to talk.
+  Day 17 Wed 00:00 [event] Barnaby P. will not forgive Wren P. — and has begun to talk.
+  Day 17 Wed 11:40 [betrayal] Mabel betrayed a secret Agnes had confided.
+  Day 17 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 18 Thu 00:00 [event] Barnaby P. will not forgive Lottie — and has begun to talk.
+  Day 18 Thu 00:00 [event] Amos B. will not forgive Wren D. — and has begun to talk.
+  Day 18 Thu 04:00 [death] Barnaby Harrow has died in the night.
+  Day 18 Thu 09:20 [betrayal] Cornelius P. betrayed a secret Edith had confided.
+  Day 19 Fri 00:00 [event] Whatever Wren P. intended toward Nan Y., the chance for it has slipped away.
+  Day 19 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 20 Sat 00:00 [event] Ambrose S. will not forgive Cordelia — and has begun to talk.
+  Day 20 Sat 00:00 [event] Florence will not forgive Wren P. — and has begun to talk.
+  Day 20 Sat 00:00 [event] Barnaby P. will not forgive Wren P. — and has begun to talk.
+  Day 20 Sat 12:00 [event] The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 21 Sun 00:00 [event] Florence will not forgive Wren P. — and has begun to talk.
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 23 Tue 00:00 [event] Ambrose S. will not forgive Cordelia — and has begun to talk.
+  Day 23 Tue 00:00 [event] Amos B. will not forgive Wren D. — and has begun to talk.
+  Day 23 Tue 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 23 Tue 16:00 [betrayal] Amos B. betrayed a secret Susannah B. had confided.
+  Day 23 Tue 16:30 [event] Silas Harrow was seen buying a paper of rat-bane at the store — an odd purchase, folk thought.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 00:00 [event] Humiliation sits ill with Amos B.; their eye keeps drifting to the Smithy.
+  Day 24 Wed 00:00 [event] Susannah F. takes Wren D. in hand over Susannah P. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 24 Wed 00:00 [event] Susannah F. takes Cordelia in hand over Ambrose S. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 25 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 26 Fri 00:00 [event] Amos B. will not forgive Wren D. — and has begun to talk.
+  Day 26 Fri 00:00 [event] Humiliation sits ill with Amos B.; their eye keeps drifting to the Smithy.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 27 Sat 00:00 [event] Ambrose S. will not forgive Cordelia — and has begun to talk.
+  Day 27 Sat 00:00 [event] Susannah F. takes Silas Y. in hand over Ambrose L. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 27 Sat 22:00 [death] Amos Vane has died in the night.
+  Day 27 Sat 22:00 [death]   Amos Vane's estate (£32.2204) passes to Opal T., Cornelius V., Horace V., Jasper, Opal V..
+  Day 27 Sat 22:00 [feud] Amos V.'s estate has set kin against kin — Susannah P. will not soon forgive Opal T. for what the will left them.
+  Day 28 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Ambrose S. will not forgive Cordelia — and has begun to talk.
+  Day 29 Mon 00:00 [event] Amos B. will not forgive Wren D. — and has begun to talk.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Amos B.; their eye keeps drifting to the Smithy.
+  Day 29 Mon 00:00 [event] Rue cannot make the rent; the room at the Tavern is let to another.
+  Day 29 Mon 06:00 [event] Cornelius V., 79 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Wren D., 69 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Horace L. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 30 Tue 00:00 [event] Whatever Silas H. intended toward Cornelius P., the chance for it has slipped away.
+  Day 30 Tue 04:00 [death] Cornelius Vane has died in the night.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
