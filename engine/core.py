@@ -9,6 +9,7 @@ else imports from here, so this file must not import from world/sim/rumor/
 goals/suspicion/mystery (keeps the graph acyclic).
 """
 
+import re
 from dataclasses import dataclass, field
 
 # ----------------------------------------------------------------------------
@@ -46,6 +47,15 @@ def phase_of(t):
 def clamp(x, lo=0.0, hi=1.0): return max(lo, min(hi, x))
 def clampi(x, lo=-100, hi=100): return max(lo, min(hi, x))
 def first(r):  return r.short or r.name.split()[0]
+
+
+# a short name like "Jasper W." ending a sentence leaves "Jasper W.." — keep one
+# stop (but never touch a real ellipsis). Applied where text reaches the player.
+_DOUBLE_STOP = re.compile(r"(?<=\b[A-Z])\.\.(?!\.)")
+
+
+def tidy(text):
+    return _DOUBLE_STOP.sub(".", text) if text else text
 
 
 # ----------------------------------------------------------------------------

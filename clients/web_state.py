@@ -22,7 +22,7 @@ from engine import (snapshot, keepsakes, farm, venues, decor, aspire, social,
                     notoriety, background)
 from .repl import (make_player, execute, advance, _present, _passersby, _pos,
                    _dist, JOBS)
-from engine.core import TICKS_PER_HOUR, TICKS_PER_DAY, minute_of
+from engine.core import TICKS_PER_HOUR, TICKS_PER_DAY, minute_of, tidy
 from engine import memoir
 
 # one running game, held here so JS stays stateless
@@ -314,7 +314,7 @@ def view(intro=False):
                 "from": o.travel_from, "to": o.location}
                for o in _passersby(sim, player)]
 
-    notices = list(sim.player_notices)
+    notices = [tidy(n) for n in sim.player_notices]
     sim.player_notices.clear()
 
     place = sim.town.places.get(player.location)
@@ -360,7 +360,7 @@ def view(intro=False):
         "menus": _menus(sim, player),
         "holdings": _holdings(sim, player),
         "notices": notices,
-        "log": [{"tick": t, "cat": c, "text": x}
+        "log": [{"tick": t, "cat": c, "text": tidy(x)}
                 for (t, c, x) in sim.log[-40:]],
     }
 

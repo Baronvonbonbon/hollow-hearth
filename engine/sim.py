@@ -16,7 +16,7 @@ Run:  python3 sim.py [seed] [days] [--mystery] [--prevent]
 
 import sys
 
-from .core import (Fact, Rel, LifeEvent, TRAITS, first, clamp, clampi, drama,
+from .core import (Fact, Rel, LifeEvent, TRAITS, first, tidy, clamp, clampi, drama,
                   day_of, weekday_of, hour_of, minute_of, is_night, stamp,
                   TICKS_PER_DAY, TICKS_PER_HOUR)
 from .tuning import Tuning, parse_overrides, describe
@@ -912,8 +912,9 @@ class Sim:
             share = r.wealth / len(heirs)
             for h in heirs:
                 h.wealth += share
-            self.chron("death", f"  {r.name}'s estate (£{r.wealth:g}) passes to "
-                                f"{', '.join(first(h) for h in heirs)}.")
+            self.chron("death", tidy(
+                f"  {r.name}'s estate (£{round(r.wealth, 1):g}) passes to "
+                f"{', '.join(first(h) for h in heirs)}."))
         self._contest_estate(r, heirs)       # 1.4b: a will can set kin against kin
         for o in self.residents:
             if o.alive and o.rel(r.rid).affinity > 30:

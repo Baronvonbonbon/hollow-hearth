@@ -25,6 +25,12 @@ and determinism check came back clean. **Found:**
 The re-run found F9 (`escalated` isn't saved) and F10: 74 of 88 closed cases
 collapsed before the player could solve them, and 1 was solved.
 
+**Round 2** (results in `fullpass/round2/`) fixed F6–F10. F10 was two bugs in
+`goals._resolve_place`. Theft and poisoning plans could never reach the
+victim's cottage, and a victim who stayed home couldn't be confronted. Crimes
+now take place in 43% of closed cases (up from 16%) and 5 were solved (up from
+1). A collapsed plan is now told as a near miss.
+
 ## Casual 100-day life (2026-07-07)
 
 Summary: [CASUAL-100.md](CASUAL-100.md) · transcript: `casual100.log` · town

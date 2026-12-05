@@ -1,0 +1,2113 @@
+# e08 — master a trade (baker's help)
+seed 308 · days 45 · job baker's help
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 06h] > go Bakery
+    you make your way to the Bakery.
+[D01 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £26.0 in your pocket.
+    ! word about town: Bad blood hardens: Prudence S. and Nan are enemies now.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Bad blood hardens: Josiah and Susannah Y. are enemies now.
+    ! word about town: Bad blood hardens: Barnaby T. and Nan are enemies now.
+[D01 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D01 11h] > go tavern
+    you make your way to the Tavern.
+[D01 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 13h] > eat
+    a hot meal (£1.5). Hunger 85%; £24.5 left.
+[D01 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Bad blood hardens: Florence L. and Susannah Y. are enemies now.
+    ! word about town: Bad blood hardens: Verity and Cordelia are enemies now.
+[D01 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+    ! word about town: Verity betrayed a secret Florence A. had confided.
+[D01 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 01h] > eat
+    a hot meal (£1.5). Hunger 86%; £23.0 left.
+[D02 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 06h] > go Bakery
+    you make your way to the Bakery.
+[D02 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £29.0 in your pocket.
+      overheard, from Reuben: “Josiah Bram quarrelled with Susannah Yarrow near the crossroads, at first light”
+    ! word about town: Susannah Yarrow has taken ill and keeps to bed.
+[D02 11h] > go tavern
+    you make your way to the Tavern.
+[D02 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 15h] > eat
+    a hot meal (£1.5). Hunger 81%; £27.5 left.
+[D02 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D03 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 04h] > eat
+    a hot meal (£1.5). Hunger 81%; £26.0 left.
+[D03 04h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D03 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 06h] > go Bakery
+    you make your way to the Bakery.
+[D03 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £32.0 in your pocket.
+      overheard, from Jasper: “Florence Ashby was seen arguing with a private shame near the millpond, Sunday night”
+[D03 11h] > go tavern
+    you make your way to the Tavern.
+[D03 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 16h] > eat
+    a hot meal (£1.5). Hunger 85%; £30.5 left.
+[D03 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 53%.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Wren betrayed a secret Florence T. had confided.
+[D04 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 02h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D04 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Susannah Yarrow has died in the night.
+    ! word about town:   Susannah Yarrow's estate (£54.2) passes to Edith, Verity.
+[D04 04h] > eat
+    a hot meal (£1.5). Hunger 85%; £29.0 left.
+[D04 05h] > go Bakery
+    you make your way to the Bakery.
+[D04 05h] > work
+    you work the baker's help's shift (6h) and earn £7.2. £36.2 in your pocket.
+[D04 11h] > go tavern
+    you make your way to the Tavern.
+[D04 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 17h] > eat
+    a hot meal (£1.5). Hunger 84%; £34.7 left.
+[D04 17h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 53%.
+[D05 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 05h] > eat
+    a hot meal (£1.5). Hunger 85%; £33.2 left.
+[D05 06h] > go Bakery
+    you make your way to the Bakery.
+[D05 06h] > work
+    you work the baker's help's shift (5h) and earn £6. £39.2 in your pocket.
+      overheard, from Reuben: “Prudence Dell had a bitter quarrel with Hattie Larch near the mill, at first light”
+      overheard, from Jasper: “Florence Thorn was seen walking with a private shame near Wren Rooke's cottage, some while ago”
+      you are TRUSTED at the baker's help's work now — better wages, and doors open a little wider.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 11h] > go tavern
+    you make your way to the Tavern.
+[D05 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 17h] > eat
+    a hot meal (£1.5). Hunger 88%; £37.7 left.
+[D05 18h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 56%.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D06 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 06h] > go Bakery
+    you make your way to the Bakery.
+[D06 06h] > go tavern
+    you make your way to the Tavern.
+[D06 06h] > eat
+    a hot meal (£1.5). Hunger 87%; £36.2 left.
+    ! word about town: Reuben betrayed a secret Josiah had confided.
+[D06 07h] > go Bakery
+    you make your way to the Bakery.
+[D06 07h] > work
+    you work the baker's help's shift (4h) and earn £6.5. £42.7 in your pocket.
+    ! word about town: Elias betrayed a secret Wren had confided.
+[D06 11h] > go tavern
+    you make your way to the Tavern.
+[D06 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D06 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 19h] > eat
+    a hot meal (£1.5). Hunger 86%; £41.2 left.
+[D06 19h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+[D07 22h] > eat
+    a hot meal (£1.5). Hunger 48%; £39.7 left.
+    ! word about town: Lottie T. betrayed a secret Susannah A. had confided.
+    ! word about town: Lottie R. betrayed a secret Lottie B. had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Amos betrayed a secret Verity had confided.
+    ! word about town: Wren betrayed a secret Elias had confided.
+[D07 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £31.7 left.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 02h] > eat
+    a hot meal (£1.5). Hunger 80%; £30.2 left.
+[D08 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 05h] > go Bakery
+    you make your way to the Bakery.
+[D08 05h] > work
+    you work the baker's help's shift (6h) and earn £9.7. £39.9 in your pocket.
+      overheard, from Reuben: “Josiah Bram has a secret: a private shame near the Tavern, some while ago”
+[D08 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Elias betrayed a secret Wren had confided.
+    ! word about town: Lottie M. betrayed a secret Clara had confided.
+[D08 19h] > go tavern
+    you make your way to the Tavern.
+[D08 19h] > eat
+    a hot meal (£1.5). Hunger 64%; £38.4 left.
+[D08 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Susannah A. will not forgive Lottie T. — and has begun to talk.
+    ! word about town: Wren will not forgive Elias — and has begun to talk.
+    ! word about town: Clara will not forgive Lottie M. — and has begun to talk.
+[D09 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 02h] > eat
+    a hot meal (£1.5). Hunger 88%; £36.9 left.
+[D09 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 06h] > go Bakery
+    you make your way to the Bakery.
+[D09 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £45.0 in your pocket.
+      overheard, from Jasper: “Elias Rooke has a secret: a private shame near Wren Rooke's cottage, Monday night”
+      overheard, from Jasper: “Elias Rooke was heard threatening Verity near the millpond, late one evening”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D09 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 20%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 19h] > go tavern
+    you make your way to the Tavern.
+[D09 19h] > eat
+    a hot meal (£1.5). Hunger 67%; £43.5 left.
+[D09 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah betrayed a secret Clara had confided.
+[D09 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara will not forgive Josiah — and has begun to talk.
+[D10 00h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D10 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 04h] > eat
+    a hot meal (£1.5). Hunger 84%; £42.0 left.
+[D10 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 06h] > go Bakery
+    you make your way to the Bakery.
+[D10 07h] > work
+    you work the baker's help's shift (4h) and earn £6.5. £48.5 in your pocket.
+[D10 11h] > go tavern
+    you make your way to the Tavern.
+[D10 11h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 27%.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > eat
+    a hot meal (£1.5). Hunger 75%; £47.0 left.
+[D10 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D10 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 05h] > eat
+    a hot meal (£1.5). Hunger 83%; £45.5 left.
+[D11 06h] > go Bakery
+    you make your way to the Bakery.
+[D11 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £53.6 in your pocket.
+      overheard, from Jasper: “Agnes Vane was heard threatening Rue near the crossroads, late one evening”
+[D11 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 31%.
+[D11 19h] > go tavern
+    you make your way to the Tavern.
+[D11 19h] > eat
+    a hot meal (£1.5). Hunger 78%; £52.1 left.
+[D11 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+[D12 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Florence Fenwick was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+[D12 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 06h] > eat
+    a hot meal (£1.5). Hunger 87%; £50.6 left.
+[D12 06h] > go Bakery
+    you make your way to the Bakery.
+[D12 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £58.7 in your pocket.
+      overheard, from Reuben: “Nan Rooke was seen arguing with Barnaby Thorn near the Church, some while ago”
+      overheard, from Jasper: “Verity Yarrow was heard threatening Agnes near the tavern's back room, late one evening”
+    ! word about town: Cornelius betrayed a secret Lottie B. had confided.
+[D12 11h] > sleep
+    you sleep 8 hour(s) rough, at the Bakery. Energy 100%, hunger 35%.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > go tavern
+    you make your way to the Tavern.
+[D12 19h] > eat
+    a hot meal (£1.5). Hunger 82%; £57.2 left.
+[D12 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 06h] > go Bakery
+    you make your way to the Bakery.
+[D13 06h] > work
+    you work the baker's help's shift (5h) and earn £8.1. £65.3 in your pocket.
+      overheard, from Jasper: “Lottie Thorn was seen arguing with Susannah A. near the tavern's back room, some while ago”
+      overheard, from Reuben: “Cordelia Pike was heard threatening Barnaby Thorn near the Church, to their face”
+      overheard, from Jasper: “Wren Rooke has a secret: a private shame near the old bridge, late one evening”
+      you have MASTERED the baker's help's trade — the wage of it, and everything the work lets you see.
+    ! word about town: Bad blood hardens: Florence F. and Lottie B. are enemies now.
+    ! uneasy talk: There is worried talk about Lottie B.: hard words thrown in public, and those who wish them well are uneasy.
+    ! word about town: Clara betrayed a secret Lottie M. had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 11h] > go tavern
+    you make your way to the Tavern.
+[D13 11h] > eat
+    a hot meal (£1.5). Hunger 69%; £63.8 left.
+[D13 12h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 38%.
+[D13 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £62.3 left.
+[D13 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! uneasy talk: Lottie B. has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D14 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 06h] > go Bakery
+    you make your way to the Bakery.
+[D14 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £72.5 in your pocket.
+[D14 11h] > go tavern
+    you make your way to the Tavern.
+[D14 12h] > eat
+    a hot meal (£1.5). Hunger 73%; £71.0 left.
+[D14 12h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 41%.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 22h] > eat
+    a hot meal (£1.5). Hunger 81%; £69.5 left.
+[D14 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Lottie M. will not forgive Clara — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £61.5 left.
+[D15 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Fear settles over the village: doors are barred early, and no one walks alone after dark.
+    ! THE CASE IS OPEN — Lottie B. has not been seen for days; the village is uneasy. The town wants answers. (casebook, board, ask <name> about <name>, search <place>)
+    ! ✦ 'The Case That Haunts Me' — you a case touches you.
+    ! ✦ Folk are saying you've the makings of it — 'The Case That Haunts Me'. Set your heart on it? (aspire case)
+[D15 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 05h] > go Bakery
+    you make your way to the Bakery.
+[D15 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £73.7 in your pocket.
+      overheard, from Reuben: “Barnaby Rooke was heard threatening Edith T. near the churchyard, late one evening”
+    ! word about town: Josiah, 80 now, has taken ill and keeps to bed.
+    ! word about town: Hattie L., 80 now, has taken ill and keeps to bed.
+    ! word about town: Edith, 82 now, has taken ill and keeps to bed.
+    ! word about town: Nan, 68 now, has taken ill and keeps to bed.
+    ! word about town: Mabel has come to the valley. New face, new talk.
+    ! word about town: Mabel has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 11h] > go tavern
+    you make your way to the Tavern.
+[D15 11h] > eat
+    a hot meal (£1.5). Hunger 81%; £72.2 left.
+[D15 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 13h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 41%.
+[D15 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 23h] > eat
+    a hot meal (£1.5). Hunger 81%; £70.7 left.
+[D16 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Josiah Bram has died in the night.
+    ! word about town:   Josiah Bram's estate (£31.2807) passes to Clara.
+[D16 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 06h] > go Bakery
+    you make your way to the Bakery.
+[D16 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £80.9 in your pocket.
+      overheard, from Reuben: “Jasper Thorn has a secret: a private shame near the Bakery, some while ago”
+    ! word about town: Reuben betrayed a secret Jasper had confided.
+    ! word about town: The village gathers at the Churchyard to grieve for Lottie B., and to trade fearful whispers.
+[D16 11h] > go tavern
+    you make your way to the Tavern.
+[D16 11h] > eat
+    a hot meal (£1.5). Hunger 84%; £79.4 left.
+[D16 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 45%.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 00h] > eat
+    a hot meal (£1.5). Hunger 85%; £77.9 left.
+[D17 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Hattie Larch has died in the night.
+    ! word about town:   Hattie Larch's estate (£41) passes to Florence L.
+[D17 04h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D17 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 06h] > go Bakery
+    you make your way to the Bakery.
+[D17 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £88.1 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Nan Rooke near the Church, late one evening”
+      overheard, from Reuben: “Barnaby T. has broken: says Prudence S. has been moving against Nan, and that they had a hand in covering it.”
+[D17 11h] > go tavern
+    you make your way to the Tavern.
+[D17 12h] > eat
+    a hot meal (£1.5). Hunger 88%; £86.6 left.
+[D17 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 14h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+    ! word about town: Lottie M. betrayed a secret Agnes had confided.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 22h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Jasper will not forgive Reuben — and has begun to talk.
+[D18 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 02h] > eat
+    a hot meal (£1.5). Hunger 80%; £85.1 left.
+[D18 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 05h] > go Bakery
+    you make your way to the Bakery.
+[D18 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £97.3 in your pocket.
+      overheard, from Reuben: “Clara Bram came to blows with Verity Yarrow near the Market Square, after dark”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D18 11h] > go tavern
+    you make your way to the Tavern.
+[D18 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 13h] > eat
+    a hot meal (£1.5). Hunger 88%; £95.8 left.
+[D18 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 15h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+[D18 23h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 01h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D19 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 03h] > eat
+    a hot meal (£1.5). Hunger 80%; £94.3 left.
+[D19 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 06h] > go Bakery
+    you make your way to the Bakery.
+[D19 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £104.5 in your pocket.
+      overheard, from Reuben: “Edith Thorn has a secret: a private shame near the old bridge, once”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Reuben betrayed a secret Edith T. had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D19 11h] > go tavern
+    you make your way to the Tavern.
+[D19 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 15h] > eat
+    a hot meal (£1.5). Hunger 83%; £103.0 left.
+[D19 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 52%.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Elias betrayed a secret Josiah R. had confided.
+    ! word about town: Agnes will not forgive Lottie M. — and has begun to talk.
+[D20 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 04h] > eat
+    a hot meal (£1.5). Hunger 84%; £101.5 left.
+[D20 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 06h] > go Bakery
+    you make your way to the Bakery.
+[D20 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £111.7 in your pocket.
+      overheard, from Reuben: “Cordelia Pike has a secret: a private shame near the Tavern, once”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Reuben betrayed a secret Cordelia had confided.
+[D20 11h] > go tavern
+    you make your way to the Tavern.
+[D20 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £110.2 left.
+[D20 16h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+[D21 00h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 04h] > eat
+    a hot meal (£1.5). Hunger 87%; £108.7 left.
+[D21 05h] > go Bakery
+    you make your way to the Bakery.
+[D21 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £120.9 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D21 11h] > go tavern
+    you make your way to the Tavern.
+[D21 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D21 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > eat
+    a hot meal (£1.5). Hunger 87%; £119.4 left.
+[D21 17h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 55%.
+    ! Rent day: £8 to the tavern keeper. £111.4 left.
+[D22 01h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 03h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 05h] > eat
+    a hot meal (£1.5). Hunger 87%; £109.9 left.
+[D22 06h] > go Bakery
+    you make your way to the Bakery.
+[D22 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £120.1 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Clara near the tavern's back room, late one evening”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: Market day! The square fills with stalls and gossip.
+    ! word about town: Clara betrayed a secret Josiah had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D22 11h] > go tavern
+    you make your way to the Tavern.
+[D22 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D22 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 17h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+    ! word about town: Prudence D. takes Verity in hand over Cordelia — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: The trail has gone cold; the town speaks of it only in low voices now.
+[D23 01h] > eat
+    a hot meal (£1.5). Hunger 59%; £118.6 left.
+[D23 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 06h] > go Bakery
+    you make your way to the Bakery.
+[D23 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £128.8 in your pocket.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D23 11h] > go tavern
+    you make your way to the Tavern.
+[D23 11h] > eat
+    a hot meal (£1.5). Hunger 70%; £127.3 left.
+[D23 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 18h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 14%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+[D24 02h] > eat
+    a hot meal (£1.5). Hunger 62%; £125.8 left.
+[D24 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 06h] > go Bakery
+    you make your way to the Bakery.
+[D24 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £136.0 in your pocket.
+      overheard, from Reuben: “Prudence Sedge came to blows with Agnes Vane near the crossroads, late one evening”
+    ! word about town: Elias betrayed a secret Josiah R. had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D24 11h] > go tavern
+    you make your way to the Tavern.
+[D24 11h] > eat
+    a hot meal (£1.5). Hunger 73%; £134.5 left.
+[D24 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 18h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 18%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Josiah R. betrayed a secret Wren had confided.
+    ! word about town: Prudence S. and Cordelia danced every dance at the dance; the town noted it.
+    ! word about town: Wren will not forgive Josiah R. — and has begun to talk.
+[D25 02h] > eat
+    a hot meal (£1.5). Hunger 66%; £133.0 left.
+[D25 02h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 06h] > go Bakery
+    you make your way to the Bakery.
+[D25 07h] > work
+    you work the baker's help's shift (4h) and earn £8.2. £141.2 in your pocket.
+[D25 11h] > go tavern
+    you make your way to the Tavern.
+[D25 11h] > eat
+    a hot meal (£1.5). Hunger 81%; £139.7 left.
+[D25 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 19h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Reuben betrayed a secret Cordelia had confided.
+    ! word about town: the Fields was WRECKED in the night — Agnes is ruined for weeks. By whom, no one saw.
+    ! word about town: Nan Rooke's cottage was WRECKED in the night — Nan is ruined for weeks. By whom, no one saw.
+[D26 03h] > eat
+    a hot meal (£1.5). Hunger 66%; £138.2 left.
+[D26 04h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 06h] > go Bakery
+    you make your way to the Bakery.
+[D26 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £148.4 in your pocket.
+      overheard, from Reuben: “Cordelia Pike has a secret: a private shame near the Market Square, some while ago”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D26 11h] > go tavern
+    you make your way to the Tavern.
+[D26 11h] > eat
+    a hot meal (£1.5). Hunger 84%; £146.9 left.
+[D26 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 20h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 21%.
+    ! word about town: Edith and Cordelia are to be married!
+[D27 04h] > eat
+    a hot meal (£1.5). Hunger 69%; £145.4 left.
+[D27 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 06h] > go Bakery
+    you make your way to the Bakery.
+[D27 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £155.6 in your pocket.
+      overheard, from Reuben: “Susannah A. has broken: says Nan has been moving against Barnaby T., and that they had a hand in covering it.”
+[D27 11h] > go tavern
+    you make your way to the Tavern.
+[D27 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara betrayed a secret Agnes had confided.
+[D27 13h] > eat
+    a hot meal (£1.5). Hunger 80%; £154.1 left.
+[D27 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 20h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 25%.
+    ! word about town: Agnes will not forgive Clara — and has begun to talk.
+[D28 04h] > eat
+    a hot meal (£1.5). Hunger 73%; £152.6 left.
+[D28 04h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 06h] > go Bakery
+    you make your way to the Bakery.
+[D28 07h] > work
+    you work the baker's help's shift (4h) and earn £8.2. £160.8 in your pocket.
+[D28 11h] > go tavern
+    you make your way to the Tavern.
+[D28 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 13h] > eat
+    a hot meal (£1.5). Hunger 88%; £159.3 left.
+[D28 13h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 21h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 24%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! Rent day: £8 to the tavern keeper. £151.3 left.
+[D29 05h] > eat
+    a hot meal (£1.5). Hunger 72%; £149.8 left.
+    ! word about town: Florence L., 72 now, has taken ill and keeps to bed.
+    ! word about town: Edith, 83 now, has taken ill and keeps to bed.
+    ! word about town: Lottie T. has come of age — a child of the valley no longer.
+    ! word about town: Edith T. has come of age — a child of the valley no longer.
+    ! word about town: Thaddeus has come to the valley. New face, new talk.
+    ! word about town: Thaddeus has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 06h] > go Bakery
+    you make your way to the Bakery.
+[D29 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £160.0 in your pocket.
+      overheard, from Reuben: “Florence Ashby came to blows with Verity Yarrow near the crossroads, at first light”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D29 11h] > go tavern
+    you make your way to the Tavern.
+[D29 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 15h] > eat
+    a hot meal (£1.5). Hunger 84%; £158.5 left.
+[D29 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 32%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Agnes Vane has died in the night.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+    ! word about town: Florence Larch has died in the night.
+[D30 05h] > eat
+    a hot meal (£1.5). Hunger 80%; £157.0 left.
+[D30 05h] > go Bakery
+    you make your way to the Bakery.
+[D30 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £169.2 in your pocket.
+      overheard, from Reuben: “Amos Ashby came to blows with Jasper near the tavern's back room, late one evening”
+      overheard, from Reuben: “Hattie Rooke was heard threatening Verity Yarrow near the Tavern, after dark”
+[D30 11h] > go tavern
+    you make your way to the Tavern.
+[D30 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 15h] > eat
+    a hot meal (£1.5). Hunger 87%; £167.7 left.
+[D30 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 36%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Tavern.
+[D31 05h] > eat
+    a hot meal (£1.5). Hunger 84%; £166.2 left.
+[D31 05h] > go Bakery
+    you make your way to the Bakery.
+[D31 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £176.4 in your pocket.
+      overheard, from Reuben: “Verity Yarrow was heard threatening Josiah R. near the tavern's back room, late one evening”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D31 11h] > go tavern
+    you make your way to the Tavern.
+[D31 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Susannah Ashby was seen buying a heavy iron cudgel at the store — an odd purchase, folk thought.
+[D31 17h] > eat
+    a hot meal (£1.5). Hunger 87%; £174.9 left.
+[D31 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Elias and Lottie R. danced every dance at the dance; the town noted it.
+[D31 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 21h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 39%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: the Church was WRECKED in the night — Barnaby T. is ruined for weeks. By whom, no one saw.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Cordelia is ruined for weeks. By whom, no one saw.
+[D32 05h] > eat
+    a hot meal (£1.5). Hunger 87%; £173.4 left.
+[D32 06h] > go Bakery
+    you make your way to the Bakery.
+[D32 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £183.6 in your pocket.
+    ! uneasy talk: There is worried talk about Barnaby T.: hard words thrown in public, and those who wish them well are uneasy.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D32 11h] > go tavern
+    you make your way to the Tavern.
+[D32 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara betrayed a secret Agnes had confided.
+[D32 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Lottie M. betrayed a secret Agnes had confided.
+[D32 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 19h] > eat
+    a hot meal (£1.5). Hunger 83%; £182.1 left.
+[D32 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Elias betrayed a secret Josiah R. had confided.
+[D32 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 47%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Humiliation sits ill with Jasper; their eye keeps drifting to the Bakery.
+[D33 05h] > go Bakery
+    you make your way to the Bakery.
+[D33 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £194.3 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D33 11h] > go tavern
+    you make your way to the Tavern.
+[D33 11h] > eat
+    a hot meal (£1.5). Hunger 70%; £192.8 left.
+[D33 11h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D33 11h] > aspire unsuspected
+    you set your heart on it — The One They Never Suspected: There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+[D33 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 13h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (0/3)  — Grow skilled at the work of a life.
+          · reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D33 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 15h] > praise mabel
+    you put in a good word for Mabel where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Lottie M. betrayed a secret Agnes had confided.
+[D33 17h] > chat barnaby r. about life
+    Barnaby R. talks easily of themselves: Barnaby Rooke, 63, newcomer; by nature curious, solitary; keeps with the Market. What they want, if you ask: a quiet corner to call their own.
+[D33 18h] > chat mabel about friends
+    Mabel counts as friends: Hattie R., Agnes, Lottie M., Florence F., Florence T., Wren, Cordelia, Amos, Prudence S., Prudence D., Barnaby T., Clara, Reuben, Lottie R., Florence L., Edith, Agnes T., Lottie T., Florence A., Elias, Edith T., Josiah R.
+[D33 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence S. betrayed a secret Hattie R. had confided.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D33 20h] > eat
+    a hot meal (£1.5). Hunger 82%; £191.3 left.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+[D33 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Florence F. betrayed a secret Edith had confided.
+[D33 23h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 51%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Hattie R. will not forgive Prudence S. — and has begun to talk.
+    ! word about town: Prudence D. takes Barnaby T. in hand over Susannah A. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Mabel asks a kindness: carry a parcel to Jasper when you can. (deliver jasper)
+[D34 05h] > go Bakery
+    you make your way to the Bakery.
+[D34 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £203.5 in your pocket.
+      overheard, from Reuben: “Florence Thorn was heard threatening Barnaby Thorn near the General Store, Sunday night”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D34 11h] > go tavern
+    you make your way to the Tavern.
+[D34 11h] > eat
+    a hot meal (£1.5). Hunger 74%; £202.0 left.
+[D34 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D34 14h] > chat elias about family
+    Elias speaks of their own: family — Florence T.; family — Wren; family — Josiah R.
+    ! word about town: Elias betrayed a secret Florence T. had confided.
+[D34 14h] > chat prudence s. about life
+    Prudence S. talks easily of themselves: Prudence Sedge, 33, old family; by nature warm, gossipy; keeps with the Church. What they want, if you ask: a family of their own.
+[D34 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 17h] > praise cordelia
+    you put in a good word for Cordelia where it will be heard. Their standing rises, and they know whom to thank.
+[D34 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 21h] > eat
+    a hot meal (£1.5). Hunger 86%; £200.5 left.
+[D34 21h] > chat hattie r. about family
+    Hattie R. speaks of their own: family — Barnaby R.; family — Wren.
+[D34 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 56%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! Barnaby R. asks a kindness: carry a parcel to Cordelia when you can. (deliver cordelia)
+[D35 05h] > go Bakery
+    you make your way to the Bakery.
+[D35 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £212.7 in your pocket.
+[D35 11h] > go tavern
+    you make your way to the Tavern.
+[D35 11h] > eat
+    a hot meal (£1.5). Hunger 79%; £211.2 left.
+[D35 12h] > chat edith t. about friends
+    Edith T. counts as friends: Hattie R., Jasper, Florence F., Florence T., Wren, Cordelia, Barnaby T., Lottie R., Edith, Agnes T., Lottie T., Silas, Florence A., Elias, Josiah R., Mabel.
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D35 12h] > chat cordelia about work
+    Cordelia is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D35 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D35 15h] > praise cordelia
+    you put in a good word for Cordelia where it will be heard. Their standing rises, and they know whom to thank.
+[D35 17h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D35 17h] > chat jasper about friends
+    Jasper counts as friends: Hattie R., Prudence S., Prudence D., Clara, Josiah, Lottie R., Florence L., Edith, Florence A., Elias, Edith T.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D35 17h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (1/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D35 17h] > praise amos
+    you put in a good word for Amos where it will be heard. Their standing rises, and they know whom to thank.
+[D35 19h] > favors
+    ASKED OF YOU
+      carry Mabel's parcel to Jasper (by day 37)
+      carry Barnaby R.'s parcel to Cordelia (by day 38)
+[D35 19h] > chat barnaby r. about friends
+    Barnaby R. counts as friends: Cornelius, Susannah A., Florence F., Prudence S., Lottie R., Verity, Agnes T., Silas, Elias, Josiah R.
+[D35 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence S. betrayed a secret Hattie R. had confided.
+[D35 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 12%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Agnes T.; their eye keeps drifting to the Bakery.
+    ! Rent day: £8 to the tavern keeper. £203.2 left.
+[D36 05h] > go Bakery
+    you make your way to the Bakery.
+[D36 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £215.4 in your pocket.
+      overheard, from Reuben: “Verity Yarrow came to blows with Prudence D. near the mill, late one evening”
+      overheard, from Reuben: “Clara Bram was heard threatening Nan Rooke near the old bridge, to their face”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D36 11h] > go tavern
+    you make your way to the Tavern.
+[D36 11h] > eat
+    a hot meal (£1.5). Hunger 48%; £213.9 left.
+[D36 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 13h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (1/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D36 13h] > chat cordelia about friends
+    Cordelia counts as friends: Hattie R., Agnes, Cornelius, Lottie M., Susannah A., Florence F., Prudence S., Prudence D., Barnaby T., Clara, Lottie B., Josiah, Lottie R., Florence L., Hattie L., Nan, Agnes T., Lottie T., Silas, Florence A., Elias, Edith T., Josiah R., Mabel.
+[D36 14h] > eat
+    a hot meal (£1.5). Hunger 86%; £212.4 left.
+[D36 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D36 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 18h] > praise reuben
+    you put in a good word for Reuben where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Amos betrayed a secret Susannah A. had confided.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Reuben is ruined for weeks. By whom, no one saw.
+[D36 20h] > chat lottie t. about life
+    Lottie T. talks easily of themselves: Lottie Thorn, 16, old family; by nature secretive, cheerful. What they want, if you ask: a family of their own.
+[D36 21h] > chat jasper about friends
+    Jasper counts as friends: Hattie R., Prudence S., Prudence D., Clara, Josiah, Lottie R., Florence L., Edith, Florence A., Elias, Edith T., Josiah R.
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+[D36 21h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 27%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Whatever Susannah A. intended toward Barnaby T., the chance for it has slipped away.
+    ! word about town: Susannah A. will not forgive Amos — and has begun to talk.
+    ! word about town: The dread over Barnaby T. lifts; whatever Susannah A. meant by them never came to pass.
+    ! It comes out in the telling: Susannah A. bought a heavy iron cudgel and had words with Barnaby T. in front of folk. Whatever was meant for Barnaby T. never found its moment. A near thing.
+[D37 05h] > go Bakery
+    you make your way to the Bakery.
+[D37 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £222.6 in your pocket.
+      overheard, from Reuben: “Barnaby Thorn had a bitter quarrel with Florence T. near the tavern's back room, some while ago”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D37 11h] > go tavern
+    you make your way to the Tavern.
+[D37 11h] > eat
+    a hot meal (£1.5). Hunger 54%; £221.1 left.
+[D37 11h] > letters
+    No letters yet. Folk write to those they've come to trust.
+[D37 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 13h] > chat cordelia about work
+    Cordelia is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D37 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £219.6 left.
+[D37 16h] > chat cordelia about past
+    Cordelia waves it away. “Old stories, for old friends.”
+[D37 17h] > chat cornelius about family
+    Cornelius speaks of their own: family — Prudence D.
+[D37 17h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D37 17h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (1/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D37 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D37 19h] > chat reuben about family
+    Reuben speaks of their own: partner — Clara; family — Edith T.
+[D37 20h] > chat lottie t. about life
+    Lottie T. talks easily of themselves: Lottie Thorn, 16, old family; by nature secretive, cheerful. What they want, if you ask: a family of their own.
+[D37 20h] > praise thaddeus
+    you put in a good word for Thaddeus where it will be heard. Their standing rises, and they know whom to thank.
+[D37 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 32%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Hattie R. will not forgive Prudence S. — and has begun to talk.
+    ! word about town: Humiliation sits ill with Hattie R.; their eye keeps drifting to the General Store.
+    ! You never helped Mabel. It is remembered.
+[D38 05h] > go Bakery
+    you make your way to the Bakery.
+[D38 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £231.8 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D38 11h] > go tavern
+    you make your way to the Tavern.
+[D38 12h] > eat
+    a hot meal (£1.5). Hunger 55%; £230.3 left.
+[D38 12h] > chat cordelia about friends
+    Cordelia counts as friends: Hattie R., Agnes, Cornelius, Lottie M., Susannah A., Florence F., Prudence S., Prudence D., Barnaby T., Clara, Lottie B., Josiah, Lottie R., Florence L., Hattie L., Nan, Agnes T., Lottie T., Silas, Florence A., Elias, Edith T., Josiah R., Mabel.
+[D38 13h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (1/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          · master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D38 13h] > aspire self
+    you set your heart on it — A Life Worth Remembering: Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+[D38 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 15h] > chat edith t. about friends
+    Edith T. counts as friends: Hattie R., Jasper, Florence F., Florence T., Wren, Cordelia, Barnaby T., Lottie R., Edith, Agnes T., Lottie T., Silas, Florence A., Elias, Josiah R., Mabel.
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+[D38 15h] > status
+    Day 38 Wed 15:30 (autumn) — the Tavern
+      energy 59%  hunger 43%  spirits 34%
+      £230.3; standing 41; trade: master baker's help (05–11 at the Bakery)
+      living in a room at the Tavern
+      rent £8 due in 5 day(s)
+      known as: Master of the Trade
+[D38 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D38 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 17h] > eat
+    a hot meal (£1.5). Hunger 84%; £228.8 left.
+[D38 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D38 20h] > praise josiah r.
+    you put in a good word for Josiah R. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Lottie T. and Hattie R. danced every dance at the dance; the town noted it.
+    ! word about town: Lottie R. and Edith danced every dance at the dance; the town noted it.
+[D38 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! You never helped Barnaby R. It is remembered.
+[D39 05h] > go Bakery
+    you make your way to the Bakery.
+[D39 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £241.0 in your pocket.
+      overheard, from Jasper: “Lottie Rooke was heard threatening Edith Yarrow near the churchyard, to their face”
+[D39 11h] > go tavern
+    you make your way to the Tavern.
+[D39 11h] > eat
+    a hot meal (£1.5). Hunger 63%; £239.5 left.
+[D39 11h] > chat josiah r. about friends
+    Josiah R. counts as friends: Hattie R., Jasper, Cornelius, Lottie M., Susannah A., Florence F., Barnaby R., Cordelia, Amos, Prudence S., Prudence D., Barnaby T., Clara, Reuben, Josiah, Lottie R., Florence L., Hattie L., Edith, Agnes T., Lottie T., Silas, Florence A., Edith T., Mabel, Thaddeus.
+[D39 12h] > chat elias about work
+    Elias is child — the days keep themselves.
+[D39 12h] > praise edith
+    you put in a good word for Edith where it will be heard. Their standing rises, and they know whom to thank.
+[D39 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 16h] > chat amos about friends
+    Amos counts as friends: Hattie R., Cornelius, Prudence S., Prudence D., Barnaby T., Clara, Josiah, Lottie R., Hattie L., Edith, Nan, Agnes T., Lottie T., Elias, Edith T., Josiah R., Mabel.
+[D39 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 19h] > eat
+    a hot meal (£1.5). Hunger 81%; £238.0 left.
+[D39 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D39 19h] > chat clara about work
+    Clara is farmer at the Fields, 06:00–18:00 most days.
+[D39 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 44%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Florence T. is ruined for weeks. By whom, no one saw.
+    ! Reuben takes you aside: a hard week — could you lend £5.6? (lend reuben)
+[D40 05h] > go Bakery
+    you make your way to the Bakery.
+[D40 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £250.2 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D40 11h] > go tavern
+    you make your way to the Tavern.
+[D40 11h] > eat
+    a hot meal (£1.5). Hunger 67%; £248.7 left.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D40 12h] > go square
+    you make your way to the Market Square.
+[D40 12h] > compete
+    You throw yourself into the harvest-home contest — and win! The square cheers; folk think the better of you.
+    ! word about town: Rue carried the day at the harvest-home contest.
+[D40 14h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 18h] > go tavern
+    you make your way to the Tavern.
+[D40 18h] > praise edith t.
+    you put in a good word for Edith T. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D40 20h] > eat
+    a hot meal (£1.5). Hunger 82%; £247.2 left.
+[D40 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D40 21h] > chat hattie r. about family
+    Hattie R. speaks of their own: family — Barnaby R.; family — Wren.
+[D40 21h] > aspire memory
+    you set your heart on it — Keeper of the Valley's Memory: Learn the old tales — and lay to rest the griefs beneath them.
+[D40 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 23h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Prudence D. takes Cordelia in hand over Lottie R. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Hattie R. asks a kindness: carry a parcel to Mabel when you can. (deliver mabel)
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D41 05h] > go Bakery
+    you make your way to the Bakery.
+[D41 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £259.4 in your pocket.
+      overheard, from Jasper: “Silas Ashby was heard threatening Cordelia Pike near the churchyard, by an unsigned note”
+      overheard, from Reuben: “Thaddeus Fenwick came to blows with Agnes Vane near the churchyard, late one evening”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D41 11h] > go tavern
+    you make your way to the Tavern.
+[D41 11h] > eat
+    a hot meal (£1.5). Hunger 71%; £257.9 left.
+[D41 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D41 14h] > praise lottie t.
+    you put in a good word for Lottie T. where it will be heard. Their standing rises, and they know whom to thank.
+[D41 16h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      AN ACQUAINTANCE — a face you know
+          Cordelia
+[D41 16h] > chat horace about friends
+    Horace keeps mostly to themselves.
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D41 16h] > chat cordelia about work
+    Cordelia is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D41 17h] > praise cordelia
+    you put in a good word for Cordelia where it will be heard. Their standing rises, and they know whom to thank.
+[D41 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D41 21h] > eat
+    a hot meal (£1.5). Hunger 83%; £256.4 left.
+[D41 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D41 21h] > praise barnaby r.
+    you put in a good word for Barnaby R. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Prudence Sedge was seen buying a heavy iron cudgel at the store — an odd purchase, folk thought.
+[D41 23h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 52%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! Prudence D. stops you, hard-eyed: what takes you prowling about Nan's place, with everyone on edge? A stranger seen where trouble is brewing is the first the town will blame if it comes. Mind how it looks.
+[D42 05h] > go Bakery
+    you make your way to the Bakery.
+[D42 06h] > work
+    you work the baker's help's shift (5h) and earn £10.2. £266.6 in your pocket.
+    ! word about town: Amos betrayed a secret Verity had confided.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D42 11h] > go tavern
+    you make your way to the Tavern.
+[D42 11h] > eat
+    a hot meal (£1.5). Hunger 78%; £265.1 left.
+[D42 11h] > chat horace about past
+    Horace waves it away. “Old stories, for old friends.”
+[D42 12h] > chat josiah r. about family
+    Josiah R. speaks of their own: family — Florence T.; family — Wren; family — Elias.
+    ! word about town: Elias betrayed a secret Florence T. had confided.
+[D42 12h] > praise cordelia
+    you put in a good word for Cordelia where it will be heard. Their standing rises, and they know whom to thank.
+[D42 14h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D42 14h] > chat cordelia about family
+    Cordelia speaks of their own: partner — Edith.
+[D42 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D42 17h] > praise prudence s.
+    you put in a good word for Prudence S. where it will be heard. Their standing rises, and they know whom to thank.
+[D42 19h] > chat elias about past
+    Elias waves it away. “Old stories, for old friends.”
+[D42 19h] > chat lottie r. about family
+    Lottie R. has no kin in the valley to speak of.
+[D42 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Elias betrayed a secret Florence T. had confided.
+    ! uneasy talk: There is worried talk about Nan: hard words thrown in public, and those who wish them well are uneasy.
+[D42 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 9%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Lottie M.; their eye keeps drifting to the Mill.
+    ! Rent day: £8 to the tavern keeper. £257.1 left.
+[D43 05h] > go Bakery
+    you make your way to the Bakery.
+[D43 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £269.3 in your pocket.
+    ! word about town: Edith, 84 now, has taken ill and keeps to bed.
+    ! word about town: Jasper M. has come to the valley. New face, new talk.
+    ! word about town: Jasper M. has arrived in the valley — a stranger, lodging where the last life left off.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D43 11h] > go tavern
+    you make your way to the Tavern.
+[D43 11h] > eat
+    a hot meal (£1.5). Hunger 48%; £267.8 left.
+[D43 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D43 14h] > chat josiah r. about family
+    Josiah R. speaks of their own: family — Florence T.; family — Wren; family — Elias.
+[D43 14h] > eat
+    a hot meal (£1.5). Hunger 86%; £266.3 left.
+[D43 15h] > aspire line
+    you set your heart on it — A Family Line: Raise up children, and a name the valley will remember.
+[D43 15h] > chat cordelia about friends
+    Cordelia counts as friends: Hattie R., Agnes, Cornelius, Lottie M., Susannah A., Florence F., Prudence S., Prudence D., Barnaby T., Clara, Lottie B., Josiah, Lottie R., Florence L., Hattie L., Nan, Agnes T., Lottie T., Silas, Florence A., Elias, Edith T., Josiah R., Mabel, Thaddeus.
+[D43 15h] > chat prudence d. about work
+    Prudence D. is constable at the Watch House, 09:00–20:00 most days.
+[D43 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D43 18h] > praise lottie t.
+    you put in a good word for Lottie T. where it will be heard. Their standing rises, and they know whom to thank.
+[D43 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Amos is ruined for weeks. By whom, no one saw.
+    ! word about town: Prudence S. was glimpsed near the old bridge after dark, where they had no business.
+    ! uneasy talk: Nan has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D43 22h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 31%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! You never helped Reuben. It is remembered.
+    ! Edith T. asks a kindness: carry a parcel to Agnes T. when you can. (deliver agnes t.)
+[D44 05h] > go Bakery
+    you make your way to the Bakery.
+[D44 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £278.5 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D44 11h] > go tavern
+    you make your way to the Tavern.
+[D44 11h] > eat
+    a hot meal (£1.5). Hunger 54%; £277.0 left.
+[D44 11h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D44 13h] > praise josiah r.
+    you put in a good word for Josiah R. where it will be heard. Their standing rises, and they know whom to thank.
+[D44 15h] > eat
+    a hot meal (£1.5). Hunger 86%; £275.5 left.
+[D44 16h] > chat reuben about life
+    Reuben talks easily of themselves: Reuben Thorn, 45, old family; by nature gloomy, devout, gossipy; keeps with the Market and the Church. What they want, if you ask: to be loved by the whole valley.
+[D44 16h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 13: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+      Day 29: The first cold snap, and woodsmoke on the lanes. The year turns toward the hearth.
+      Day 43: The first frost. The valley went quiet and white and close.
+[D44 16h] > praise agnes t.
+    you put in a good word for Agnes T. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D44 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D44 20h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D44 20h] > chat prudence s. about family
+    Prudence S. has no kin in the valley to speak of.
+[D44 21h] > praise barnaby t.
+    you put in a good word for Barnaby T. where it will be heard. Their standing rises, and they know whom to thank.
+[D44 23h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 34%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! word about town: Prudence D. takes Elias in hand over Cordelia — bound over and watched. The menace is checked before it could come to its worst.
+    ! You never helped Hattie R. It is remembered.
+[D45 05h] > go Bakery
+    you make your way to the Bakery.
+[D45 05h] > work
+    you work the baker's help's shift (6h) and earn £12.2. £287.7 in your pocket.
+      overheard, from Jasper: “Amos has broken: says Florence A. has been moving against Cordelia, and that they had a hand in covering it.”
+[D45 11h] > go tavern
+    you make your way to the Tavern.
+[D45 11h] > eat
+    a hot meal (£1.5). Hunger 57%; £286.2 left.
+[D45 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D45 12h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Reuben betrayed a secret Edith T. had confided.
+[D45 14h] > praise jasper
+    you put in a good word for Jasper where it will be heard. Their standing rises, and they know whom to thank.
+[D45 16h] > goals
+    TITLES EARNED: Master of the Trade
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+     ✦ A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D45 16h] > chat susannah a. about friends
+    Susannah A. counts as friends: Agnes, Florence F., Florence T., Barnaby R., Cordelia, Prudence D., Clara, Lottie B., Josiah, Lottie R., Hattie L., Edith, Florence A., Elias, Edith T., Josiah R., Mabel.
+[D45 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £284.7 left.
+[D45 17h] > praise prudence d.
+    you put in a good word for Prudence D. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Florence F. betrayed a secret Edith had confided.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D45 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence S. and Cordelia danced every dance at the dance; the town noted it.
+[D45 21h] > chat reuben about friends
+    Reuben counts as friends: Agnes, Lottie M., Florence F., Prudence D., Lottie B., Josiah, Lottie R., Hattie L., Edith, Nan, Agnes T., Lottie T., Florence A., Elias, Josiah R., Mabel, Thaddeus.
+    ! word about town: Barnaby T. and Cordelia danced every dance at the dance; the town noted it.
+[D45 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D45 23h] > sleep
+    you sleep 6 hour(s) in your room at the Tavern. Energy 100%, hunger 38%.
+      the habit of the baker's help's bell wakes you — your shift is starting.
+    ! Jasper M. asks a kindness: carry a parcel to Agnes T. when you can. (deliver agnes t.)
+    ! word about town: The dread over Nan lifts; whatever Prudence S. meant by them never came to pass.
+    ! It comes out in the telling: Prudence S. bought a heavy iron cudgel, had words with Nan in front of folk and was seen where they had no business after dark. Whatever was meant for Nan never found its moment. A near thing.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 46 Thu 05:40 (winter) — the Tavern
+  energy 100%  hunger 38%  spirits 6%  (worn down — your memory for detail suffers)
+  £284.7; standing 39; trade: master baker's help (05–11 at the Bakery)
+  living in a room at the Tavern
+  rent £8 due in 4 day(s)
+  known as: Master of the Trade
+
+## town chronicle (events)
+  Day 34 Sat 17:10 [care] Rue speaks warmly of Cordelia about the town.
+  Day 35 Sun 15:00 [care] Rue speaks warmly of Cordelia about the town.
+  Day 35 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 35 Sun 17:30 [care] Rue speaks warmly of Amos about the town.
+  Day 35 Sun 20:00 [betrayal] Prudence S. betrayed a secret Hattie R. had confided.
+  Day 36 Mon 00:00 [event] Humiliation sits ill with Agnes T.; their eye keeps drifting to the Bakery.
+  Day 36 Mon 18:50 [care] Rue speaks warmly of Reuben about the town.
+  Day 36 Mon 18:50 [betrayal] Amos betrayed a secret Susannah A. had confided.
+  Day 37 Tue 00:00 [event] Whatever Susannah A. intended toward Barnaby T., the chance for it has slipped away.
+  Day 37 Tue 00:00 [event] Susannah A. will not forgive Amos — and has begun to talk.
+  Day 37 Tue 00:00 [event] The dread over Barnaby T. lifts; whatever Susannah A. meant by them never came to pass.
+  Day 37 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 37 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 37 Tue 20:40 [care] Rue speaks warmly of Thaddeus about the town.
+  Day 38 Wed 00:00 [event] Hattie R. will not forgive Prudence S. — and has begun to talk.
+  Day 38 Wed 00:00 [event] Humiliation sits ill with Hattie R.; their eye keeps drifting to the General Store.
+  Day 38 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 38 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 38 Wed 20:00 [care] Rue speaks warmly of Josiah R. about the town.
+  Day 38 Wed 21:30 [event] Lottie T. and Hattie R. danced every dance at the dance; the town noted it.
+  Day 38 Wed 21:50 [event] Lottie R. and Edith danced every dance at the dance; the town noted it.
+  Day 39 Thu 12:50 [care] Rue speaks warmly of Edith about the town.
+  Day 40 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 40 Fri 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 40 Fri 12:20 [event] Rue carried the day at the harvest-home contest.
+  Day 40 Fri 18:30 [care] Rue speaks warmly of Edith T. about the town.
+  Day 40 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 41 Sat 00:00 [event] Prudence D. takes Cordelia in hand over Lottie R. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 41 Sat 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 41 Sat 14:20 [care] Rue speaks warmly of Lottie T. about the town.
+  Day 41 Sat 17:20 [care] Rue speaks warmly of Cordelia about the town.
+  Day 41 Sat 21:50 [care] Rue speaks warmly of Barnaby R. about the town.
+  Day 41 Sat 21:50 [event] Prudence Sedge was seen buying a heavy iron cudgel at the store — an odd purchase, folk thought.
+  Day 42 Sun 07:00 [betrayal] Amos betrayed a secret Verity had confided.
+  Day 42 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 42 Sun 12:20 [betrayal] Elias betrayed a secret Florence T. had confided.
+  Day 42 Sun 12:40 [care] Rue speaks warmly of Cordelia about the town.
+  Day 42 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 42 Sun 17:10 [care] Rue speaks warmly of Prudence S. about the town.
+  Day 42 Sun 20:20 [betrayal] Elias betrayed a secret Florence T. had confided.
+  Day 43 Mon 00:00 [event] Humiliation sits ill with Lottie M.; their eye keeps drifting to the Mill.
+  Day 43 Mon 06:00 [event] Edith, 84 now, has taken ill and keeps to bed.
+  Day 43 Mon 06:00 [event] Jasper M. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 43 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 43 Mon 18:00 [care] Rue speaks warmly of Lottie T. about the town.
+  Day 43 Mon 21:10 [event] Prudence S. was glimpsed near the old bridge after dark, where they had no business.
+  Day 44 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 44 Tue 13:50 [care] Rue speaks warmly of Josiah R. about the town.
+  Day 44 Tue 16:50 [care] Rue speaks warmly of Agnes T. about the town.
+  Day 44 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 44 Tue 21:20 [care] Rue speaks warmly of Barnaby T. about the town.
+  Day 45 Wed 00:00 [event] Prudence D. takes Elias in hand over Cordelia — bound over and watched. The menace is checked before it could come to its worst.
+  Day 45 Wed 13:00 [betrayal] Reuben betrayed a secret Edith T. had confided.
+  Day 45 Wed 14:10 [care] Rue speaks warmly of Jasper about the town.
+  Day 45 Wed 17:10 [care] Rue speaks warmly of Prudence D. about the town.
+  Day 45 Wed 17:50 [betrayal] Florence F. betrayed a secret Edith had confided.
+  Day 45 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 45 Wed 19:30 [event] Prudence S. and Cordelia danced every dance at the dance; the town noted it.
+  Day 45 Wed 21:10 [event] Barnaby T. and Cordelia danced every dance at the dance; the town noted it.
+  Day 46 Thu 00:00 [event] The dread over Nan lifts; whatever Prudence S. meant by them never came to pass.

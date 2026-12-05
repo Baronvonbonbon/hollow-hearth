@@ -120,7 +120,7 @@ Commands:
 
 import sys
 
-from engine.core import (first, clamp, clampi, contradicts, drama, stamp, is_night,
+from engine.core import (first, tidy, clamp, clampi, contradicts, drama, stamp, is_night,
                   day_of, phase_of, hour_of, TICKS_PER_HOUR, TICKS_PER_DAY)
 from engine import rumor
 from engine import justice
@@ -1016,11 +1016,17 @@ def cmd_spread(sim, player, args):
     target = _find(sim, args)
     if not target:
         return "spread <name> — whom?", 0
-    listeners = _present(sim, player)
+    present = _present(sim, player)
+    # never to the face of the one it's about — nor naming yourself
+    listeners = [o for o in present if o is not target]
     if not listeners:
+        if present:
+            return f"the only ear here belongs to {first(target)} — not " \
+                   f"the one to whisper it to.", 0
         return "no one here to whisper to.", 1
     victim_name = first(sim.rng.choice(
-        [o for o in sim.residents if o.alive and o is not target]))
+        [o for o in sim.residents
+         if o.alive and o is not target and not o.is_player]))
     lie = rumor.inject(
         sim, target.name, "was heard threatening", victim_name,
         sim.rng.choice(["the mill", "the crossroads"]), "late one evening",
@@ -1762,7 +1768,8 @@ def cmd_fish(sim, player, args):
     got, new = collect.fish(sim, prefer_new=skills.prefer_new_chance(sim, "fishing"))
     skills.grant(sim, "fishing", player)
     tail = " — new for the catalogue!" if new else " (you've one already)"
-    return f"you cast a line, and after a while land a {got}{tail}", \
+    art = "an" if got[:1].lower() in "aeiou" else "a"
+    return f"you cast a line, and after a while land {art} {got}{tail}", \
         ct.fish_hours * TICKS_PER_HOUR
 
 
@@ -3052,7 +3059,7 @@ def execute(sim, player, line):
     memoir.observe(sim, player)          # player-only → headless untouched
     from engine import social            # ...and mark who's climbed your ladder
     social.observe(sim, player)          # player-only → headless untouched
-    return text
+    return tidy(text)
 
 
 def choose_background(sim, player):
@@ -3103,7 +3110,7 @@ def choose_job(sim, player):
 
 def _drain_notices(sim):
     for note in sim.player_notices:
-        print(f"  ! {note}")
+        print(f"  ! {tidy(note)}")
     sim.player_notices.clear()
 
 

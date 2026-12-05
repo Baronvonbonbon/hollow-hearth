@@ -47,6 +47,33 @@ def _goal_from(d):
                 log=[tuple(x) for x in d["log"]], data=d["data"])
 
 
+def _pursuing_to(r):
+    if not r.pursuing:
+        return None
+    g, s = r.pursuing
+    gi = next((i for i, x in enumerate(r.goals) if x is g), None)
+    si = next((i for i, x in enumerate(g.steps) if x is s), None)
+    if gi is None or si is None:         # a goal no longer on the list
+        return None
+    return [gi, si]
+
+
+def _pursuing_from(r, d):
+    if not d:
+        return None
+    gi, si = d
+    if gi >= len(r.goals) or si >= len(r.goals[gi].steps):
+        return None
+    g = r.goals[gi]
+    return (g, g.steps[si])
+
+
+def _escalated_to(sim):
+    esc = getattr(sim, "escalated", set())
+    return sorted((list(x) if isinstance(x, tuple) else x for x in esc),
+                  key=repr)
+
+
 def _resident_to(r):
     return {
         "rid": r.rid, "name": r.name, "sex": r.sex, "age": r.age,
@@ -71,6 +98,7 @@ def _resident_to(r):
         "keepsakes": [dict(k) for k in r.keepsakes],
         "sightings": [asdict(s) for s in r.sightings],
         "goals": [_goal_to(g) for g in r.goals],
+        "pursuing": _pursuing_to(r),
         "watching": r.watching, "suspicion": r.suspicion,
         "wary_of": sorted(r.wary_of), "warned": r.warned,
         "warned_by": r.warned_by,
@@ -107,7 +135,8 @@ def _resident_from(d):
     r.keepsakes = [dict(k) for k in d.get("keepsakes", [])]
     r.sightings = [Sighting(**s) for s in d["sightings"]]
     r.goals = [_goal_from(g) for g in d["goals"]]
-    r.pursuing = None                    # transient; the agent re-decides
+    # the step under way, by position (older saves: None — the agent re-decides)
+    r.pursuing = _pursuing_from(r, d.get("pursuing"))
     r.watching = d["watching"]; r.suspicion = d["suspicion"]
     r.wary_of = set(d["wary_of"]); r.warned = d["warned"]
     r.warned_by = d.get("warned_by", -1)
@@ -278,6 +307,7 @@ def to_state(sim):
         "player_larder": dict(sim.player_larder),
         "case_count": sim.case_count,
         "cold_cases": sim.cold_cases,
+        "escalated": _escalated_to(sim),
         "newcomer_queue": [list(v) for v in sim.newcomer_queue],
         "festival_until": sim.festival_until,
         "active_venue": sim.active_venue,
@@ -414,6 +444,10 @@ def from_state(state, tuning=None):
     sim.player_larder = dict(state.get("player_larder", {}) or {})
     sim.case_count = state.get("case_count", 1)
     sim.cold_cases = state.get("cold_cases", [])
+    # plots.py's never-twice ledger (older saves didn't keep it)
+    if "escalated" in state:
+        sim.escalated = {tuple(x) if isinstance(x, list) else x
+                         for x in state["escalated"]}
     sim.newcomer_queue = [tuple(v) for v in state.get("newcomer_queue", []) or []]
     sim.festival_until = state.get("festival_until", -1)
     sim.active_venue = state.get("active_venue")

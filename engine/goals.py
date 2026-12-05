@@ -258,12 +258,26 @@ def candidate(sim, r):
 def _resolve_place(sim, r, s):
     if s.place:
         p = sim.town.places.get(s.place)
-        return s.place if p and p.can_admit(r, sim.town) else None
+        if p is None:
+            return None
+        # a prowler needs no invitation: covert steps (scouting the victim's
+        # cottage, the break-in, the dosed supper) go where the door would
+        # never open for them — that is the point. Without this, theft and
+        # poisoning plans could never reach the victim's home and always ran
+        # out their clock.
+        if s.covert or p.can_admit(r, sim.town):
+            return s.place
+        return None
     target = sim.byid(s.target)
     if not target or not target.alive:
         return None
     loc = sim.town.places.get(target.location)
-    if loc is None or not loc.can_admit(r, sim.town):
+    if loc is None:
+        return None
+    # a quarrel can be had on the doorstep: a victim who keeps to their own
+    # cottage (ill, frightened) can't hide from it the way a lock stops a guest
+    doorstep = s.kind == "confront" and target.location == target.home
+    if not (doorstep or loc.can_admit(r, sim.town)):
         return None
     if target.action == "sleep":
         return None
@@ -404,10 +418,8 @@ def _do_strike(sim, r, g, s, target, observers):
     tn = sim.tuning.goals
     # the quarrel itself is no news to the victim — only OTHER signals about
     # the culprit (the odd purchase, the lurking) make them refuse the lure
-    wary = target.warned or sum(
-        1 for f in target.knows.values()
-        if f.subject_rid == r.rid and f.object_rid != target.rid
-        and f.juiciness >= 0.6) >= tn.victim_wary_facts
+    # (the same town-size-scaled threshold the break-in and the dosing face)
+    wary = target.alive and _victim_wary(sim, r, target)
     if wary or not target.alive:
         s.attempts += 1
         g.log.append((sim.tick, f"sent word to lure {first(target)} out — "

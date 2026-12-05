@@ -3,7 +3,8 @@
 Run 2026-12-04 against `main` at `9c82e4d`, the build live on hollow.javcon.io.
 The pass itself changed no game code. Afterwards F2 (the mystery), F1, F3 and
 F5 were fixed on the branch `fullpass-fixes` and re-tested: see **Fixes
-applied**. The second pass found two more issues, F9 and F10.
+applied**. The second pass found two more issues, F9 and F10. A third round
+fixed F6–F10; its results are in [`fullpass/round2/`](fullpass/round2/).
 
 - **Engine half:** 36 goal-directed games played through `clients/web_state`.
   These are the same calls both web clients make: `new_game`, `api_do`,
@@ -57,6 +58,40 @@ Results after the fixes are in [`fullpass/after-fixes/`](fullpass/after-fixes/):
 - 518 save/load round trips, all matching.
 - 36 of 36 determinism checks identical.
 - All 331 unit tests pass.
+
+### Round 2: F10 and the quick fixes
+
+| | What changed | Checked by |
+|---|---|---|
+| **F10, root cause** | Two bugs in `goals._resolve_place`, not the tuning. (1) The theft and poisoning plans send the culprit to the victim's *home*, and `can_admit` turned them away from a private cottage, so the `scout` step was never even attempted. The plan waited out its clock every time. Covert steps now go where the door would never open for them. (2) `confront` needs the victim somewhere the culprit is let in. A frightened or ill victim stays home all day, so the quarrel never happened. It can now happen on the doorstep. Also, the lure (`strike`) now uses the same town-size-scaled "wary" threshold as the break-in and dosing. Lengthening `plot_window_days` changed nothing once these were fixed, so it stays at 6. | See the table below. New tests for both paths, and that a theft or poisoning case now reaches its crime. |
+| **Near misses** | When a case's plan collapses, the town pieces it together: a chronicle line and a notice naming the culprit and the signs they left ("It comes out in the telling: Horace bought a paper of rat-bane and had words with Prudence in front of folk. Whatever was meant for Prudence never found its moment. A near thing."). This is skipped when the player's own warning held, since that already has its own notice. | 47 such notices in round 2. New test. |
+| **F6** | `spread` never whispers to the subject, and the lie never names the player. If the subject is the only one present, it says so. | New test. |
+| **F7** | `core.tidy()` drops the doubled stop after an initial, but keeps an ellipsis. It's applied to command output, notices and the web log, plus the estate line (which also now rounds money: "£42.9383" became "£42.9"). | No such line in round 2's player-facing text. New test. |
+| **F8** | "you land an eel". | New test. |
+| **F9** | `sim.escalated` and each villager's `pursuing` step are saved. Older saves still load. | New test: a reloaded town runs on identical to the live one. |
+
+Case outcomes, same 36-game roster:
+
+| Closed cases | Before (after-fixes) | Round 2 |
+|---|---|---|
+| Crime took place (cold + solved) | 14 of 88 (16%) | 36 of 83 (43%) |
+| Solved | 1 | 5 |
+| Collapsed | 74 (84%) | 47 (57%) |
+| Theft that happened | 0 of 20 | 9 of 22 |
+| Poisoning that happened | 1 of 34 | 10 of 25 |
+
+Collapses still happen, mostly through the victim turning wary on the
+gossip about the culprit's purchases and lurking. That's the town's own
+prevention, and it now reads as a near miss rather than silence. Round 2 also
+had no exceptions or invariant failures, no differences in 528 save/load
+round trips, and 36 of 36 determinism checks identical.
+
+Two tests changed:
+- The pinned event hash in `test_classic_clues_reproduces_pre_1_2_baseline`
+  was re-pinned, because the behaviour changed on purpose.
+- `test_sleuth_beats_bystander` allows one crime of slack. Across 30 seeds,
+  sleuth runs saw 19 crimes against the bystander's 17, and made 21 correct
+  accusations against 0.
 
 
 Severity is judged from a player's point of view. Each finding cites where
@@ -414,9 +449,10 @@ early end. e36 was an endless game stopped by the harness at day 100.
 
 ## Recommendations, in priority order
 
-1. **Mystery pacing (F10).** This is the biggest gap between the design and
-   what plays: a case to solve is now in the game, but 1 in 124 got solved.
-   Tune `plot_window_days` and `max_attempts`, and surface near misses.
+1. ~~**Mystery pacing (F10).**~~ Done in round 2: it was two bugs, and near
+   misses are now told. Next would be letting a collapsed plan come back
+   later, and making a victim's gossip-driven wariness something the
+   player can see.
 2. **Autosave cost while playing (F4).** A save still takes about 360 ms in
    Pyodide by day 39, and while playing it runs every in-game hour. Autosave
    once per in-game day, or on pause, or move it to a Web Worker.
@@ -424,8 +460,7 @@ early end. e36 was an endless game stopped by the harness at day 100.
    snapshot still grows about 7–8 KB per day compressed. The growth is mainly
    `residents` (each villager's memory) and `lies_told`. Capping old memories
    and logs would also keep long games fast.
-4. **Quick fixes:** `spread` choosing its own subject as a listener (F6), the
-   double full stops (F7), "a eel" (F8), and saving `escalated` (F9).
+4. ~~**Quick fixes** F6–F9.~~ Done in round 2.
 5. **UX:**
    - Start new games in the morning, not at midnight (U3).
    - Make the "eat" button walk you to the Tavern (U1).

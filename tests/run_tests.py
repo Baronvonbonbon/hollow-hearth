@@ -1875,7 +1875,11 @@ class TestCaseProfiles(unittest.TestCase):
         set_path(t, "aspire.npc_nudge", "0")
         a = Sim(11, 6, t, with_mystery=True)
         a.run()
-        self.assertTrue(a.events.stream_hash().startswith("b52f0fe9e03dbd34"))
+        # repinned 2026-12 (was b52f0fe9e03dbd34): the culprit can now have
+        # their quarrel on the victim's doorstep, and prowl a private cottage
+        # (goals._resolve_place), and the estate line rounds its money — the
+        # clue graph itself is unchanged
+        self.assertTrue(a.events.stream_hash().startswith("db97fdb221b8922a"))
 
     def test_default_is_deterministic_run_to_run(self):
         a = Sim(11, 6, Tuning(), with_mystery=True)
@@ -3858,8 +3862,12 @@ class TestBots(unittest.TestCase):
         idle = [bots.run_bot(s, 7, "bystander", classic()) for s in seeds]
         self.assertGreater(sum(r["accused_correct"] for r in sleuth),
                            sum(r["accused_correct"] for r in idle))
+        # the sleuth doesn't make the crime meaningfully likelier. One seed of
+        # slack: since a frightened victim can be quarrelled with on their
+        # doorstep (2026-12), seed 9 fires in the sleuth's run, which the
+        # sleuth then solves (30 seeds: 19 crimes vs 17, 21 correct vs 0)
         self.assertLessEqual(sum(r["crime"] for r in sleuth),
-                             sum(r["crime"] for r in idle))
+                             sum(r["crime"] for r in idle) + 1)
 
 
 class TestHearts(unittest.TestCase):
@@ -4282,6 +4290,112 @@ class TestWebSurface(unittest.TestCase):
         self.assertEqual(r["view"]["clock"]["stamp"], before)
         r = json.loads(ws.api_load(blob))
         self.assertEqual(r["view"]["clock"]["stamp"], before)
+
+    # ----------------------------------------------- fullpass fixes, round 2
+    def test_prowler_reaches_a_private_cottage_and_quarrels_on_the_doorstep(self):
+        """F10: covert steps aren't turned away at the victim's door, and a
+        victim shut in at home can still be quarrelled with on the doorstep
+        (both bugs stalled theft and poisoning plans until they expired)."""
+        from engine import goals
+        from engine.core import Step
+        sim = Sim(2, 10, classic(), with_mystery=True)
+        C, V = sim.mystery.cast["culprit"], sim.mystery.cast["victim"]
+        V.location, V.action = V.home, "rest"
+        V.travel_until = 0
+        self.assertFalse(sim.town.places[V.home].can_admit(C, sim.town))
+        prowl = Step("scout", place=V.home, covert=True, need_dark=True)
+        self.assertEqual(goals._resolve_place(sim, C, prowl), V.home)
+        visit = Step("repay", place=V.home)
+        self.assertIsNone(goals._resolve_place(sim, C, visit))
+        row = Step("confront", target=V.rid)
+        self.assertEqual(goals._resolve_place(sim, C, row), V.home)
+
+    def test_more_cases_reach_their_crime(self):
+        """F10: with the mystery on, theft and poisoning plans now get carried
+        out instead of always running out their clock."""
+        from clients import web_state as ws
+        from clients.repl import advance
+        fired = 0
+        for seed in (302, 304, 305):
+            ws.new_game(seed, 30)
+            sim, pl = ws.GAME["sim"], ws.GAME["player"]
+            seen = []
+            while sim.tick < 30 * TICKS_PER_DAY - 1:
+                advance(sim, 6, pl)
+                for k in pl.needs:
+                    pl.needs[k] = 1.0
+                if sim.mystery not in seen:
+                    seen.append(sim.mystery)
+            fired += sum(1 for m in seen if m.event_fired
+                         and m.template in ("theft", "poisoning"))
+        self.assertGreaterEqual(fired, 2)
+
+    def test_a_collapsed_plan_is_told_as_a_near_miss(self):
+        from engine import justice
+        sim = Sim(5, 20, classic(), with_mystery=True)
+        p = player_mod.make_player(sim)
+        m = sim.mystery
+        m.goal.steps[0].done = True
+        sim.player_notices.clear()
+        justice._tell_near_miss(sim, p, m)
+        self.assertTrue(any("never found its moment" in n
+                            for n in sim.player_notices))
+        self.assertTrue(any(first(m.cast["culprit"]) in n
+                            for n in sim.player_notices))
+
+    def test_spread_never_whispers_to_the_subject(self):
+        """F6: the one the lie is about is never a listener, and the lie
+        never names the player."""
+        sim = Sim(6, 5, classic())
+        p = player_mod.make_player(sim)
+        a, b = [r for r in sim.residents if not r.is_player][:2]
+        for o in sim.residents:
+            if o not in (p, a, b):
+                o.location = "the Church"
+        for o in (p, a, b):
+            o.location, o.action, o.travel_until = "the Tavern", "idle", 0
+        out = player_mod.execute(sim, p, f"spread {a.name}")
+        self.assertNotIn(f"about {first(a)} to {first(a)}", out)
+        self.assertIn(f"to {first(b)}", out)
+        self.assertNotEqual(sim.lies_told[-1][3].obj, first(p))
+        for o in sim.residents:
+            if o is not a and o is not b:
+                o.location = "the Church"
+        b.location = "the Church"
+        for o in (p, a):
+            o.location, o.action, o.travel_until = "the Tavern", "idle", 0
+        out = player_mod.execute(sim, p, f"spread {a.name}")
+        self.assertIn("not the one to whisper it to", out)
+
+    def test_tidy_drops_the_doubled_stop_but_keeps_an_ellipsis(self):
+        """F7 and F8."""
+        from engine.core import tidy
+        self.assertEqual(tidy("a letter, from Jasper W.."),
+                         "a letter, from Jasper W.")
+        self.assertEqual(tidy("wait... Edith C. said"), "wait... Edith C. said")
+        import inspect
+        self.assertIn('"an" if', inspect.getsource(player_mod.cmd_fish))
+
+    def test_reload_keeps_escalations_and_the_step_under_way(self):
+        """F9: sim.escalated and each villager's pursued step survive a save,
+        so a reloaded town carries on exactly as the live one."""
+        sim = Sim(312, 10, Tuning(), with_mystery=True)
+        sim.escalated = {("bm", 3, 4), 7, ("harm", 2)}
+        for _ in range(4 * TICKS_PER_DAY):
+            sim.step()
+        r = next((x for x in sim.residents if x.pursuing), None)
+        state = snapshot.to_state(sim)
+        twin = snapshot.from_state(json.loads(json.dumps(state)), Tuning())
+        self.assertTrue({("bm", 3, 4), 7, ("harm", 2)} <= twin.escalated)
+        if r is not None:
+            t = twin.byid(r.rid)
+            self.assertIsNotNone(t.pursuing)
+            self.assertEqual(t.pursuing[1].kind, r.pursuing[1].kind)
+            self.assertIs(t.pursuing[0], t.goals[r.goals.index(r.pursuing[0])])
+        for _ in range(2 * TICKS_PER_DAY):
+            sim.step(); twin.step()
+        self.assertEqual(json.dumps(snapshot.to_state(sim), sort_keys=True),
+                         json.dumps(snapshot.to_state(twin), sort_keys=True))
 
 
 if __name__ == "__main__":

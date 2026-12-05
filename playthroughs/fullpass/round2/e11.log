@@ -1,0 +1,3915 @@
+# e11 — cash farmer, second seed
+seed 311 · days 45 · job farmhand
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > go Fields
+    you make your way to the Fields.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £24.8 in your pocket.
+      from the field you mark: Verity C. (for the Watch House)
+      from the field you mark: Mabel (for the Fields)
+      from the field you mark: Edith Y. (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D01 12h] > home rent
+    the cottage is yours to rent (£12/week). Four walls, a fence, and a patch for a garden.
+    ! word about town: Rue has taken the little cottage — a newcomer no longer, maybe.
+    ! ✦ 'A Roof of My Own' — you take a cottage of your own.
+    ! ✦ Folk are saying you've the makings of it — 'A Roof of My Own'. Set your heart on it? (aspire roots)
+[D01 12h] > go tavern
+    you make your way to the Tavern.
+[D01 14h] > eat
+    a hot meal (£1.5). Hunger 83%; £23.3 left.
+[D01 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D01 16h] > plant turnips
+    you turn a row and sow turnips — 4 days to ripen if the season holds. (£21.3 left)
+    ! ✦ 'A Living off the Land' — you turn your first soil.
+    ! ✦ Folk are saying you've the makings of it — 'A Living off the Land'. Set your heart on it? (aspire land)
+[D01 17h] > plant turnips
+    you turn a row and sow turnips — 4 days to ripen if the season holds. (£19.3 left)
+[D01 17h] > plant turnips
+    you turn a row and sow turnips — 4 days to ripen if the season holds. (£17.3 left)
+[D01 18h] > plant turnips
+    you turn a row and sow turnips — 4 days to ripen if the season holds. (£15.3 left)
+[D01 19h] > plant turnips
+    you turn a row and sow turnips — 4 days to ripen if the season holds. (£13.3 left)
+[D01 19h] > plant turnips
+    you turn a row and sow turnips — 4 days to ripen if the season holds. (£11.3 left)
+    ! ✦ your farming is now level 2 — fuller harvests, and your garden feeds you better.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D01 20h] > garden
+    you turn the ground and set the rows. Tend it every day or two; in 4 days it feeds you.
+    ! ✦ 'A Roof of My Own' — you make it snug — a fire, a garden.
+[D01 21h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > go Fields
+    you make your way to the Fields.
+[D02 07h] > work
+    you work the farmhand's shift (5h) and earn £6. £15.3 in your pocket.
+      from the field you mark: Elias (for the Smithy), Agnes (for the Market Square)
+      from the field you mark: Verity M. (for the General Store)
+    ! word about town: Lottie Culpepper has taken ill and keeps to bed.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D02 12h] > go tavern
+    you make your way to the Tavern.
+[D02 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £13.8 left.
+[D02 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D02 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D02 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D02 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+[D03 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 05h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D03 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Ezra Y. betrayed a secret Cornelius Y. had confided.
+[D03 07h] > go Fields
+    you make your way to the Fields.
+[D03 07h] > work
+    you work the farmhand's shift (5h) and earn £6. £19.8 in your pocket.
+      from the field you mark: Elias (for the Smithy), Verity C. (for the Market Square), Cornelius Y. (for the Surgery), Verity M. (for the General Store)
+      from the field you mark: Amos T. (for the General Store)
+[D03 12h] > go tavern
+    you make your way to the Tavern.
+[D03 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £18.3 left.
+[D03 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+    ! word about town: Cornelius B. betrayed a secret Edith P. had confided.
+[D03 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D03 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Agnes betrayed a secret Josiah W. had confided.
+[D03 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D03 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Josiah W. will not forgive Agnes — and has begun to talk.
+[D04 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 05h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D04 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Susannah betrayed a secret Barnaby F. had confided.
+[D04 07h] > work
+    you work the farmhand's shift (5h) and earn £6. £24.3 in your pocket.
+      from the field you mark: Josiah W. (for the Church), Elias (for the Market Square)
+    ! word about town: Amos T. betrayed a secret Edith Y. had confided.
+[D04 12h] > go tavern
+    you make your way to the Tavern.
+[D04 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £22.8 left.
+[D04 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D04 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D04 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D04 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! The garden has come in: greens, roots, and enough to eat free at your own table.
+[D05 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 05h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D05 06h] > eat
+    a meal from your own garden — costs nothing, tastes better for it. Hunger 48%.
+[D05 06h] > harvest
+    you bring in the harvest: 13 turnips. It goes to the larder.  A skilled hand brings in 1 extra turnips.
+    ! ✦ 'A Living off the Land' — you bring in a harvest.
+[D05 07h] > go Fields
+    you make your way to the Fields.
+[D05 07h] > work
+    you work the farmhand's shift (5h) and earn £6. £28.8 in your pocket.
+      from the field you mark: Elias (for the Church), Reuben (for the Tavern)
+      from the field you mark: Cornelius Y. (for the Surgery), Verity A. (for the Market Square), Horace (for the Market Square)
+      from the field you mark: Elias (for the Smithy)
+      from the field you mark: Ezra M. (for the Market Square)
+      from the field you mark: Agnes (for Agnes Wick's cottage)
+      you are TRUSTED at the farmhand's work now — better wages, and doors open a little wider.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 12h] > go tavern
+    you make your way to the Tavern.
+[D05 14h] > eat
+    a hot meal (£1.5). Hunger 66%; £27.3 left.
+[D05 14h] > go square
+    you make your way to the Market Square.
+[D05 14h] > sell turnips 9
+    you sell 9 turnips at market for £45. (£72.3 in hand)
+[D05 15h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 15h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 15h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 15h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 15h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 15h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 15h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D05 18h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Words were had between Verity A. and Alden Y. at cards night — the room went quiet.
+[D05 21h] > go tavern
+    you make your way to the Tavern.
+[D05 21h] > eat
+    a hot meal (£1.5). Hunger 87%; £70.8 left.
+[D05 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern. Energy 100%, hunger 51%.
+    ! word about town: Edith Y. will not forgive Amos T. — and has begun to talk.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+    ! word about town: Barnaby betrayed a secret Ezra M. had confided.
+[D06 07h] > go Fields
+    you make your way to the Fields.
+[D06 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £77.3 in your pocket.
+      from the field you mark: Cornelius B. (for the Schoolhouse), Agnes (for the General Store)
+      from the field you mark: Elias (for the Smithy)
+    ! word about town: Verity M. betrayed a secret Ezra M. had confided.
+[D06 12h] > go tavern
+    you make your way to the Tavern.
+[D06 13h] > eat
+    a hot meal (£1.5). Hunger 73%; £75.8 left.
+[D06 14h] > go square
+    you make your way to the Market Square.
+[D06 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D06 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity C. betrayed a secret Cornelius Y. had confided.
+[D06 23h] > sleep
+    you sleep 8 hour(s) rough, at the Market Square. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby F. will not forgive Susannah — and has begun to talk.
+    ! Your garden has gone over to weeds — untended too long.
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+[D07 18h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Wren betrayed a secret Verity A. had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Bad blood hardens: Cornelius B. and Alden Y. are enemies now.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 18h] > eat
+    a hot meal (£1.5). Hunger 48%; £74.3 left.
+    ! word about town: Barnaby betrayed a secret Reuben had confided.
+[D07 19h] > go square
+    you make your way to the Market Square.
+[D07 19h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D07 19h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D07 19h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D07 19h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D07 19h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D07 19h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D07 19h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D07 22h] > sleep
+    you sleep 8 hour(s) rough, at the Market Square. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £12 to the tavern keeper. £62.3 left.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 06h] > go tavern
+    you make your way to the Tavern.
+[D08 06h] > eat
+    a hot meal (£1.5). Hunger 51%; £60.8 left.
+[D08 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Horace betrayed a secret Barnaby F. had confided.
+[D08 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £67.3 in your pocket.
+      from the field you mark: Elias (for the Smithy)
+      from the field you mark: Agnes (for the Church)
+      from the field you mark: Josiah W. (for the Church)
+      from the field you mark: Lottie V. (for the General Store)
+[D08 12h] > go tavern
+    you make your way to the Tavern.
+[D08 13h] > eat
+    a hot meal (£1.5). Hunger 73%; £65.8 left.
+[D08 14h] > go square
+    you make your way to the Market Square.
+[D08 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D08 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 23h] > sleep
+    you sleep 8 hour(s) rough, at the Market Square. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+[D09 07h] > go Fields
+    you make your way to the Fields.
+[D09 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £72.3 in your pocket.
+      from the field you mark: Cornelius Y. (for the Surgery)
+      from the field you mark: Josiah W. (for the Church)
+[D09 12h] > go tavern
+    you make your way to the Tavern.
+[D09 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £70.8 left.
+[D09 14h] > go square
+    you make your way to the Market Square.
+[D09 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Ezra betrayed a secret Barnaby F. had confided.
+[D09 17h] > go tavern
+    you make your way to the Tavern.
+[D09 17h] > eat
+    a hot meal (£1.5). Hunger 83%; £69.3 left.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 18h] > go square
+    you make your way to the Market Square.
+[D09 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 18h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D09 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 31%.
+    ! word about town: Verity C. betrayed a secret Cornelius Y. had confided.
+    ! word about town: Humiliation sits ill with Josiah W.; their eye keeps drifting to the General Store.
+    ! word about town: Barnaby F. will not forgive Ezra — and has begun to talk.
+[D10 07h] > go Fields
+    you make your way to the Fields.
+[D10 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £75.8 in your pocket.
+      from the field you mark: Thaddeus S. (for the Fields)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the Smithy)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go tavern
+    you make your way to the Tavern.
+[D10 14h] > eat
+    a hot meal (£1.5). Hunger 53%; £74.3 left.
+[D10 14h] > go square
+    you make your way to the Market Square.
+[D10 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Mabel betrayed a secret Thaddeus S. had confided.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 20h] > go tavern
+    you make your way to the Tavern.
+[D10 20h] > eat
+    a hot meal (£1.5). Hunger 76%; £72.8 left.
+[D10 21h] > go square
+    you make your way to the Market Square.
+    ! word about town: the General Store was WRECKED in the night — sprung joints, fouled works. Amos T. is ruined for weeks. By whom, no one saw.
+[D10 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D10 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 36%.
+    ! word about town: Barnaby F. will not forgive Horace — and has begun to talk.
+[D11 07h] > go Fields
+    you make your way to the Fields.
+[D11 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £79.3 in your pocket.
+      from the field you mark: Elias (for the Smithy)
+      from the field you mark: Susannah (for the Draper's), Alden A. (for the Market Square), Reuben (for the Tavern)
+      from the field you mark: Ezra Y. (for the General Store)
+      from the field you mark: Mabel (for the Tavern), Florence (for the Church)
+    ! word about town: Ezra M. betrayed a secret Reuben had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D11 12h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Wren betrayed a secret Verity A. had confided.
+[D11 14h] > eat
+    a hot meal (£1.5). Hunger 58%; £77.8 left.
+[D11 14h] > go square
+    you make your way to the Market Square.
+[D11 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Bad blood hardens: Cornelius B. and Lottie C. are enemies now.
+[D11 20h] > go tavern
+    you make your way to the Tavern.
+[D11 20h] > eat
+    a hot meal (£1.5). Hunger 81%; £76.3 left.
+[D11 21h] > go square
+    you make your way to the Market Square.
+[D11 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D11 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 41%.
+    ! word about town: Verity A. will not forgive Wren — and has begun to talk.
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+    ! word about town: Wren Sedge was seen buying a paper of rat-bane at the store — an odd purchase, folk thought.
+    ! word about town: Mabel betrayed a secret Thaddeus S. had confided.
+[D12 07h] > go Fields
+    you make your way to the Fields.
+[D12 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £82.8 in your pocket.
+      from the field you mark: Elias (for the Church)
+      from the field you mark: Josiah W. (for the Church), Elias (for the Smithy), Verity C. (for the Watch House), Horace (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D12 12h] > go tavern
+    you make your way to the Tavern.
+[D12 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £81.3 left.
+[D12 14h] > go square
+    you make your way to the Market Square.
+[D12 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 20h] > go tavern
+    you make your way to the Tavern.
+[D12 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £79.8 left.
+[D12 21h] > go square
+    you make your way to the Market Square.
+[D12 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D12 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 46%.
+[D13 07h] > go Fields
+    you make your way to the Fields.
+[D13 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £86.3 in your pocket.
+      from the field you mark: Cornelius B. (for the Schoolhouse), Elias (for the Smithy)
+      from the field you mark: Barnaby (for the General Store), Josiah W. (for the Tavern)
+      from the field you mark: Amos T. (for the General Store), Ezra M. (for the General Store)
+      you have MASTERED the farmhand's trade — the wage of it, and everything the work lets you see.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 12h] > go tavern
+    you make your way to the Tavern.
+    ! uneasy talk: There is worried talk about Agnes: hard words thrown in public, and those who wish them well are uneasy.
+[D13 14h] > eat
+    a hot meal (£1.5). Hunger 68%; £84.8 left.
+[D13 14h] > go square
+    you make your way to the Market Square.
+[D13 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity M. betrayed a secret Reuben had confided.
+[D13 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D13 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 23h] > sleep
+    you sleep 7 hour(s) rough, at the Market Square. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Verity A. will not forgive Wren — and has begun to talk.
+    ! uneasy talk: Agnes has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D14 06h] > go tavern
+    you make your way to the Tavern.
+[D14 06h] > eat
+    a hot meal (£1.5). Hunger 51%; £83.3 left.
+[D14 07h] > go Fields
+    you make your way to the Fields.
+[D14 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £91.5 in your pocket.
+      from the field you mark: Barnaby F. (for the Tavern), Verity M. (for the Market Square)
+      from the field you mark: Elias (for the Smithy), Wren (for the Post Office)
+[D14 12h] > go tavern
+    you make your way to the Tavern.
+[D14 14h] > eat
+    a hot meal (£1.5). Hunger 73%; £90.0 left.
+[D14 14h] > go square
+    you make your way to the Market Square.
+    ! word about town: Verity M. betrayed a secret Barnaby had confided.
+[D14 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D14 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 23h] > sleep
+    you sleep 8 hour(s) rough, at the Market Square. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £12 to the tavern keeper. £78.0 left.
+    ! word about town: Agnes collapsed at their own table and lies grey. The doctor will not say the word.
+    ! word about town: The doctor does not leave Agnes's side — and will not say the word everyone is thinking.
+    ! THE CASE IS OPEN — Agnes lies grey and failing, and the doctor mislikes the look of it. The town wants answers. (casebook, board, ask <name> about <name>, search <place>)
+    ! word about town: Agnes Wick has died in the night.
+    ! word about town:   Agnes Wick's estate (£56.5202) passes to Josiah W.
+    ! word about town: Lottie C., 83 now, has taken ill and keeps to bed.
+    ! word about town: Alden C., 82 now, has taken ill and keeps to bed.
+    ! word about town: Florence, 81 now, has taken ill and keeps to bed.
+    ! word about town: Verity Y. has come to the valley. New face, new talk.
+    ! word about town: Verity Y. has arrived in the valley — a stranger, lodging where the last life left off.
+    ! ✦ 'The Case That Haunts Me' — you a case touches you.
+[D15 07h] > go Fields
+    you make your way to the Fields.
+[D15 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £86.2 in your pocket.
+      from the field you mark: Amos T. (for the General Store), Barnaby F. (for the Schoolhouse)
+      from the field you mark: Thaddeus S. (for Thaddeus Sedge's cottage)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D15 12h] > go tavern
+    you make your way to the Tavern.
+[D15 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £84.7 left.
+[D15 14h] > go square
+    you make your way to the Market Square.
+[D15 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 17h] > go tavern
+    you make your way to the Tavern.
+[D15 18h] > eat
+    a hot meal (£1.5). Hunger 83%; £83.2 left.
+[D15 18h] > go square
+    you make your way to the Market Square.
+[D15 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 18h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D15 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 31%.
+[D16 07h] > go Fields
+    you make your way to the Fields.
+[D16 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £91.4 in your pocket.
+      from the field you mark: Edith P. (for the Post Office), Ezra (for the Market Square), Elias (for the Smithy), Susannah (for the Church)
+      from the field you mark: Verity C. (for the Surgery), Susannah (for the Church), Ezra M. (for the Market Square)
+[D16 12h] > go tavern
+    you make your way to the Tavern.
+[D16 14h] > eat
+    a hot meal (£1.5). Hunger 53%; £89.9 left.
+[D16 14h] > go square
+    you make your way to the Market Square.
+[D16 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 20h] > go tavern
+    you make your way to the Tavern.
+[D16 21h] > eat
+    a hot meal (£1.5). Hunger 76%; £88.4 left.
+[D16 21h] > go square
+    you make your way to the Market Square.
+[D16 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D16 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 36%.
+[D17 07h] > go Fields
+    you make your way to the Fields.
+[D17 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £96.6 in your pocket.
+      from the field you mark: Cornelius B. (for the Schoolhouse), Josiah W. (for the Church), Elias (for the Smithy), Cornelius Y. (for the Surgery)
+      from the field you mark: Josiah W. (for the Church)
+      from the field you mark: Josiah C. (for the Market Square), Horace (for the Market Square)
+[D17 12h] > go tavern
+    you make your way to the Tavern.
+[D17 14h] > eat
+    a hot meal (£1.5). Hunger 58%; £95.1 left.
+[D17 14h] > go square
+    you make your way to the Market Square.
+[D17 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 20h] > go tavern
+    you make your way to the Tavern.
+[D17 21h] > eat
+    a hot meal (£1.5). Hunger 81%; £93.6 left.
+[D17 21h] > go square
+    you make your way to the Market Square.
+[D17 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D17 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 41%.
+    ! word about town: Lottie Culpepper has died in the night.
+    ! word about town:   Lottie Culpepper's estate (£44.5504) passes to Verity C., Josiah C.
+    ! word about town: Alden Culpepper has died in the night.
+[D18 07h] > go Fields
+    you make your way to the Fields.
+[D18 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £101.8 in your pocket.
+      from the field you mark: Edith P. (for the Post Office), Elias (for the Smithy), Verity A. (for the Market Square), Alden A. (for the Church)
+      from the field you mark: Mabel (for the Church), Reuben (for the Tavern), Verity M. (for the Market Square)
+      from the field you mark: Ezra Y. (for the Church)
+[D18 12h] > go tavern
+    you make your way to the Tavern.
+[D18 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £100.3 left.
+[D18 14h] > go square
+    you make your way to the Market Square.
+[D18 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 20h] > go tavern
+    you make your way to the Tavern.
+[D18 21h] > eat
+    a hot meal (£1.5). Hunger 86%; £98.8 left.
+[D18 21h] > go square
+    you make your way to the Market Square.
+[D18 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D18 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 46%.
+    ! word about town: Verity C. takes Alden Y. in hand over Cornelius B. — bound over and watched. The menace is checked before it could come to its worst.
+[D19 07h] > go Fields
+    you make your way to the Fields.
+[D19 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £107.0 in your pocket.
+      from the field you mark: Elias (for the General Store)
+[D19 12h] > go tavern
+    you make your way to the Tavern.
+[D19 14h] > eat
+    a hot meal (£1.5). Hunger 68%; £105.5 left.
+[D19 14h] > go square
+    you make your way to the Market Square.
+[D19 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D19 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 23h] > sleep
+    you sleep 7 hour(s) rough, at the Market Square. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Verity C. takes Verity A. in hand over Alden Y. — bound over and watched. The menace is checked before it could come to its worst.
+[D20 06h] > go tavern
+    you make your way to the Tavern.
+[D20 07h] > go Fields
+    you make your way to the Fields.
+[D20 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £113.7 in your pocket.
+      from the field you mark: Cornelius B. (for the Schoolhouse), Verity M. (for the Church)
+      from the field you mark: Elias (for the Tavern), Verity C. (for the Watch House)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > go tavern
+    you make your way to the Tavern.
+[D20 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £112.2 left.
+[D20 14h] > go square
+    you make your way to the Market Square.
+[D20 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 17h] > go tavern
+    you make your way to the Tavern.
+[D20 17h] > eat
+    a hot meal (£1.5). Hunger 83%; £110.7 left.
+[D20 18h] > go square
+    you make your way to the Market Square.
+[D20 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 18h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 18h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D20 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 31%.
+    ! word about town: Josiah Culpepper's cottage was WRECKED in the night — Josiah C. is ruined for weeks. By whom, no one saw.
+[D21 07h] > go Fields
+    you make your way to the Fields.
+[D21 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £118.9 in your pocket.
+      from the field you mark: Cornelius B. (for the General Store), Elias (for the Smithy), Verity C. (for the Church)
+      from the field you mark: Ezra (for the Tavern)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Lottie Y. betrayed a secret Edith Y. had confided.
+[D21 12h] > go tavern
+    you make your way to the Tavern.
+[D21 13h] > eat
+    a hot meal (£1.5). Hunger 53%; £117.4 left.
+[D21 14h] > go square
+    you make your way to the Market Square.
+[D21 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity M. betrayed a secret Reuben had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 20h] > go tavern
+    you make your way to the Tavern.
+[D21 20h] > eat
+    a hot meal (£1.5). Hunger 76%; £115.9 left.
+[D21 21h] > go square
+    you make your way to the Market Square.
+[D21 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D21 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 36%.
+    ! word about town: Josiah Culpepper has died in the night.
+    ! word about town:   Josiah Culpepper's estate (£30.4254) passes to Verity C.
+    ! Rent day: £12 to the tavern keeper. £103.9 left.
+[D22 07h] > go Fields
+    you make your way to the Fields.
+[D22 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £112.1 in your pocket.
+      from the field you mark: Josiah W. (for the Church), Reuben (for the Tavern), Verity M. (for the Tavern)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the Smithy)
+      from the field you mark: Barnaby (for the Draper's)
+      from the field you mark: Horace (for the Church)
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 12h] > go tavern
+    you make your way to the Tavern.
+[D22 13h] > eat
+    a hot meal (£1.5). Hunger 58%; £110.6 left.
+[D22 14h] > go square
+    you make your way to the Market Square.
+[D22 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity M. betrayed a secret Reuben had confided.
+[D22 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 20h] > go tavern
+    you make your way to the Tavern.
+[D22 20h] > eat
+    a hot meal (£1.5). Hunger 81%; £109.1 left.
+[D22 21h] > go square
+    you make your way to the Market Square.
+[D22 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D22 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 41%.
+    ! word about town: The trail has gone cold; the town speaks of it only in low voices now.
+[D23 07h] > go Fields
+    you make your way to the Fields.
+[D23 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £117.3 in your pocket.
+      from the field you mark: Josiah W. (for the Church), Cornelius Y. (for the Surgery), Verity M. (for the Market Square)
+      from the field you mark: Josiah W. (for the Church), Horace (for the General Store), Ezra M. (for Barnaby Marsh's cottage)
+      from the field you mark: Elias (for the Smithy)
+[D23 12h] > go tavern
+    you make your way to the Tavern.
+[D23 13h] > eat
+    a hot meal (£1.5). Hunger 63%; £115.8 left.
+[D23 14h] > go square
+    you make your way to the Market Square.
+[D23 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 20h] > go tavern
+    you make your way to the Tavern.
+[D23 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £114.3 left.
+[D23 21h] > go square
+    you make your way to the Market Square.
+[D23 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 21h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D23 21h] > sleep
+    you sleep 10 hour(s) rough, at the Market Square. Energy 100%, hunger 46%.
+[D24 07h] > go Fields
+    you make your way to the Fields.
+[D24 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £122.5 in your pocket.
+      from the field you mark: Cornelius B. (for the Schoolhouse)
+      from the field you mark: Ezra (for the Market Square), Elias (for the Smithy)
+      from the field you mark: Mabel (for the Market Square), Verity Y. (for the Church)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D24 12h] > go tavern
+    you make your way to the Tavern.
+[D24 13h] > eat
+    a hot meal (£1.5). Hunger 68%; £121.0 left.
+[D24 14h] > go square
+    you make your way to the Market Square.
+[D24 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D24 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 23h] > sleep
+    you sleep 7 hour(s) rough, at the Market Square. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Edith Y. will not forgive Lottie Y. — and has begun to talk.
+    ! word about town: Verity C. takes Wren in hand over Verity A. — bound over and watched. The menace is checked before it could come to its worst.
+[D25 06h] > go tavern
+    you make your way to the Tavern.
+[D25 06h] > eat
+    a hot meal (£1.5). Hunger 51%; £119.5 left.
+[D25 07h] > go Fields
+    you make your way to the Fields.
+[D25 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £127.7 in your pocket.
+      from the field you mark: Josiah W. (for the Church), Amos T. (for the Church)
+      from the field you mark: Thaddeus S. (for the Fields)
+      from the field you mark: Susannah (for the Draper's)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D25 12h] > go tavern
+    you make your way to the Tavern.
+[D25 13h] > eat
+    a hot meal (£1.5). Hunger 73%; £126.2 left.
+[D25 14h] > go square
+    you make your way to the Market Square.
+[D25 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 14h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 14h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 17h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 17h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 20h] > sell turnips 9
+    you haven't 9 turnips to sell.
+[D25 20h] > wait 3
+    you let 3 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 23h] > sleep
+    you sleep 8 hour(s) rough, at the Market Square. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+[D26 07h] > go Fields
+    you make your way to the Fields.
+[D26 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £134.4 in your pocket.
+      from the field you mark: Edith P. (for the Post Office), Ezra (for the Tavern), Cornelius B. (for the Schoolhouse), Elias (for the Smithy)
+      from the field you mark: Thaddeus S. (for the Fields), Verity C. (for the Watch House), Susannah (for the Draper's), Verity M. (for the General Store)
+      from the field you mark: Alden A. (for the Market Square)
+    ! word about town: Verity M. betrayed a secret Amos T. had confided.
+[D26 12h] > go tavern
+    you make your way to the Tavern.
+[D26 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £132.9 left.
+[D26 14h] > chat ezra m. about work
+    Ezra M. is child — the days keep themselves.
+[D26 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D26 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D26 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Lottie Y. betrayed a secret Cornelius Y. had confided.
+    ! Ezra M. asks a kindness: carry a parcel to Cornelius Y. when you can. (deliver cornelius y.)
+[D27 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D27 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D27 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D27 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 07h] > go Fields
+    you make your way to the Fields.
+[D27 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £143.1 in your pocket.
+      from the field you mark: Josiah W. (for the Church)
+      from the field you mark: Thaddeus S. (for the Fields), Reuben (for the Church)
+      from the field you mark: Barnaby (for the Draper's), Edith Y. (for the General Store), Reuben (for the Church)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the Smithy), Amos T. (for the Fields)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D27 12h] > go tavern
+    you make your way to the Tavern.
+[D27 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £141.6 left.
+[D27 14h] > chat wren about life
+    Wren talks easily of themselves: Wren Sedge, 35, newcomer; by nature solitary, hot_tempered, cunning; keeps with the Watch. What they want, if you ask: a quiet corner to call their own.
+[D27 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D27 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D27 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Wren; their eye keeps drifting to the Mill.
+[D28 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D28 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D28 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D28 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 07h] > go Fields
+    you make your way to the Fields.
+[D28 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £151.8 in your pocket.
+      from the field you mark: Edith P. (for the Post Office), Josiah W. (for the General Store)
+      from the field you mark: Elias (for the Smithy), Verity M. (for the Tavern)
+      from the field you mark: Ezra M. (for the General Store)
+      from the field you mark: Horace (for Ezra Fenwick's cottage)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D28 12h] > go tavern
+    you make your way to the Tavern.
+[D28 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £150.3 left.
+[D28 14h] > home buy
+    the deed is yours. No rent again, ever. (£30.3 left)
+    ! word about town: Rue has BOUGHT their cottage — roots, put down in front of everyone.
+    ! ✦ 'A Roof of My Own' — you own it outright, no rent again.
+    ! word about town: Rue is spoken of now as A Roof of My Own.
+    ! ★ ASPIRATION FULFILLED — you are A Roof of My Own. The valley will remember it.
+[D28 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D28 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Thaddeus T. is ruined for weeks. By whom, no one saw.
+[D28 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D28 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Wren; their eye keeps drifting to the Bakery.
+[D29 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D29 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Ezra Y. has come of age — a child of the valley no longer.
+    ! word about town: Verity M. has come of age — a child of the valley no longer.
+    ! word about town: Josiah A. has come to the valley. New face, new talk.
+    ! word about town: Josiah A. has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 07h] > go Fields
+    you make your way to the Fields.
+[D29 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £40.5 in your pocket.
+      from the field you mark: Edith P. (for the Post Office), Cornelius Y. (for the Surgery), Amos T. (for the Fields), Barnaby F. (for the Schoolhouse)
+      from the field you mark: Ezra (for the Tavern), Elias (for the Smithy)
+      from the field you mark: Amos T. (for the General Store)
+      from the field you mark: Horace (for Ezra Fenwick's cottage)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D29 12h] > go tavern
+    you make your way to the Tavern.
+[D29 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £39.0 left.
+[D29 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D29 16h] > furnish
+    a proper bed, a rug, a chair by the window — comfort 1/3. You sleep better here now. (£24.0 left)
+[D29 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: the Bakery was WRECKED in the night — sprung joints, fouled works. Edith Y. is ruined for weeks. By whom, no one saw.
+[D29 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D29 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D30 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D30 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D30 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D30 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D30 07h] > go Fields
+    you make your way to the Fields.
+[D30 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £34.2 in your pocket.
+      from the field you mark: Elias (for the Smithy)
+      from the field you mark: Ezra (for the Tavern), Reuben (for the Market Square), Silas (for the Tavern)
+      from the field you mark: Ezra M. (for the Market Square)
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 12h] > go tavern
+    you make your way to the Tavern.
+[D30 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £32.7 left.
+[D30 14h] > go square
+    you make your way to the Market Square.
+[D30 14h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D30 16h] > go tavern
+    you make your way to the Tavern.
+[D30 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £31.2 left.
+[D30 17h] > go square
+    you make your way to the Market Square.
+[D30 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > chat barnaby f. about work
+    Barnaby F. is child — the days keep themselves.
+[D30 18h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D30 20h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D30 20h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D30 20h] > garden
+    you turn the ground and set the rows. Tend it every day or two; in 4 days it feeds you.
+[D30 21h] > furnish
+    a proper bed, a rug, a chair by the window — comfort 2/3. You sleep better here now. (£14.2 left)
+[D30 21h] > sleep
+    you sleep 10 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 29%.
+    ! You never helped Ezra M. It is remembered.
+[D31 07h] > go Fields
+    you make your way to the Fields.
+[D31 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £22.4 in your pocket.
+      from the field you mark: Thaddeus S. (for the Fields), Verity M. (for the Market Square)
+      from the field you mark: Cornelius B. (for the Schoolhouse), Josiah W. (for the Church), Elias (for the Smithy), Ezra M. (for the Market Square)
+      from the field you mark: Barnaby (for the Draper's)
+      from the field you mark: Barnaby (for the Draper's), Ezra Y. (for the Market Square), Reuben (for the Market Square)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D31 12h] > go tavern
+    you make your way to the Tavern.
+[D31 13h] > eat
+    a hot meal (£1.5). Hunger 54%; £20.9 left.
+[D31 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D31 16h] > invite edith p.
+    they are not here to invite.
+[D31 16h] > decorate
+    you set it just so — charm 1/5. The place feels more like yours every day. (£2.9 left)
+[D31 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+    ! ✦ your farming is now level 3 — fuller harvests, and your garden feeds you better.
+[D31 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Lottie Y. and Lottie V. danced every dance at the dance; the town noted it.
+[D31 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D31 22h] > sleep
+    you sleep 5 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! Josiah W. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D32 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D32 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Florence Larch has died in the night.
+[D32 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 07h] > go Fields
+    you make your way to the Fields.
+[D32 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £18.1 in your pocket.
+      from the field you mark: Elias (for the Smithy), Amos F. (for the General Store)
+      from the field you mark: Thaddeus S. (for Thaddeus Sedge's cottage), Horace (for the Market Square)
+      from the field you mark: Susannah (for the Draper's)
+      from the field you mark: Amos F. (for the Market Square)
+      from the field you mark: Verity M. (for the Church)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D32 12h] > go tavern
+    you make your way to the Tavern.
+[D32 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £16.6 left.
+[D32 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D32 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D32 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D32 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+[D33 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D33 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D33 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D33 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 07h] > go Fields
+    you make your way to the Fields.
+[D33 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £26.8 in your pocket.
+      from the field you mark: Cornelius B. (for the Schoolhouse), Josiah W. (for the Church), Thaddeus S. (for the Fields), Cornelius Y. (for the Surgery)
+      from the field you mark: Ezra (for the Market Square), Josiah W. (for the Church), Elias (for the Smithy), Verity C. (for the Watch House)
+      from the field you mark: Amos T. (for the General Store), Ezra M. (for the Market Square)
+      from the field you mark: Horace (for the Tavern)
+[D33 12h] > go tavern
+    you make your way to the Tavern.
+[D33 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £25.3 left.
+[D33 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D33 16h] > furnish
+    a proper bed, a rug, a chair by the window — comfort 3/3. You sleep better here now. (£10.3 left)
+[D33 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D33 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D33 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+[D34 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D34 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D34 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D34 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 07h] > go Fields
+    you make your way to the Fields.
+[D34 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £20.5 in your pocket.
+      from the field you mark: Thaddeus S. (for Thaddeus Sedge's cottage), Verity C. (for the Market Square), Amos T. (for the Fields)
+      from the field you mark: Edith P. (for the Post Office), Cornelius B. (for the Schoolhouse), Josiah W. (for the Church), Elias (for the Smithy)
+      from the field you mark: Barnaby (for the Draper's), Ezra (for the Tavern)
+      from the field you mark: Amos T. (for the General Store)
+[D34 12h] > go tavern
+    you make your way to the Tavern.
+[D34 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £19.0 left.
+[D34 14h] > chat edith y. about friends
+    Edith Y. counts as friends: Edith P., Cornelius B., Josiah W., Verity C., Mabel, Amos F., Alden A., Josiah C., Lottie V., Alden C., Agnes, Horace, Barnaby F., Ezra Y., Reuben, Verity M., Ezra M., Verity Y., Silas, Josiah A.
+[D34 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D34 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D34 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! Barnaby F. asks a kindness: carry a parcel to Thaddeus T. when you can. (deliver thaddeus t.)
+    ! Your garden has gone over to weeds — untended too long.
+[D35 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D35 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D35 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D35 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 07h] > go Fields
+    you make your way to the Fields.
+[D35 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £29.2 in your pocket.
+      from the field you mark: Josiah W. (for the Church)
+      from the field you mark: Ezra (for the Market Square), Horace (for the General Store), Silas (for the Tavern)
+      from the field you mark: Edith P. (for the Post Office), Barnaby F. (for the Schoolhouse)
+      from the field you mark: Elias (for the Church)
+      from the field you mark: Horace (for Ezra Fenwick's cottage)
+[D35 12h] > go tavern
+    you make your way to the Tavern.
+[D35 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £27.7 left.
+[D35 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D35 16h] > decorate
+    you set it just so — charm 2/5. The place feels more like yours every day. (£9.7 left)
+[D35 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D35 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D35 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+[D36 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D36 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D36 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D36 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 07h] > go Fields
+    you make your way to the Fields.
+[D36 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £19.9 in your pocket.
+      from the field you mark: Edith P. (for the Post Office), Barnaby F. (for the General Store)
+      from the field you mark: Josiah W. (for the Church), Elias (for the Smithy), Amos T. (for the General Store), Susannah (for the Tavern)
+      from the field you mark: Reuben (for the Tavern)
+[D36 12h] > go tavern
+    you make your way to the Tavern.
+[D36 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £18.4 left.
+[D36 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 16h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D36 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: the General Store was WRECKED in the night — Amos T. is ruined for weeks. By whom, no one saw.
+[D36 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D36 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Whatever Mabel intended toward Amos T., the chance for it has slipped away.
+    ! word about town: The dread over Amos T. lifts; whatever Mabel meant by them never came to pass.
+    ! It comes out in the telling: Mabel was brooding on something. Whatever was meant for Amos T. never found its moment. A near thing.
+[D37 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D37 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D37 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D37 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 07h] > go Fields
+    you make your way to the Fields.
+[D37 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £28.6 in your pocket.
+      from the field you mark: Josiah W. (for the Church), Barnaby F. (for the Schoolhouse)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the Market Square), Susannah (for the Draper's), Reuben (for the Market Square)
+      from the field you mark: Ezra (for the Tavern)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D37 12h] > go tavern
+    you make your way to the Tavern.
+[D37 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £27.1 left.
+[D37 14h] > chat alden a. about life
+    Alden A. talks easily of themselves: Alden Ashby, 74, old family; by nature timid, hot_tempered. What they want, if you ask: a quiet corner to call their own.
+[D37 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D37 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D37 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D37 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+[D38 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D38 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D38 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D38 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 07h] > go Fields
+    you make your way to the Fields.
+[D38 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £37.3 in your pocket.
+      from the field you mark: Elias (for the Smithy)
+      from the field you mark: Barnaby (for the Church), Cornelius B. (for the Schoolhouse), Reuben (for the General Store)
+      from the field you mark: Barnaby (for the Church), Susannah (for the Draper's)
+      from the field you mark: Barnaby F. (for Ezra Fenwick's cottage), Ezra M. (for the Market Square)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D38 12h] > go tavern
+    you make your way to the Tavern.
+[D38 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £35.8 left.
+[D38 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D38 16h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D38 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D38 16h] > garden
+    you turn the ground and set the rows. Tend it every day or two; in 4 days it feeds you.
+[D38 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Edith P. betrayed a secret Verity A. had confided.
+[D38 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D38 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D38 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Verity A. will not forgive Edith P. — and has begun to talk.
+    ! You never helped Barnaby F. It is remembered.
+    ! Edith Y. asks a kindness: carry a parcel to Alden A. when you can. (deliver alden a.)
+[D39 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D39 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D39 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D39 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 07h] > go Fields
+    you make your way to the Fields.
+[D39 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £44.0 in your pocket.
+      from the field you mark: Reuben (for the Tavern)
+      from the field you mark: Josiah W. (for the Church), Cornelius Y. (for the Surgery)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the General Store), Barnaby F. (for the Schoolhouse)
+      from the field you mark: Reuben (for the Market Square), Silas (for the Church)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D39 12h] > go tavern
+    you make your way to the Tavern.
+[D39 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £42.5 left.
+[D39 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D39 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D39 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D39 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Verity C. takes Thaddeus T. in hand over Edith P. — bound over and watched. The menace is checked before it could come to its worst.
+[D40 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D40 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D40 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D40 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D40 07h] > go Fields
+    you make your way to the Fields.
+[D40 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £52.7 in your pocket.
+      from the field you mark: Barnaby (for the Church), Josiah W. (for the Church)
+      from the field you mark: Edith P. (for the Post Office), Thaddeus S. (for Thaddeus Sedge's cottage), Elias (for the Smithy), Cornelius Y. (for the Surgery)
+      from the field you mark: Thaddeus S. (for the Fields), Horace (for the Tavern)
+      from the field you mark: Barnaby (for the Market Square)
+      from the field you mark: Ezra (for the Tavern)
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D40 12h] > go tavern
+    you make your way to the Tavern.
+[D40 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £51.2 left.
+[D40 14h] > go square
+    you make your way to the Market Square.
+[D40 14h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D40 16h] > go tavern
+    you make your way to the Tavern.
+[D40 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £49.7 left.
+[D40 17h] > go square
+    you make your way to the Market Square.
+[D40 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 18h] > go cottage
+    you make your way to Rue Vessel's cottage.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D40 20h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D40 21h] > rooms
+    YOUR HOME  — bare  (aesthetic 2)
+      the hearth-room: —
+      the bedchamber: —
+      the kitchen: —
+      the parlour: —
+[D40 21h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D40 21h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D40 21h] > invite edith y.
+    they are not here to invite.
+[D40 21h] > furnish
+    the cottage is as snug as it will get.
+[D40 21h] > decorate
+    you set it just so — charm 3/5. The place feels more like yours every day. (£31.7 left)
+[D40 21h] > sleep
+    you sleep 10 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 29%.
+    ! Edith Y. asks a kindness: carry a parcel to Amos T. when you can. (deliver amos t.)
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D41 07h] > go Fields
+    you make your way to the Fields.
+[D41 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £39.9 in your pocket.
+      from the field you mark: Josiah W. (for the Church)
+      from the field you mark: Elias (for the Smithy)
+      from the field you mark: Horace (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D41 12h] > go tavern
+    you make your way to the Tavern.
+[D41 13h] > eat
+    a hot meal (£1.5). Hunger 54%; £38.4 left.
+[D41 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D41 16h] > go cottage
+    you make your way to Rue Vessel's cottage.
+    ! word about town: Edith Pike was seen buying a coil of rope at the store — an odd purchase, folk thought.
+[D41 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D41 22h] > sleep
+    you sleep 5 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Verity C. takes Mabel in hand over Amos T. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Weeds are creeping into the garden — tend it soon, or lose it.
+[D42 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D42 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D42 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 07h] > go Fields
+    you make your way to the Fields.
+[D42 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £48.6 in your pocket.
+      from the field you mark: Amos T. (for the Fields), Lottie V. (for the Post Office)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the General Store), Reuben (for the Market Square)
+      from the field you mark: Amos T. (for the General Store), Horace (for the Tavern)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D42 12h] > go tavern
+    you make your way to the Tavern.
+[D42 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £47.1 left.
+[D42 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D42 16h] > go cottage
+    you make your way to Rue Vessel's cottage.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D42 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! uneasy talk: There is worried talk about Thaddeus T.: hard words thrown in public, and those who wish them well are uneasy.
+[D42 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D42 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the Tavern was WRECKED in the night — Ezra is ruined for weeks. By whom, no one saw.
+    ! You never helped Edith Y. It is remembered.
+    ! Your garden has gone over to weeds — untended too long.
+[D43 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D43 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D43 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D43 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Alden A., 75 now, has taken ill and keeps to bed.
+    ! word about town: Hattie has come to the valley. New face, new talk.
+    ! word about town: Hattie has arrived in the valley — a stranger, lodging where the last life left off.
+[D43 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 07h] > go Fields
+    you make your way to the Fields.
+[D43 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £57.3 in your pocket.
+      from the field you mark: Edith P. (for the Church), Amos T. (for the Fields), Hattie (for the General Store)
+      from the field you mark: Elias (for the Smithy), Thaddeus T. (for the Mill), Cornelius Y. (for the Surgery), Amos T. (for the Fields)
+      from the field you mark: Cornelius B. (for the Schoolhouse)
+      from the field you mark: Amos T. (for the General Store), Verity Y. (for the Church)
+      from the field you mark: Ezra (for Ezra Fenwick's cottage)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D43 12h] > go tavern
+    you make your way to the Tavern.
+[D43 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £55.8 left.
+[D43 14h] > chat ezra about past
+    Ezra waves it away. “Old stories, for old friends.”
+[D43 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D43 16h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D43 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! Hattie asks a kindness: carry a parcel to Mabel when you can. (deliver mabel)
+[D44 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D44 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D44 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Alden Ashby has died in the night.
+    ! word about town:   Alden Ashby's estate (£41.7788) passes to Verity A.
+    ! word about town: Alden A.'s estate has set kin against kin — Josiah W. will not soon forgive Verity A. for what the will left them.
+[D44 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: Verity M. betrayed a secret Amos T. had confided.
+[D44 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 07h] > go Fields
+    you make your way to the Fields.
+[D44 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £66.0 in your pocket.
+      from the field you mark: Cornelius B. (for the Tavern)
+      from the field you mark: Josiah W. (for the Church), Thaddeus S. (for Thaddeus Sedge's cottage), Elias (for the Smithy), Barnaby F. (for the General Store)
+      from the field you mark: Barnaby (for the Draper's), Verity A. (for the General Store), Horace (for the General Store), Hattie (for the Market Square)
+      from the field you mark: Barnaby (for the Draper's)
+[D44 12h] > go tavern
+    you make your way to the Tavern.
+[D44 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £64.5 left.
+[D44 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D44 16h] > garden
+    you turn the ground and set the rows. Tend it every day or two; in 4 days it feeds you.
+[D44 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D44 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D44 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Horace; their eye keeps drifting to the Tavern.
+    ! You never helped Edith Y. It is remembered.
+[D45 02h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D45 03h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D45 04h] > sleep
+    you sleep 1 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D45 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 05h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 06h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 07h] > go Fields
+    you make your way to the Fields.
+[D45 07h] > work
+    you work the farmhand's shift (5h) and earn £10.2. £72.7 in your pocket.
+      from the field you mark: Edith P. (for the Post Office)
+      from the field you mark: Josiah W. (for the Church), Reuben (for the Tavern), Hattie (for the Tavern)
+      from the field you mark: Barnaby (for the Draper's), Elias (for the Smithy), Horace (for the Market Square)
+      from the field you mark: Silas (for the Tavern)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D45 12h] > go tavern
+    you make your way to the Tavern.
+[D45 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £71.2 left.
+[D45 14h] > go cottage
+    you make your way to Rue Vessel's cottage.
+[D45 16h] > host
+    you'd want a friend or two to ask round first — no one to come just now.
+[D45 16h] > garden
+    an hour on your knees in your own dirt — the garden is coming along, and your head is quieter for it.
+[D45 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 17h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 18h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D45 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 19h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 20h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 21h] > eat
+    meals are had at the Tavern — or from a garden of your own.
+[D45 22h] > sleep
+    you sleep 4 hour(s) in your own bed at Rue Vessel's cottage. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the Tavern was WRECKED in the night — sprung joints, fouled works. Verity A. is ruined for weeks. By whom, no one saw.
+    ! Hattie asks a kindness: carry a parcel to Josiah W. when you can. (deliver josiah w.)
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 46 Thu 02:00 (winter) — Rue Vessel's cottage
+  energy 100%  hunger 2%  spirits 0%  (worn down — your memory for detail suffers)
+  £71.2; standing 49; trade: master farmhand (07–12 at the Fields)
+  living in your own cottage
+  no rent — the roof is yours
+  known as: Master of the Trade, A Roof of My Own
+
+## town chronicle (events)
+  Day 21 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 21 Sun 22:40 [death] Josiah Culpepper has died in the night.
+  Day 21 Sun 22:40 [death]   Josiah Culpepper's estate (£30.4254) passes to Verity C..
+  Day 22 Mon 09:00 [event] Market day! The square fills with stalls and gossip.
+  Day 22 Mon 15:00 [betrayal] Verity M. betrayed a secret Reuben had confided.
+  Day 23 Tue 00:00 [event] The trail has gone cold; the town speaks of it only in low voices now.
+  Day 23 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 24 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 24 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 25 Thu 00:00 [event] Edith Y. will not forgive Lottie Y. — and has begun to talk.
+  Day 25 Thu 00:00 [event] Verity C. takes Wren in hand over Verity A. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 25 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 26 Fri 12:20 [betrayal] Verity M. betrayed a secret Amos T. had confided.
+  Day 26 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 26 Fri 22:10 [betrayal] Lottie Y. betrayed a secret Cornelius Y. had confided.
+  Day 27 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 00:00 [event] Humiliation sits ill with Wren; their eye keeps drifting to the Mill.
+  Day 28 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 28 Sun 14:20 [event] Rue has BOUGHT their cottage — roots, put down in front of everyone.
+  Day 28 Sun 14:40 [event] Rue is spoken of now as A Roof of My Own.
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Humiliation sits ill with Wren; their eye keeps drifting to the Bakery.
+  Day 29 Mon 06:00 [event] Ezra Y. has come of age — a child of the valley no longer.
+  Day 29 Mon 06:00 [event] Verity M. has come of age — a child of the valley no longer.
+  Day 29 Mon 06:00 [event] Josiah A. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 29 Mon 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 31 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 31 Wed 19:00 [event] Lottie Y. and Lottie V. danced every dance at the dance; the town noted it.
+  Day 32 Thu 04:00 [death] Florence Larch has died in the night.
+  Day 32 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 33 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 35 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 37 Tue 00:00 [event] Whatever Mabel intended toward Amos T., the chance for it has slipped away.
+  Day 37 Tue 00:00 [event] The dread over Amos T. lifts; whatever Mabel meant by them never came to pass.
+  Day 37 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 37 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 38 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 38 Wed 18:10 [betrayal] Edith P. betrayed a secret Verity A. had confided.
+  Day 38 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 39 Thu 00:00 [event] Verity A. will not forgive Edith P. — and has begun to talk.
+  Day 40 Fri 00:00 [event] Verity C. takes Thaddeus T. in hand over Edith P. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 40 Fri 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 40 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 41 Sat 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 41 Sat 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 41 Sat 16:50 [event] Edith Pike was seen buying a coil of rope at the store — an odd purchase, folk thought.
+  Day 42 Sun 00:00 [event] Verity C. takes Mabel in hand over Amos T. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 42 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 43 Mon 06:00 [event] Alden A., 75 now, has taken ill and keeps to bed.
+  Day 43 Mon 06:00 [event] Hattie has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 44 Tue 04:00 [death] Alden Ashby has died in the night.
+  Day 44 Tue 04:00 [death]   Alden Ashby's estate (£41.7788) passes to Verity A..
+  Day 44 Tue 04:00 [feud] Alden A.'s estate has set kin against kin — Josiah W. will not soon forgive Verity A. for what the will left them.
+  Day 44 Tue 06:40 [betrayal] Verity M. betrayed a secret Amos T. had confided.
+  Day 44 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 45 Wed 00:00 [event] Humiliation sits ill with Horace; their eye keeps drifting to the Tavern.
+  Day 45 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.

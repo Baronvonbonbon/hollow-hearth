@@ -1,0 +1,1808 @@
+# e23 — civic leader (projects)
+seed 323 · days 45 · job farmhand
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 62%.
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Bad blood hardens: Florence W. and Cornelius H. are enemies now.
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £24.8 in your pocket.
+      from the field you mark: Prudence S. (for the Fields)
+[D01 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D01 12h] > contribute green
+    you put your back into it. The Village Green: [##········] 3/12  (about 9 more to go).
+    ! word about town: Rue has taken up a town work — The Village Green.
+    ! ✦ 'Pillar of the Community' — you take up a town work.
+    ! ✦ Folk are saying you've the makings of it — 'Pillar of the Community'. Set your heart on it? (aspire civic)
+[D01 15h] > go tavern
+    you make your way to the Tavern.
+[D01 16h] > eat
+    a hot meal (£1.5). Hunger 73%; £23.3 left.
+[D01 16h] > status
+    Day 1 Mon 16:50 (spring) — the Tavern
+      energy 59%  hunger 73%  spirits 46%
+      £23.3; standing 47; trade: farmhand (07–12 at the Fields)
+      living in a room at the Tavern
+      rent £8 due in 7 day(s)
+[D01 16h] > contribute green
+    you put your back into it. The Village Green: [#####·····] 6/12  (about 6 more to go).
+[D01 19h] > chat barnaby about past
+    Barnaby waves it away. “Old stories, for old friends.”
+[D01 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 16%.
+      you wake hungry — best eat before the day runs you down.
+[D02 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Florence Wick has taken ill and keeps to bed.
+[D02 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £28.1 in your pocket.
+      from the field you mark: Ezra C. (for the General Store), Prudence S. (for the Market Square), Cornelius D. (for the Fields)
+      from the field you mark: Jasper (for the Draper's), Alden M. (for the General Store)
+      from the field you mark: Opal V. (for the Market Square)
+[D02 12h] > go tavern
+    you make your way to the Tavern.
+[D02 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £26.6 left.
+[D02 14h] > contribute green
+    you put your back into it. The Village Green: [########··] 9/12  (about 3 more to go).
+[D02 17h] > eat
+    a hot meal (£1.5). Hunger 84%; £25.1 left.
+[D02 17h] > chat wren t. about life
+    Wren T. talks easily of themselves: Wren Thorn, 46, newcomer; by nature devout, greedy; keeps with the Church. What they want, if you ask: to make a name at their craft.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D02 20h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D02 20h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D02 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Clara F. betrayed a secret Jasper had confided.
+[D02 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 31%.
+    ! Wren T. asks a kindness: carry a parcel to Verity W. when you can. (deliver verity w.)
+[D03 07h] > go Fields
+    you make your way to the Fields.
+[D03 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £29.9 in your pocket.
+      from the field you mark: Ezra C. (for the General Store), Ezra R. (for the General Store)
+      from the field you mark: Alden (for the Market Square), Alden M. (for the Market Square)
+[D03 12h] > go tavern
+    you make your way to the Tavern.
+[D03 13h] > eat
+    a hot meal (£1.5). Hunger 54%; £28.4 left.
+[D03 14h] > contribute green
+    ★ CIVIC WORK DONE — The Village Green. The square is greened — turf, a bench, a young lime tree. Folk linger where they used to hurry through. You are named Warden of the Green, and the valley breathes a little easier.
+    ! word about town: The Village Green is finished — the town owes Rue for it.
+    ! word about town: Bad blood hardens: Reuben V. and Ambrose are enemies now.
+    ! ✦ 'Pillar of the Community' — you see a civic project through.
+[D03 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 19h] > eat
+    a hot meal (£1.5). Hunger 82%; £26.9 left.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D03 21h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D03 21h] > chat cornelius h. about family
+    Cornelius H. speaks of their own: family — Ambrose; family — Mabel.
+[D03 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 36%.
+    ! word about town: Florence Wick has died in the night.
+    ! word about town:   Florence Wick's estate (£48.4) passes to Verity W.
+[D04 07h] > go Fields
+    you make your way to the Fields.
+[D04 08h] > work
+    you work the farmhand's shift (4h) and earn £4.8. £31.7 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D04 12h] > go tavern
+    you make your way to the Tavern.
+[D04 13h] > eat
+    a hot meal (£1.5). Hunger 59%; £30.2 left.
+[D04 13h] > chat alden about life
+    Alden talks easily of themselves: Alden Sedge, 74, old family; by nature gloomy, sociable, cheerful. What they want, if you ask: a quiet corner to call their own.
+[D04 14h] > contribute bridge
+    you put your back into it. Mend the Old Bridge: [##········] 3/16  (about 13 more to go).
+    ! word about town: Rue has taken up a town work — Mend the Old Bridge.
+[D04 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 19h] > eat
+    a hot meal (£1.5). Hunger 85%; £28.7 left.
+[D04 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D04 21h] > contribute bridge
+    you put your back into it. Mend the Old Bridge: [####······] 6/16  (about 10 more to go).
+    ! Cornelius H. asks a kindness: carry a parcel to Amos when you can. (deliver amos)
+[D05 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 38%.
+[D05 07h] > go Fields
+    you make your way to the Fields.
+[D05 09h] > work
+    you work the farmhand's shift (3h) and earn £3.6. £32.3 in your pocket.
+      from the field you mark: Ezra R. (for Ezra Rooke's cottage)
+      from the field you mark: Florence B. (for the Church)
+      you are TRUSTED at the farmhand's work now — better wages, and doors open a little wider.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 12h] > go tavern
+    you make your way to the Tavern.
+[D05 13h] > eat
+    a hot meal (£1.5). Hunger 65%; £30.8 left.
+[D05 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D05 15h] > chat wren f. about life
+    Wren F. talks easily of themselves: Wren Fenwick, 55, old family; by nature timid, proud; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D05 16h] > contribute bridge
+    you put your back into it. Mend the Old Bridge: [######····] 9/16  (about 7 more to go).
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 19h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      (no one yet above a passing acquaintance. Warmth and time will change that.)
+[D05 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D05 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Words were had between Prudence B. and Wren T. at cards night — the room went quiet.
+[D05 21h] > eat
+    a hot meal (£1.5). Hunger 83%; £29.3 left.
+[D05 21h] > chat clara f. about work
+    Clara F. is seamstress at the Draper's, 09:00–17:00 most days.
+    ! word about town: Wren T. betrayed a secret Opal had confided.
+[D05 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+[D06 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Clara F. betrayed a secret Wren F. had confided.
+[D06 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £35.8 in your pocket.
+      from the field you mark: Cornelius H. (for the Market Square)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D06 12h] > go tavern
+    you make your way to the Tavern.
+[D06 13h] > eat
+    a hot meal (£1.5). Hunger 69%; £34.3 left.
+[D06 14h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D06 14h] > contribute bridge
+    you put your back into it. Mend the Old Bridge: [########··] 12/16  (about 4 more to go).
+    ! word about town: Alden M. betrayed a secret Prudence S. had confided.
+[D06 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 19h] > chat wren f. about past
+    Wren F. waves it away. “Old stories, for old friends.”
+[D06 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D06 21h] > eat
+    a hot meal (£1.5). Hunger 87%; £32.8 left.
+[D06 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 51%.
+    ! word about town: Wren F. will not forgive Clara F. — and has begun to talk.
+    ! You never helped Wren T. It is remembered.
+    ! Cornelius H. asks a kindness: carry a parcel to Clara S. when you can. (deliver clara s.)
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+[D08 01h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Opal V. betrayed a secret Lottie had confided.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! Rent day: £8 to the tavern keeper. £24.8 left.
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+[D08 02h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 03h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 04h] > sleep
+    you sleep 1 hour(s) in your room at the Tavern. Energy 100%, hunger 0%.
+      you wake hungry — best eat before the day runs you down.
+[D08 05h] > eat
+    a hot meal (£1.5). Hunger 48%; £23.3 left.
+[D08 05h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 07h] > go Fields
+    you make your way to the Fields.
+[D08 09h] > work
+    you work the farmhand's shift (3h) and earn £4.9. £28.2 in your pocket.
+      from the field you mark: Josiah (for Josiah Rooke's cottage)
+      from the field you mark: Josiah (for the Mill), Opal (for the Surgery)
+[D08 12h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Jasper betrayed a secret Wren T. had confided.
+[D08 13h] > eat
+    a hot meal (£1.5). Hunger 67%; £26.7 left.
+    ! word about town: Reuben C. betrayed a secret Cornelius D. had confided.
+[D08 13h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D08 13h] > chat wren a. about life
+    Wren A. talks easily of themselves: Wren Ashby, 35, old family; by nature honest, warm; keeps with the Market. What they want, if you ask: to make a name at their craft.
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D08 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Florence B. betrayed a secret Prudence B. had confided.
+[D08 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 18h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D08 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D08 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Bad blood hardens: Prudence S. and Wren A. are enemies now.
+    ! You never helped Cornelius H. It is remembered.
+[D09 06h] > eat
+    a hot meal (£1.5). Hunger 50%; £25.2 left.
+[D09 06h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 08h] > go Fields
+    you make your way to the Fields.
+[D09 09h] > work
+    you work the farmhand's shift (3h) and earn £4.9. £30.1 in your pocket.
+      from the field you mark: Wren T. (for the Churchyard), Wren A. (for Wren Ashby's cottage)
+      from the field you mark: Cornelius D. (for the Bakery)
+[D09 12h] > go tavern
+    you make your way to the Tavern.
+[D09 14h] > eat
+    a hot meal (£1.5). Hunger 69%; £28.6 left.
+[D09 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 18h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D09 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 20h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D09 20h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 3: They began to call me Warden of the Green. I did not ask them to — which is how I know I earned it.
+[D09 20h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D09 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D09 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Opal will not forgive Wren T. — and has begun to talk.
+[D10 07h] > go Fields
+    you make your way to the Fields.
+    ! word about town: Wren A. betrayed a secret Cornelius D. had confided.
+[D10 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £35.1 in your pocket.
+      from the field you mark: Ezra C. (for the General Store)
+      from the field you mark: Prudence S. (for the Fields)
+      from the field you mark: Wren A. (for the Fields)
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Amos betrayed a secret Alden M. had confided.
+[D10 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £33.6 left.
+[D10 14h] > go square
+    you make your way to the Market Square.
+[D10 14h] > compete
+    You take your turn at the maypole dance. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D10 16h] > go tavern
+    you make your way to the Tavern.
+[D10 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £32.1 left.
+[D10 17h] > go square
+    you make your way to the Market Square.
+[D10 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 18h] > go tavern
+    you make your way to the Tavern.
+[D10 18h] > chat barnaby about friends
+    Barnaby counts as friends: Clara S., Jasper, Cornelius H., Wren F., Amos, Verity W., Ezra C., Ambrose, Ezra R., Opal, Wren T., Prudence R., Wren A., Clara F., Mabel, Prudence B., Florence B., Verity C., Lottie, Opal V., Alden M.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D10 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 21h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D10 21h] > chat amos about friends
+    Amos counts as friends: Verity W., Ambrose, Ezra R., Wren T., Barnaby, Prudence B., Florence B., Alden, Lottie.
+[D10 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D10 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 30%.
+    ! You never helped Cornelius H. It is remembered.
+[D11 07h] > go Fields
+    you make your way to the Fields.
+[D11 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £38.6 in your pocket.
+      from the field you mark: Ezra C. (for the General Store), Wren A. (for the Mill)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Clara F. betrayed a secret Wren F. had confided.
+[D11 12h] > go tavern
+    you make your way to the Tavern.
+[D11 14h] > eat
+    a hot meal (£1.5). Hunger 53%; £37.1 left.
+[D11 14h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D11 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 16h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D11 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Reuben C. betrayed a secret Prudence S. had confided.
+[D11 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £35.6 left.
+[D11 19h] > chat opal v. about life
+    Opal V. talks easily of themselves: Opal Vane, 1, old family; by nature secretive, cunning. What they want, if you ask: a family of their own.
+[D11 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D11 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 35%.
+    ! word about town: Wren F. will not forgive Clara F. — and has begun to talk.
+    ! Wren A. asks a kindness: carry a parcel to Cornelius D. when you can. (deliver cornelius d.)
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+    ! word about town: Florence Bram was seen buying a coil of rope at the store — an odd purchase, folk thought.
+[D12 07h] > go Fields
+    you make your way to the Fields.
+[D12 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £42.1 in your pocket.
+      from the field you mark: Ezra C. (for the General Store), Mabel (for the Church)
+      from the field you mark: Alden (for the Church)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D12 12h] > go tavern
+    you make your way to the Tavern.
+[D12 14h] > eat
+    a hot meal (£1.5). Hunger 58%; £40.6 left.
+    ! word about town: Clara S. betrayed a secret Jasper had confided.
+[D12 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 16h] > chat wren f. about friends
+    Wren F. counts as friends: Reuben C., Cornelius H., Ambrose, Cornelius D., Barnaby, Mabel, Prudence B., Florence B., Alden, Reuben V., Verity C., Lottie, Opal V., Alden M.
+[D12 17h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D12 17h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D12 17h] > chat wren f. about work
+    Wren F. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D12 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > eat
+    a hot meal (£1.5). Hunger 86%; £39.1 left.
+[D12 20h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D12 20h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D12 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D12 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 43%.
+[D13 07h] > go Fields
+    you make your way to the Fields.
+[D13 08h] > work
+    you work the farmhand's shift (4h) and earn £6.5. £45.6 in your pocket.
+      from the field you mark: Jasper (for the Tavern)
+      from the field you mark: Wren T. (for the Churchyard), Reuben V. (for the Church)
+      from the field you mark: Florence B. (for the Church)
+      from the field you mark: Cornelius D. (for the Fields)
+      you have MASTERED the farmhand's trade — the wage of it, and everything the work lets you see.
+    ! word about town: Lottie betrayed a secret Prudence R. had confided.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 12h] > go tavern
+    you make your way to the Tavern.
+[D13 13h] > eat
+    a hot meal (£1.5). Hunger 66%; £44.1 left.
+[D13 13h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D13 13h] > chat verity c. about work
+    Verity C. is convalescent — the days keep themselves.
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+    ! uneasy talk: There is worried talk about Reuben V.: hard words thrown in public, and those who wish them well are uneasy.
+[D13 14h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D13 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D13 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 20h] > eat
+    a hot meal (£1.5). Hunger 87%; £42.6 left.
+[D13 21h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D13 21h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D13 21h] > chat clara s. about past
+    Clara S. waves it away. “Old stories, for old friends.”
+[D13 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D13 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+    ! uneasy talk: Reuben V. has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D14 07h] > go Fields
+    you make your way to the Fields.
+[D14 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £50.8 in your pocket.
+      from the field you mark: Cornelius H. (for the Market Square), Prudence S. (for the Fields), Cornelius D. (for the Bakery), Barnaby (for the Church)
+[D14 12h] > go tavern
+    you make your way to the Tavern.
+[D14 13h] > eat
+    a hot meal (£1.5). Hunger 69%; £49.3 left.
+[D14 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D14 18h] > chat amos about family
+    Amos speaks of their own: partner — Prudence S.; family — Alden M.
+[D14 18h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D14 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D14 18h] > chat wren f. about life
+    Wren F. talks easily of themselves: Wren Fenwick, 55, old family; by nature timid, proud; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D14 19h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D14 19h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D14 19h] > chat verity c. about friends
+    Verity C. counts as friends: Clara S., Cornelius H., Wren F., Amos, Verity W., Ezra C., Ambrose, Opal, Prudence R., Wren A., Barnaby, Mabel, Prudence B., Florence B., Alden, Lottie, Alden M.
+[D14 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D14 21h] > eat
+    a hot meal (£1.5). Hunger 87%; £47.8 left.
+[D14 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 51%.
+    ! Rent day: £8 to the tavern keeper. £39.8 left.
+    ! word about town: Fear settles over the village: doors are barred early, and no one walks alone after dark.
+    ! THE CASE IS OPEN — Reuben V. has not been seen for days; the village is uneasy. The town wants answers. (casebook, board, ask <name> about <name>, search <place>)
+    ! word about town: Mabel, 79 now, has taken ill and keeps to bed.
+    ! word about town: Prudence B., 67 now, has taken ill and keeps to bed.
+    ! word about town: Alden, 75 now, has taken ill and keeps to bed.
+    ! word about town: Barnaby D. has come to the valley. New face, new talk.
+    ! word about town: Barnaby D. has arrived in the valley — a stranger, lodging where the last life left off.
+    ! ✦ 'The Case That Haunts Me' — you a case touches you.
+    ! ✦ Folk are saying you've the makings of it — 'The Case That Haunts Me'. Set your heart on it? (aspire case)
+[D15 07h] > go Fields
+    you make your way to the Fields.
+[D15 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £48.0 in your pocket.
+      from the field you mark: Verity W. (for the Church), Barnaby D. (for Barnaby Dell's cottage)
+      from the field you mark: Prudence S. (for Amos Marsh's cottage), Lottie (for the Church)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D15 12h] > go tavern
+    you make your way to the Tavern.
+[D15 13h] > eat
+    a hot meal (£1.5). Hunger 74%; £46.5 left.
+[D15 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 16h] > chat wren f. about friends
+    Wren F. counts as friends: Reuben C., Cornelius H., Verity W., Ambrose, Prudence S., Cornelius D., Barnaby, Mabel, Prudence B., Florence B., Alden, Reuben V., Verity C., Opal V., Alden M.
+[D15 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 18h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D15 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D15 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D15 18h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 41
+      titles of the line: Warden of the Green, Master of the Trade
+[D15 18h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D15 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D15 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Wren A. It is remembered.
+[D16 07h] > go Fields
+    you make your way to the Fields.
+[D16 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £54.7 in your pocket.
+      from the field you mark: Josiah (for the Mill), Opal (for Wren Thorn's cottage), Alden M. (for Amos Marsh's cottage)
+      from the field you mark: Jasper (for the Draper's)
+    ! word about town: The village gathers at the Churchyard to grieve for Reuben V., and to trade fearful whispers.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D16 12h] > go tavern
+    you make your way to the Tavern.
+[D16 14h] > eat
+    a hot meal (£1.5). Hunger 48%; £53.2 left.
+[D16 14h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D16 14h] > chat wren f. about family
+    Wren F. speaks of their own: family — Clara F.
+[D16 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 17h] > eat
+    a hot meal (£1.5). Hunger 86%; £51.7 left.
+[D16 17h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D16 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D16 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D16 21h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D16 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Bad blood hardens: Cornelius H. and Clara F. are enemies now.
+[D16 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 31%.
+    ! Amos asks a kindness: carry a parcel to Ezra R. when you can. (deliver ezra r.)
+[D17 07h] > go Fields
+    you make your way to the Fields.
+[D17 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £59.9 in your pocket.
+      from the field you mark: Ambrose (for the Post Office), Barnaby D. (for the Church)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D17 12h] > go tavern
+    you make your way to the Tavern.
+[D17 13h] > eat
+    a hot meal (£1.5). Hunger 54%; £58.4 left.
+[D17 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 16h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D17 16h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D17 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D17 18h] > eat
+    a hot meal (£1.5). Hunger 86%; £56.9 left.
+[D17 18h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D17 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 20h] > chat wren f. about past
+    Wren F. waves it away. “Old stories, for old friends.”
+[D17 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D17 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 36%.
+    ! word about town: Alden Sedge has died in the night.
+[D18 07h] > go Fields
+    you make your way to the Fields.
+[D18 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £65.1 in your pocket.
+      from the field you mark: Jasper (for the Tavern), Ezra C. (for the General Store)
+      from the field you mark: Clara F. (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D18 12h] > go tavern
+    you make your way to the Tavern.
+[D18 13h] > eat
+    a hot meal (£1.5). Hunger 59%; £63.6 left.
+[D18 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D18 18h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D18 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 20h] > eat
+    a hot meal (£1.5). Hunger 84%; £62.1 left.
+[D18 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D18 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+[D19 07h] > go Fields
+    you make your way to the Fields.
+[D19 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £70.3 in your pocket.
+      from the field you mark: Josiah (for the Mill), Jasper (for the General Store)
+      from the field you mark: Opal V. (for the Church)
+[D19 12h] > go tavern
+    you make your way to the Tavern.
+[D19 14h] > eat
+    a hot meal (£1.5). Hunger 63%; £68.8 left.
+    ! word about town: Reuben C. betrayed a secret Prudence S. had confided.
+[D19 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D19 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D19 16h] > chat wren a. about work
+    Wren A. is miller at the Mill, 06:00–16:00 most days.
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+[D19 17h] > contribute bridge
+    you put your back into it. Mend the Old Bridge: [#########·] 15/16  (about 1 more to go).
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 20h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D19 20h] > chat wren t. about family
+    Wren T. speaks of their own: partner — Opal.
+[D19 20h] > eat
+    a hot meal (£1.5). Hunger 87%; £67.3 left.
+[D19 21h] > contribute bridge
+    ★ CIVIC WORK DONE — Mend the Old Bridge. The old bridge is sound again. The far lanes — the mill, the crossroads — are an easy walk now, and folk fear them less. You are named the Bridge-Mender, and the valley breathes a little easier.
+    ! ✦ your crafting is now level 2 — a chance of a finer piece.
+    ! word about town: Mend the Old Bridge is finished — the town owes Rue for it.
+[D20 00h] > sleep
+    you sleep 7 hour(s) in your room at the Tavern. Energy 100%, hunger 48%.
+[D20 07h] > go Fields
+    you make your way to the Fields.
+[D20 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £75.5 in your pocket.
+      from the field you mark: Ambrose (for the Post Office)
+      from the field you mark: Jasper (for the Draper's), Cornelius D. (for the Bakery), Alden M. (for the Market Square), Barnaby D. (for the Church)
+      from the field you mark: Amos (for the Smithy)
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > go tavern
+    you make your way to the Tavern.
+[D20 13h] > eat
+    a hot meal (£1.5). Hunger 70%; £74.0 left.
+[D20 13h] > go square
+    you make your way to the Market Square.
+[D20 14h] > compete
+    You take your turn at the produce show. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D20 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D20 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D20 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D20 18h] > folklore
+    THE VALLEY'S LEGENDS  (0/6 known)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+[D20 18h] > chat josiah about past
+    Josiah waves it away. “Old stories, for old friends.”
+[D20 18h] > go tavern
+    you make your way to the Tavern.
+[D20 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 20h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D20 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D20 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Amos. It is remembered.
+[D21 06h] > eat
+    a hot meal (£1.5). Hunger 52%; £72.5 left.
+[D21 07h] > go Fields
+    you make your way to the Fields.
+[D21 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £80.7 in your pocket.
+      from the field you mark: Wren F. (for Wren Fenwick's cottage), Ezra C. (for the General Store), Opal V. (for the Church), Barnaby D. (for the Church)
+      from the field you mark: Verity W. (for the Market Square)
+      from the field you mark: Cornelius H. (for the General Store)
+[D21 12h] > go tavern
+    you make your way to the Tavern.
+[D21 13h] > eat
+    a hot meal (£1.5). Hunger 75%; £79.2 left.
+[D21 14h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D21 14h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D21 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D21 16h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D21 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 20h] > chat barnaby about life
+    Barnaby talks easily of themselves: Barnaby Vane, 75, old family; by nature sociable, diligent. What they want, if you ask: a quiet corner to call their own.
+[D21 20h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D21 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D21 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! Rent day: £8 to the tavern keeper. £71.2 left.
+[D22 07h] > go Fields
+    you make your way to the Fields.
+[D22 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £79.4 in your pocket.
+      from the field you mark: Jasper (for the General Store), Barnaby D. (for the Church)
+    ! word about town: Market day! The square fills with stalls and gossip.
+[D22 12h] > go tavern
+    you make your way to the Tavern.
+[D22 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £77.9 left.
+[D22 14h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D22 14h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D22 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 18h] > eat
+    a hot meal (£1.5). Hunger 80%; £76.4 left.
+[D22 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D22 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 20h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D22 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D22 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 32%.
+    ! Verity C. asks a kindness: carry a parcel to Amos when you can. (deliver amos)
+    ! word about town: The trail has gone cold; the town speaks of it only in low voices now.
+[D23 07h] > go Fields
+    you make your way to the Fields.
+[D23 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £84.6 in your pocket.
+      from the field you mark: Jasper (for the Tavern)
+      from the field you mark: Prudence S. (for the Market Square)
+[D23 12h] > go tavern
+    you make your way to the Tavern.
+[D23 13h] > eat
+    a hot meal (£1.5). Hunger 55%; £83.1 left.
+[D23 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D23 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 15h] > chat florence b. about friends
+    Florence B. counts as friends: Clara S., Reuben C., Jasper, Cornelius H., Wren F., Amos, Verity W., Ambrose, Opal, Wren T., Prudence S., Prudence R., Wren A., Clara F., Barnaby, Mabel, Alden, Verity C., Lottie, Opal V., Alden M., Barnaby D.
+[D23 16h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D23 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > eat
+    a hot meal (£1.5). Hunger 85%; £81.6 left.
+[D23 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 20h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D23 20h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D23 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D23 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 34%.
+[D24 07h] > go Fields
+    you make your way to the Fields.
+[D24 09h] > work
+    you work the farmhand's shift (3h) and earn £6.1. £87.7 in your pocket.
+      from the field you mark: Amos (for the Smithy), Ezra C. (for the General Store), Barnaby D. (for the Market Square)
+      from the field you mark: Alden M. (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D24 12h] > go tavern
+    you make your way to the Tavern.
+[D24 13h] > eat
+    a hot meal (£1.5). Hunger 61%; £86.2 left.
+[D24 13h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D24 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 15h] > chat lottie about work
+    Lottie is child — the days keep themselves.
+[D24 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D24 18h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D24 18h] > chat wren f. about work
+    Wren F. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D24 18h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D24 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Jasper and Barnaby danced every dance at the dance; the town noted it.
+[D24 20h] > eat
+    a hot meal (£1.5). Hunger 80%; £84.7 left.
+    ! word about town: Ezra C. and Verity C. danced every dance at the dance; the town noted it.
+[D24 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Opal V. and Clara F. danced every dance at the dance; the town noted it.
+[D24 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 41%.
+[D25 07h] > go Fields
+    you make your way to the Fields.
+[D25 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £92.9 in your pocket.
+      from the field you mark: Ezra C. (for the General Store)
+      from the field you mark: Josiah (for the Mill), Jasper (for the Draper's), Barnaby D. (for the General Store)
+[D25 12h] > go tavern
+    you make your way to the Tavern.
+[D25 13h] > eat
+    a hot meal (£1.5). Hunger 64%; £91.4 left.
+[D25 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 16h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D25 16h] > chat verity c. about friends
+    Verity C. counts as friends: Clara S., Jasper, Cornelius H., Wren F., Amos, Verity W., Ezra C., Ambrose, Ezra R., Opal, Wren T., Prudence S., Prudence R., Wren A., Clara F., Barnaby, Mabel, Prudence B., Florence B., Alden, Lottie, Opal V., Alden M., Nan, Barnaby D.
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D25 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £89.9 left.
+[D25 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D25 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+[D26 07h] > go Fields
+    you make your way to the Fields.
+[D26 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £98.1 in your pocket.
+      from the field you mark: Jasper (for the General Store)
+      from the field you mark: Jasper (for the General Store), Wren F. (for the Market Square)
+[D26 12h] > go tavern
+    you make your way to the Tavern.
+[D26 13h] > eat
+    a hot meal (£1.5). Hunger 69%; £96.6 left.
+[D26 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 14h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D26 14h] > chat wren f. about past
+    Wren F. waves it away. “Old stories, for old friends.”
+[D26 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 18h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D26 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 20h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D26 20h] > chat cornelius h. about past
+    Cornelius H. waves it away. “Old stories, for old friends.”
+[D26 21h] > rooms
+    you lodge at the Tavern — no rooms of your own yet.
+[D26 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D26 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Verity C. It is remembered.
+    ! Florence B. takes you aside: a hard week — could you lend £6.8? (lend florence b.)
+[D27 07h] > go Fields
+    you make your way to the Fields.
+[D27 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £104.8 in your pocket.
+      from the field you mark: Ezra C. (for the General Store), Cornelius D. (for the Fields), Barnaby D. (for the General Store)
+      from the field you mark: Josiah (for Josiah Rooke's cottage)
+      from the field you mark: Josiah (for the Mill), Barnaby (for the Market Square)
+[D27 12h] > go tavern
+    you make your way to the Tavern.
+[D27 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £103.3 left.
+[D27 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D27 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 18h] > eat
+    a hot meal (£1.5). Hunger 80%; £101.8 left.
+[D27 18h] > chat jasper about life
+    Jasper talks easily of themselves: Jasper Sedge, 43, newcomer; by nature timid, curious, cunning; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D27 19h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D27 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 21h] > chat reuben c. about life
+    Reuben C. talks easily of themselves: Reuben Culpepper, 54, old family; by nature curious, cunning; keeps with the Grange. What they want, if you ask: to make a name at their craft.
+[D27 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D27 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 29%.
+    ! word about town: Humiliation sits ill with Josiah; their eye keeps drifting to the Mill.
+[D28 07h] > go Fields
+    you make your way to the Fields.
+[D28 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £110.0 in your pocket.
+      from the field you mark: Cornelius D. (for the Fields), Barnaby D. (for the Market Square)
+      from the field you mark: Amos (for the Market Square), Clara F. (for the Draper's)
+      from the field you mark: Cornelius H. (for the Schoolhouse), Nan (for the General Store)
+[D28 12h] > go tavern
+    you make your way to the Tavern.
+[D28 13h] > eat
+    a hot meal (£1.5). Hunger 52%; £108.5 left.
+[D28 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Prudence S. betrayed a secret Alden M. had confided.
+    ! word about town: Florence B. betrayed a secret Wren F. had confided.
+[D28 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £107.0 left.
+[D28 18h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D28 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 18h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D28 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 21h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D28 21h] > chat cornelius h. about past
+    Cornelius H. waves it away. “Old stories, for old friends.”
+    ! word about town: the Mill was WRECKED in the night — sprung joints, fouled works. Wren A. is ruined for weeks. By whom, no one saw.
+[D28 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D28 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 34%.
+    ! word about town: Wren F. will not forgive Florence B. — and has begun to talk.
+    ! Rent day: £8 to the tavern keeper. £99.0 left.
+    ! word about town: Opal, 62 now, has taken ill and keeps to bed.
+    ! word about town: Barnaby, 76 now, has taken ill and keeps to bed.
+    ! Word reaches you that Barnaby has taken ill and keeps to bed at Barnaby Vane's cottage. You could look in on them. (tend barnaby)
+    ! word about town: Verity C., 72 now, has taken ill and keeps to bed.
+    ! Word reaches you that Verity C. has taken ill and keeps to bed at Verity Coombe's cottage. You could look in on them. (tend verity c.)
+    ! word about town: Lottie H. has come to the valley. New face, new talk.
+    ! word about town: Lottie H. has arrived in the valley — a stranger, lodging where the last life left off.
+[D29 07h] > go Fields
+    you make your way to the Fields.
+[D29 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £107.2 in your pocket.
+      from the field you mark: Josiah (for Josiah Rooke's cottage), Barnaby D. (for the General Store)
+      from the field you mark: Prudence S. (for the Church)
+      from the field you mark: Florence B. (for the Church)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D29 12h] > go tavern
+    you make your way to the Tavern.
+[D29 13h] > eat
+    a hot meal (£1.5). Hunger 57%; £105.7 left.
+[D29 14h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D29 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 16h] > chat cornelius h. about life
+    Cornelius H. talks easily of themselves: Cornelius Harrow, 30, old family; by nature lazy, proud, greedy; keeps with the Church. What they want, if you ask: a family of their own.
+[D29 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 18h] > eat
+    a hot meal (£1.5). Hunger 87%; £104.2 left.
+[D29 19h] > chat jasper about friends
+    Jasper counts as friends: Cornelius H., Verity W., Ambrose, Opal, Wren T., Barnaby, Mabel, Prudence B., Florence B., Alden, Verity C., Lottie, Alden M., Nan, Barnaby D.
+[D29 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 21h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D29 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D29 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 37%.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+    ! word about town: Barnaby Vane has died in the night.
+[D30 07h] > go Fields
+    you make your way to the Fields.
+[D30 09h] > work
+    you work the farmhand's shift (3h) and earn £6.1. £110.3 in your pocket.
+      from the field you mark: Josiah (for Josiah Rooke's cottage), Jasper (for the Church), Cornelius H. (for the Market Square), Ezra C. (for the General Store)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Reuben C. betrayed a secret Prudence S. had confided.
+[D30 12h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 13h] > eat
+    a hot meal (£1.5). Hunger 64%; £108.8 left.
+[D30 13h] > go square
+    you make your way to the Market Square.
+[D30 13h] > compete
+    You throw yourself into the harvest-home contest — and win! The square cheers; folk think the better of you.
+    ! word about town: Rue carried the day at the harvest-home contest.
+[D30 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D30 18h] > go tavern
+    you make your way to the Tavern.
+[D30 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Words were had between Clara F. and Cornelius H. at the grange supper — the room went quiet.
+[D30 21h] > eat
+    a hot meal (£1.5). Hunger 83%; £107.3 left.
+[D30 21h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D30 21h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D30 21h] > chat opal v. about life
+    Opal V. talks easily of themselves: Opal Vane, 3, old family; by nature secretive, cunning. What they want, if you ask: a family of their own.
+[D30 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+    ! You never helped Florence B. It is remembered.
+    ! Ezra R. stops you, hard-eyed: what takes you prowling about Clara F.'s place, with everyone on edge? A stranger seen where trouble is brewing is the first the town will blame if it comes. Mind how it looks.
+    ! word about town: Verity Coombe has died in the night.
+[D31 07h] > go Fields
+    you make your way to the Fields.
+[D31 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £115.5 in your pocket.
+      from the field you mark: Jasper (for the Market Square), Ezra R. (for the Fields), Lottie H. (for the Market Square)
+      from the field you mark: Jasper (for the Market Square), Barnaby D. (for the Tavern)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Cornelius Harrow was seen buying a paper of rat-bane at the store — an odd purchase, folk thought.
+[D31 12h] > go tavern
+    you make your way to the Tavern.
+[D31 13h] > eat
+    a hot meal (£1.5). Hunger 69%; £114.0 left.
+[D31 13h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D31 13h] > letters
+    No letters yet. Folk write to those they've come to trust.
+[D31 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 15h] > chat lottie about life
+    Lottie talks easily of themselves: Lottie Vane, 4, old family; by nature cunning, warm. What they want, if you ask: a family of their own.
+[D31 16h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D31 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 18h] > chat florence b. about life
+    Florence B. talks easily of themselves: Florence Bram, 79, old family; by nature honest, warm, cunning. What they want, if you ask: a quiet corner to call their own.
+[D31 18h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D31 18h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D31 18h] > chat josiah about friends
+    Josiah counts as friends: Ambrose, Wren T., Mabel, Alden M.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D31 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 21h] > eat
+    a hot meal (£1.5). Hunger 87%; £112.5 left.
+[D31 21h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D31 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D31 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 47%.
+    ! Reuben C. asks a kindness: carry a parcel to Josiah when you can. (deliver josiah)
+[D32 07h] > go Fields
+    you make your way to the Fields.
+[D32 09h] > work
+    you work the farmhand's shift (3h) and earn £6.1. £118.6 in your pocket.
+      from the field you mark: Cornelius H. (for the Tavern), Ezra C. (for the General Store)
+      from the field you mark: Wren A. (for the Mill)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D32 12h] > go tavern
+    you make your way to the Tavern.
+    ! uneasy talk: There is worried talk about Clara F.: hard words thrown in public, and those who wish them well are uneasy.
+[D32 13h] > eat
+    a hot meal (£1.5). Hunger 74%; £117.1 left.
+[D32 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 15h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D32 15h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D32 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 19h] > status
+    Day 32 Thu 19:40 (autumn) — the Tavern
+      energy 50%  hunger 50%  spirits 31%
+      £117.1; standing 85; trade: master farmhand (07–12 at the Fields)
+      living in a room at the Tavern
+      rent £8 due in 4 day(s)
+      known as: Warden of the Green, Master of the Trade, the Bridge-Mender
+[D32 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D32 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D32 21h] > chat lottie h. about past
+    Lottie H. waves it away. “Old stories, for old friends.”
+[D32 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+[D33 07h] > go Fields
+    you make your way to the Fields.
+[D33 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £125.3 in your pocket.
+      from the field you mark: Cornelius D. (for the Bakery)
+      from the field you mark: Ezra R. (for the Watch House), Barnaby D. (for the Tavern)
+[D33 12h] > go tavern
+    you make your way to the Tavern.
+[D33 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £123.8 left.
+[D33 14h] > chat wren f. about family
+    Wren F. speaks of their own: family — Clara F.
+[D33 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 16h] > eat
+    a hot meal (£1.5). Hunger 86%; £122.3 left.
+[D33 17h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D33 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D33 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D33 21h] > chat prudence b. about past
+    Prudence B. waves it away. “Old stories, for old friends.”
+[D33 21h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D33 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cornelius H. was glimpsed near Clara Fenwick's cottage after dark, where they had no business.
+    ! uneasy talk: Clara F. has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D33 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 29%.
+[D34 07h] > go Fields
+    you make your way to the Fields.
+[D34 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £130.5 in your pocket.
+      from the field you mark: Wren T. (for the Market Square), Barnaby D. (for the Market Square)
+      from the field you mark: Clara F. (for the Draper's)
+[D34 12h] > go tavern
+    you make your way to the Tavern.
+[D34 13h] > eat
+    a hot meal (£1.5). Hunger 52%; £129.0 left.
+[D34 14h] > skills
+    SKILLS  (they grow with the doing)
+      farming   ▰▱▱▱▱ lvl 1  4/6 to next
+      cooking   ▰▱▱▱▱ lvl 1  0/6 to next
+      crafting  ▰▰▱▱▱ lvl 2  0/6 to next
+      fishing   ▰▱▱▱▱ lvl 1  0/6 to next
+      foraging  ▰▱▱▱▱ lvl 1  0/6 to next
+      social    ▰▰▰▰▰ lvl 5  (mastered)
+[D34 14h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D34 14h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D34 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 16h] > chat prudence s. about life
+    Prudence S. talks easily of themselves: Prudence Sedge, 38, old family; by nature lazy, timid, cheerful; keeps with the Grange. What they want, if you ask: to make a name at their craft.
+[D34 16h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D34 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 18h] > eat
+    a hot meal (£1.5). Hunger 82%; £127.5 left.
+[D34 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 21h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D34 21h] > chat wren f. about life
+    Wren F. talks easily of themselves: Wren Fenwick, 57, old family; by nature timid, proud; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D34 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D34 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 32%.
+[D35 07h] > go Fields
+    you make your way to the Fields.
+[D35 09h] > work
+    you work the farmhand's shift (3h) and earn £6.1. £133.6 in your pocket.
+      from the field you mark: Alden M. (for the General Store)
+      from the field you mark: Wren A. (for the Fields)
+      from the field you mark: Wren A. (for the Fields), Lottie H. (for the Market Square)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D35 12h] > go tavern
+    you make your way to the Tavern.
+[D35 13h] > eat
+    a hot meal (£1.5). Hunger 59%; £132.1 left.
+[D35 13h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D35 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D35 15h] > chat lottie about life
+    Lottie talks easily of themselves: Lottie Vane, 4, old family; by nature cunning, warm. What they want, if you ask: a family of their own.
+[D35 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Jasper betrayed a secret Prudence S. had confided.
+[D35 18h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D35 18h] > chat lottie about life
+    Lottie talks easily of themselves: Lottie Vane, 4, old family; by nature cunning, warm. What they want, if you ask: a family of their own.
+[D35 18h] > eat
+    a hot meal (£1.5). Hunger 87%; £130.6 left.
+[D35 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D35 21h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D35 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D35 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+    ! word about town: Ezra R. takes Clara F. in hand over Cornelius H. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Rent day: £8 to the tavern keeper. £122.6 left.
+    ! You never helped Reuben C. It is remembered.
+    ! word about town: The dread over Clara F. lifts; whatever Cornelius H. meant by them never came to pass.
+    ! It comes out in the telling: Cornelius H. bought a paper of rat-bane, had words with Clara F. in front of folk and was seen where they had no business after dark. Whatever was meant for Clara F. never found its moment. A near thing.
+[D36 07h] > go Fields
+    you make your way to the Fields.
+[D36 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £130.8 in your pocket.
+      from the field you mark: Jasper (for the General Store)
+      from the field you mark: Ezra C. (for the General Store)
+      from the field you mark: Ezra R. (for the Watch House)
+[D36 12h] > go tavern
+    you make your way to the Tavern.
+[D36 13h] > eat
+    a hot meal (£1.5). Hunger 63%; £129.3 left.
+[D36 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 16h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D36 16h] > chat alden m. about work
+    Alden M. is child — the days keep themselves.
+[D36 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D36 20h] > eat
+    a hot meal (£1.5). Hunger 85%; £127.8 left.
+[D36 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Ambrose and Verity W. are to be married!
+[D36 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+[D37 07h] > go Fields
+    you make your way to the Fields.
+[D37 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £136.0 in your pocket.
+      from the field you mark: Alden M. (for the General Store)
+      from the field you mark: Prudence S. (for the Fields), Barnaby D. (for the Church)
+      from the field you mark: Cornelius D. (for the Fields)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D37 12h] > go tavern
+    you make your way to the Tavern.
+[D37 13h] > eat
+    a hot meal (£1.5). Hunger 69%; £134.5 left.
+[D37 13h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D37 13h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D37 13h] > aspirations
+    TITLES EARNED: Warden of the Green, Master of the Trade, the Bridge-Mender
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (0/3)  — Become the soul the whole town is fond of.
+          · make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (0/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          · become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (0/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          · become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (2/3)  — Leave the valley better than you found it — build, mend, endow.
+          ✔ take up a town work
+          ✔ see a civic project through
+          · finish three — reshape the town
+       The Case That Haunts Me  (1/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          · gather what you can (three clues)
+          · see it through — name them, or stop it
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+[D37 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 17h] > contribute cabinet
+    the cabinet wants a specimen you've not yet given — forage, fish, or unearth something new first.
+[D37 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D37 19h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D37 20h] > chat nan about past
+    Nan waves it away. “Old stories, for old friends.”
+[D37 20h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D37 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D37 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+[D38 06h] > eat
+    a hot meal (£1.5). Hunger 51%; £133.0 left.
+[D38 07h] > go Fields
+    you make your way to the Fields.
+[D38 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £141.2 in your pocket.
+      from the field you mark: Wren T. (for the Churchyard), Prudence S. (for the Fields), Barnaby D. (for the General Store)
+      from the field you mark: Jasper (for the Draper's), Cornelius H. (for the Market Square), Wren F. (for the Market Square)
+[D38 12h] > go tavern
+    you make your way to the Tavern.
+[D38 13h] > eat
+    a hot meal (£1.5). Hunger 73%; £139.7 left.
+[D38 13h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D38 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D38 15h] > chat opal v. about friends
+    Opal V. counts as friends: Clara S., Jasper, Cornelius H., Wren F., Amos, Verity W., Ezra C., Ambrose, Ezra R., Opal, Wren T., Prudence S., Wren A., Cornelius D., Clara F., Barnaby, Mabel, Prudence B., Florence B., Alden, Verity C., Alden M., Barnaby D.
+[D38 16h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D38 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 18h] > chat clara f. about friends
+    Clara F. counts as friends: Reuben C., Verity W., Ambrose, Ezra R., Opal, Wren T., Prudence S., Cornelius D., Barnaby, Prudence B., Florence B., Alden, Florence W., Verity C., Lottie, Opal V., Alden M., Nan, Barnaby D., Lottie H.
+[D38 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Verity W. and Clara F. danced every dance at the dance; the town noted it.
+[D38 20h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 3: They began to call me Warden of the Green. I did not ask them to — which is how I know I earned it.
+      Day 13: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+      Day 20: They began to call me the Bridge-Mender. I did not ask them to — which is how I know I earned it.
+      Day 29: The first cold snap, and woodsmoke on the lanes. The year turns toward the hearth.
+[D38 20h] > chat wren f. about friends
+    Wren F. counts as friends: Reuben C., Verity W., Ambrose, Ezra R., Wren T., Prudence S., Cornelius D., Barnaby, Mabel, Prudence B., Florence B., Alden, Reuben V., Verity C., Lottie, Opal V., Alden M., Nan, Lottie H.
+[D38 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D38 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+[D39 07h] > go Fields
+    you make your way to the Fields.
+[D39 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £147.9 in your pocket.
+      from the field you mark: Amos (for the Market Square)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D39 12h] > go tavern
+    you make your way to the Tavern.
+[D39 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £146.4 left.
+[D39 14h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D39 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 16h] > fish
+    you'd want water for that — the millpond, or the old bridge.
+[D39 16h] > eat
+    a hot meal (£1.5). Hunger 87%; £144.9 left.
+[D39 16h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D39 16h] > chat prudence r. about friends
+    Prudence R. counts as friends: Cornelius H., Verity W., Ambrose, Opal, Wren T., Prudence S., Cornelius D., Barnaby, Mabel, Prudence B., Florence B., Alden, Verity C., Alden M., Barnaby D.
+[D39 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cornelius H. and Wren F. are to be married!
+[D39 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 21h] > contribute revel
+    a feast wants fare — cook or harvest something for your larder first.
+[D39 21h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D39 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D39 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 30%.
+    ! word about town: Ezra R. takes Wren A. in hand over Prudence S. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D40 07h] > go Fields
+    you make your way to the Fields.
+[D40 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £153.1 in your pocket.
+      from the field you mark: Ambrose (for the Post Office)
+      from the field you mark: Cornelius D. (for the Fields)
+      from the field you mark: Wren F. (for the Tavern)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D40 12h] > go tavern
+    you make your way to the Tavern.
+[D40 13h] > eat
+    a hot meal (£1.5). Hunger 53%; £151.6 left.
+[D40 14h] > go square
+    you make your way to the Market Square.
+[D40 14h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D40 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 18h] > go tavern
+    you make your way to the Tavern.
+[D40 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £150.1 left.
+[D40 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+    ! word about town: Words were had between Wren T. and Prudence B. at cards night — the room went quiet.
+[D40 21h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D40 21h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D40 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 36%.
+    ! Opal V. asks a kindness: carry a parcel to Wren F. when you can. (deliver wren f.)
+[D41 07h] > go Fields
+    you make your way to the Fields.
+[D41 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £158.3 in your pocket.
+      from the field you mark: Jasper (for the Tavern), Prudence S. (for the Fields), Barnaby D. (for the Tavern)
+      from the field you mark: Wren A. (for the Mill), Cornelius D. (for the Fields)
+    ! word about town: Cornelius Harrow was seen buying a bottle of spirits and a locked door at the store — an odd purchase, folk thought.
+[D41 12h] > go tavern
+    you make your way to the Tavern.
+[D41 13h] > eat
+    a hot meal (£1.5). Hunger 59%; £156.8 left.
+[D41 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D41 15h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D41 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D41 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Jasper betrayed a secret Clara S. had confided.
+[D41 19h] > eat
+    a hot meal (£1.5). Hunger 84%; £155.3 left.
+[D41 20h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D41 20h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D41 20h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D41 20h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D41 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+    ! word about town: Ezra R. takes Cornelius D. in hand over Clara S. — bound over and watched. The menace is checked before it could come to its worst.
+[D42 07h] > go Fields
+    you make your way to the Fields.
+    ! uneasy talk: There is worried talk about Clara F.: hard words thrown in public, and those who wish them well are uneasy.
+[D42 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £163.5 in your pocket.
+      from the field you mark: Wren F. (for the Tavern), Ezra C. (for the General Store)
+      from the field you mark: Cornelius H. (for the Market Square), Alden M. (for the Market Square)
+      from the field you mark: Cornelius D. (for the Fields)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D42 12h] > go tavern
+    you make your way to the Tavern.
+[D42 13h] > eat
+    a hot meal (£1.5). Hunger 63%; £162.0 left.
+[D42 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D42 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D42 18h] > chat prudence s. about friends
+    Prudence S. counts as friends: Cornelius H., Wren F., Verity W., Ezra C., Ambrose, Opal, Wren T., Prudence R., Clara F., Barnaby, Mabel, Prudence B., Florence B., Alden, Verity C., Lottie, Opal V., Nan, Barnaby D.
+[D42 18h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D42 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D42 20h] > eat
+    a hot meal (£1.5). Hunger 85%; £160.5 left.
+[D42 21h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D42 21h] > contribute watch
+    a watch takes trust — you'd want 3 true friends before folk will keep vigil with you.
+[D42 21h] > chat prudence b. about work
+    Prudence B. is retired — the days keep themselves.
+[D42 21h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D42 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D42 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 44%.
+    ! word about town: Humiliation sits ill with Opal; their eye keeps drifting to the Smithy.
+    ! word about town: Ezra R. takes Prudence B. in hand over Wren T. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Rent day: £8 to the tavern keeper. £152.5 left.
+    ! word about town: Mabel, 81 now, has taken ill and keeps to bed.
+    ! word about town: Florence B., 80 now, has taken ill and keeps to bed.
+    ! Word reaches you that Florence B. has taken ill and keeps to bed at Florence Bram's cottage. You could look in on them. (tend florence b.)
+    ! word about town: Cornelius M. has come to the valley. New face, new talk.
+    ! word about town: Cornelius M. has arrived in the valley — a stranger, lodging where the last life left off.
+[D43 07h] > go Fields
+    you make your way to the Fields.
+[D43 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £160.7 in your pocket.
+      from the field you mark: Wren F. (for Cornelius Harrow's cottage)
+      from the field you mark: Cornelius H. (for the Schoolhouse), Prudence S. (for the General Store)
+      from the field you mark: Cornelius M. (for the Market Square)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D43 12h] > go tavern
+    you make your way to the Tavern.
+[D43 14h] > eat
+    a hot meal (£1.5). Hunger 67%; £159.2 left.
+[D43 14h] > family
+    YOUR HOUSEHOLD
+      no spouse yet (court / propose)
+      no children yet — you'd want a spouse to raise a child with, first.
+[D43 14h] > chat wren f. about life
+    Wren F. talks easily of themselves: Wren Fenwick, 58, old family; by nature timid, proud; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D43 15h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D43 17h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D43 17h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D43 17h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D43 19h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D43 21h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D43 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Cornelius H. was glimpsed near the old bridge after dark, where they had no business.
+    ! uneasy talk: Clara F. has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D43 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Ezra R. takes Opal in hand over Cornelius H. — bound over and watched. The menace is checked before it could come to its worst.
+    ! word about town: Ezra R. takes Wren T. in hand over Prudence B. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Cornelius M. takes you aside: a hard week — could you lend £11.4? (lend cornelius m.)
+    ! word about town: Mabel Harrow has died in the night.
+    ! word about town:   Mabel Harrow's estate (£35.3464) passes to Cornelius H., Ambrose.
+    ! word about town: Mabel's estate has set kin against kin — Wren F. will not soon forgive Cornelius H. for what the will left them.
+[D44 07h] > go Fields
+    you make your way to the Fields.
+[D44 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £167.4 in your pocket.
+      from the field you mark: Jasper (for the Church)
+      from the field you mark: Cornelius D. (for the Fields), Cornelius M. (for the Church)
+    ! word about town: Cornelius D. betrayed a secret Wren F. had confided.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D44 12h] > go tavern
+    you make your way to the Tavern.
+[D44 13h] > eat
+    a hot meal (£1.5). Hunger 48%; £165.9 left.
+[D44 13h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D44 15h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D44 15h] > chat amos about family
+    Amos speaks of their own: partner — Prudence S.; family — Alden M.
+[D44 16h] > eat
+    a hot meal (£1.5). Hunger 86%; £164.4 left.
+[D44 16h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D44 16h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D44 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D44 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D44 20h] > chat ezra c. about family
+    Ezra C. speaks of their own: family — Reuben C.
+[D44 21h] > legacy
+    THE VESSEL LINE  (generation 1)
+      renown: 50
+      titles of the line: Warden of the Green, Master of the Trade, the Bridge-Mender
+[D44 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D44 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 29%.
+    ! You never helped Opal V. It is remembered.
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Amos is ruined for weeks. By whom, no one saw.
+[D45 07h] > go Fields
+    you make your way to the Fields.
+[D45 08h] > work
+    you work the farmhand's shift (4h) and earn £8.2. £172.6 in your pocket.
+      from the field you mark: Prudence S. (for the Fields), Cornelius M. (for the Tavern)
+      from the field you mark: Jasper (for the Draper's), Prudence S. (for the General Store), Clara F. (for the Market Square)
+      from the field you mark: Prudence S. (for the General Store), Barnaby D. (for the Tavern)
+[D45 12h] > go tavern
+    you make your way to the Tavern.
+[D45 13h] > eat
+    a hot meal (£1.5). Hunger 52%; £171.1 left.
+[D45 14h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D45 16h] > contribute green
+    The Village Green is finished — the town has it by heart now.
+[D45 16h] > forage
+    there's nothing to forage here — try the fields, the lanes, the churchyard.
+[D45 16h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D45 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £169.6 left.
+[D45 18h] > contribute bridge
+    Mend the Old Bridge is finished — the town has it by heart now.
+[D45 18h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Ambrose and Nan danced every dance at the dance; the town noted it.
+[D45 20h] > chat wren f. about life
+    Wren F. talks easily of themselves: Wren Fenwick, 58, old family; by nature timid, proud; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D45 21h] > wait 2
+    you let 2 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: Verity W. and Opal V. danced every dance at the dance; the town noted it.
+[D45 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 34%.
+    ! word about town: Wren F. will not forgive Cornelius D. — and has begun to talk.
+    ! Barnaby D. asks a kindness: carry a parcel to Ambrose when you can. (deliver ambrose)
+    ! word about town: The dread over Clara F. lifts; whatever Cornelius H. meant by them never came to pass.
+    ! It comes out in the telling: Cornelius H. bought a bottle of spirits and a locked door, had words with Clara F. in front of folk and was seen where they had no business after dark. Whatever was meant for Clara F. never found its moment. A near thing.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 46 Thu 07:10 (winter) — the Tavern
+  energy 100%  hunger 34%  spirits 14%  (worn down — your memory for detail suffers)
+  £169.6; standing 65; trade: master farmhand (07–12 at the Fields)
+  living in a room at the Tavern
+  rent £8 due in 4 day(s)
+  known as: Warden of the Green, Master of the Trade, the Bridge-Mender
+
+## town chronicle (events)
+  Day 28 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 29 Mon 00:00 [event] Wren F. will not forgive Florence B. — and has begun to talk.
+  Day 29 Mon 06:00 [event] Opal, 62 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Barnaby, 76 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Verity C., 72 now, has taken ill and keeps to bed.
+  Day 29 Mon 06:00 [event] Lottie H. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 30 Tue 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 30 Tue 04:00 [death] Barnaby Vane has died in the night.
+  Day 30 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 30 Tue 10:50 [betrayal] Reuben C. betrayed a secret Prudence S. had confided.
+  Day 30 Tue 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 30 Tue 13:50 [event] Rue carried the day at the harvest-home contest.
+  Day 30 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 30 Tue 19:40 [event] Words were had between Clara F. and Cornelius H. at the grange supper — the room went quiet.
+  Day 31 Wed 04:00 [death] Verity Coombe has died in the night.
+  Day 31 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 31 Wed 10:00 [event] Cornelius Harrow was seen buying a paper of rat-bane at the store — an odd purchase, folk thought.
+  Day 31 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 32 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 33 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 33 Fri 22:20 [event] Cornelius H. was glimpsed near Clara Fenwick's cottage after dark, where they had no business.
+  Day 35 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 35 Sun 17:00 [betrayal] Jasper betrayed a secret Prudence S. had confided.
+  Day 36 Mon 00:00 [event] Ezra R. takes Clara F. in hand over Cornelius H. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 36 Mon 00:00 [event] The dread over Clara F. lifts; whatever Cornelius H. meant by them never came to pass.
+  Day 37 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 37 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 38 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 38 Wed 20:30 [event] Verity W. and Clara F. danced every dance at the dance; the town noted it.
+  Day 39 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 40 Fri 00:00 [event] Ezra R. takes Wren A. in hand over Prudence S. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 40 Fri 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 40 Fri 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 40 Fri 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 40 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 40 Fri 20:40 [event] Words were had between Wren T. and Prudence B. at cards night — the room went quiet.
+  Day 41 Sat 11:30 [event] Cornelius Harrow was seen buying a bottle of spirits and a locked door at the store — an odd purchase, folk thought.
+  Day 41 Sat 17:50 [betrayal] Jasper betrayed a secret Clara S. had confided.
+  Day 42 Sun 00:00 [event] Ezra R. takes Cornelius D. in hand over Clara S. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 42 Sun 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 42 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 43 Mon 00:00 [event] Humiliation sits ill with Opal; their eye keeps drifting to the Smithy.
+  Day 43 Mon 00:00 [event] Ezra R. takes Prudence B. in hand over Wren T. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 43 Mon 06:00 [event] Mabel, 81 now, has taken ill and keeps to bed.
+  Day 43 Mon 06:00 [event] Florence B., 80 now, has taken ill and keeps to bed.
+  Day 43 Mon 06:00 [event] Cornelius M. has arrived in the valley — a stranger, lodging where the last life left off.
+  Day 43 Mon 21:30 [event] Cornelius H. was glimpsed near the old bridge after dark, where they had no business.
+  Day 44 Tue 00:00 [event] Ezra R. takes Opal in hand over Cornelius H. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 44 Tue 00:00 [event] Ezra R. takes Wren T. in hand over Prudence B. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 44 Tue 04:00 [death] Mabel Harrow has died in the night.
+  Day 44 Tue 04:00 [death]   Mabel Harrow's estate (£35.3464) passes to Cornelius H., Ambrose.
+  Day 44 Tue 04:00 [feud] Mabel's estate has set kin against kin — Wren F. will not soon forgive Cornelius H. for what the will left them.
+  Day 44 Tue 09:50 [betrayal] Cornelius D. betrayed a secret Wren F. had confided.
+  Day 44 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 44 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 45 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 45 Wed 20:30 [event] Ambrose and Nan danced every dance at the dance; the town noted it.
+  Day 45 Wed 21:10 [event] Verity W. and Opal V. danced every dance at the dance; the town noted it.
+  Day 46 Thu 00:00 [event] Wren F. will not forgive Cornelius D. — and has begun to talk.
+  Day 46 Thu 00:00 [event] The dread over Clara F. lifts; whatever Cornelius H. meant by them never came to pass.

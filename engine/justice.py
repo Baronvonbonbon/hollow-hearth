@@ -172,6 +172,7 @@ def _campaign(sim, player):
             m.closed_tick = sim.tick
         elif m.goal.state == "failed":
             m.closed_tick = sim.tick
+            _tell_near_miss(sim, player, m)
         elif m.event_fired and m.event_day > 0 and \
                 day_of(sim.tick) - m.event_day > ct.cold_case_cooldown_days:
             m.closed_tick = sim.tick
@@ -199,6 +200,40 @@ def _campaign(sim, player):
     sim.mystery = new
     sim.chron("event", "Trouble does not sleep long in the valley: "
                        "something new is moving under the surface.")
+
+
+def _tell_near_miss(sim, player, m):
+    """A plan that fizzles should still read as a story: once the danger has
+    passed, the town pieces together what nearly happened. (If the player's
+    own warning held it off, goals._credit_prevention has already said so.)"""
+    V, C = m.cast["victim"], m.cast["culprit"]
+    if V.warned and V.warned_by == player.rid:
+        return
+    done = [s.kind for s in m.goal.steps if s.done]
+    signs = []
+    if "acquire" in done:
+        signs.append(f"bought {m.means}")
+    if "confront" in done:
+        signs.append(f"had words with {first(V)} in front of folk")
+    if "scout" in done:
+        signs.append("was seen where they had no business after dark")
+    if "settle" in done or "letter" in done:
+        signs.append("put their affairs in order as if for a long road")
+    how = (f"{first(C)} " + (", ".join(signs[:-1]) + " and " + signs[-1]
+                            if len(signs) > 1 else signs[0])
+           if signs else f"{first(C)} was brooding on something")
+    if m.template == "departure":
+        sim.chron("event", f"Whatever drove {first(C)} to think of leaving "
+                           f"has passed; they stay.")
+        sim.player_notices.append(
+            f"It comes out in the telling: {how}. Whatever they meant to run "
+            f"from, they never went.")
+        return
+    sim.chron("event", f"The dread over {first(V)} lifts; whatever "
+                       f"{first(C)} meant by them never came to pass.")
+    sim.player_notices.append(
+        f"It comes out in the telling: {how}. Whatever was meant for "
+        f"{first(V)} never found its moment. A near thing.")
 
 
 def _report_crimes(sim, player):
