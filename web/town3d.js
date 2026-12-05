@@ -680,7 +680,7 @@
     const p = T.places[name], def = roomDef(name), f = roomFrame(name), rot = f.rot;
     const scene = T.scene, root = new B.TransformNode("room:" + name, scene);
     root.parent = T.townRoot;
-    const room = { name, root, rot, walls: [], hidden: [], slots: { sit: [], stand: [], lie: [] }, light: null, def };
+    const room = { name, root, rot, walls: [], hidden: [], noPick: [], slots: { sit: [], stand: [], lie: [] }, light: null, def };
     const box = (n, w, h, d, mat, dx, dz, y, turn) => {
       const m = B.MeshBuilder.CreateBox(n, { width: w, height: h, depth: d }, scene);
       m.bakeTransformIntoVertices(B.Matrix.Translation(0, h / 2, 0));      // base on the floor
@@ -697,6 +697,7 @@
       .forEach(([dx, dz, len, side, nrm], i) => {
         const m = box("wall" + i, len, H, th, T.wallMat, dx, dz, 0, side ? Math.PI / 2 : 0);
         const beam = box("beam" + i, len + 0.02, 0.35, th + 0.06, T.beamMat, dx, dz, 0, side ? Math.PI / 2 : 0);
+        room.noPick.push(m, beam);
         T.shadow.addShadowCaster(m, false);
         const cs = Math.cos(rot), sn = Math.sin(rot);
         room.walls.push({ parts: [m, beam], nx: nrm[0] * cs + nrm[1] * sn, nz: -nrm[0] * sn + nrm[1] * cs, h: 1 });
@@ -705,7 +706,7 @@
     if (def.hearth !== undefined) {
       const hx = def.hearth, hz = -D / 2 + 0.6;
       room.walls[0].breast = box("hearth", 2.6, H, 1.0, T.stoneMat, hx, hz);
-      box("mouth", 1.6, 1.2, 0.2, T.sootMat, hx, hz + 0.45);
+      room.noPick.push(room.walls[0].breast, box("mouth", 1.6, 1.2, 0.2, T.sootMat, hx, hz + 0.45));
       const fire = box("fire", 0.9, 0.45, 0.3, T.fireMat, hx, hz + 0.5, 0.05);
       fire.receiveShadows = false; T.glow.addIncludedOnlyMesh(fire);
       room.fire = fire; room.fireAt = f.at(hx, hz + 1.6, 1.0);
@@ -744,14 +745,32 @@
     room.door = { pos: f.at(0.9, D / 2 - 1.8), heading: f.heading(-0.9, -2), pose: "stand" };
     // clicking the floor or walls is clicking the place
     setMeta(root, { kind: "place", name, pkind: p.kind });
+    // ...but not the walls: the floor picks the room, and a click over a
+    // wall reaches the place standing behind it (the square, from the Tavern)
+    room.noPick.forEach((m) => { m.isPickable = false; });
     // lift the roof off: this building and anything that would poke into the room
     const R = Math.hypot(W, D) / 2 + 1.5;
     const hide = (n) => { if (n && n.isEnabled()) { n.setEnabled(false); room.hidden.push(n); } };
     (p.parts || []).forEach(hide);
+    // neighbours: hide only what stands in the room's footprint; the rest stay
+    // (ghosted while they're between the camera and the room — see cutWalls),
+    // so the next place over is still there to see and click
+    room.near = [];
+    const cs = Math.cos(rot), sn = Math.sin(rot);
     for (const q in T.places) {
       if (q === name) continue;
       const o = T.places[q];
-      if (Math.hypot(o.x - p.x, o.z - p.z) < R + (o.radius || 3)) (o.parts || []).forEach(hide);
+      if (Math.hypot(o.x - p.x, o.z - p.z) > R + (o.radius || 3) + 4) continue;
+      (o.parts || []).forEach((n) => {
+        if (!n.isEnabled()) return;
+        const { min, max } = n.getHierarchyBoundingVectors(true);
+        const cx = (min.x + max.x) / 2, cz = (min.z + max.z) / 2;
+        const r = Math.hypot(max.x - min.x, max.z - min.z) / 2;
+        const dx = cx - p.x, dz = cz - p.z;
+        const lx = dx * cs - dz * sn, lz = dx * sn + dz * cs;      // into the room's frame
+        if (Math.abs(lx) < W / 2 + r * 0.7 + 0.4 && Math.abs(lz) < D / 2 + r * 0.7 + 0.4) hide(n);
+        else room.near.push({ node: n, dx, dz, ghost: false, meshes: n.getChildMeshes(false) });
+      });
     }
     (T.nature || []).forEach((t) => { if (Math.hypot(t.x - p.x, t.z - p.z) < R + 1.5) hide(t.node); });
     (T.lamps || []).forEach((l) => {
@@ -770,6 +789,7 @@
     const room = T.room;
     if (!room) return;
     room.hidden.forEach((n) => { if (!(T.fest && T.fest.cleared.includes(n))) n.setEnabled(true); });
+    (room.near || []).forEach((g) => g.meshes.forEach((m) => { m.visibility = 1; m.isPickable = true; }));
     room.root.getChildMeshes(false).forEach((m) => T.shadow.removeShadowCaster(m));
     if (room.light) room.light.dispose();
     room.root.dispose(false, false);       // materials are shared with the town kit
@@ -788,6 +808,13 @@
       w.parts[0].scaling.y = w.h;
       w.parts[1].position.y = Math.max(0, 3.6 * w.h - 0.35);
       if (w.breast) w.breast.scaling.y = Math.max(w.h, 0.42);    // the hearth keeps a stone sill
+    });
+    // neighbours on the camera's side of the room fade so they don't block it
+    (room.near || []).forEach((g) => {
+      const front = (g.dx * cx + g.dz * cz) > 0;
+      if (front === g.ghost && !snap) return;
+      g.ghost = front;
+      g.meshes.forEach((m) => { m.visibility = front ? 0.22 : 1; m.isPickable = !front; });
     });
   }
 

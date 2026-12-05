@@ -10,7 +10,9 @@ grid projected here in Python (the browser just paints characters).
 No I/O, no printing: like every client it consumes the headless engine's data.
 The whole surface JS needs is three calls — new_game, do, view.
 """
+import base64
 import json
+import zlib
 
 from engine.sim import Sim
 from engine.tuning import Tuning
@@ -20,7 +22,7 @@ from engine import (snapshot, keepsakes, farm, venues, decor, aspire, social,
                     notoriety, background)
 from .repl import (make_player, execute, advance, _present, _passersby, _pos,
                    _dist, JOBS)
-from engine.core import TICKS_PER_HOUR, minute_of
+from engine.core import TICKS_PER_HOUR, TICKS_PER_DAY, minute_of
 from engine import memoir
 
 # one running game, held here so JS stays stateless
@@ -41,9 +43,20 @@ def jobs():
              "end": j["end"], "blurb": j["blurb"]} for n, j in JOBS.items()]
 
 
+def _tuning():
+    """The played game, as the CLI's `--play --mystery` builds it: the three-act
+    arc (a cosy start, then tension, then the case) and a mystery to solve.
+    Snapshots don't carry tuning, so loads rebuild it from here too."""
+    t = Tuning()
+    t.pacing.acts_enabled = True
+    return t
+
+
 def new_game(seed, days, job=""):
     seed, days = int(seed), int(days)
-    sim = Sim(seed, days, Tuning())
+    if days != 0:
+        days = max(days, 5)              # a case needs room to unfold
+    sim = Sim(seed, days, _tuning(), with_mystery=True)
     player = make_player(sim, job=job or "")
     GAME["sim"], GAME["player"] = sim, player
     return view(intro=True)
@@ -128,13 +141,22 @@ def api_save():
     meta = {"day": day_of(sim.tick), "stamp": stamp(sim.tick),
             "name": sim.residents and next(
                 (r.name for r in sim.residents if r.is_player), "—")}
-    return json.dumps({"state": snapshot.to_state(sim), "meta": meta})
+    # compressed: a mid-game snapshot is megabytes of JSON, and the browser
+    # gives a site only ~5 MB of localStorage for the autosave and every
+    # named save together. zlib+base64 is ~6x smaller.
+    raw = json.dumps(snapshot.to_state(sim), separators=(",", ":"))
+    z = base64.b64encode(zlib.compress(raw.encode("utf-8"), 6)).decode("ascii")
+    return json.dumps({"v": 2, "z": z, "meta": meta})
 
 
 def api_load(blob):
     """Restore a game from a saved JSON string; returns the fresh view."""
     data = json.loads(blob)
-    sim = snapshot.from_state(data["state"])
+    if "z" in data:                       # v2: compressed
+        state = json.loads(zlib.decompress(base64.b64decode(data["z"])).decode("utf-8"))
+    else:                                 # v1: the plain snapshot
+        state = data["state"]
+    sim = snapshot.from_state(state, _tuning())
     player = next((r for r in sim.residents if r.is_player), None)
     GAME["sim"], GAME["player"] = sim, player
     return json.dumps({"out": "— the town resumes where you left it —",
@@ -283,7 +305,7 @@ def view(intro=False):
     elif getattr(sim, "player_jailed", None):
         v = sim.player_jailed
         over = {"kind": "jailed", "text": v["text"], "wrongful": v.get("wrongful")}
-    elif sim.days > 0 and sim.tick >= sim.days * 96:
+    elif sim.days > 0 and sim.tick >= sim.days * TICKS_PER_DAY:
         over = {"kind": "time", "text": "The days you gave yourself are spent."}
 
     present = [{"rid": o.rid, "name": first(o), "role": o.role,

@@ -4232,6 +4232,57 @@ class TestWebSurface(unittest.TestCase):
         sim.tick = (4 - 1) * 144 + 10 * 6
         self.assertFalse(ws.view()["clock"]["market_on"])
 
+    def test_web_game_ends_on_the_day_chosen(self):
+        """F1 (full pass 2026-12): the web view ended a game at days*96 ticks,
+        two-thirds of the way through. It must end after the last day."""
+        from clients import web_state as ws
+        from engine.core import TICKS_PER_DAY
+        ws.new_game(2, 6)
+        sim = ws.GAME["sim"]
+        sim.tick = 6 * TICKS_PER_DAY - 1             # the last minutes of day 6
+        self.assertIsNone(ws.view()["over"])
+        sim.tick = 6 * TICKS_PER_DAY
+        self.assertEqual(ws.view()["over"]["kind"], "time")
+
+    def test_web_game_has_a_mystery_and_the_acts(self):
+        """F2: the web game is the played game: a case to solve and the
+        three-act arc, and both survive a save and load."""
+        import json
+        from clients import web_state as ws
+        ws.new_game(3, 45)
+        sim = ws.GAME["sim"]
+        self.assertIsNotNone(sim.mystery)
+        self.assertTrue(sim.tuning.pacing.acts_enabled)
+        ws.api_load(ws.api_save())
+        sim2 = ws.GAME["sim"]
+        self.assertIsNotNone(sim2.mystery)
+        self.assertTrue(sim2.tuning.pacing.acts_enabled)
+        self.assertEqual(sim2.mystery.template, sim.mystery.template)
+        ws.new_game(3, 2)                             # too short for a case: floored
+        self.assertEqual(ws.GAME["sim"].days, 5)
+
+    def test_web_saves_are_compressed_and_old_saves_still_load(self):
+        """F3: saves are zlib+base64 (~6x smaller); v1 plain saves still load."""
+        import json
+        from clients import web_state as ws
+        from engine import snapshot
+        ws.new_game(4, 45)
+        for _ in range(8):
+            ws.do("wait 6")
+        blob = ws.api_save()
+        data = json.loads(blob)
+        self.assertEqual(data["v"], 2)
+        self.assertIn("z", data)
+        self.assertIn("stamp", data["meta"])
+        plain = json.dumps(snapshot.to_state(ws.GAME["sim"]))
+        self.assertLess(len(blob) * 3, len(plain))
+        before = ws.view()["clock"]["stamp"]
+        v1 = json.dumps({"state": json.loads(plain), "meta": data["meta"]})
+        r = json.loads(ws.api_load(v1))
+        self.assertEqual(r["view"]["clock"]["stamp"], before)
+        r = json.loads(ws.api_load(blob))
+        self.assertEqual(r["view"]["clock"]["stamp"], before)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

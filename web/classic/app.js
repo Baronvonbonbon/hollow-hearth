@@ -517,8 +517,18 @@ function renderSigns(v) {
 
 /* ------------------------------------------------------- save / load ---- */
 const SP = "hh:save:", AUTO = "hh:autosave";
+// a failed autosave must not go unnoticed: say so (once, until one succeeds)
+let autosaveWarned = false;
 function autosave() {
-  try { if (api && V) localStorage.setItem(AUTO, api.api_save()); } catch (e) { /* full/blocked */ }
+  if (!api || !V) return;
+  try { localStorage.setItem(AUTO, api.api_save()); autosaveWarned = false; }
+  catch (e) {
+    if (autosaveWarned) return;
+    autosaveWarned = true;
+    echoSystem("⚠ The autosave failed: this browser's storage for the game is full. "
+      + "Delete old saves or your progress won't survive a reload.");
+    toast("autosave failed — storage full");
+  }
 }
 function saveNamed() {
   if (!V) return;

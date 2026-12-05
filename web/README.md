@@ -18,6 +18,13 @@ or C-extension dependencies — which is the ideal case for Pyodide.
 
 Both run the same engine through the same three calls (`new_game`, `do`,
 `view`) and share saves (the same `localStorage` keys).
+A new game is the played game, the same as the CLI's `--play --mystery`: a
+case to uncover, and the three-act arc (a cosy start, then tension, then the
+case). Set-length games are at least 5 days long. Saves are the engine
+snapshot, zlib-compressed and base64-encoded (`{"v": 2, "z": …}`, about 6×
+smaller, since a site gets only about 5 MB of localStorage). Older
+uncompressed saves still load. A failed autosave is announced rather than
+ignored.
 
 ### The isometric client
 

@@ -812,7 +812,18 @@ function resetComp() { comp = null; $("comphint").classList.add("hidden"); }
 const SP = "hh:save:", AUTO = "hh:autosave";
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
-function autosave() { if (api && V) lsSet(AUTO, api.api_save()); }
+// a failed autosave must not go unnoticed: say so (once, until one succeeds)
+let autosaveWarned = false;
+function autosave() {
+  if (!api || !V) return;
+  if (lsSet(AUTO, api.api_save())) { autosaveWarned = false; return; }
+  if (!autosaveWarned) {
+    autosaveWarned = true;
+    echoSystem("⚠ The autosave failed: this browser's storage for the game is full. "
+      + "Delete old saves (load ▸ ×) or your progress won't survive a reload.");
+    toast("autosave failed — storage full");
+  }
+}
 function saveNamed() {
   if (!V) return;
   const box = $("namebox"), inp = $("name-input");
