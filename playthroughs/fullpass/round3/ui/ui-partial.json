@@ -1,0 +1,109 @@
+[
+ {
+  "id": "u13",
+  "title": "morning start and quiet-moment autosave",
+  "secs": 105,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "boots to the start screen",
+    "ok": true,
+    "detail": "22.4s, \"ready\""
+   },
+   {
+    "name": "HUD shows after Begin",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "a new game opens at 07:00",
+    "ok": true,
+    "detail": "Day 1 Mon 07:00"
+   },
+   {
+    "name": "the new game is autosaved once it settles",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "name": "a burst of commands makes one autosave, not one each",
+    "ok": true,
+    "detail": "1 saves for 4 commands"
+   },
+   {
+    "name": "no autosave while time plays within a day",
+    "ok": true,
+    "detail": "0 saves, Day 1 Mon 13:10"
+   },
+   {
+    "name": "stopping time saves",
+    "ok": true,
+    "detail": "1"
+   },
+   {
+    "name": "the day turning while time plays saves once",
+    "ok": true,
+    "detail": "1 saves, now Day 2 Tue 01:30"
+   },
+   {
+    "name": "hiding the tab saves at once",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the autosave is a v3 (packed) save",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u13-final.jpg"
+  ],
+  "log": [
+   "PASS boots to the start screen — 22.4s, \"ready\"",
+   "PASS HUD shows after Begin",
+   "PASS a new game opens at 07:00 — Day 1 Mon 07:00",
+   "PASS the new game is autosaved once it settles — 1",
+   "> look",
+   "> wait 1",
+   "> look",
+   "> wait 1",
+   "PASS a burst of commands makes one autosave, not one each — 1 saves for 4 commands",
+   "PASS no autosave while time plays within a day — 0 saves, Day 1 Mon 13:10",
+   "PASS stopping time saves — 1",
+   "> look",
+   "PASS the day turning while time plays saves once — 1 saves, now Day 2 Tue 01:30",
+   "> wait 1",
+   "PASS hiding the tab saves at once",
+   "autosave sizes: 30827, 32591, 34943, 34807, 60207, 60243, 60159",
+   "PASS the autosave is a v3 (packed) save"
+  ]
+ },
+ {
+  "id": "u14",
+  "title": "/classic/ autosave after a burst",
+  "secs": 24,
+  "crashed": null,
+  "checks": [
+   {
+    "name": "classic opens at 07:00 too",
+    "ok": true,
+    "detail": "Day 1 Mon 07:00"
+   },
+   {
+    "name": "three commands, one autosave",
+    "ok": true,
+    "detail": "1"
+   }
+  ],
+  "errors": [],
+  "shots": [
+   "u14-final.jpg"
+  ],
+  "log": [
+   "PASS classic opens at 07:00 too — Day 1 Mon 07:00",
+   "PASS three commands, one autosave — 1"
+  ]
+ }
+]

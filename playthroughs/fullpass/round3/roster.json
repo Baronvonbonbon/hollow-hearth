@@ -1,0 +1,7639 @@
+[
+ {
+  "id": "e01",
+  "title": "investigate (barkeep)",
+  "seed": 301,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 819,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 92127,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 112723,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 125669,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 142833,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 169857,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 184145,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 199017,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 214937,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 227853,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 247345,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 263233,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 273533,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 286109,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 303065,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 294,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 87.6,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "The Case That Haunts Me",
+   "Beloved of the Valley"
+  ],
+  "friends": 5,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 8,
+  "mystery": {
+   "template": "theft",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 29.7,
+  "cmd_ms": {
+   "treat": 9.5,
+   "chat": 12.2,
+   "work": 96.4,
+   "sleep": 90.8,
+   "eat": 13.8,
+   "go": 10.6,
+   "search": 21.6,
+   "ask": 13.2,
+   "accuse": 11.9,
+   "report": 9.6,
+   "match": 6.7,
+   "defend": 32.2,
+   "give": 12.3,
+   "praise": 41.0,
+   "pay": 6.1,
+   "console": 39.7,
+   "reconcile": 9.9,
+   "talk": 15.6,
+   "projects": 6.3,
+   "compete": 95.4,
+   "wait": 51.8,
+   "hobbies": 5.6,
+   "legacy": 6.1,
+   "treasures": 6.4,
+   "catalogue": 5.8,
+   "casebook": 7.7,
+   "board": 8.4,
+   "furniture": 8.2
+  },
+  "cmd_ms_max": {
+   "treat": 24.9,
+   "chat": 35.6,
+   "work": 146.9,
+   "sleep": 245.5,
+   "eat": 33.6,
+   "go": 26.6,
+   "search": 64.7,
+   "ask": 20.0,
+   "accuse": 11.9,
+   "report": 9.6,
+   "match": 10.3,
+   "defend": 48.3,
+   "give": 17.0,
+   "praise": 56.7,
+   "pay": 8.4,
+   "console": 53.2,
+   "reconcile": 15.2,
+   "talk": 22.8,
+   "projects": 6.3,
+   "compete": 103.5,
+   "wait": 58.3,
+   "hobbies": 5.6,
+   "legacy": 6.1,
+   "treasures": 6.4,
+   "catalogue": 5.8,
+   "casebook": 7.7,
+   "board": 8.4,
+   "furniture": 8.2
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Verity Bram",
+    "culprit": "Verity Pike",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Verity Bram",
+    "culprit": "Verity Pike",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "disappearance",
+    "victim": "Verity Bram",
+    "culprit": "Verity Pike",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "theft",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 180
+ },
+ {
+  "id": "e02",
+  "title": "investigate (post clerk)",
+  "seed": 302,
+  "days": 45,
+  "job": "post clerk",
+  "turns": 874,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 96219,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 122611,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 142541,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 162649,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 193829,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 214285,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 233081,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 251937,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 269717,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 291413,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 314381,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 336581,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 354821,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 374721,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 286,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 1.5,
+  "standing": 65.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "The Case That Haunts Me",
+   "Beloved of the Valley"
+  ],
+  "friends": 8,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 8,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "hidden_opportunity",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 1,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 33.2,
+  "cmd_ms": {
+   "treat": 10.7,
+   "chat": 14.0,
+   "go": 11.2,
+   "work": 64.2,
+   "search": 26.8,
+   "eat": 15.1,
+   "sleep": 149.6,
+   "ask": 13.4,
+   "report": 8.3,
+   "accuse": 11.0,
+   "match": 6.9,
+   "defend": 45.0,
+   "give": 12.5,
+   "praise": 44.0,
+   "pay": 6.7,
+   "console": 48.8,
+   "reconcile": 9.7,
+   "talk": 17.4,
+   "bonds": 7.4,
+   "aspirations": 6.8,
+   "memoir": 6.9,
+   "projects": 6.2,
+   "hobbies": 6.2,
+   "compete": 91.3,
+   "wait": 46.2,
+   "family": 5.8,
+   "treasures": 6.6,
+   "catalogue": 5.7,
+   "folklore": 5.8,
+   "casebook": 7.5,
+   "board": 7.9,
+   "larder": 5.8,
+   "rooms": 12.1,
+   "furniture": 6.1
+  },
+  "cmd_ms_max": {
+   "treat": 33.5,
+   "chat": 32.4,
+   "go": 29.8,
+   "work": 87.4,
+   "search": 95.7,
+   "eat": 36.2,
+   "sleep": 239.1,
+   "ask": 16.6,
+   "report": 8.3,
+   "accuse": 11.0,
+   "match": 12.1,
+   "defend": 104.3,
+   "give": 16.8,
+   "praise": 72.9,
+   "pay": 11.2,
+   "console": 68.8,
+   "reconcile": 12.7,
+   "talk": 27.5,
+   "bonds": 7.4,
+   "aspirations": 6.8,
+   "memoir": 6.9,
+   "projects": 6.2,
+   "hobbies": 6.2,
+   "compete": 93.3,
+   "wait": 52.3,
+   "family": 5.8,
+   "treasures": 6.6,
+   "catalogue": 5.7,
+   "folklore": 5.8,
+   "casebook": 7.5,
+   "board": 7.9,
+   "larder": 5.8,
+   "rooms": 12.1,
+   "furniture": 6.1
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Horace Bram",
+    "culprit": "Cornelius Wick",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Horace Bram",
+    "culprit": "Cornelius Wick",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "disappearance",
+    "victim": "Horace Bram",
+    "culprit": "Cornelius Wick",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "poisoning",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 186
+ },
+ {
+  "id": "e03",
+  "title": "investigate + warn the victim",
+  "seed": 303,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 844,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 94527,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 118071,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 133741,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 152025,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 179397,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 195221,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 210725,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 223989,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 237329,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 256609,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 274621,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 292509,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 308953,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 326161,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 247,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 03:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 82.0,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "The Case That Haunts Me",
+   "Beloved of the Valley"
+  ],
+  "friends": 9,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 9,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 30.5,
+  "cmd_ms": {
+   "go": 9.8,
+   "warn": 8.5,
+   "chat": 12.8,
+   "work": 99.1,
+   "sleep": 92.5,
+   "eat": 13.5,
+   "treat": 10.0,
+   "search": 22.5,
+   "ask": 12.6,
+   "accuse": 11.9,
+   "report": 7.5,
+   "praise": 39.1,
+   "match": 6.9,
+   "reconcile": 8.9,
+   "console": 42.5,
+   "defend": 38.1,
+   "aspirations": 6.1,
+   "talk": 15.2,
+   "pay": 6.2,
+   "give": 12.4,
+   "memoir": 7.0,
+   "hobbies": 6.6,
+   "compete": 94.6,
+   "wait": 52.7,
+   "family": 6.8,
+   "legacy": 10.2,
+   "board": 8.8,
+   "rooms": 6.2,
+   "furniture": 5.7,
+   "favors": 6.3
+  },
+  "cmd_ms_max": {
+   "go": 34.0,
+   "warn": 8.5,
+   "chat": 34.3,
+   "work": 161.4,
+   "sleep": 192.6,
+   "eat": 30.2,
+   "treat": 16.9,
+   "search": 80.9,
+   "ask": 23.4,
+   "accuse": 11.9,
+   "report": 7.5,
+   "praise": 78.8,
+   "match": 12.7,
+   "reconcile": 11.1,
+   "console": 80.4,
+   "defend": 57.1,
+   "aspirations": 6.1,
+   "talk": 19.5,
+   "pay": 7.6,
+   "give": 28.4,
+   "memoir": 7.0,
+   "hobbies": 6.6,
+   "compete": 96.9,
+   "wait": 57.2,
+   "family": 6.8,
+   "legacy": 10.2,
+   "board": 8.8,
+   "rooms": 6.2,
+   "furniture": 5.7,
+   "favors": 6.3
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Prudence Harrow",
+    "culprit": "Nan Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Nan Harrow",
+    "culprit": "Nan Harrow",
+    "outcome": "resolved"
+   },
+   {
+    "case": 3,
+    "template": "disappearance",
+    "victim": "Florence Larch",
+    "culprit": "Elias Culpepper",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "departure",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 166
+ },
+ {
+  "id": "e04",
+  "title": "investigate, never befriend",
+  "seed": 304,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 1050,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 88859,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 110579,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 123013,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 141077,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 165501,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 179389,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 191541,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 204317,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 216941,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 232913,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 255365,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 266281,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 277821,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 295197,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "travel fair",
+    "day": 31,
+    "secs": 0.79
+   },
+   {
+    "cmd": "travel fair",
+    "day": 41,
+    "secs": 0.52
+   }
+  ],
+  "notices": 212,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 201.2,
+  "standing": 70.8,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "The Case That Haunts Me"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 8,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "unreliable_witness",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 36.2,
+  "cmd_ms": {
+   "go": 13.8,
+   "work": 68.4,
+   "ask": 13.1,
+   "search": 21.9,
+   "eat": 15.9,
+   "sleep": 118.9,
+   "accuse": 12.2,
+   "report": 14.2,
+   "catalogue": 9.0,
+   "hear": 9.1,
+   "folklore": 9.1,
+   "skills": 9.0,
+   "forage": 23.3,
+   "letters": 15.5,
+   "wait": 64.5,
+   "pay": 8.7,
+   "travel": 95.9,
+   "status": 6.7,
+   "bonds": 5.9,
+   "fish": 103.5,
+   "aspirations": 12.1,
+   "memoir": 9.5,
+   "compete": 111.4,
+   "family": 11.1,
+   "treasures": 13.3,
+   "casebook": 6.2,
+   "board": 21.7,
+   "larder": 6.6,
+   "furniture": 7.2,
+   "projects": 5.7,
+   "hobbies": 17.0
+  },
+  "cmd_ms_max": {
+   "go": 59.7,
+   "work": 141.0,
+   "ask": 40.5,
+   "search": 57.3,
+   "eat": 56.0,
+   "sleep": 313.1,
+   "accuse": 12.2,
+   "report": 14.2,
+   "catalogue": 21.0,
+   "hear": 28.9,
+   "folklore": 22.0,
+   "skills": 24.1,
+   "forage": 125.3,
+   "letters": 24.2,
+   "wait": 116.5,
+   "pay": 25.9,
+   "travel": 785.7,
+   "status": 7.6,
+   "bonds": 6.2,
+   "fish": 169.0,
+   "aspirations": 12.1,
+   "memoir": 11.5,
+   "compete": 163.4,
+   "family": 16.4,
+   "treasures": 13.3,
+   "casebook": 6.2,
+   "board": 21.7,
+   "larder": 6.6,
+   "furniture": 7.2,
+   "projects": 5.7,
+   "hobbies": 17.0
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Edith Sedge",
+    "culprit": "Edith Bram",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Amos Bram",
+    "culprit": "Amos Bram",
+    "outcome": "resolved"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "victim": "Hattie Sedge",
+    "culprit": "Lottie Marsh",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "poisoning",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 135
+ },
+ {
+  "id": "e05",
+  "title": "investigate (gravedigger)",
+  "seed": 305,
+  "days": 45,
+  "job": "gravedigger's help",
+  "turns": 874,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 83447,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 102947,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 114469,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 127257,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 150153,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 163965,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 179433,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 192869,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 208249,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 229845,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 248181,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 265109,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 276437,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 293273,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 240,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 132.6,
+  "standing": 88.0,
+  "job_now": "gravedigger's help",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 4,
+  "titles": [
+   "The Case That Haunts Me",
+   "Master of the Trade",
+   "Beloved of the Valley",
+   "The Heart of the Town"
+  ],
+  "friends": 7,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 9,
+  "mystery": {
+   "template": "theft",
+   "profile": "frame",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 40.1,
+  "cmd_ms": {
+   "treat": 12.3,
+   "chat": 14.6,
+   "go": 11.7,
+   "eat": 21.1,
+   "sleep": 177.1,
+   "work": 123.6,
+   "ask": 14.5,
+   "search": 27.3,
+   "report": 7.4,
+   "accuse": 11.9,
+   "talk": 26.5,
+   "memoir": 11.5,
+   "defend": 69.4,
+   "console": 62.3,
+   "give": 23.1,
+   "reconcile": 14.7,
+   "pay": 10.0,
+   "match": 20.1,
+   "praise": 77.0,
+   "projects": 8.2,
+   "hobbies": 6.8,
+   "compete": 84.5,
+   "wait": 81.9,
+   "legacy": 15.4,
+   "treasures": 12.0,
+   "catalogue": 17.8,
+   "folklore": 22.5,
+   "casebook": 18.3,
+   "larder": 6.0,
+   "rooms": 6.1,
+   "letters": 19.6
+  },
+  "cmd_ms_max": {
+   "treat": 52.1,
+   "chat": 74.2,
+   "go": 79.0,
+   "eat": 87.3,
+   "sleep": 359.8,
+   "work": 302.5,
+   "ask": 27.3,
+   "search": 127.3,
+   "report": 7.4,
+   "accuse": 11.9,
+   "talk": 48.0,
+   "memoir": 11.5,
+   "defend": 176.0,
+   "console": 100.1,
+   "give": 45.4,
+   "reconcile": 28.2,
+   "pay": 24.2,
+   "match": 151.2,
+   "praise": 165.7,
+   "projects": 8.2,
+   "hobbies": 6.8,
+   "compete": 97.5,
+   "wait": 99.7,
+   "legacy": 15.4,
+   "treasures": 12.0,
+   "catalogue": 17.8,
+   "folklore": 22.5,
+   "casebook": 18.3,
+   "larder": 6.0,
+   "rooms": 6.1,
+   "letters": 19.6
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Susannah Ashby",
+    "culprit": "Barnaby Dell",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Susannah Ashby",
+    "culprit": "Barnaby Dell",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "poisoning",
+    "victim": "Elias Culpepper",
+    "culprit": "Reuben Yarrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "theft",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 144
+ },
+ {
+  "id": "e06",
+  "title": "investigate, short game",
+  "seed": 306,
+  "days": 20,
+  "job": "barkeep",
+  "turns": 394,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 94943,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 120183,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 135965,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 155589,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 181081,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 199637,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 129,
+  "end_day": 21,
+  "end_stamp": "Day 21 Sun 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 79.6,
+  "standing": 70.5,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": {
+   "template": "disappearance",
+   "profile": "hidden_opportunity",
+   "solved": false,
+   "prevented": true,
+   "fired": false,
+   "clues": 2,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 14.5,
+  "cmd_ms": {
+   "treat": 8.1,
+   "chat": 12.0,
+   "go": 13.1,
+   "work": 102.1,
+   "sleep": 96.6,
+   "eat": 14.8,
+   "search": 29.0,
+   "ask": 13.1,
+   "accuse": 9.7,
+   "report": 8.0
+  },
+  "cmd_ms_max": {
+   "treat": 16.1,
+   "chat": 25.7,
+   "go": 42.6,
+   "work": 219.7,
+   "sleep": 357.6,
+   "eat": 60.5,
+   "search": 92.4,
+   "ask": 16.7,
+   "accuse": 9.7,
+   "report": 8.0
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "outcome": "prevented (named)",
+    "current": true
+   }
+  ],
+  "chronicle_events": 63
+ },
+ {
+  "id": "e07",
+  "title": "master a trade (barkeep)",
+  "seed": 307,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 482,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 87563,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 107091,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 122853,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 140409,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 162285,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 176525,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 191701,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 204669,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 215881,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 226961,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 241921,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 255185,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 271877,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 294653,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 205,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 225.7,
+  "standing": 35.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 42.9,
+  "cmd_ms": {
+   "wait": 66.8,
+   "work": 148.4,
+   "eat": 19.8,
+   "sleep": 153.6,
+   "pay": 9.6,
+   "aspire": 12.1,
+   "chat": 23.5,
+   "goals": 14.4,
+   "larder": 12.0,
+   "praise": 59.0,
+   "favors": 13.5,
+   "go": 36.0,
+   "compete": 159.5,
+   "letters": 6.1,
+   "status": 6.2
+  },
+  "cmd_ms_max": {
+   "wait": 191.2,
+   "work": 261.8,
+   "eat": 38.9,
+   "sleep": 394.0,
+   "pay": 17.6,
+   "aspire": 16.7,
+   "chat": 48.7,
+   "goals": 29.5,
+   "larder": 12.0,
+   "praise": 109.3,
+   "favors": 13.5,
+   "go": 48.0,
+   "compete": 159.5,
+   "letters": 6.1,
+   "status": 6.2
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Wren Vane",
+    "culprit": "Ezra Wick",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Alden Pike",
+    "culprit": "Florence Yarrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 129
+ },
+ {
+  "id": "e08",
+  "title": "master a trade (baker's help)",
+  "seed": 308,
+  "days": 45,
+  "job": "baker's help",
+  "turns": 560,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 94979,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 119455,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 138201,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 157497,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 183049,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 196705,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 210753,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 222513,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 235869,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 250785,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 267433,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 280857,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 294405,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 317697,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 216,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 05:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 301.1,
+  "standing": 39.0,
+  "job_now": "baker's help",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 43.5,
+  "cmd_ms": {
+   "go": 13.6,
+   "work": 127.5,
+   "wait": 62.1,
+   "pay": 9.5,
+   "eat": 23.3,
+   "sleep": 190.9,
+   "aspire": 10.1,
+   "goals": 14.8,
+   "chat": 28.9,
+   "praise": 76.0,
+   "status": 6.9,
+   "compete": 162.4,
+   "aspirations": 16.4,
+   "memoir": 12.3
+  },
+  "cmd_ms_max": {
+   "go": 46.3,
+   "work": 326.9,
+   "wait": 143.9,
+   "pay": 21.9,
+   "eat": 65.2,
+   "sleep": 362.4,
+   "aspire": 13.1,
+   "goals": 52.3,
+   "chat": 72.5,
+   "praise": 135.1,
+   "status": 6.9,
+   "compete": 162.4,
+   "aspirations": 16.4,
+   "memoir": 12.3
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Lottie Bram",
+    "culprit": "Florence Fenwick",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Susannah Ashby",
+    "culprit": "Susannah Ashby",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 179
+ },
+ {
+  "id": "e09",
+  "title": "master a trade (post clerk)",
+  "seed": 309,
+  "days": 45,
+  "job": "post clerk",
+  "turns": 611,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 92927,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 114979,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 132573,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 152085,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 182745,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 200125,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 216469,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 230373,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 243033,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 258133,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 276777,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 294677,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 313437,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 336433,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "sleep",
+    "day": 28,
+    "secs": 0.52
+   },
+   {
+    "cmd": "sleep",
+    "day": 42,
+    "secs": 0.59
+   }
+  ],
+  "notices": 209,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 86.7,
+  "standing": 47.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "The Case That Haunts Me"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 8,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 51.7,
+  "cmd_ms": {
+   "wait": 71.2,
+   "go": 19.5,
+   "work": 98.1,
+   "pay": 11.4,
+   "eat": 28.3,
+   "sleep": 247.4,
+   "aspire": 9.0,
+   "praise": 84.2,
+   "chat": 32.0,
+   "goals": 10.8,
+   "letters": 5.8,
+   "status": 6.0,
+   "skills": 9.3,
+   "bonds": 22.6,
+   "aspirations": 15.3,
+   "compete": 321.2,
+   "projects": 15.9,
+   "hobbies": 15.9,
+   "family": 7.9
+  },
+  "cmd_ms_max": {
+   "wait": 193.2,
+   "go": 47.5,
+   "work": 302.5,
+   "pay": 36.7,
+   "eat": 212.5,
+   "sleep": 589.0,
+   "aspire": 17.2,
+   "praise": 162.2,
+   "chat": 66.2,
+   "goals": 18.8,
+   "letters": 5.8,
+   "status": 6.0,
+   "skills": 9.3,
+   "bonds": 22.6,
+   "aspirations": 15.3,
+   "compete": 321.2,
+   "projects": 15.9,
+   "hobbies": 15.9,
+   "family": 7.9
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Ezra Fenwick",
+    "culprit": "Horace Ashby",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Edith Larch",
+    "culprit": "Edith Larch",
+    "outcome": "resolved"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "victim": "Alden Vane",
+    "culprit": "Alden Vane",
+    "outcome": "resolved"
+   },
+   {
+    "case": 4,
+    "template": "poisoning",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 168
+ },
+ {
+  "id": "e10",
+  "title": "cash farmer",
+  "seed": 310,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 1402,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 87531,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 108779,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 121561,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 135649,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 159161,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 172913,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 184713,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 197141,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 209381,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 223189,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 237737,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 250481,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 261209,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 272877,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 184,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 17.9,
+  "standing": 74.0,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "owned",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "A Roof of My Own"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": {
+   "template": "theft",
+   "profile": "contested_motive",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 52.7,
+  "cmd_ms": {
+   "go": 31.0,
+   "work": 97.9,
+   "home": 30.7,
+   "plant": 20.0,
+   "garden": 39.1,
+   "eat": 17.2,
+   "sleep": 137.2,
+   "harvest": 31.6,
+   "sell": 10.6,
+   "wait": 93.8,
+   "rooms": 12.3,
+   "furniture": 11.4,
+   "host": 10.9,
+   "invite": 15.9,
+   "furnish": 11.3,
+   "decorate": 12.6,
+   "larder": 16.5,
+   "compete": 117.3,
+   "chat": 34.0,
+   "aspirations": 9.0,
+   "treasures": 7.2,
+   "casebook": 7.0,
+   "board": 14.4,
+   "favors": 11.9,
+   "letters": 6.7,
+   "status": 21.3,
+   "skills": 17.9,
+   "bonds": 16.4
+  },
+  "cmd_ms_max": {
+   "go": 88.0,
+   "work": 186.0,
+   "home": 39.0,
+   "plant": 41.4,
+   "garden": 93.6,
+   "eat": 62.5,
+   "sleep": 444.9,
+   "harvest": 31.6,
+   "sell": 33.2,
+   "wait": 181.4,
+   "rooms": 27.5,
+   "furniture": 30.8,
+   "host": 44.2,
+   "invite": 37.7,
+   "furnish": 25.3,
+   "decorate": 43.6,
+   "larder": 26.4,
+   "compete": 146.0,
+   "chat": 39.9,
+   "aspirations": 11.8,
+   "treasures": 7.2,
+   "casebook": 7.0,
+   "board": 14.4,
+   "favors": 11.9,
+   "letters": 6.7,
+   "status": 21.3,
+   "skills": 17.9,
+   "bonds": 16.4
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Cornelius Culpepper",
+    "culprit": "Reuben Harrow",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Cornelius Culpepper",
+    "culprit": "Reuben Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 128
+ },
+ {
+  "id": "e11",
+  "title": "cash farmer, second seed",
+  "seed": 311,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 1342,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 87771,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 110423,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 123189,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 139061,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 162701,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 173577,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 185345,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 197433,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 211817,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 228921,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 246029,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 260089,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 275665,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 295069,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 207,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 33.2,
+  "standing": 51.0,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "owned",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "A Roof of My Own"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": {
+   "template": "theft",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 53.4,
+  "cmd_ms": {
+   "go": 34.7,
+   "work": 110.8,
+   "home": 55.1,
+   "plant": 22.7,
+   "garden": 41.0,
+   "eat": 18.9,
+   "sleep": 136.2,
+   "harvest": 31.2,
+   "sell": 11.1,
+   "wait": 84.1,
+   "decorate": 12.7,
+   "chat": 17.5,
+   "compete": 123.2,
+   "memoir": 13.9,
+   "rooms": 11.0,
+   "furniture": 10.4,
+   "invite": 16.9,
+   "furnish": 11.2,
+   "hobbies": 19.8,
+   "host": 10.0,
+   "family": 9.5,
+   "casebook": 5.9,
+   "larder": 5.9,
+   "favors": 6.4,
+   "letters": 5.3,
+   "status": 11.9
+  },
+  "cmd_ms_max": {
+   "go": 130.9,
+   "work": 217.4,
+   "home": 80.7,
+   "plant": 29.4,
+   "garden": 96.4,
+   "eat": 135.5,
+   "sleep": 393.1,
+   "harvest": 31.2,
+   "sell": 55.5,
+   "wait": 185.2,
+   "decorate": 32.3,
+   "chat": 19.2,
+   "compete": 154.6,
+   "memoir": 13.9,
+   "rooms": 21.0,
+   "furniture": 23.5,
+   "invite": 39.9,
+   "furnish": 35.0,
+   "hobbies": 19.8,
+   "host": 20.0,
+   "family": 9.5,
+   "casebook": 5.9,
+   "larder": 5.9,
+   "favors": 6.4,
+   "letters": 5.3,
+   "status": 11.9
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Agnes Wick",
+    "culprit": "Wren Sedge",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Amos Thorn",
+    "culprit": "Mabel Dell",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 145
+ },
+ {
+  "id": "e12",
+  "title": "befriend deeply",
+  "seed": 312,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 1127,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 95763,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 122855,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 140353,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 155049,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 179449,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 194129,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 208269,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 224673,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 241301,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 260641,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 281701,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 298313,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 317285,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 339081,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 350,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 67.7,
+  "standing": 71.5,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "The Case That Haunts Me",
+   "Beloved of the Valley"
+  ],
+  "friends": 4,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 8,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 54.2,
+  "cmd_ms": {
+   "go": 17.1,
+   "treat": 19.0,
+   "chat": 27.2,
+   "work": 160.2,
+   "sleep": 170.6,
+   "eat": 23.7,
+   "report": 14.4,
+   "ask": 26.0,
+   "search": 40.7,
+   "accuse": 15.6,
+   "console": 50.8,
+   "defend": 48.2,
+   "praise": 51.3,
+   "talk": 25.1,
+   "pay": 8.5,
+   "match": 13.0,
+   "give": 16.3,
+   "reconcile": 13.1,
+   "favors": 17.8,
+   "letters": 12.1,
+   "compete": 237.9,
+   "wait": 111.1,
+   "status": 7.5,
+   "bonds": 6.3,
+   "aspirations": 8.4,
+   "memoir": 14.5,
+   "projects": 5.6,
+   "hobbies": 5.2,
+   "family": 14.0,
+   "legacy": 7.2,
+   "treasures": 6.1
+  },
+  "cmd_ms_max": {
+   "go": 73.9,
+   "treat": 64.2,
+   "chat": 76.8,
+   "work": 317.4,
+   "sleep": 479.4,
+   "eat": 71.1,
+   "report": 14.4,
+   "ask": 57.9,
+   "search": 112.3,
+   "accuse": 15.6,
+   "console": 101.8,
+   "defend": 98.9,
+   "praise": 80.8,
+   "talk": 72.5,
+   "pay": 15.5,
+   "match": 76.3,
+   "give": 25.2,
+   "reconcile": 31.2,
+   "favors": 17.8,
+   "letters": 12.1,
+   "compete": 292.0,
+   "wait": 146.1,
+   "status": 7.5,
+   "bonds": 6.3,
+   "aspirations": 8.4,
+   "memoir": 14.5,
+   "projects": 5.6,
+   "hobbies": 5.2,
+   "family": 14.0,
+   "legacy": 7.2,
+   "treasures": 6.1
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Josiah Fenwick",
+    "culprit": "Hattie Ashby",
+    "outcome": "resolved"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Verity Wick",
+    "culprit": "Elias Culpepper",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "victim": "Florence Coombe",
+    "culprit": "Verity Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "departure",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 173
+ },
+ {
+  "id": "e13",
+  "title": "draw suspicion on yourself",
+  "seed": 313,
+  "days": 30,
+  "job": "",
+  "turns": 149,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 89295,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 111299,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 121273,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 48,
+  "end_day": 13,
+  "end_stamp": "Day 13 Sat 00:00",
+  "over": {
+   "kind": "jailed",
+   "text": "Ezra C. lays it out before the village \u2014 not the mystery you were chasing, but your own prowling, seen and traced: going where you had no right. It holds. You are taken to the lock-up.",
+   "wrongful": false
+  },
+  "alive": true,
+  "wealth": 3.0,
+  "standing": 29.0,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "The One They Never Suspected"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "whispered about",
+  "memoir": 2,
+  "mystery": {
+   "template": "disappearance",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 11.4,
+  "cmd_ms": {
+   "wait": 116.1,
+   "sleep": 187.2,
+   "eat": 27.3,
+   "go": 18.7,
+   "rummage": 30.3
+  },
+  "cmd_ms_max": {
+   "wait": 195.4,
+   "sleep": 305.1,
+   "eat": 62.4,
+   "go": 42.3,
+   "rummage": 31.5
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 36
+ },
+ {
+  "id": "e14",
+  "title": "make enemies, be a target",
+  "seed": 314,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 494,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 88867,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 110071,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 122765,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 137225,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 159293,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 171925,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 185425,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 199097,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 213273,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 227697,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 240533,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 252225,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 264101,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 279445,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 241,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 00:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 2.0,
+  "standing": 5.4,
+  "job_now": "barkeep",
+  "rank": 1,
+  "dwelling": "rented",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 29.7,
+  "cmd_ms": {
+   "accuse": 21.5,
+   "home": 40.4,
+   "wait": 123.7,
+   "eat": 11.2,
+   "sleep": 55.6,
+   "go": 10.7,
+   "board": 6.4,
+   "garden": 13.7,
+   "furnish": 5.9,
+   "decorate": 6.0,
+   "rooms": 5.8,
+   "invite": 7.7
+  },
+  "cmd_ms_max": {
+   "accuse": 35.5,
+   "home": 40.4,
+   "wait": 269.0,
+   "eat": 46.5,
+   "sleep": 177.3,
+   "go": 10.7,
+   "board": 6.4,
+   "garden": 14.6,
+   "furnish": 5.9,
+   "decorate": 6.0,
+   "rooms": 5.8,
+   "invite": 7.7
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Edith Marsh",
+    "culprit": "Josiah Thorn",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Cordelia Culpepper",
+    "culprit": "Florence Bram",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 116
+ },
+ {
+  "id": "e15",
+  "title": "survive with no job",
+  "seed": 315,
+  "days": 45,
+  "job": "",
+  "turns": 919,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 79843,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 97823,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 108773,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 121181,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 139565,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 149061,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 158929,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 166181,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 174741,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 193349,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 207681,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 216361,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 226069,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 237381,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 188,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 1.0,
+  "standing": 41.4,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": {
+   "template": "theft",
+   "profile": "frame",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 25.1,
+  "cmd_ms": {
+   "garden": 8.4,
+   "labor": 52.7,
+   "wait": 71.5,
+   "sleep": 69.5,
+   "eat": 13.3,
+   "pay": 9.6,
+   "travel": 40.0,
+   "skills": 6.4,
+   "forage": 14.2,
+   "go": 10.1,
+   "catalogue": 5.9,
+   "hear": 6.2,
+   "folklore": 6.4,
+   "legacy": 6.4,
+   "fish": 46.5,
+   "treasures": 5.9,
+   "casebook": 5.7,
+   "board": 5.9,
+   "larder": 5.7,
+   "rooms": 5.8,
+   "compete": 55.6,
+   "favors": 5.8,
+   "letters": 9.2,
+   "status": 5.7,
+   "bonds": 6.2,
+   "aspirations": 5.9,
+   "memoir": 5.3,
+   "projects": 5.9,
+   "hobbies": 5.3,
+   "furniture": 6.8
+  },
+  "cmd_ms_max": {
+   "garden": 35.6,
+   "labor": 147.2,
+   "wait": 205.4,
+   "sleep": 173.1,
+   "eat": 37.7,
+   "pay": 12.7,
+   "travel": 303.2,
+   "skills": 19.6,
+   "forage": 53.2,
+   "go": 24.8,
+   "catalogue": 16.3,
+   "hear": 18.9,
+   "folklore": 15.5,
+   "legacy": 6.8,
+   "fish": 76.8,
+   "treasures": 6.4,
+   "casebook": 5.7,
+   "board": 6.3,
+   "larder": 6.2,
+   "rooms": 6.0,
+   "compete": 57.4,
+   "favors": 5.8,
+   "letters": 13.2,
+   "status": 5.7,
+   "bonds": 6.2,
+   "aspirations": 5.9,
+   "memoir": 5.3,
+   "projects": 5.9,
+   "hobbies": 5.3,
+   "furniture": 6.8
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Amos Fenwick",
+    "culprit": "Josiah Thorn",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Cornelius Ashby",
+    "culprit": "Cornelius Ashby",
+    "outcome": "cold"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 127
+ },
+ {
+  "id": "e16",
+  "title": "survive with no job, second seed",
+  "seed": 316,
+  "days": 45,
+  "job": "",
+  "turns": 940,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 89391,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 112123,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 127385,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 145269,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 170557,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 185197,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 203349,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 216489,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 230009,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 253749,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 272413,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 295001,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 313493,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 331073,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [
+   {
+    "cmd": "travel fair",
+    "day": 29,
+    "secs": 0.52
+   },
+   {
+    "cmd": "travel fair",
+    "day": 40,
+    "secs": 0.66
+   }
+  ],
+  "notices": 213,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 1.0,
+  "standing": 35.0,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": {
+   "template": "disappearance",
+   "profile": "contested_motive",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 32.9,
+  "cmd_ms": {
+   "garden": 7.2,
+   "labor": 59.6,
+   "wait": 87.1,
+   "sleep": 95.0,
+   "eat": 15.5,
+   "pay": 7.4,
+   "travel": 71.6,
+   "skills": 6.6,
+   "forage": 18.9,
+   "go": 13.7,
+   "catalogue": 7.4,
+   "hear": 6.9,
+   "folklore": 7.2,
+   "legacy": 6.0,
+   "fish": 79.8,
+   "treasures": 5.9,
+   "casebook": 7.4,
+   "board": 6.7,
+   "larder": 5.7,
+   "rooms": 5.6,
+   "compete": 84.9,
+   "favors": 5.8,
+   "letters": 8.9,
+   "status": 5.7,
+   "bonds": 6.1,
+   "aspirations": 5.6,
+   "memoir": 5.4,
+   "projects": 5.6,
+   "hobbies": 5.4,
+   "furniture": 24.7
+  },
+  "cmd_ms_max": {
+   "garden": 15.9,
+   "labor": 146.9,
+   "wait": 187.4,
+   "sleep": 212.0,
+   "eat": 44.6,
+   "pay": 11.9,
+   "travel": 659.6,
+   "skills": 13.8,
+   "forage": 80.2,
+   "go": 61.5,
+   "catalogue": 12.9,
+   "hear": 31.7,
+   "folklore": 17.9,
+   "legacy": 6.5,
+   "fish": 145.9,
+   "treasures": 6.0,
+   "casebook": 7.7,
+   "board": 7.1,
+   "larder": 6.2,
+   "rooms": 6.1,
+   "compete": 84.9,
+   "favors": 5.9,
+   "letters": 12.0,
+   "status": 5.7,
+   "bonds": 6.3,
+   "aspirations": 5.6,
+   "memoir": 5.4,
+   "projects": 5.6,
+   "hobbies": 5.4,
+   "furniture": 24.7
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Agnes Yarrow",
+    "culprit": "Wren Thorn",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "poisoning",
+    "victim": "Horace Pike",
+    "culprit": "Silas Pike",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "disappearance",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 128
+ },
+ {
+  "id": "e17",
+  "title": "rumour-monger (antagonist)",
+  "seed": 317,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 610,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 96747,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 113667,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 129045,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 143741,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 167905,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 181757,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 195953,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 210885,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 224817,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 239937,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 256977,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 272885,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 286277,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 302581,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 272,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 127.1,
+  "standing": 0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "The One They Never Suspected",
+   "Master of the Trade"
+  ],
+  "friends": 2,
+  "home_tier": "bare",
+  "notoriety": "watched",
+  "memoir": 6,
+  "mystery": {
+   "template": "disappearance",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 29.8,
+  "cmd_ms": {
+   "spread": 11.0,
+   "wait": 43.8,
+   "pay": 6.3,
+   "work": 92.2,
+   "eat": 15.7,
+   "sleep": 102.5,
+   "talk": 14.9,
+   "console": 37.6,
+   "defend": 36.9,
+   "give": 13.3,
+   "match": 11.0,
+   "praise": 39.0,
+   "chat": 14.1,
+   "favors": 12.3,
+   "treat": 11.6,
+   "reconcile": 8.3,
+   "go": 11.2,
+   "letters": 5.9,
+   "status": 6.1,
+   "skills": 6.3,
+   "bonds": 12.3,
+   "aspirations": 6.7,
+   "compete": 64.9,
+   "memoir": 5.6,
+   "hobbies": 6.1,
+   "family": 5.8
+  },
+  "cmd_ms_max": {
+   "spread": 28.3,
+   "wait": 150.7,
+   "pay": 12.3,
+   "work": 163.6,
+   "eat": 54.3,
+   "sleep": 293.4,
+   "talk": 20.0,
+   "console": 47.9,
+   "defend": 89.9,
+   "give": 18.2,
+   "match": 45.9,
+   "praise": 53.7,
+   "chat": 20.9,
+   "favors": 12.3,
+   "treat": 19.8,
+   "reconcile": 8.9,
+   "go": 34.0,
+   "letters": 5.9,
+   "status": 6.1,
+   "skills": 6.3,
+   "bonds": 12.3,
+   "aspirations": 6.7,
+   "compete": 64.9,
+   "memoir": 5.6,
+   "hobbies": 6.1,
+   "family": 5.8
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Amos Culpepper",
+    "culprit": "Winifred Vane",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Opal Vane",
+    "culprit": "Opal Bram",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "disappearance",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 142
+ },
+ {
+  "id": "e18",
+  "title": "socialite who treats everyone",
+  "seed": 318,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 645,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 91711,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 114743,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 130089,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 146913,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 170913,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 186229,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 203529,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 219645,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 234233,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 247169,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 265745,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 280213,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 294825,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 319661,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 200,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 118.0,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 5,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": {
+   "template": "theft",
+   "profile": "unreliable_witness",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 31.8,
+  "cmd_ms": {
+   "treat": 13.3,
+   "wait": 47.6,
+   "chat": 16.0,
+   "pay": 7.4,
+   "work": 110.1,
+   "eat": 14.4,
+   "sleep": 114.0,
+   "praise": 46.4,
+   "talk": 17.6,
+   "console": 40.5,
+   "match": 17.8,
+   "reconcile": 10.9,
+   "status": 5.8,
+   "defend": 38.8,
+   "give": 13.8,
+   "skills": 6.2,
+   "go": 9.1,
+   "aspirations": 6.3,
+   "memoir": 5.6,
+   "compete": 103.0,
+   "projects": 6.2,
+   "hobbies": 6.6,
+   "family": 12.4,
+   "legacy": 13.7
+  },
+  "cmd_ms_max": {
+   "treat": 31.7,
+   "wait": 129.3,
+   "chat": 64.7,
+   "pay": 15.6,
+   "work": 209.0,
+   "eat": 39.1,
+   "sleep": 211.6,
+   "praise": 78.6,
+   "talk": 34.0,
+   "console": 67.1,
+   "match": 86.9,
+   "reconcile": 17.1,
+   "status": 5.8,
+   "defend": 73.3,
+   "give": 17.7,
+   "skills": 6.2,
+   "go": 13.3,
+   "aspirations": 6.3,
+   "memoir": 5.6,
+   "compete": 103.0,
+   "projects": 6.2,
+   "hobbies": 6.6,
+   "family": 12.4,
+   "legacy": 13.7
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Winifred Sedge",
+    "culprit": "Verity Ashby",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Cordelia Thorn",
+    "culprit": "Elias Larch",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 133
+ },
+ {
+  "id": "e19",
+  "title": "aspirations hunter",
+  "seed": 319,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 576,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 85031,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 103315,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 115733,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 134965,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 154917,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 167241,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 177529,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 190597,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 203237,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 214633,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 229381,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 239749,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 249185,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 261421,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 274,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 241.1,
+  "standing": 63.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 2,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "confession",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 25.3,
+  "cmd_ms": {
+   "aspire": 7.6,
+   "wait": 32.7,
+   "pay": 6.4,
+   "praise": 32.5,
+   "chat": 13.4,
+   "status": 5.4,
+   "work": 82.4,
+   "sleep": 86.3,
+   "eat": 12.8,
+   "skills": 5.0,
+   "goals": 6.9,
+   "bonds": 11.8,
+   "memoir": 5.4,
+   "go": 12.3,
+   "compete": 73.0,
+   "projects": 9.7,
+   "hobbies": 5.5,
+   "legacy": 7.0,
+   "catalogue": 12.3,
+   "board": 6.6,
+   "larder": 5.5,
+   "favors": 6.7,
+   "letters": 6.8
+  },
+  "cmd_ms_max": {
+   "aspire": 20.2,
+   "wait": 52.1,
+   "pay": 14.7,
+   "praise": 53.8,
+   "chat": 29.1,
+   "status": 5.6,
+   "work": 141.0,
+   "sleep": 231.0,
+   "eat": 27.5,
+   "skills": 5.0,
+   "goals": 15.5,
+   "bonds": 11.9,
+   "memoir": 5.7,
+   "go": 17.2,
+   "compete": 78.6,
+   "projects": 11.7,
+   "hobbies": 5.5,
+   "legacy": 7.0,
+   "catalogue": 12.3,
+   "board": 6.6,
+   "larder": 5.5,
+   "favors": 6.7,
+   "letters": 6.8
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Nan Fenwick",
+    "culprit": "Nan Thorn",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "poisoning",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 198
+ },
+ {
+  "id": "e20",
+  "title": "aspirations hunter, no job",
+  "seed": 320,
+  "days": 45,
+  "job": "",
+  "turns": 730,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 86303,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 105619,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 117465,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 135725,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 154889,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 166069,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 177989,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 187561,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 198249,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 210017,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 226365,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 236737,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 247221,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 258545,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 238,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 0.0,
+  "standing": 49.5,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 5,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 26.0,
+  "cmd_ms": {
+   "aspire": 7.1,
+   "wait": 33.3,
+   "pay": 7.1,
+   "praise": 32.7,
+   "chat": 13.4,
+   "status": 5.4,
+   "goals": 6.7,
+   "eat": 13.9,
+   "sleep": 117.6,
+   "bonds": 5.6,
+   "aspirations": 5.9,
+   "projects": 8.9,
+   "go": 10.9,
+   "compete": 72.3,
+   "hobbies": 9.0,
+   "family": 5.6,
+   "legacy": 5.8,
+   "treasures": 5.5,
+   "catalogue": 6.6,
+   "folklore": 12.0,
+   "board": 6.0,
+   "larder": 5.6,
+   "rooms": 5.9,
+   "furniture": 12.7,
+   "favors": 5.7,
+   "letters": 13.8,
+   "skills": 6.8,
+   "memoir": 5.8,
+   "casebook": 7.5
+  },
+  "cmd_ms_max": {
+   "aspire": 12.0,
+   "wait": 67.3,
+   "pay": 14.4,
+   "praise": 55.3,
+   "chat": 36.9,
+   "status": 5.8,
+   "goals": 13.4,
+   "eat": 29.6,
+   "sleep": 174.7,
+   "bonds": 5.7,
+   "aspirations": 5.9,
+   "projects": 12.0,
+   "go": 17.2,
+   "compete": 81.6,
+   "hobbies": 12.0,
+   "family": 5.8,
+   "legacy": 5.8,
+   "treasures": 5.6,
+   "catalogue": 7.4,
+   "folklore": 12.0,
+   "board": 6.0,
+   "larder": 5.6,
+   "rooms": 5.9,
+   "furniture": 12.7,
+   "favors": 5.7,
+   "letters": 13.8,
+   "skills": 6.8,
+   "memoir": 5.8,
+   "casebook": 7.5
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Winifred Coombe",
+    "culprit": "Amos Ashby",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "poisoning",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 227
+ },
+ {
+  "id": "e21",
+  "title": "hobbyist & festival performer",
+  "seed": 321,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 452,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 92163,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 111999,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 123741,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 145157,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 165973,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 184069,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 204789,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 221081,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 238665,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 258453,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 280501,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 299777,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 315777,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 338853,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 193,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:00",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 204.7,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "The Village Entertainer"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "contested_motive",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 31.1,
+  "cmd_ms": {
+   "perform": 44.6,
+   "wait": 42.8,
+   "pay": 7.5,
+   "work": 97.3,
+   "sleep": 110.6,
+   "eat": 15.2,
+   "skills": 5.3,
+   "bonds": 13.0,
+   "go": 13.7,
+   "compete": 102.6,
+   "memoir": 6.2,
+   "family": 6.3,
+   "legacy": 5.6,
+   "folklore": 12.3,
+   "casebook": 6.8,
+   "rooms": 6.2,
+   "furniture": 6.5,
+   "favors": 6.8,
+   "status": 6.0
+  },
+  "cmd_ms_max": {
+   "perform": 105.9,
+   "wait": 93.2,
+   "pay": 14.4,
+   "work": 159.0,
+   "sleep": 307.4,
+   "eat": 38.0,
+   "skills": 5.3,
+   "bonds": 13.0,
+   "go": 19.0,
+   "compete": 121.6,
+   "memoir": 6.2,
+   "family": 6.3,
+   "legacy": 5.6,
+   "folklore": 12.3,
+   "casebook": 6.8,
+   "rooms": 6.2,
+   "furniture": 6.5,
+   "favors": 6.8,
+   "status": 6.0
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Thaddeus Bram",
+    "culprit": "Mabel Yarrow",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "poisoning",
+    "victim": "Thaddeus Bram",
+    "culprit": "Mabel Yarrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "poisoning",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 119
+ },
+ {
+  "id": "e22",
+  "title": "hobbyist, long game",
+  "seed": 322,
+  "days": 60,
+  "job": "post clerk",
+  "turns": 733,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 92263,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 114323,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 128525,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 149969,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 172333,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 186461,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 201625,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 214345,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 230261,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 241921,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 258805,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 272205,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 286293,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 300349,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 313905,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 328073,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 343177,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 359369,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 374965,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 265,
+  "end_day": 61,
+  "end_stamp": "Day 61 Fri 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 134.6,
+  "standing": 74.5,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "The Village Entertainer",
+   "The Case That Haunts Me"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 9,
+  "mystery": {
+   "template": "disappearance",
+   "profile": "confession",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 3,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 43.0,
+  "cmd_ms": {
+   "perform": 43.2,
+   "go": 13.0,
+   "work": 53.8,
+   "pay": 7.0,
+   "wait": 43.3,
+   "status": 8.6,
+   "eat": 15.0,
+   "sleep": 149.5,
+   "aspirations": 9.8,
+   "memoir": 6.8,
+   "compete": 86.5,
+   "folklore": 6.8,
+   "casebook": 6.9,
+   "board": 7.0,
+   "furniture": 7.4,
+   "favors": 6.4,
+   "letters": 5.4,
+   "hobbies": 6.0,
+   "family": 6.8,
+   "legacy": 5.9
+  },
+  "cmd_ms_max": {
+   "perform": 99.0,
+   "go": 51.4,
+   "work": 97.1,
+   "pay": 13.3,
+   "wait": 103.2,
+   "status": 11.4,
+   "eat": 38.9,
+   "sleep": 228.3,
+   "aspirations": 12.8,
+   "memoir": 6.8,
+   "compete": 107.0,
+   "folklore": 6.8,
+   "casebook": 6.9,
+   "board": 7.0,
+   "furniture": 7.4,
+   "favors": 6.4,
+   "letters": 5.4,
+   "hobbies": 6.0,
+   "family": 6.8,
+   "legacy": 5.9
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Verity Bram",
+    "culprit": "Cordelia Culpepper",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Elias Marsh",
+    "culprit": "Elias Marsh",
+    "outcome": "resolved"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "victim": "Verity Ashby",
+    "culprit": "Wren Sedge",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "disappearance",
+    "victim": "Ambrose Yarrow",
+    "culprit": "Barnaby Pike",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 5,
+    "template": "disappearance",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 166
+ },
+ {
+  "id": "e23",
+  "title": "civic leader (projects)",
+  "seed": 323,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 645,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 88955,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 106987,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 119969,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 140693,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 163649,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 175097,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 186037,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 197017,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 207081,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 218517,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 230873,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 240629,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 249261,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 262597,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 216,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 165.0,
+  "standing": 85.4,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Warden of the Green",
+   "the Bridge-Mender",
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 7,
+  "mystery": {
+   "template": "theft",
+   "profile": "frame",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 27.3,
+  "cmd_ms": {
+   "go": 21.7,
+   "work": 55.8,
+   "pay": 6.5,
+   "contribute": 14.5,
+   "wait": 38.2,
+   "chat": 15.5,
+   "status": 5.5,
+   "eat": 14.8,
+   "sleep": 124.5,
+   "skills": 5.5,
+   "fish": 9.4,
+   "forage": 6.2,
+   "aspirations": 9.5,
+   "memoir": 5.9,
+   "compete": 73.1,
+   "projects": 6.0,
+   "legacy": 11.4,
+   "catalogue": 5.4,
+   "casebook": 6.1,
+   "larder": 5.8,
+   "furniture": 11.9,
+   "favors": 6.2,
+   "letters": 23.2,
+   "bonds": 5.9,
+   "hobbies": 5.7
+  },
+  "cmd_ms_max": {
+   "go": 46.6,
+   "work": 81.9,
+   "pay": 14.2,
+   "contribute": 102.7,
+   "wait": 72.1,
+   "chat": 32.8,
+   "status": 5.7,
+   "eat": 35.8,
+   "sleep": 179.3,
+   "skills": 5.5,
+   "fish": 15.4,
+   "forage": 12.4,
+   "aspirations": 13.1,
+   "memoir": 6.0,
+   "compete": 79.8,
+   "projects": 6.0,
+   "legacy": 17.3,
+   "catalogue": 5.4,
+   "casebook": 6.1,
+   "larder": 5.8,
+   "furniture": 11.9,
+   "favors": 6.2,
+   "letters": 23.2,
+   "bonds": 5.9,
+   "hobbies": 5.7
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Reuben Vane",
+    "culprit": "Florence Bram",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Cornelius Dell",
+    "culprit": "Clara Sedge",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 129
+ },
+ {
+  "id": "e24",
+  "title": "civic leader, second seed",
+  "seed": 324,
+  "days": 45,
+  "job": "gravedigger's help",
+  "turns": 909,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 88175,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 111231,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 127257,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 149677,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 173221,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 187649,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 201493,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 213605,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 224109,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 243389,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 258389,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 271625,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 284257,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 298989,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 236,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 0.0,
+  "standing": 51.0,
+  "job_now": "gravedigger's help",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [
+   "Warden of the Green",
+   "the Bridge-Mender"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 6,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 33.9,
+  "cmd_ms": {
+   "contribute": 11.1,
+   "go": 9.5,
+   "wait": 44.3,
+   "chat": 16.6,
+   "eat": 15.5,
+   "sleep": 146.3,
+   "forage": 6.5,
+   "fish": 9.7,
+   "pay": 7.2,
+   "hobbies": 5.3,
+   "family": 5.7,
+   "legacy": 12.6,
+   "catalogue": 5.9,
+   "compete": 86.1,
+   "folklore": 5.6,
+   "larder": 6.7,
+   "rooms": 8.9,
+   "letters": 21.8,
+   "status": 6.2,
+   "skills": 5.7,
+   "bonds": 12.1,
+   "aspirations": 6.6,
+   "projects": 7.0,
+   "treasures": 12.2,
+   "board": 6.1,
+   "furniture": 14.5,
+   "favors": 6.1
+  },
+  "cmd_ms_max": {
+   "contribute": 89.6,
+   "go": 20.2,
+   "wait": 124.3,
+   "chat": 26.4,
+   "eat": 28.9,
+   "sleep": 212.7,
+   "forage": 13.1,
+   "fish": 15.5,
+   "pay": 12.3,
+   "hobbies": 5.7,
+   "family": 5.7,
+   "legacy": 12.6,
+   "catalogue": 6.2,
+   "compete": 91.8,
+   "folklore": 5.6,
+   "larder": 7.4,
+   "rooms": 12.2,
+   "letters": 37.5,
+   "status": 6.6,
+   "skills": 5.8,
+   "bonds": 12.1,
+   "aspirations": 6.6,
+   "projects": 7.0,
+   "treasures": 12.2,
+   "board": 6.1,
+   "furniture": 14.5,
+   "favors": 6.1
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "departure",
+    "victim": "Wren Harrow",
+    "culprit": "Wren Harrow",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Cornelius Ashby",
+    "culprit": "Silas Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 123
+ },
+ {
+  "id": "e25",
+  "title": "homemaker (rent, furnish, host)",
+  "seed": 325,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 1490,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 85375,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 104567,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 116717,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 138341,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 160685,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 175057,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 188737,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 203221,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 215033,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 229125,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 242953,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 252837,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 265925,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 283617,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 199,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 06:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 77.4,
+  "standing": 49.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "rented",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 34.6,
+  "cmd_ms": {
+   "home": 46.4,
+   "go": 23.9,
+   "garden": 22.2,
+   "rooms": 6.9,
+   "furniture": 6.7,
+   "host": 7.3,
+   "invite": 9.3,
+   "status": 5.8,
+   "decorate": 6.5,
+   "furnish": 7.7,
+   "skills": 5.6,
+   "wait": 42.7,
+   "work": 78.7,
+   "sleep": 70.0,
+   "eat": 11.1,
+   "folklore": 5.4,
+   "board": 9.1,
+   "larder": 6.2,
+   "favors": 5.6,
+   "compete": 77.0,
+   "chat": 12.9,
+   "aspirations": 5.7,
+   "memoir": 8.1,
+   "projects": 5.5,
+   "hobbies": 5.6,
+   "family": 9.3,
+   "legacy": 6.5,
+   "treasures": 13.0,
+   "catalogue": 5.6,
+   "casebook": 6.6,
+   "letters": 5.5,
+   "bonds": 5.5
+  },
+  "cmd_ms_max": {
+   "home": 46.4,
+   "go": 50.8,
+   "garden": 49.6,
+   "rooms": 14.2,
+   "furniture": 16.5,
+   "host": 20.1,
+   "invite": 16.6,
+   "status": 6.6,
+   "decorate": 14.0,
+   "furnish": 23.2,
+   "skills": 6.1,
+   "wait": 67.9,
+   "work": 112.3,
+   "sleep": 205.8,
+   "eat": 41.6,
+   "folklore": 6.0,
+   "board": 11.7,
+   "larder": 8.1,
+   "favors": 6.2,
+   "compete": 81.3,
+   "chat": 17.4,
+   "aspirations": 5.8,
+   "memoir": 12.7,
+   "projects": 5.8,
+   "hobbies": 6.2,
+   "family": 17.3,
+   "legacy": 6.5,
+   "treasures": 13.0,
+   "catalogue": 5.6,
+   "casebook": 6.9,
+   "letters": 5.7,
+   "bonds": 5.5
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Ezra Dell",
+    "culprit": "Agnes Rooke",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "poisoning",
+    "victim": "Agnes Rooke",
+    "culprit": "Elias Culpepper",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 126
+ },
+ {
+  "id": "e26",
+  "title": "homemaker, aims to buy",
+  "seed": 326,
+  "days": 60,
+  "job": "post clerk",
+  "turns": 2157,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 94111,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 121311,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 134277,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 161657,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 188521,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 207713,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 226001,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 242613,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 258517,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 274353,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 294773,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 313841,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 333825,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 353837,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 370137,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 388897,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 406609,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 426369,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 446993,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 288,
+  "end_day": 61,
+  "end_stamp": "Day 61 Fri 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 102.0,
+  "standing": 65.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "owned",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "A Roof of My Own"
+  ],
+  "friends": 0,
+  "home_tier": "snug",
+  "notoriety": "clear",
+  "memoir": 7,
+  "mystery": {
+   "template": "theft",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 1,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 64.0,
+  "cmd_ms": {
+   "home": 27.4,
+   "go": 14.8,
+   "garden": 32.0,
+   "work": 83.4,
+   "invite": 15.9,
+   "status": 6.9,
+   "decorate": 7.3,
+   "rooms": 7.3,
+   "furniture": 7.7,
+   "host": 10.4,
+   "furnish": 6.9,
+   "eat": 12.0,
+   "sleep": 139.4,
+   "wait": 60.0,
+   "larder": 7.3,
+   "favors": 7.8,
+   "letters": 5.4,
+   "compete": 109.6,
+   "skills": 8.7,
+   "chat": 16.4,
+   "aspirations": 7.7,
+   "memoir": 5.6,
+   "hobbies": 6.0,
+   "family": 6.1,
+   "legacy": 7.2,
+   "treasures": 7.0,
+   "folklore": 5.4,
+   "casebook": 8.2,
+   "bonds": 6.8,
+   "projects": 8.4,
+   "catalogue": 6.2,
+   "board": 7.5
+  },
+  "cmd_ms_max": {
+   "home": 39.7,
+   "go": 35.3,
+   "garden": 74.3,
+   "work": 121.9,
+   "invite": 100.4,
+   "status": 11.7,
+   "decorate": 24.3,
+   "rooms": 17.5,
+   "furniture": 33.2,
+   "host": 142.1,
+   "furnish": 18.6,
+   "eat": 41.9,
+   "sleep": 322.9,
+   "wait": 127.6,
+   "larder": 12.4,
+   "favors": 11.7,
+   "letters": 5.7,
+   "compete": 130.1,
+   "skills": 12.1,
+   "chat": 30.1,
+   "aspirations": 12.2,
+   "memoir": 5.9,
+   "hobbies": 7.5,
+   "family": 7.6,
+   "legacy": 11.6,
+   "treasures": 11.9,
+   "folklore": 5.5,
+   "casebook": 10.4,
+   "bonds": 8.2,
+   "projects": 11.1,
+   "catalogue": 6.2,
+   "board": 7.8
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "theft",
+    "victim": "Clara Ashby",
+    "culprit": "Ambrose Coombe",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Florence Yarrow",
+    "culprit": "Thaddeus Fenwick",
+    "outcome": "cold"
+   },
+   {
+    "case": 3,
+    "template": "poisoning",
+    "victim": "Amos Marsh",
+    "culprit": "Prudence Pike",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "theft",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 188
+ },
+ {
+  "id": "e27",
+  "title": "family (court, wed, children)",
+  "seed": 327,
+  "days": 60,
+  "job": "barkeep",
+  "turns": 1045,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 92635,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 116883,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 135753,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 165013,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 188013,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 204745,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 218657,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 233581,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 247869,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 262209,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 277917,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 293661,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 309549,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 327101,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 341601,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 355213,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 370981,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 385805,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 403025,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 293,
+  "end_day": 61,
+  "end_stamp": "Day 61 Fri 07:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 335.2,
+  "standing": 69.5,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "spouse",
+  "married": true,
+  "children": 1,
+  "aspirations_done": 2,
+  "titles": [
+   "A Heart to Come Home To",
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 10,
+  "mystery": {
+   "template": "theft",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 48.0,
+  "cmd_ms": {
+   "go": 10.2,
+   "pay": 6.3,
+   "chat": 13.6,
+   "status": 5.5,
+   "court": 13.5,
+   "treat": 8.7,
+   "give": 7.2,
+   "skills": 9.7,
+   "work": 107.1,
+   "sleep": 114.7,
+   "eat": 15.0,
+   "bonds": 6.0,
+   "aspirations": 10.4,
+   "memoir": 8.2,
+   "projects": 9.3,
+   "hobbies": 9.0,
+   "family": 5.6,
+   "legacy": 5.5,
+   "catalogue": 5.2,
+   "casebook": 6.8,
+   "board": 6.6,
+   "propose": 14.6,
+   "larder": 8.8,
+   "compete": 94.4,
+   "wait": 44.4,
+   "furniture": 5.7,
+   "child": 7.5,
+   "play": 16.4,
+   "teach": 12.5,
+   "letters": 8.1,
+   "treasures": 11.9,
+   "rooms": 5.8
+  },
+  "cmd_ms_max": {
+   "go": 27.1,
+   "pay": 11.9,
+   "chat": 20.8,
+   "status": 5.8,
+   "court": 20.4,
+   "treat": 14.9,
+   "give": 15.4,
+   "skills": 12.3,
+   "work": 215.1,
+   "sleep": 210.5,
+   "eat": 39.1,
+   "bonds": 6.2,
+   "aspirations": 12.7,
+   "memoir": 13.4,
+   "projects": 12.9,
+   "hobbies": 12.3,
+   "family": 5.6,
+   "legacy": 5.7,
+   "catalogue": 5.2,
+   "casebook": 7.7,
+   "board": 7.5,
+   "propose": 21.7,
+   "larder": 11.8,
+   "compete": 102.9,
+   "wait": 84.9,
+   "furniture": 5.8,
+   "child": 15.2,
+   "play": 66.8,
+   "teach": 24.9,
+   "letters": 8.1,
+   "treasures": 11.9,
+   "rooms": 5.8
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Cordelia Culpepper",
+    "culprit": "Jasper Wick",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Mabel Marsh",
+    "culprit": "Wren Ashby",
+    "outcome": "cold"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "victim": "Verity Sedge",
+    "culprit": "Verity Sedge",
+    "outcome": "cold"
+   },
+   {
+    "case": 4,
+    "template": "theft",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 150
+ },
+ {
+  "id": "e28",
+  "title": "family, second seed",
+  "seed": 328,
+  "days": 60,
+  "job": "baker's help",
+  "turns": 1160,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 90051,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 109607,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 122881,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 149061,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 169445,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 182733,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 201937,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 213249,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 223445,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 232873,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 252613,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 263881,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 276225,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 290673,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 306409,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 319601,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 334305,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 348257,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 361573,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 303,
+  "end_day": 61,
+  "end_stamp": "Day 61 Fri 05:50",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 447.6,
+  "standing": 67.5,
+  "job_now": "baker's help",
+  "rank": 3,
+  "dwelling": "spouse",
+  "married": true,
+  "children": 3,
+  "aspirations_done": 3,
+  "titles": [
+   "A Heart to Come Home To",
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 12,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 46.7,
+  "cmd_ms": {
+   "go": 9.5,
+   "work": 90.8,
+   "pay": 8.2,
+   "court": 13.8,
+   "treat": 8.9,
+   "chat": 14.5,
+   "status": 8.4,
+   "give": 8.4,
+   "skills": 9.5,
+   "eat": 16.8,
+   "sleep": 129.7,
+   "bonds": 5.6,
+   "aspirations": 12.6,
+   "memoir": 8.3,
+   "projects": 5.8,
+   "family": 5.7,
+   "legacy": 6.0,
+   "catalogue": 5.9,
+   "folklore": 6.2,
+   "casebook": 12.8,
+   "board": 5.1,
+   "larder": 5.8,
+   "propose": 13.9,
+   "rooms": 6.2,
+   "compete": 82.9,
+   "wait": 46.2,
+   "child": 8.0,
+   "play": 16.8,
+   "teach": 13.7,
+   "hobbies": 5.7,
+   "treasures": 5.6
+  },
+  "cmd_ms_max": {
+   "go": 31.7,
+   "work": 182.2,
+   "pay": 16.5,
+   "court": 23.2,
+   "treat": 15.4,
+   "chat": 23.0,
+   "status": 11.2,
+   "give": 17.0,
+   "skills": 12.0,
+   "eat": 32.5,
+   "sleep": 183.1,
+   "bonds": 5.8,
+   "aspirations": 13.1,
+   "memoir": 12.5,
+   "projects": 5.8,
+   "family": 5.8,
+   "legacy": 7.2,
+   "catalogue": 5.9,
+   "folklore": 7.1,
+   "casebook": 14.0,
+   "board": 5.1,
+   "larder": 5.8,
+   "propose": 20.3,
+   "rooms": 6.2,
+   "compete": 107.9,
+   "wait": 93.5,
+   "child": 23.2,
+   "play": 27.0,
+   "teach": 20.0,
+   "hobbies": 5.8,
+   "treasures": 5.6
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Wren Fenwick",
+    "culprit": "Verity Coombe",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "victim": "Ambrose Yarrow",
+    "culprit": "Ambrose Yarrow",
+    "outcome": "cold"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 152
+ },
+ {
+  "id": "e29",
+  "title": "wanderer & collector (travel, forage, fish)",
+  "seed": 329,
+  "days": 45,
+  "job": "farmhand",
+  "turns": 1393,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 83111,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 96651,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 111021,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 125149,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 146113,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 157385,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 170401,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 181149,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 192245,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 208813,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 226289,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 241781,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 254117,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 270905,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 176,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 182.5,
+  "standing": 47.0,
+  "job_now": "farmhand",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 1,
+  "titles": [
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 5,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 32.6,
+  "cmd_ms": {
+   "go": 12.7,
+   "work": 65.9,
+   "catalogue": 6.4,
+   "pay": 6.7,
+   "folklore": 6.9,
+   "skills": 7.3,
+   "status": 8.5,
+   "hear": 6.6,
+   "travel": 35.8,
+   "forage": 17.1,
+   "fish": 56.1,
+   "eat": 15.5,
+   "sleep": 108.6,
+   "aspirations": 9.4,
+   "memoir": 5.5,
+   "hobbies": 5.5,
+   "wait": 42.7,
+   "family": 11.6,
+   "legacy": 5.7,
+   "treasures": 5.8,
+   "casebook": 5.6,
+   "board": 5.7,
+   "larder": 5.3,
+   "compete": 78.2,
+   "furniture": 5.6,
+   "bonds": 6.2,
+   "projects": 5.5,
+   "rooms": 5.7,
+   "letters": 5.5,
+   "favors": 7.6
+  },
+  "cmd_ms_max": {
+   "go": 27.8,
+   "work": 106.8,
+   "catalogue": 12.8,
+   "pay": 13.7,
+   "folklore": 19.4,
+   "skills": 15.1,
+   "status": 11.6,
+   "hear": 16.5,
+   "travel": 417.3,
+   "forage": 94.5,
+   "fish": 94.3,
+   "eat": 30.5,
+   "sleep": 196.4,
+   "aspirations": 13.4,
+   "memoir": 6.2,
+   "hobbies": 5.7,
+   "wait": 66.7,
+   "family": 11.7,
+   "legacy": 5.9,
+   "treasures": 6.3,
+   "casebook": 6.1,
+   "board": 6.0,
+   "larder": 5.9,
+   "compete": 85.6,
+   "furniture": 6.1,
+   "bonds": 6.8,
+   "projects": 5.7,
+   "rooms": 5.8,
+   "letters": 5.7,
+   "favors": 7.6
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Josiah Bram",
+    "culprit": "Verity Vane",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "departure",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 107
+ },
+ {
+  "id": "e30",
+  "title": "matchmaker & peacemaker",
+  "seed": 330,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 760,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 89347,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 111775,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 125697,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 145501,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 168297,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 182001,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 195633,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 210517,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 224309,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 240501,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 260473,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 272957,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 287905,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 304641,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 342,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:30",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 11.3,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 3,
+  "titles": [
+   "Master of the Trade",
+   "Beloved of the Valley",
+   "The Heart of the Town"
+  ],
+  "friends": 11,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 7,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "hidden_opportunity",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 31.6,
+  "cmd_ms": {
+   "match": 19.0,
+   "praise": 38.3,
+   "chat": 14.1,
+   "pay": 7.6,
+   "console": 36.0,
+   "defend": 32.1,
+   "give": 11.2,
+   "status": 5.1,
+   "talk": 15.7,
+   "reconcile": 9.7,
+   "treat": 11.8,
+   "work": 95.2,
+   "sleep": 107.4,
+   "eat": 14.1,
+   "go": 9.9,
+   "skills": 5.5,
+   "bonds": 5.7,
+   "aspirations": 12.0,
+   "memoir": 10.2,
+   "projects": 9.4,
+   "family": 6.2,
+   "compete": 87.4,
+   "wait": 50.6,
+   "legacy": 6.0,
+   "catalogue": 5.9,
+   "folklore": 5.4,
+   "casebook": 6.2,
+   "board": 10.4,
+   "larder": 5.8,
+   "rooms": 6.0,
+   "hobbies": 12.0,
+   "treasures": 7.0
+  },
+  "cmd_ms_max": {
+   "match": 70.1,
+   "praise": 83.3,
+   "chat": 21.1,
+   "pay": 12.0,
+   "console": 67.1,
+   "defend": 60.9,
+   "give": 19.5,
+   "status": 5.4,
+   "talk": 27.4,
+   "reconcile": 15.9,
+   "treat": 28.0,
+   "work": 170.9,
+   "sleep": 194.0,
+   "eat": 29.0,
+   "go": 20.4,
+   "skills": 5.5,
+   "bonds": 5.7,
+   "aspirations": 12.0,
+   "memoir": 14.5,
+   "projects": 13.0,
+   "family": 6.3,
+   "compete": 110.6,
+   "wait": 72.2,
+   "legacy": 6.5,
+   "catalogue": 6.0,
+   "folklore": 5.4,
+   "casebook": 6.2,
+   "board": 13.9,
+   "larder": 5.8,
+   "rooms": 6.0,
+   "hobbies": 12.0,
+   "treasures": 7.0
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Alden Wick",
+    "culprit": "Thaddeus Larch",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "poisoning",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 220
+ },
+ {
+  "id": "e31",
+  "title": "fuzzer: random clicks",
+  "seed": 331,
+  "days": 30,
+  "job": "barkeep",
+  "turns": 2010,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 84703,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 103927,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 117553,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 130649,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 151057,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 162249,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 172909,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 183357,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 193237,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 167,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 00:20",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 49.3,
+  "standing": 25.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "The One They Never Suspected",
+   "Master of the Trade"
+  ],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 17,
+  "mystery": {
+   "template": "disappearance",
+   "profile": "hidden_opportunity",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 28.8,
+  "cmd_ms": {
+   "break": 8.1,
+   "invite": 11.0,
+   "status": 7.8,
+   "pet": 7.8,
+   "share": 9.1,
+   "casebook": 7.5,
+   "adopt": 7.6,
+   "reply": 7.6,
+   "legends": 5.6,
+   "whereabouts": 10.0,
+   "report": 8.2,
+   "wait": 41.2,
+   "board": 8.1,
+   "breakin": 8.8,
+   "\u25b6": 16.3,
+   "warn": 9.8,
+   "sleep": 50.0,
+   "goals": 8.2,
+   "propose": 9.8,
+   "furniture": 6.3,
+   "collection": 7.0,
+   "aspire": 6.9,
+   "journal": 7.2,
+   "projects": 7.4,
+   "routine": 6.1,
+   "coop": 9.2,
+   "furnish": 6.9,
+   "host": 6.8,
+   "teach": 7.2,
+   "work": 43.0,
+   "eat": 14.1,
+   "search": 11.4,
+   "family": 5.7,
+   "hear": 9.7,
+   "compete": 7.2,
+   "feed": 6.9,
+   "look": 12.5,
+   "aspirations": 6.9,
+   "child": 7.3,
+   "court": 11.0,
+   "favors": 6.6,
+   "treat": 9.1,
+   "project": 5.9,
+   "larder": 6.8,
+   "labour": 7.0,
+   "catalog": 7.5,
+   "map": 13.9,
+   "chat": 11.8,
+   "console": 8.9,
+   "circle": 7.2,
+   "go": 11.4,
+   "hobby": 7.3,
+   "decorate": 7.8,
+   "catalogue": 6.5,
+   "hobbies": 7.6,
+   "reconcile": 7.3,
+   "ask": 6.9,
+   "accuse": 7.1,
+   "give": 6.6,
+   "send": 6.9,
+   "travel": 5.9,
+   "forgive": 7.1,
+   "tend": 9.1,
+   "praise": 12.4,
+   "labor": 6.6,
+   "spread": 8.1,
+   "deliver": 8.5,
+   "walk": 7.4,
+   "sell": 7.9,
+   "memoir": 6.4,
+   "follow": 19.9,
+   "apologize": 11.9,
+   "treasures": 8.1,
+   "rooms": 6.8,
+   "contribute": 8.9,
+   "apologise": 11.5,
+   "diary": 6.9,
+   "garden": 6.6,
+   "mail": 6.7,
+   "home": 7.8,
+   "lay": 6.9,
+   "plant": 5.9,
+   "talk": 8.7,
+   "donate": 7.4,
+   "match": 7.4,
+   "lend": 7.6,
+   "note": 6.0,
+   "journey": 7.9,
+   "letters": 6.7,
+   "join": 7.4,
+   "bonds": 7.1,
+   "skills": 9.8,
+   "confront": 9.6,
+   "perform": 6.3,
+   "leave": 6.7,
+   "trip": 9.0,
+   "defend": 8.8,
+   "place": 7.9,
+   "craft": 5.8,
+   "legacy": 7.7,
+   "rummage": 9.9,
+   "forage": 7.7,
+   "folklore": 8.3,
+   "fish": 8.3,
+   "harvest": 8.7,
+   "apply": 6.1,
+   "cook": 7.5,
+   "play": 6.5,
+   "companion": 6.3,
+   "pay": 7.1
+  },
+  "cmd_ms_max": {
+   "break": 12.7,
+   "invite": 23.2,
+   "status": 12.7,
+   "pet": 14.6,
+   "share": 15.0,
+   "casebook": 13.1,
+   "adopt": 18.0,
+   "reply": 13.9,
+   "legends": 6.1,
+   "whereabouts": 58.0,
+   "report": 19.4,
+   "wait": 108.1,
+   "board": 13.3,
+   "breakin": 14.5,
+   "\u25b6": 73.1,
+   "warn": 17.8,
+   "sleep": 140.9,
+   "goals": 13.2,
+   "propose": 15.9,
+   "furniture": 11.7,
+   "collection": 12.4,
+   "aspire": 12.0,
+   "journal": 13.1,
+   "projects": 14.7,
+   "routine": 8.7,
+   "coop": 17.0,
+   "furnish": 12.5,
+   "host": 12.0,
+   "teach": 13.5,
+   "work": 121.8,
+   "eat": 58.0,
+   "search": 23.9,
+   "family": 7.0,
+   "hear": 16.4,
+   "compete": 14.5,
+   "feed": 11.8,
+   "look": 21.2,
+   "aspirations": 12.6,
+   "child": 12.6,
+   "court": 15.0,
+   "favors": 13.5,
+   "treat": 20.0,
+   "project": 11.5,
+   "larder": 11.3,
+   "labour": 15.4,
+   "catalog": 17.9,
+   "map": 19.2,
+   "chat": 31.7,
+   "console": 15.1,
+   "circle": 12.1,
+   "go": 23.4,
+   "hobby": 12.9,
+   "decorate": 14.5,
+   "catalogue": 12.1,
+   "hobbies": 12.1,
+   "reconcile": 13.2,
+   "ask": 14.1,
+   "accuse": 15.7,
+   "give": 14.5,
+   "send": 14.2,
+   "travel": 11.8,
+   "forgive": 14.9,
+   "tend": 15.2,
+   "praise": 37.1,
+   "labor": 12.0,
+   "spread": 15.0,
+   "deliver": 16.9,
+   "walk": 15.0,
+   "sell": 13.5,
+   "memoir": 11.8,
+   "follow": 76.9,
+   "apologize": 28.6,
+   "treasures": 15.0,
+   "rooms": 13.3,
+   "contribute": 14.5,
+   "apologise": 23.8,
+   "diary": 12.0,
+   "garden": 12.0,
+   "mail": 15.3,
+   "home": 13.1,
+   "lay": 16.7,
+   "plant": 11.2,
+   "talk": 14.3,
+   "donate": 14.5,
+   "match": 13.1,
+   "lend": 12.1,
+   "note": 11.3,
+   "journey": 14.7,
+   "letters": 12.0,
+   "join": 12.4,
+   "bonds": 12.8,
+   "skills": 22.4,
+   "confront": 14.1,
+   "perform": 11.9,
+   "leave": 12.4,
+   "trip": 22.6,
+   "defend": 37.5,
+   "place": 14.4,
+   "craft": 6.9,
+   "legacy": 12.9,
+   "rummage": 19.1,
+   "forage": 12.8,
+   "folklore": 26.7,
+   "fish": 13.7,
+   "harvest": 12.3,
+   "apply": 11.7,
+   "cook": 12.5,
+   "play": 11.7,
+   "companion": 11.7,
+   "pay": 12.2
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Jasper Yarrow",
+    "culprit": "Josiah Bram",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 88
+ },
+ {
+  "id": "e32",
+  "title": "fuzzer, no job",
+  "seed": 332,
+  "days": 30,
+  "job": "",
+  "turns": 1673,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 85331,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 102439,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 113193,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 126545,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 149301,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 162429,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 177437,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 188225,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 199957,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 120,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 07:40",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 2.2,
+  "standing": 3.2,
+  "job_now": "",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 11,
+  "mystery": {
+   "template": "theft",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 26.0,
+  "cmd_ms": {
+   "court": 11.5,
+   "\u25b6": 16.3,
+   "pay": 6.1,
+   "confront": 8.4,
+   "trip": 8.0,
+   "craft": 6.9,
+   "treat": 8.8,
+   "cook": 7.2,
+   "praise": 12.4,
+   "folklore": 7.9,
+   "garden": 6.7,
+   "map": 17.8,
+   "diary": 6.7,
+   "larder": 5.5,
+   "status": 7.5,
+   "treasures": 8.9,
+   "reconcile": 7.3,
+   "wait": 43.8,
+   "favors": 7.2,
+   "collection": 6.6,
+   "propose": 10.3,
+   "look": 9.6,
+   "tend": 9.2,
+   "join": 13.4,
+   "contribute": 8.9,
+   "projects": 8.7,
+   "child": 6.2,
+   "reply": 6.9,
+   "breakin": 7.9,
+   "journey": 7.1,
+   "labour": 44.6,
+   "feed": 7.1,
+   "follow": 19.5,
+   "sleep": 77.3,
+   "break": 7.0,
+   "place": 7.9,
+   "adopt": 7.6,
+   "labor": 39.2,
+   "lend": 5.6,
+   "eat": 16.8,
+   "hobby": 6.3,
+   "note": 6.9,
+   "plant": 6.8,
+   "home": 6.9,
+   "travel": 53.2,
+   "defend": 7.3,
+   "donate": 6.1,
+   "perform": 7.0,
+   "harvest": 7.6,
+   "apologize": 9.1,
+   "skills": 8.3,
+   "legends": 6.2,
+   "casebook": 7.7,
+   "hobbies": 7.9,
+   "work": 8.6,
+   "go": 12.0,
+   "send": 7.2,
+   "legacy": 6.7,
+   "circle": 5.7,
+   "furniture": 7.1,
+   "match": 9.2,
+   "decorate": 7.1,
+   "teach": 8.0,
+   "accuse": 8.4,
+   "coop": 11.3,
+   "companion": 6.7,
+   "ask": 7.6,
+   "compete": 6.2,
+   "aspirations": 6.9,
+   "bonds": 7.0,
+   "sell": 8.2,
+   "journal": 7.8,
+   "search": 12.9,
+   "goals": 8.8,
+   "rummage": 6.7,
+   "lay": 7.7,
+   "share": 7.8,
+   "project": 7.3,
+   "mail": 7.3,
+   "deliver": 7.2,
+   "chat": 7.0,
+   "pet": 6.6,
+   "give": 7.7,
+   "family": 5.8,
+   "rooms": 5.6,
+   "catalog": 6.2,
+   "fish": 8.0,
+   "warn": 9.9,
+   "report": 6.7,
+   "console": 7.6,
+   "memoir": 7.6,
+   "apologise": 9.4,
+   "aspire": 7.1,
+   "host": 5.5,
+   "furnish": 6.3,
+   "board": 5.8,
+   "forgive": 9.8,
+   "leave": 7.5,
+   "invite": 20.9,
+   "catalogue": 6.9,
+   "play": 6.9,
+   "walk": 6.0,
+   "apply": 7.2,
+   "letters": 7.4,
+   "hear": 9.4,
+   "spread": 7.0,
+   "talk": 10.4,
+   "forage": 6.6,
+   "routine": 7.2,
+   "whereabouts": 6.9
+  },
+  "cmd_ms_max": {
+   "court": 22.7,
+   "\u25b6": 67.2,
+   "pay": 12.9,
+   "confront": 14.0,
+   "trip": 12.2,
+   "craft": 12.6,
+   "treat": 13.4,
+   "cook": 13.7,
+   "praise": 81.0,
+   "folklore": 12.7,
+   "garden": 12.4,
+   "map": 70.0,
+   "diary": 12.1,
+   "larder": 7.2,
+   "status": 12.2,
+   "treasures": 18.9,
+   "reconcile": 13.3,
+   "wait": 76.3,
+   "favors": 12.5,
+   "collection": 13.1,
+   "propose": 18.2,
+   "look": 14.8,
+   "tend": 14.5,
+   "join": 60.3,
+   "contribute": 30.5,
+   "projects": 13.0,
+   "child": 12.2,
+   "reply": 14.8,
+   "breakin": 12.2,
+   "journey": 12.6,
+   "labour": 90.8,
+   "feed": 12.4,
+   "follow": 65.4,
+   "sleep": 191.7,
+   "break": 14.8,
+   "place": 12.2,
+   "adopt": 11.8,
+   "labor": 64.6,
+   "lend": 6.3,
+   "eat": 115.8,
+   "hobby": 12.4,
+   "note": 12.6,
+   "plant": 12.4,
+   "home": 12.8,
+   "travel": 339.7,
+   "defend": 18.5,
+   "donate": 12.2,
+   "perform": 12.5,
+   "harvest": 12.5,
+   "apologize": 14.1,
+   "skills": 23.2,
+   "legends": 12.6,
+   "casebook": 12.9,
+   "hobbies": 13.4,
+   "work": 17.5,
+   "go": 30.4,
+   "send": 12.1,
+   "legacy": 11.9,
+   "circle": 6.3,
+   "furniture": 12.3,
+   "match": 23.4,
+   "decorate": 12.0,
+   "teach": 13.2,
+   "accuse": 16.6,
+   "coop": 15.0,
+   "companion": 12.1,
+   "ask": 15.5,
+   "compete": 12.2,
+   "aspirations": 12.3,
+   "bonds": 15.5,
+   "sell": 13.6,
+   "journal": 14.0,
+   "search": 45.8,
+   "goals": 12.8,
+   "rummage": 11.9,
+   "lay": 12.3,
+   "share": 13.8,
+   "project": 12.1,
+   "mail": 13.6,
+   "deliver": 12.5,
+   "chat": 8.9,
+   "pet": 15.7,
+   "give": 12.0,
+   "family": 7.0,
+   "rooms": 6.0,
+   "catalog": 11.8,
+   "fish": 14.1,
+   "warn": 16.4,
+   "report": 11.2,
+   "console": 10.3,
+   "memoir": 13.2,
+   "apologise": 13.8,
+   "aspire": 12.7,
+   "host": 6.4,
+   "furnish": 11.8,
+   "board": 6.0,
+   "forgive": 20.2,
+   "leave": 14.6,
+   "invite": 102.6,
+   "catalogue": 14.4,
+   "play": 12.2,
+   "walk": 12.3,
+   "apply": 11.8,
+   "letters": 13.4,
+   "hear": 16.5,
+   "spread": 12.0,
+   "talk": 14.5,
+   "forage": 11.9,
+   "routine": 12.0,
+   "whereabouts": 12.0
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Clara Marsh",
+    "culprit": "Clara Ashby",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Opal Yarrow",
+    "culprit": "Barnaby Ashby",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 76
+ },
+ {
+  "id": "e33",
+  "title": "idler: play button only",
+  "seed": 333,
+  "days": 30,
+  "job": "barkeep",
+  "turns": 558,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 91879,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 114163,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 128993,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 149593,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 176053,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 193553,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 210313,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 227245,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 243801,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 147,
+  "end_day": 31,
+  "end_stamp": "Day 31 Wed 00:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 6.0,
+  "standing": 27.5,
+  "job_now": "barkeep",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 3,
+  "mystery": {
+   "template": "theft",
+   "profile": "unreliable_witness",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 21.6,
+  "cmd_ms": {
+   "\u25b6": 30.1
+  },
+  "cmd_ms_max": {
+   "\u25b6": 266.1
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Nan Yarrow",
+    "culprit": "Wren Pike",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 84
+ },
+ {
+  "id": "e34",
+  "title": "watcher: play, eat, sleep",
+  "seed": 334,
+  "days": 45,
+  "job": "barkeep",
+  "turns": 825,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 87919,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 107139,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 120433,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 135473,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 153065,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 164441,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 175233,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 188053,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 201293,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 217269,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 232517,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 243333,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 250753,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 259741,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 199,
+  "end_day": 46,
+  "end_stamp": "Day 46 Thu 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 1.0,
+  "standing": 28.6,
+  "job_now": "barkeep",
+  "rank": 1,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 0,
+  "titles": [],
+  "friends": 0,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 4,
+  "mystery": {
+   "template": "departure",
+   "profile": "textbook",
+   "solved": false,
+   "prevented": false,
+   "fired": true,
+   "clues": 1,
+   "plot": "done",
+   "act": 3
+  },
+  "wall_secs": 29.8,
+  "cmd_ms": {
+   "\u25b6": 22.6,
+   "eat": 14.7,
+   "sleep": 127.6
+  },
+  "cmd_ms_max": {
+   "\u25b6": 65.2,
+   "eat": 29.6,
+   "sleep": 208.8
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "poisoning",
+    "victim": "Reuben Marsh",
+    "culprit": "Jasper Rooke",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "theft",
+    "victim": "Ezra Pike",
+    "culprit": "Cornelius Coombe",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "departure",
+    "outcome": "committed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 109
+ },
+ {
+  "id": "e35",
+  "title": "100-day life, set length",
+  "seed": 335,
+  "days": 100,
+  "job": "barkeep",
+  "turns": 1310,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 89487,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 112875,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 128813,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 150529,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 171157,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 181973,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 192713,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 205365,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 215173,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 226885,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 245917,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 260601,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 271697,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 283729,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 292373,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 302141,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 313509,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 323005,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 333889,
+    "diffs": []
+   },
+   {
+    "day": 61,
+    "bytes": 342993,
+    "diffs": []
+   },
+   {
+    "day": 64,
+    "bytes": 353585,
+    "diffs": []
+   },
+   {
+    "day": 67,
+    "bytes": 362617,
+    "diffs": []
+   },
+   {
+    "day": 70,
+    "bytes": 373885,
+    "diffs": []
+   },
+   {
+    "day": 73,
+    "bytes": 386861,
+    "diffs": []
+   },
+   {
+    "day": 76,
+    "bytes": 396789,
+    "diffs": []
+   },
+   {
+    "day": 79,
+    "bytes": 404533,
+    "diffs": []
+   },
+   {
+    "day": 82,
+    "bytes": 414521,
+    "diffs": []
+   },
+   {
+    "day": 85,
+    "bytes": 424625,
+    "diffs": []
+   },
+   {
+    "day": 88,
+    "bytes": 435221,
+    "diffs": []
+   },
+   {
+    "day": 91,
+    "bytes": 446545,
+    "diffs": []
+   },
+   {
+    "day": 94,
+    "bytes": 458449,
+    "diffs": []
+   },
+   {
+    "day": 97,
+    "bytes": 469221,
+    "diffs": []
+   },
+   {
+    "day": 100,
+    "bytes": 480943,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 529,
+  "end_day": 101,
+  "end_stamp": "Day 101 Wed 07:10",
+  "over": {
+   "kind": "time",
+   "text": "The days you gave yourself are spent."
+  },
+  "alive": true,
+  "wealth": 548.0,
+  "standing": 65.0,
+  "job_now": "barkeep",
+  "rank": 3,
+  "dwelling": "tavern",
+  "married": false,
+  "children": 0,
+  "aspirations_done": 2,
+  "titles": [
+   "Master of the Trade",
+   "Beloved of the Valley"
+  ],
+  "friends": 5,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 10,
+  "mystery": {
+   "template": "theft",
+   "profile": "hidden_opportunity",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "active",
+   "act": 3
+  },
+  "wall_secs": 66.0,
+  "cmd_ms": {
+   "aspire": 6.3,
+   "wait": 32.5,
+   "pay": 6.7,
+   "praise": 31.9,
+   "chat": 12.8,
+   "status": 10.9,
+   "work": 83.8,
+   "sleep": 86.8,
+   "eat": 12.6,
+   "skills": 5.4,
+   "goals": 6.6,
+   "bonds": 8.9,
+   "memoir": 4.9,
+   "go": 13.2,
+   "compete": 84.0,
+   "hobbies": 4.4,
+   "family": 5.7,
+   "legacy": 6.4,
+   "folklore": 9.7,
+   "casebook": 9.5,
+   "board": 8.5,
+   "larder": 6.9,
+   "furniture": 5.6,
+   "favors": 4.4,
+   "letters": 7.4,
+   "rooms": 8.6,
+   "aspirations": 12.4,
+   "projects": 3.2,
+   "treasures": 3.0,
+   "catalogue": 3.2
+  },
+  "cmd_ms_max": {
+   "aspire": 12.1,
+   "wait": 67.0,
+   "pay": 13.2,
+   "praise": 63.8,
+   "chat": 28.0,
+   "status": 17.7,
+   "work": 161.9,
+   "sleep": 211.3,
+   "eat": 30.4,
+   "skills": 5.5,
+   "goals": 18.2,
+   "bonds": 12.0,
+   "memoir": 5.8,
+   "go": 20.4,
+   "compete": 159.8,
+   "hobbies": 5.7,
+   "family": 5.7,
+   "legacy": 12.2,
+   "folklore": 14.5,
+   "casebook": 15.0,
+   "board": 14.0,
+   "larder": 6.9,
+   "furniture": 5.6,
+   "favors": 5.8,
+   "letters": 7.6,
+   "rooms": 11.9,
+   "aspirations": 12.4,
+   "projects": 3.2,
+   "treasures": 3.0,
+   "catalogue": 3.2
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Verity Fenwick",
+    "culprit": "Verity Ashby",
+    "outcome": "cold"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Wren Dell",
+    "culprit": "Alden Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "disappearance",
+    "victim": "Nan Pike",
+    "culprit": "Mabel Thorn",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "poisoning",
+    "victim": "Clara Rooke",
+    "culprit": "Jasper Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 5,
+    "template": "theft",
+    "victim": "Clara Rooke",
+    "culprit": "Jasper Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 6,
+    "template": "disappearance",
+    "victim": "Clara Rooke",
+    "culprit": "Hattie Yarrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 7,
+    "template": "disappearance",
+    "victim": "Clara Rooke",
+    "culprit": "Mabel Culpepper",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 8,
+    "template": "disappearance",
+    "victim": "Clara Rooke",
+    "culprit": "Jasper Harrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 9,
+    "template": "theft",
+    "outcome": "plan active",
+    "current": true
+   }
+  ],
+  "chronicle_events": 441
+ },
+ {
+  "id": "e36",
+  "title": "endless life to day 100",
+  "seed": 336,
+  "days": 0,
+  "job": "post clerk",
+  "turns": 1771,
+  "errors": [],
+  "invariants": [],
+  "unknown": [],
+  "rejected": 0,
+  "saveload": [
+   {
+    "day": 4,
+    "bytes": 99103,
+    "diffs": []
+   },
+   {
+    "day": 7,
+    "bytes": 123695,
+    "diffs": []
+   },
+   {
+    "day": 10,
+    "bytes": 138573,
+    "diffs": []
+   },
+   {
+    "day": 13,
+    "bytes": 169085,
+    "diffs": []
+   },
+   {
+    "day": 16,
+    "bytes": 193777,
+    "diffs": []
+   },
+   {
+    "day": 19,
+    "bytes": 210601,
+    "diffs": []
+   },
+   {
+    "day": 22,
+    "bytes": 227953,
+    "diffs": []
+   },
+   {
+    "day": 25,
+    "bytes": 244209,
+    "diffs": []
+   },
+   {
+    "day": 28,
+    "bytes": 256361,
+    "diffs": []
+   },
+   {
+    "day": 31,
+    "bytes": 271849,
+    "diffs": []
+   },
+   {
+    "day": 34,
+    "bytes": 294005,
+    "diffs": []
+   },
+   {
+    "day": 37,
+    "bytes": 314661,
+    "diffs": []
+   },
+   {
+    "day": 40,
+    "bytes": 333757,
+    "diffs": []
+   },
+   {
+    "day": 43,
+    "bytes": 352493,
+    "diffs": []
+   },
+   {
+    "day": 46,
+    "bytes": 370637,
+    "diffs": []
+   },
+   {
+    "day": 49,
+    "bytes": 387905,
+    "diffs": []
+   },
+   {
+    "day": 52,
+    "bytes": 402997,
+    "diffs": []
+   },
+   {
+    "day": 55,
+    "bytes": 424041,
+    "diffs": []
+   },
+   {
+    "day": 58,
+    "bytes": 445937,
+    "diffs": []
+   },
+   {
+    "day": 61,
+    "bytes": 464469,
+    "diffs": []
+   },
+   {
+    "day": 64,
+    "bytes": 486541,
+    "diffs": []
+   },
+   {
+    "day": 67,
+    "bytes": 503513,
+    "diffs": []
+   },
+   {
+    "day": 70,
+    "bytes": 520605,
+    "diffs": []
+   },
+   {
+    "day": 73,
+    "bytes": 538829,
+    "diffs": []
+   },
+   {
+    "day": 76,
+    "bytes": 559637,
+    "diffs": []
+   },
+   {
+    "day": 79,
+    "bytes": 582361,
+    "diffs": []
+   },
+   {
+    "day": 82,
+    "bytes": 605581,
+    "diffs": []
+   },
+   {
+    "day": 85,
+    "bytes": 622553,
+    "diffs": []
+   },
+   {
+    "day": 88,
+    "bytes": 643049,
+    "diffs": []
+   },
+   {
+    "day": 91,
+    "bytes": 660225,
+    "diffs": []
+   },
+   {
+    "day": 94,
+    "bytes": 678521,
+    "diffs": []
+   },
+   {
+    "day": 97,
+    "bytes": 695353,
+    "diffs": []
+   },
+   {
+    "day": 100,
+    "bytes": 716395,
+    "diffs": []
+   }
+  ],
+  "determinism": "identical",
+  "slow": [],
+  "notices": 592,
+  "end_day": 101,
+  "end_stamp": "Day 101 Wed 07:10",
+  "over": null,
+  "alive": true,
+  "wealth": 336.6,
+  "standing": 65.0,
+  "job_now": "post clerk",
+  "rank": 3,
+  "dwelling": "spouse",
+  "married": true,
+  "children": 2,
+  "aspirations_done": 5,
+  "titles": [
+   "A Heart to Come Home To",
+   "Master of the Trade",
+   "Beloved of the Valley",
+   "The Case That Haunts Me",
+   "A Family Line"
+  ],
+  "friends": 1,
+  "home_tier": "bare",
+  "notoriety": "clear",
+  "memoir": 21,
+  "mystery": {
+   "template": "poisoning",
+   "profile": "frame",
+   "solved": false,
+   "prevented": false,
+   "fired": false,
+   "clues": 0,
+   "plot": "failed",
+   "act": 3
+  },
+  "wall_secs": 89.2,
+  "cmd_ms": {
+   "go": 12.2,
+   "treat": 11.7,
+   "chat": 17.8,
+   "pay": 9.5,
+   "court": 17.8,
+   "work": 65.1,
+   "status": 5.1,
+   "give": 10.9,
+   "skills": 7.0,
+   "eat": 15.6,
+   "sleep": 177.2,
+   "bonds": 6.0,
+   "aspirations": 10.6,
+   "memoir": 6.4,
+   "projects": 5.8,
+   "hobbies": 5.7,
+   "family": 5.0,
+   "legacy": 4.7,
+   "treasures": 5.2,
+   "catalogue": 7.8,
+   "folklore": 8.7,
+   "propose": 17.4,
+   "board": 5.9,
+   "larder": 5.6,
+   "rooms": 5.1,
+   "compete": 96.9,
+   "wait": 46.2,
+   "furniture": 9.4,
+   "child": 6.0,
+   "play": 15.8,
+   "teach": 12.8,
+   "letters": 10.7,
+   "casebook": 11.6,
+   "favors": 6.1
+  },
+  "cmd_ms_max": {
+   "go": 42.0,
+   "treat": 21.1,
+   "chat": 25.9,
+   "pay": 18.2,
+   "court": 31.8,
+   "work": 135.7,
+   "status": 6.4,
+   "give": 22.1,
+   "skills": 12.1,
+   "eat": 36.6,
+   "sleep": 390.2,
+   "bonds": 6.0,
+   "aspirations": 13.3,
+   "memoir": 7.1,
+   "projects": 5.8,
+   "hobbies": 7.4,
+   "family": 6.1,
+   "legacy": 6.3,
+   "treasures": 6.5,
+   "catalogue": 13.7,
+   "folklore": 12.5,
+   "propose": 22.5,
+   "board": 6.8,
+   "larder": 12.1,
+   "rooms": 6.1,
+   "compete": 136.4,
+   "wait": 148.6,
+   "furniture": 12.7,
+   "child": 25.1,
+   "play": 36.4,
+   "teach": 26.3,
+   "letters": 16.1,
+   "casebook": 15.5,
+   "favors": 6.1
+  },
+  "cases": [
+   {
+    "case": 1,
+    "template": "disappearance",
+    "victim": "Mabel Larch",
+    "culprit": "Florence Yarrow",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 2,
+    "template": "disappearance",
+    "victim": "Verity Coombe",
+    "culprit": "Clara Vane",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 3,
+    "template": "theft",
+    "victim": "Verity Coombe",
+    "culprit": "Clara Vane",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 4,
+    "template": "theft",
+    "victim": "Verity Coombe",
+    "culprit": "Clara Vane",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 5,
+    "template": "theft",
+    "victim": "Agnes Wick",
+    "culprit": "Mabel Marsh",
+    "outcome": "cold"
+   },
+   {
+    "case": 6,
+    "template": "theft",
+    "victim": "Verity Coombe",
+    "culprit": "Clara Vane",
+    "outcome": "collapsed"
+   },
+   {
+    "case": 7,
+    "template": "departure",
+    "victim": "Clara Vane",
+    "culprit": "Clara Vane",
+    "outcome": "resolved"
+   },
+   {
+    "case": 8,
+    "template": "poisoning",
+    "outcome": "plan failed",
+    "current": true
+   }
+  ],
+  "chronicle_events": 281
+ }
+]

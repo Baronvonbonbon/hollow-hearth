@@ -5,6 +5,8 @@ The pass itself changed no game code. Afterwards F2 (the mystery), F1, F3 and
 F5 were fixed on the branch `fullpass-fixes` and re-tested: see **Fixes
 applied**. The second pass found two more issues, F9 and F10. A third round
 fixed F6–F10; its results are in [`fullpass/round2/`](fullpass/round2/).
+Round 3 did the autosave cadence (F4), the morning start (U3) and the save
+size: [`fullpass/round3/`](fullpass/round3/).
 
 - **Engine half:** 36 goal-directed games played through `clients/web_state`.
   These are the same calls both web clients make: `new_game`, `api_do`,
@@ -291,6 +293,27 @@ still reads as a story. The July batches saw the same pattern ("Collapsed" in
 - **U4. The casebook and board buttons have no case to show** (see F2). With
   no case, `casebook` returns one line and no page.
 
+### Round 3: autosave, morning start, save size
+
+| | What changed | Checked by |
+|---|---|---|
+| **F4, autosave** | The iso client no longer saves every in-game hour while time plays, or after every command. A change marks the game unsaved. The save happens at a quiet moment: when time stops, about 1.5 s after the last command, when the tab is hidden or closed, at the end of the game, or once per in-game day while time plays. The classic client does the same (except the play clock, which it doesn't have). | New browser session u13 counts real `localStorage` writes. 4 quick commands → 1 save. 30 s of play within a day → 0. Stopping → 1. The day turning while playing → 1. Hiding the tab → 1 at once. Session u14: the classic client saves once for 3 commands. |
+| **U3, morning start** | A new web game opens at 07:00. The town runs to morning while the newcomer sleeps in their tavern room, and they wake with the same fresh needs. | New test, and u13/u14 check 07:00 in both clients. |
+| **Save size** | `snapshot.pack()` is a lossless re-encoding used for web saves (v3). Each rumour is stored once and referenced by index, since many villagers hold the same one and many are also logged as lies. Facts, sightings and relationships are written as rows rather than repeating their keys, and the gossip log is delta-encoded. `from_state` reads packed and plain alike, and v1/v2 saves still load. The simulation is untouched: no villager forgets anything. | New test: `unpack(pack(s)) == s`, and a town loaded from the packed form runs on identically. The batch's determinism check now goes through the packed form: 36 of 36 identical, and all 528 round trips match. |
+
+Save sizes (base64, as stored), same 36-game roster:
+
+| | Round 2 | Round 3 |
+|---|---|---|
+| Average around day 40 | 398 KB | 285 KB (−28%) |
+| Largest (e36, day 100) | 1.08 MB | 0.72 MB |
+| Growth per in-game day (e01) | 9.0 KB | 5.4 KB |
+
+Round 2's saves were bigger than the after-fixes run's, because more crimes
+now happen and they generate more talk. The next step for size would be
+letting villagers forget stale, unimportant gossip. That's a design change,
+not an encoding one, and it has to spare every clue, crime and secret.
+
 ## Balance and play observations
 
 These come from the final run of 36 games. The table is further down.
@@ -453,16 +476,15 @@ early end. e36 was an endless game stopped by the harness at day 100.
    misses are now told. Next would be letting a collapsed plan come back
    later, and making a victim's gossip-driven wariness something the
    player can see.
-2. **Autosave cost while playing (F4).** A save still takes about 360 ms in
-   Pyodide by day 39, and while playing it runs every in-game hour. Autosave
-   once per in-game day, or on pause, or move it to a Web Worker.
-3. **Bound save growth at the source.** Compression bought about 6×, but the
-   snapshot still grows about 7–8 KB per day compressed. The growth is mainly
-   `residents` (each villager's memory) and `lies_told`. Capping old memories
-   and logs would also keep long games fast.
+2. ~~**Autosave cost while playing (F4).**~~ Done in round 3: saves happen
+   only at quiet moments.
+3. **Bound save growth at the source.** Round 3's packing cut it by about
+   40%, losslessly. What's left is real growth: villagers never forget a
+   rumour. A forgetting rule for stale, unimportant gossip, sparing every
+   clue, crime and secret, would bound it.
 4. ~~**Quick fixes** F6–F9.~~ Done in round 2.
 5. **UX:**
-   - Start new games in the morning, not at midnight (U3).
+   - ~~Start new games in the morning (U3).~~ Done in round 3.
    - Make the "eat" button walk you to the Tavern (U1).
    - Default `chat` to a topic (U2).
 6. **Process:**

@@ -345,6 +345,78 @@ S.push(['u12', '/classic/ text client', {}, async (c) => {
   await c.shot('classic');
 }]);
 
+// ---- U13: the morning start, and autosave only at quiet moments
+const COUNT_SAVES = () => {
+  window.__saves = [];
+  const orig = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (k, v) {
+    if (k === 'hh:autosave') window.__saves.push({ t: performance.now(), n: v.length });
+    return orig.call(this, k, v);
+  };
+};
+S.push(['u13', 'morning start and quiet-moment autosave', {}, async (c) => {
+  await c.page.evaluateOnNewDocument(COUNT_SAVES);
+  await c.boot({ seed: 5 });
+  let v = await c.view();
+  c.check('a new game opens at 07:00', /07:00$/.test(v.clock.stamp), v.clock.stamp);
+  await c.wait(3000);
+  const saves = () => c.page.evaluate(() => window.__saves.length);
+  let n0 = await saves();
+  c.check('the new game is autosaved once it settles', n0 >= 1, n0);
+  for (const cmd of ['look', 'wait 1', 'look', 'wait 1']) { await c.send(cmd); await c.wait(250); }
+  await c.wait(4000);
+  let n1 = await saves();
+  c.check('a burst of commands makes one autosave, not one each', n1 - n0 === 1, `${n1 - n0} saves for 4 commands`);
+  const d0 = (await c.view()).clock.day;
+  await c.page.evaluate(() => { setPlay(true); });
+  await c.wait(30000);
+  const during = (await saves()) - n1;
+  v = await c.view();
+  const sameDay = v.clock.day === d0;
+  c.check('no autosave while time plays within a day', !sameDay || during === 0, `${during} saves, ${v.clock.stamp}`);
+  await c.page.evaluate(() => { setPlay(false); });
+  await c.wait(2000);
+  const after = (await saves()) - n1 - during;
+  c.check('stopping time saves', after === 1, after);
+  // across midnight while playing: one save as the day turns
+  await c.py('from clients import web_state as ws\ns=ws.GAME["sim"]\ns.tick=(s.tick//144)*144+143-3');
+  await c.send('look'); await c.wait(2500);
+  const n2 = await saves();
+  await c.page.evaluate(() => { PLAY.speed = 4; setPlay(true); });
+  await c.page.waitForFunction((d) => V && V.clock.day > d, { timeout: 90000 }, d0).catch(() => {});
+  await c.wait(1500);
+  const turned = (await saves()) - n2;
+  await c.page.evaluate(() => { setPlay(false); });
+  v = await c.view();
+  c.check('the day turning while time plays saves once', turned === 1, `${turned} saves, now ${v.clock.stamp}`);
+  // hiding the tab saves straight away
+  await c.send('wait 1'); await c.wait(300);
+  const n3 = await saves();
+  await c.page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+  await c.wait(300);
+  c.check('hiding the tab saves at once', (await saves()) - n3 === 1);
+  const sizes = await c.page.evaluate(() => window.__saves.map((x) => x.n));
+  c.note('autosave sizes: ' + sizes.join(', '));
+  const reloadOk = await c.page.evaluate(() => { const b = localStorage.getItem('hh:autosave'); return !!b && JSON.parse(b).v === 3; });
+  c.check('the autosave is a v3 (packed) save', reloadOk);
+}]);
+
+// ---- U14: the classic client waits for a quiet moment too
+S.push(['u14', '/classic/ autosave after a burst', {}, async (c) => {
+  await c.page.evaluateOnNewDocument(COUNT_SAVES);
+  await c.boot({ path: 'classic/' });
+  await c.page.waitForFunction(() => typeof api !== 'undefined' && api && !document.getElementById('start').classList.contains('hidden'), { timeout: 180000 }).catch(() => {});
+  await c.page.evaluate(() => { const b = [...document.querySelectorAll('button')].find((x) => /begin/i.test(x.textContent) && x.offsetParent); if (b) b.click(); });
+  await c.wait(5000);
+  const st = await c.page.evaluate(() => V && V.clock && V.clock.stamp);
+  c.check('classic opens at 07:00 too', /07:00$/.test(st || ''), st);
+  const n0 = await c.page.evaluate(() => window.__saves.length);
+  for (const cmd of ['look', 'wait 1', 'look']) { await c.page.evaluate((x) => send(x), cmd); await c.wait(200); }
+  await c.wait(3500);
+  const n1 = await c.page.evaluate(() => window.__saves.length);
+  c.check('three commands, one autosave', n1 - n0 === 1, n1 - n0);
+}]);
+
 const results = [];
 for (const [id, title, opts, body] of S) {
   const r = await session(id, title, opts, body);

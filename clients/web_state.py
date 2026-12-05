@@ -52,12 +52,29 @@ def _tuning():
     return t
 
 
+START_HOUR = 7
+
+
+def _wake_at_dawn(sim, player):
+    """A new game opens at 07:00, not midnight: the first screen should show
+    the town up and about, not a dark square with no one in it. The newcomer
+    sleeps off the road in their tavern room while the town runs to morning,
+    and wakes with the same fresh needs a midnight start would have."""
+    fresh = dict(player.needs)
+    player.action = "sleep"
+    advance(sim, START_HOUR * TICKS_PER_HOUR)
+    player.needs = fresh
+    player.action = "idle"
+    sim.player_notices.clear()
+
+
 def new_game(seed, days, job=""):
     seed, days = int(seed), int(days)
     if days != 0:
         days = max(days, 5)              # a case needs room to unfold
     sim = Sim(seed, days, _tuning(), with_mystery=True)
     player = make_player(sim, job=job or "")
+    _wake_at_dawn(sim, player)
     GAME["sim"], GAME["player"] = sim, player
     return view(intro=True)
 
@@ -143,16 +160,18 @@ def api_save():
                 (r.name for r in sim.residents if r.is_player), "—")}
     # compressed: a mid-game snapshot is megabytes of JSON, and the browser
     # gives a site only ~5 MB of localStorage for the autosave and every
-    # named save together. zlib+base64 is ~6x smaller.
-    raw = json.dumps(snapshot.to_state(sim), separators=(",", ":"))
+    # named save together. v3 packs the snapshot first (snapshot.pack: a
+    # lossless re-encoding, about a third smaller again), then zlib+base64.
+    raw = json.dumps(snapshot.pack(snapshot.to_state(sim)),
+                     separators=(",", ":"))
     z = base64.b64encode(zlib.compress(raw.encode("utf-8"), 6)).decode("ascii")
-    return json.dumps({"v": 2, "z": z, "meta": meta})
+    return json.dumps({"v": 3, "z": z, "meta": meta})
 
 
 def api_load(blob):
     """Restore a game from a saved JSON string; returns the fresh view."""
     data = json.loads(blob)
-    if "z" in data:                       # v2: compressed
+    if "z" in data:                       # v2/v3: compressed (v3 also packed)
         state = json.loads(zlib.decompress(base64.b64decode(data["z"])).decode("utf-8"))
     else:                                 # v1: the plain snapshot
         state = data["state"]

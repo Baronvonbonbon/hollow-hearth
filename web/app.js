@@ -258,6 +258,7 @@ function setPlay(on) {
   $("t-play").title = PLAY.on ? "stop time (P)" : "let time pass (P)";
   $("hdr").classList.toggle("playing", PLAY.on);
   clearTimeout(PLAY.timer);
+  if (!PLAY.on) flushSave();       // stopping time is a quiet moment: save then
   if (PLAY.on) PLAY.timer = setTimeout(playStep, STEP_MS[PLAY.speed]);
 }
 function cycleSpeed() {
@@ -292,7 +293,6 @@ function playStep() {
 /* ----------------------------------------------------------- rendering */
 let V = null;              // the latest view, for the menus to read
 const readSigns = [];
-let savedHour = -1;
 function render(v, step) {
   if (!v || !v.clock) return;
   V = v;
@@ -303,8 +303,7 @@ function render(v, step) {
   if (readSigns.length > 24) readSigns.splice(0, readSigns.length - 24);
   try { Town3D.update(v, { step: step || 0 }); } catch (e) { console.error(e); }
   if (!$("win").classList.contains("hidden") && WIN.tab !== "read") paintWin();
-  // while time plays, save on the hour rather than every ten minutes
-  if (!step || v.clock.hour !== savedHour) { autosave(); savedHour = v.clock.hour; }
+  noteChange(v, !!step);
   if (v.over) gameOver(v.over);
 }
 
@@ -812,6 +811,30 @@ function resetComp() { comp = null; $("comphint").classList.add("hidden"); }
 const SP = "hh:save:", AUTO = "hh:autosave";
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+// A save costs a few hundred ms in Pyodide late in a game, so it never runs
+// on every step: a change marks the game dirty, and the save happens at a
+// quiet moment — time stopped, ~1.5 s after the last command, the tab hidden
+// or closed — or, while time plays, once each in-game day.
+let saveDirty = false, saveTimer = null, savedDay = -1;
+function noteChange(v, playing) {
+  saveDirty = true;
+  if (savedDay < 0) savedDay = v.clock.day;
+  if (playing) {
+    if (v.clock.day !== savedDay) { savedDay = v.clock.day; flushSave(); }
+    return;
+  }
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 1500);
+}
+function flushSave() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!saveDirty) return;
+  saveDirty = false;
+  if (V) savedDay = V.clock.day;
+  autosave();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) flushSave(); });
+window.addEventListener("pagehide", flushSave);
 // a failed autosave must not go unnoticed: say so (once, until one succeeds)
 let autosaveWarned = false;
 function autosave() {

@@ -20,11 +20,15 @@ Both run the same engine through the same three calls (`new_game`, `do`,
 `view`) and share saves (the same `localStorage` keys).
 A new game is the played game, the same as the CLI's `--play --mystery`: a
 case to uncover, and the three-act arc (a cosy start, then tension, then the
-case). Set-length games are at least 5 days long. Saves are the engine
-snapshot, zlib-compressed and base64-encoded (`{"v": 2, "z": …}`, about 6×
-smaller, since a site gets only about 5 MB of localStorage). Older
-uncompressed saves still load. A failed autosave is announced rather than
-ignored.
+case). Set-length games are at least 5 days long. A new game opens at
+07:00, with the town already up. Saves are the engine snapshot, packed
+(`snapshot.pack`: each rumour stored once, rows rather than repeated keys),
+then zlib-compressed and base64-encoded (`{"v": 3, "z": …}`), since a site
+gets only about 5 MB of localStorage. Older v1 and v2 saves still load. The
+autosave runs only at quiet moments: when time stops, about 1.5 s after your
+last command, when the tab is hidden or closed, or once per in-game day while
+time plays. That's because a late-game save costs a noticeable fraction of a
+second. A failed autosave is announced rather than ignored.
 
 ### The isometric client
 

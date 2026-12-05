@@ -1,0 +1,2463 @@
+# e02 — investigate (post clerk)
+seed 302 · days 45 · job post clerk
+played through clients/web_state (api_do / api_tick / api_save / api_load)
+
+[intro]
+[D01 07h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£18.0 left)
+    ! ✦ 'Master of the Trade' — you take up a trade.
+    ! ✦ Folk are saying you've the makings of it — 'Master of the Trade'. Set your heart on it? (aspire trade)
+[D01 07h] > chat reuben about past
+    Reuben waves it away. “Old stories, for old friends.”
+    ! ✦ 'A Life Worth Remembering' — you keep the memory book (record a moment).
+    ! ✦ Folk are saying you've the makings of it — 'A Life Worth Remembering'. Set your heart on it? (aspire self)
+[D01 07h] > chat horace about family
+    Horace speaks of their own: family — Verity; family — Florence.
+[D01 08h] > go Office
+    you make your way to the Post Office.
+[D01 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £22.8 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cornelius and Lottie T. once courted; it ended badly.”
+      a letter crosses the counter: “A letter across the counter hints: Winifred H. owes Wren P. a debt of £21.”
+      a letter crosses the counter: “A letter across the counter hints: Reuben and Edith have feuded for years.”
+[D01 12h] > chat cornelius about work
+    Cornelius is postman at the Post Office, 07:00–15:00 most days.
+[D01 13h] > treat winifred h.
+    the standing of drinks is done at the Tavern.
+[D01 13h] > chat cornelius about life
+    Cornelius talks easily of themselves: Cornelius Wick, 41, old family; by nature generous, gossipy, devout; keeps with the Watch and the Church. What they want, if you ask: to be loved by the whole valley.
+[D01 13h] > chat winifred h. about friends
+    Winifred H. keeps mostly to themselves.
+[D01 14h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D01 14h] > chat winifred h. about family
+    Winifred H. speaks of their own: family — Thaddeus; partner — Amos F.; family — Ezra; family — Jasper F.
+    ! ✦ your social is now level 2 — your warmth lands the harder.
+    ! ✦ 'A Practised Hand' — you reach level 2 in a skill.
+    ! ✦ Folk are saying you've the makings of it — 'A Practised Hand'. Set your heart on it? (aspire handy)
+[D01 15h] > chat cornelius about life
+    Cornelius talks easily of themselves: Cornelius Wick, 41, old family; by nature generous, gossipy, devout; keeps with the Watch and the Church. What they want, if you ask: to be loved by the whole valley.
+[D01 15h] > search
+    you poke around and find nothing of note.
+[D01 16h] > search
+    you poke around and find nothing of note.
+[D01 17h] > search
+    you poke around and find nothing of note.
+[D01 18h] > search
+    you poke around and find nothing of note.
+[D01 19h] > search
+    you poke around and find nothing of note.
+[D01 20h] > go tavern
+    you make your way to the Tavern.
+[D01 20h] > eat
+    a hot meal (£1.5). Hunger 83%; £21.3 left.
+[D01 21h] > chat amos s. about friends
+    Amos S. counts as friends: Clara, Cordelia.
+[D01 21h] > chat ezra about work
+    Ezra is child — the days keep themselves.
+[D01 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 44%.
+[D02 07h] > chat thaddeus about friends
+    Thaddeus keeps mostly to themselves.
+[D02 07h] > chat winifred r. about work
+    Winifred R. is convalescent — the days keep themselves.
+    ! word about town: Jasper Yarrow has taken ill and keeps to bed.
+[D02 08h] > go Office
+    you make your way to the Post Office.
+[D02 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £26.1 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia owes Winifred M. a debt of £20.”
+      a letter crosses the counter: “A letter across the counter hints: Cordelia lent Lottie V. £13.9 in a hard week.”
+    ! word about town: Jasper H. betrayed a secret Nan had confided.
+[D02 12h] > go tavern
+    you make your way to the Tavern.
+[D02 13h] > eat
+    a hot meal (£1.5). Hunger 69%; £24.6 left.
+[D02 13h] > chat winifred r. about life
+    Winifred R. talks easily of themselves: Winifred Rooke, 80, old family; by nature sociable, greedy, solitary. What they want, if you ask: to be loved by the whole valley.
+[D02 14h] > chat jasper c. about friends
+    Jasper C. keeps mostly to themselves.
+    ! ✦ your social is now level 3 — your warmth lands the harder.
+[D02 14h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£22.6 left)
+[D02 14h] > chat thaddeus about friends
+    Thaddeus keeps mostly to themselves.
+[D02 15h] > chat barnaby c. about work
+    Barnaby C. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D02 15h] > treat winifred m.
+    you stand Winifred M. a drink; they warm to you. (£20.6 left)
+[D02 16h] > chat cornelius about work
+    Cornelius is postman at the Post Office, 07:00–15:00 most days.
+[D02 16h] > chat verity about past
+    Verity waves it away. “Old stories, for old friends.”
+[D02 17h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£18.6 left)
+[D02 17h] > chat lottie t. about past
+    Lottie T. waves it away. “Old stories, for old friends.”
+[D02 18h] > chat cordelia about family
+    Cordelia speaks of their own: family — Cornelius.
+    ! ✦ your social is now level 4 — your warmth lands the harder.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D02 18h] > treat cornelius
+    you stand Cornelius a drink; they warm to you. (£16.6 left)
+[D02 18h] > chat nan about family
+    Nan speaks of their own: family — Wren T.; partner — Thaddeus; family — Clara; family — Jasper H.
+[D02 19h] > chat jasper h. about life
+    Jasper H. talks easily of themselves: Jasper Harrow, 2, old family; by nature curious, cheerful. What they want, if you ask: a family of their own.
+[D02 19h] > treat susannah
+    you stand Susannah a drink; they warm to you. (£14.6 left)
+[D02 20h] > chat florence about life
+    Florence talks easily of themselves: Florence Bram, 70, newcomer; by nature proud, cunning. What they want, if you ask: to be loved by the whole valley.
+[D02 20h] > chat barnaby c. about friends
+    Barnaby C. counts as friends: Cornelius, Barnaby V.
+    ! ✦ your social is now level 5 — your warmth lands the harder.
+    ! word about town: Lottie W. betrayed a secret Verity had confided.
+    ! ✦ 'A Practised Hand' — you master a skill (level 5).
+[D02 21h] > eat
+    a hot meal (£1.5). Hunger 87%; £13.1 left.
+[D02 21h] > chat winifred r. about past
+    Winifred R. waves it away. “Old stories, for old friends.”
+[D02 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 49%.
+    ! Winifred M. asks a kindness: carry a parcel to Lottie T. when you can. (deliver lottie t.)
+    ! word about town: Jasper F. betrayed a secret Winifred H. had confided.
+[D03 07h] > treat elias
+    you stand Elias a drink; they warm to you. (£11.1 left)
+[D03 07h] > chat thaddeus about friends
+    Thaddeus keeps mostly to themselves.
+[D03 08h] > go Office
+    you make your way to the Post Office.
+    ! word about town: Wren P. betrayed a secret Jasper P. had confided.
+[D03 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £15.9 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Jasper P. lent Verity £14.2 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Jasper H. betrayed a secret Nan had confided.”
+[D03 12h] > go tavern
+    you make your way to the Tavern.
+[D03 12h] > eat
+    a hot meal (£1.5). Hunger 75%; £14.4 left.
+[D03 13h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£12.4 left)
+[D03 13h] > chat reuben about past
+    Reuben waves it away. “Old stories, for old friends.”
+[D03 14h] > chat barnaby c. about family
+    Barnaby C. speaks of their own: family — Reuben; partner — Lottie V.; family — Alden C.; family — Elias.
+[D03 14h] > treat winifred m.
+    you stand Winifred M. a drink; they warm to you. (£10.4 left)
+[D03 14h] > chat winifred r. about family
+    Winifred R. has no kin in the valley to speak of.
+[D03 15h] > chat jasper h. about life
+    Jasper H. talks easily of themselves: Jasper Harrow, 2, old family; by nature curious, cheerful. What they want, if you ask: a family of their own.
+[D03 15h] > treat lottie t.
+    you stand Lottie T. a drink; they warm to you. (£8.4 left)
+    ! word about town: Bad blood hardens: Cornelius and Horace are enemies now.
+[D03 16h] > chat lottie t. about life
+    Lottie T. talks easily of themselves: Lottie Thorn, 77, newcomer; by nature hot_tempered, warm. What they want, if you ask: a quiet corner to call their own.
+[D03 16h] > chat cordelia about friends
+    Cordelia counts as friends: Verity, Amos S., Winifred R., Winifred M., Lottie V., Barnaby V.
+[D03 17h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£6.4 left)
+[D03 17h] > chat alden about friends
+    Alden counts as friends: Wren P.
+[D03 18h] > chat prudence about work
+    Prudence is parson at the Church, 07:00–19:00 most days.
+    ! word about town: Bad blood hardens: Lottie V. and Alden are enemies now.
+[D03 18h] > treat winifred r.
+    you stand Winifred R. a drink; they warm to you. (£4.4 left)
+[D03 18h] > chat alden about work
+    Alden is schoolteacher at the Schoolhouse, 08:00–15:00 most days.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D03 19h] > chat lottie t. about past
+    Lottie T. waves it away. “Old stories, for old friends.”
+[D03 19h] > treat horace
+    you stand Horace a drink; they warm to you. (£2.4 left)
+[D03 20h] > chat cordelia about past
+    Cordelia waves it away. “Old stories, for old friends.”
+    ! word about town: Words were had between Winifred R. and Verity at the dance — the room went quiet.
+[D03 20h] > chat cordelia about family
+    Cordelia speaks of their own: family — Cornelius.
+[D03 21h] > treat prudence
+    you stand Prudence a drink; they warm to you. (£0.4 left)
+[D03 21h] > chat amos s. about family
+    Amos S. speaks of their own: family — Susannah.
+[D03 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! Wren T. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D04 07h] > eat
+    a hot meal (£1.5). Hunger 53%; £3.9 left.
+[D04 07h] > chat cornelius about family
+    Cornelius speaks of their own: partner — Verity; family — Cordelia; family — Lottie W.
+[D04 08h] > go Office
+    you make your way to the Post Office.
+[D04 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £8.7 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Nan owes Thaddeus a debt of £45.”
+      a letter crosses the counter: “A letter across the counter hints: Wren P. lent Ezra £12 in a hard week.”
+[D04 12h] > go tavern
+    you make your way to the Tavern.
+[D04 12h] > eat
+    a hot meal (£1.5). Hunger 80%; £7.2 left.
+[D04 13h] > treat alden
+    you stand Alden a drink; they warm to you. (£5.2 left)
+[D04 13h] > chat florence about friends
+    Florence keeps mostly to themselves.
+[D04 14h] > chat jasper c. about work
+    Jasper C. is child — the days keep themselves.
+[D04 14h] > treat barnaby c.
+    you stand Barnaby C. a drink; they warm to you. (£3.2 left)
+[D04 14h] > chat barnaby c. about work
+    Barnaby C. is tavern keeper at the Tavern, 11:00–23:00 most days.
+    ! ✦ 'Beloved of the Valley' — you make a true friend.
+    ! ✦ Barnaby C. reckons you've the makings of it — 'Beloved of the Valley'. Set your heart on it? (aspire beloved)
+    ! ♥ Barnaby C. is now a friend — they'll pass you the time, and a kindness.
+[D04 15h] > chat winifred m. about past
+    Winifred M. waves it away. “Old stories, for old friends.”
+[D04 15h] > treat cordelia
+    you stand Cordelia a drink; they warm to you. (£1.2 left)
+[D04 16h] > chat susannah about past
+    Susannah waves it away. “Old stories, for old friends.”
+[D04 16h] > chat alden c. about family
+    Alden C. speaks of their own: family — Lottie V.; family — Barnaby C.; family — Elias.
+[D04 17h] > treat barnaby c.
+    a round costs £2 — you haven't got it.
+[D04 17h] > chat horace about life
+    Horace talks easily of themselves: Horace Bram, 63, newcomer; by nature honest, lazy, cheerful; keeps with the Grange. What they want, if you ask: to make a name at their craft.
+[D04 17h] > chat clara about friends
+    Clara counts as friends: Alden, Amos S., Lottie V.
+[D04 18h] > treat clara
+    a round costs £2 — you haven't got it.
+[D04 18h] > chat cordelia about work
+    Cordelia is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D04 18h] > chat lottie w. about past
+    Lottie W. waves it away. “Old stories, for old friends.”
+[D04 19h] > treat jasper h.
+    a round costs £2 — you haven't got it.
+[D04 19h] > chat lottie w. about family
+    Lottie W. speaks of their own: family — Verity; family — Cornelius.
+[D04 19h] > chat alden about life
+    Alden talks easily of themselves: Alden Dell, 20, old family; by nature hot_tempered, gossipy, sociable; keeps with the Church. What they want, if you ask: a family of their own.
+[D04 20h] > treat jasper h.
+    a round costs £2 — you haven't got it.
+[D04 20h] > chat wren t. about friends
+    Wren T. counts as friends: Barnaby V.
+[D04 20h] > chat amos s. about work
+    Amos S. is constable at the Watch House, 09:00–20:00 most days.
+[D04 21h] > treat alden
+    a round costs £2 — you haven't got it.
+[D04 21h] > chat amos f. about past
+    Amos F. waves it away. “Old stories, for old friends.”
+[D04 21h] > chat jasper c. about family
+    Jasper C. speaks of their own: family — Edith; family — Reuben.
+[D04 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Jasper Yarrow came to blows with Alden Dell near the crossroads, Monday night” (about Jasper Y.)
+[D05 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 27%.
+[D05 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 45%.
+    ! word about town: Elias betrayed a secret Lottie V. had confided.
+[D05 08h] > go Office
+    you make your way to the Post Office.
+[D05 08h] > work
+    you work the post clerk's shift (4h) and earn £4.8. £6.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Lottie W. betrayed a secret Verity had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Elias betrayed a secret Lottie V. had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Thaddeus lent Florence £9.4 in a hard week.”
+      you are TRUSTED at the post clerk's work now — better wages, and doors open a little wider.
+    ! word about town: Lottie V. betrayed a secret Alden C. had confided.
+    ! ✦ 'Master of the Trade' — you be trusted at it.
+[D05 12h] > go tavern
+    you make your way to the Tavern.
+[D05 12h] > eat
+    a hot meal (£1.5). Hunger 75%; £4.5 left.
+[D05 13h] > chat barnaby c. about work
+    Barnaby C. is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D05 13h] > chat cordelia about past
+    Cordelia waves it away. “Old stories, for old friends.”
+[D05 14h] > treat alden c.
+    you stand Alden C. a drink; they warm to you. (£2.5 left)
+[D05 14h] > chat barnaby c. about past
+    Barnaby C. tells it slowly: “Barnaby C. lent Alden C. £14.1 in a hard week.”
+[D05 15h] > chat ezra about family
+    Ezra speaks of their own: family — Winifred H.; family — Amos F.; family — Jasper F.
+[D05 15h] > treat florence
+    you stand Florence a drink; they warm to you. (£0.5 left)
+[D05 16h] > chat lottie w. about family
+    Lottie W. speaks of their own: family — Verity; family — Cornelius.
+[D05 16h] > chat lottie w. about life
+    Lottie W. talks easily of themselves: Lottie Wick, 8, old family; by nature honest, cunning. What they want, if you ask: a family of their own.
+[D05 17h] > treat thaddeus
+    a round costs £2 — you haven't got it.
+[D05 17h] > chat amos f. about friends
+    Amos F. counts as friends: Winifred M.
+[D05 17h] > chat edith about work
+    Edith is miller at the Mill, 06:00–16:00 most days.
+[D05 18h] > treat cordelia
+    a round costs £2 — you haven't got it.
+[D05 18h] > chat florence about past
+    Florence waves it away. “Old stories, for old friends.”
+[D05 18h] > chat florence about family
+    Florence speaks of their own: family — Horace; family — Verity.
+[D05 19h] > treat jasper c.
+    a round costs £2 — you haven't got it.
+[D05 19h] > chat alden c. about life
+    Alden C. talks easily of themselves: Alden Coombe, 12, old family; by nature gossipy, devout. What they want, if you ask: a family of their own.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D05 19h] > chat horace about friends
+    Horace counts as friends: Jasper H.
+[D05 20h] > treat florence
+    a round costs £2 — you haven't got it.
+[D05 20h] > chat jasper f. about work
+    Jasper F. is child — the days keep themselves.
+[D05 20h] > chat horace about past
+    Horace waves it away. “Old stories, for old friends.”
+[D05 21h] > treat verity
+    a round costs £2 — you haven't got it.
+[D05 21h] > chat cordelia about family
+    Cordelia speaks of their own: family — Cornelius.
+[D05 21h] > chat jasper c. about life
+    Jasper C. talks easily of themselves: Jasper Coombe, 13, newcomer; by nature cheerful, lazy. What they want, if you ask: a family of their own.
+[D05 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! A letter comes for you, from Barnaby C. (letters)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Verity Bram has a secret: a private shame near the Tavern, once” (about Verity)
+    ! word about town: Jasper Yarrow has died in the night.
+    ! ✦ 'A Bond Beyond Words' — you become someone folk write to.
+    ! ✦ Folk are saying you've the makings of it — 'A Bond Beyond Words'. Set your heart on it? (aspire kinship)
+[D06 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 23%.
+[D06 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 41%.
+[D06 08h] > go Office
+    you make your way to the Post Office.
+[D06 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £7.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia has paid Winifred M. back the £20 owed — a weight off both their shoulders.”
+      a letter crosses the counter: “A letter across the counter hints: Reuben lent Alden C. £16 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Thaddeus lent Amos F. £12.9 in a hard week.”
+[D06 12h] > go tavern
+    you make your way to the Tavern.
+[D06 12h] > eat
+    a hot meal (£1.5). Hunger 70%; £5.5 left.
+[D06 13h] > ask barnaby c. about case
+    Barnaby C. has nothing more for you — or knows nothing yet.
+[D06 13h] > go mill
+    you make your way to the Mill.
+[D06 14h] > ask edith about alden c.
+    Edith shrugs: nothing they care to say about Alden C.
+[D06 14h] > go post
+    you make your way to the Post Office.
+    ! word about town: Cornelius betrayed a secret Barnaby C. had confided.
+[D06 14h] > search
+    you poke around and find nothing of note.
+[D06 15h] > search
+    you poke around and find nothing of note.
+[D06 16h] > search
+    you poke around and find nothing of note.
+[D06 17h] > search
+    you poke around and find nothing of note.
+[D06 18h] > search
+    you poke around and find nothing of note.
+    ! word about town: Bad blood hardens: Barnaby V. and Verity are enemies now.
+[D06 19h] > search
+    you poke around and find nothing of note.
+[D06 20h] > search
+    you poke around and find nothing of note.
+    ! word about town: Jasper F. betrayed a secret Ezra had confided.
+[D06 21h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Alden C. betrayed a secret Lottie V. had confided.
+[D06 22h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 3%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Winifred M. It is remembered.
+    ! word about town: Talk in the tavern has an edge to it lately; old grudges are finding their voices again.
+[D07 17h] > eat
+    a hot meal (£1.5). Hunger 48%; £4.0 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D07 18h] > ask winifred h. about alden c.
+    Winifred H. shrugs: nothing they care to say about Alden C.
+[D07 18h] > go post
+    you make your way to the Post Office.
+[D07 18h] > search
+    you poke around and find nothing of note.
+[D07 19h] > search
+    you poke around and find nothing of note.
+    ! word about town: Thaddeus betrayed a secret Jasper H. had confided.
+[D07 20h] > go tavern
+    you make your way to the Tavern.
+[D07 21h] > eat
+    a hot meal (£1.5). Hunger 84%; £2.5 left.
+[D07 21h] > ask barnaby c. about case
+    Barnaby C. has nothing more for you — or knows nothing yet.
+[D07 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 46%.
+    ! word about town: Rue cannot make the rent; the room at the Tavern is let to another.
+    ! You cannot make the rent (£8 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+    ! You missed yesterday's shift (1 of 3 before dismissal).
+    ! Winifred H. takes you aside: a hard week — could you lend £9.9? (lend winifred h.)
+    ! Wren T. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D08 07h] > ask reuben about alden c.
+    Reuben shrugs: nothing they care to say about Alden C.
+[D08 07h] > go post
+    you make your way to the Post Office.
+[D08 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £14.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Bad blood hardens: Cornelius and Horace are enemies now.”
+      a letter crosses the counter: “A letter across the counter hints: Wren P. lent Nan £12.9 in a hard week.”
+[D08 12h] > go tavern
+    you make your way to the Tavern.
+[D08 12h] > eat
+    a hot meal (£1.5). Hunger 73%; £12.5 left.
+[D08 12h] > go post
+    you make your way to the Post Office.
+    ! word about town: Barnaby C. betrayed a secret Alden C. had confided.
+[D08 13h] > search
+    you poke around and find nothing of note.
+[D08 14h] > search
+    you poke around and find nothing of note.
+[D08 15h] > search
+    you poke around and find nothing of note.
+[D08 16h] > search
+    you poke around and find nothing of note.
+[D08 17h] > search
+    you poke around and find nothing of note.
+[D08 18h] > search
+    you poke around and find nothing of note.
+[D08 19h] > search
+    you poke around and find nothing of note.
+[D08 20h] > search
+    you poke around and find nothing of note.
+[D08 21h] > search
+    you poke around and find nothing of note.
+[D08 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+[D09 07h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Verity betrayed a secret Silas had confided.
+[D09 07h] > eat
+    a hot meal (£1.5). Hunger 48%; £11.0 left.
+[D09 08h] > go Office
+    you make your way to the Post Office.
+[D09 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £17.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cornelius betrayed a secret Barnaby C. had confided.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D09 12h] > go tavern
+    you make your way to the Tavern.
+[D09 12h] > eat
+    a hot meal (£1.5). Hunger 78%; £16.0 left.
+[D09 13h] > ask barnaby c. about case
+    Barnaby C. has nothing more for you — or knows nothing yet.
+[D09 13h] > go mill
+    you make your way to the Mill.
+[D09 14h] > ask edith about alden c.
+    Edith shrugs: nothing they care to say about Alden C.
+[D09 14h] > go post
+    you make your way to the Post Office.
+[D09 14h] > search
+    you poke around and find nothing of note.
+[D09 15h] > search
+    you poke around and find nothing of note.
+[D09 16h] > search
+    you poke around and find nothing of note.
+[D09 17h] > search
+    you poke around and find nothing of note.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D09 18h] > search
+    you poke around and find nothing of note.
+    ! word about town: Cornelius betrayed a secret Silas had confided.
+[D09 19h] > search
+    you poke around and find nothing of note.
+[D09 20h] > search
+    you poke around and find nothing of note.
+[D09 21h] > search
+    you poke around and find nothing of note.
+    ! word about town: Edith betrayed a secret Reuben had confided.
+[D09 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+    ! ♥ Barnaby C. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+[D10 07h] > go tavern
+    you make your way to the Tavern.
+[D10 08h] > go Office
+    you make your way to the Post Office.
+[D10 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £22.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Lottie V. betrayed a secret Alden C. had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Thaddeus lent Winifred R. £15.2 in a hard week.”
+    ! word about town: Nan betrayed a secret Jasper H. had confided.
+    ! word about town: The Sowing Fair! The square fills with the whole village — music, drink, and every tongue wagging.
+[D10 12h] > go tavern
+    you make your way to the Tavern.
+[D10 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £21.0 left.
+[D10 13h] > go store
+    you make your way to the General Store.
+[D10 13h] > search
+    you poke around and find nothing of note.
+[D10 14h] > search
+    you poke around and find nothing of note.
+[D10 15h] > go tavern
+    you make your way to the Tavern.
+[D10 15h] > eat
+    a hot meal (£1.5). Hunger 87%; £19.5 left.
+[D10 16h] > go post
+    you make your way to the Post Office.
+[D10 16h] > search
+    you poke around and find nothing of note.
+[D10 17h] > search
+    you poke around and find nothing of note.
+    ! word about town: Cordelia betrayed a secret Barnaby C. had confided.
+[D10 18h] > search
+    you poke around and find nothing of note.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Alden C. betrayed a secret Lottie V. had confided.
+[D10 19h] > search
+    you poke around and find nothing of note.
+[D10 20h] > search
+    you poke around and find nothing of note.
+[D10 21h] > search
+    you poke around and find nothing of note.
+[D10 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 26%.
+    ! Ezra takes you aside: a hard week — could you lend £7.5? (lend ezra)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Lottie Vane came to blows with a private shame near Barnaby Coombe's cottage, once” (about Lottie V.)
+[D11 07h] > go tavern
+    you make your way to the Tavern.
+[D11 07h] > eat
+    a hot meal (£1.5). Hunger 73%; £18.0 left.
+[D11 08h] > go Office
+    you make your way to the Post Office.
+[D11 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £24.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Wren P. lent Florence £16.8 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Bad blood hardens: Lottie V. and Alden are enemies now.”
+    ! word about town: Jasper P. betrayed a secret Wren P. had confided.
+[D11 12h] > search
+    you poke around and find nothing of note.
+[D11 13h] > search
+    you poke around and find nothing of note.
+[D11 14h] > search
+    you poke around and find nothing of note.
+[D11 15h] > search
+    you poke around and find nothing of note.
+[D11 16h] > go tavern
+    you make your way to the Tavern.
+[D11 17h] > eat
+    a hot meal (£1.5). Hunger 86%; £23.0 left.
+[D11 17h] > go mill
+    you make your way to the Mill.
+[D11 17h] > go store
+    you make your way to the General Store.
+[D11 18h] > search
+    you poke around and find nothing of note.
+    ! word about town: Alden betrayed a secret Prudence had confided.
+[D11 19h] > search
+    you poke around and find nothing of note.
+[D11 20h] > search
+    you poke around and find nothing of note.
+[D11 21h] > search
+    you poke around and find nothing of note.
+[D11 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store (no room to your name). Energy 100%, hunger 33%.
+    ! You never helped Winifred H. It is remembered.
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Alden Coombe has a secret: a private shame near Barnaby Coombe's cottage, Sunday night” (about Alden C.)
+    ! word about town: Something has curdled in the valley — you can feel it in how doors close at dusk.
+[D12 07h] > go tavern
+    you make your way to the Tavern.
+[D12 07h] > eat
+    a hot meal (£1.5). Hunger 80%; £21.5 left.
+[D12 07h] > ask prudence about alden c.
+    Prudence, of Alden C.: “Alden Coombe has a secret: a private shame near Barnaby Coombe's cottage, Sunday night”
+[D12 08h] > go Office
+    you make your way to the Post Office.
+[D12 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £28.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Clara lent Lottie W. £12.1 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Amos F. and Clara once courted; it ended badly.”
+[D12 12h] > search
+    you poke around and find nothing of note.
+[D12 13h] > search
+    you poke around and find nothing of note.
+[D12 14h] > search
+    you poke around and find nothing of note.
+[D12 15h] > search
+    you poke around and find nothing of note.
+[D12 16h] > search
+    you poke around and find nothing of note.
+[D12 17h] > search
+    you poke around and find nothing of note.
+[D12 18h] > go tavern
+    you make your way to the Tavern.
+[D12 18h] > eat
+    a hot meal (£1.5). Hunger 84%; £26.5 left.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D12 19h] > go mill
+    you make your way to the Mill.
+    ! word about town: Hattie betrayed a secret Nan had confided.
+[D12 19h] > go store
+    you make your way to the General Store.
+[D12 19h] > search
+    you poke around and find nothing of note.
+    ! word about town: Words were had between Edith and Winifred M. at cards night — the room went quiet.
+[D12 20h] > search
+    you poke around and find nothing of note.
+[D12 21h] > search
+    you poke around and find nothing of note.
+[D12 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store (no room to your name). Energy 100%, hunger 35%.
+    ! A letter comes for you, from Barnaby C. (letters)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Alden Coombe has a secret: a private shame near the Tavern, once” (about Alden C.)
+[D13 07h] > go tavern
+    you make your way to the Tavern.
+[D13 08h] > go Office
+    you make your way to the Post Office.
+[D13 08h] > work
+    you work the post clerk's shift (4h) and earn £6.5. £33.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Jasper F. betrayed a secret Ezra had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Cornelius betrayed a secret Silas had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Edith betrayed a secret Reuben had confided.”
+      you have MASTERED the post clerk's trade — the wage of it, and everything the work lets you see.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! ✦ 'Master of the Trade' — you master it.
+    ! word about town: Rue is spoken of now as Master of the Trade.
+    ! ★ ASPIRATION FULFILLED — you are Master of the Trade. The valley will remember it.
+[D13 12h] > go tavern
+    you make your way to the Tavern.
+[D13 12h] > eat
+    a hot meal (£1.5). Hunger 64%; £31.5 left.
+[D13 13h] > ask barnaby c. about case
+    Barnaby C. has nothing more for you — or knows nothing yet.
+[D13 13h] > go mill
+    you make your way to the Mill.
+[D13 14h] > ask edith about silas
+    Edith shrugs: nothing they care to say about Silas.
+[D13 14h] > go post
+    you make your way to the Post Office.
+[D13 14h] > search
+    you poke around and find nothing of note.
+    ! word about town: Cornelius Wick was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+[D13 15h] > search
+    you poke around and find nothing of note.
+[D13 16h] > search
+    you poke around and find nothing of note.
+    ! word about town: Hattie C. betrayed a secret Alden C. had confided.
+[D13 17h] > search
+    you poke around and find nothing of note.
+[D13 18h] > search
+    you poke around and find nothing of note.
+[D13 19h] > go tavern
+    you make your way to the Tavern.
+[D13 20h] > eat
+    a hot meal (£1.5). Hunger 84%; £30.0 left.
+[D13 20h] > go post
+    you make your way to the Post Office.
+[D13 21h] > search
+    you poke around and find nothing of note.
+[D13 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office (no room to your name). Energy 100%, hunger 43%.
+    ! uneasy talk: There is worried talk about Horace: hard words thrown in public, and those who wish them well are uneasy.
+[D14 07h] > search
+    tucked away, you find it: “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.”
+    ! word about town: Alden C. betrayed a secret Barnaby C. had confided.
+    ! ✦ 'The Case That Haunts Me' — you a case touches you.
+    ! ✦ Folk are saying you've the makings of it — 'The Case That Haunts Me'. Set your heart on it? (aspire case)
+[D14 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £38.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Nan betrayed a secret Jasper H. had confided.”
+[D14 12h] > go tavern
+    you make your way to the Tavern.
+[D14 12h] > eat
+    a hot meal (£1.5). Hunger 70%; £36.7 left.
+[D14 12h] > ask barnaby c. about cornelius
+    Barnaby C., of Cornelius: “Cornelius Wick was seen talking with Horace Bram near the mill, Tue evening”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D14 13h] > go post
+    you make your way to the Post Office.
+[D14 13h] > search
+    you poke around and find nothing of note.
+[D14 14h] > search
+    you poke around and find nothing of note.
+[D14 15h] > search
+    you poke around and find nothing of note.
+[D14 16h] > search
+    you poke around and find nothing of note.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+    ! word about town: Amos F. betrayed a secret Jasper F. had confided.
+[D14 17h] > search
+    you poke around and find nothing of note.
+[D14 18h] > search
+    you poke around and find nothing of note.
+[D14 19h] > search
+    you poke around and find nothing of note.
+[D14 20h] > go tavern
+    you make your way to the Tavern.
+[D14 21h] > eat
+    a hot meal (£1.5). Hunger 86%; £35.2 left.
+[D14 21h] > go mill
+    you make your way to the Mill.
+[D14 21h] > go store
+    you make your way to the General Store.
+[D14 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 48%.
+    ! Arrears settled — your old room at the Tavern is yours again.
+    ! You never helped Ezra. It is remembered.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Winifred Rooke came to blows with Alden Dell near the Market Square, by an unsigned note” (about Winifred R.)
+    ! uneasy talk: Horace has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+    ! word about town: Susannah, 79 now, has taken ill and keeps to bed.
+    ! word about town: Lottie T., 78 now, has taken ill and keeps to bed.
+    ! word about town: Florence S. has come to the valley. New face, new talk.
+    ! word about town: Florence S. has arrived in the valley — a stranger, lodging where the last life left off.
+[D15 07h] > report cornelius
+    the constable is not here — find Wren T., or leave your account at the Watch House.
+[D15 07h] > search
+    tucked away, you find it: “The store ledger shows Cornelius bought a vial of laudanum shortly before.”
+[D15 08h] > go Office
+    you make your way to the Post Office.
+[D15 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £27.4 in your pocket.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D15 12h] > go tavern
+    you make your way to the Tavern.
+[D15 12h] > eat
+    a hot meal (£1.5). Hunger 73%; £25.9 left.
+[D15 13h] > accuse cornelius
+    You name Cornelius before it happens. The watch is set; the intended victim is warned.
+    Evidential support: 2/3 (motive:supported, means:supported, opportunity:none)
+    ! ✦ 'The Case That Haunts Me' — you see it through — name them, or stop it.
+[D15 13h] > go post
+    you make your way to the Post Office.
+[D15 13h] > search
+    you poke around and find nothing of note.
+[D15 14h] > search
+    you poke around and find nothing of note.
+[D15 15h] > search
+    you poke around and find nothing of note.
+[D15 16h] > search
+    you poke around and find nothing of note.
+[D15 17h] > search
+    you poke around and find nothing of note.
+[D15 18h] > search
+    you poke around and find nothing of note.
+[D15 19h] > search
+    you poke around and find nothing of note.
+[D15 20h] > search
+    you poke around and find nothing of note.
+[D15 21h] > go tavern
+    you make your way to the Tavern.
+[D15 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! Word reaches you: Horace has taken to locking the larder and minding every plate set before them. Your warning is holding.
+    ! word about town: Susannah Sedge has died in the night.
+    ! word about town:   Susannah Sedge's estate (£25.7) passes to Amos S.
+    ! word about town: Lottie Thorn has died in the night.
+[D16 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £24.4 left.
+[D16 07h] > go post
+    you make your way to the Post Office.
+[D16 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £32.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Nan has paid Thaddeus back the £45 owed — a weight off both their shoulders.”
+      a letter crosses the counter: “A letter across the counter hints: Alden C. betrayed a secret Barnaby C. had confided.”
+[D16 12h] > go tavern
+    you make your way to the Tavern.
+[D16 12h] > eat
+    a hot meal (£1.5). Hunger 80%; £31.1 left.
+[D16 12h] > go post
+    you make your way to the Post Office.
+[D16 13h] > search
+    you poke around and find nothing of note.
+[D16 14h] > search
+    you poke around and find nothing of note.
+[D16 15h] > search
+    you poke around and find nothing of note.
+[D16 16h] > search
+    you poke around and find nothing of note.
+[D16 17h] > search
+    you poke around and find nothing of note.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D16 18h] > search
+    you poke around and find nothing of note.
+[D16 19h] > search
+    you poke around and find nothing of note.
+[D16 20h] > search
+    you poke around and find nothing of note.
+    ! Word reaches you: Horace has taken to locking the larder and minding every plate set before them. Your warning is holding.
+[D16 21h] > search
+    you poke around and find nothing of note.
+[D16 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 7%.
+      you wake hungry — best eat before the day runs you down.
+    ! Word reaches you: Horace has taken to locking the larder and minding every plate set before them. Your warning is holding.
+[D17 07h] > go tavern
+    you make your way to the Tavern.
+[D17 07h] > eat
+    a hot meal (£1.5). Hunger 54%; £29.6 left.
+[D17 08h] > go Office
+    you make your way to the Post Office.
+[D17 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £37.8 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Edith lent Lottie W. £8.8 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Nan and Thaddeus have a new child, Hattie. The valley wets the baby's head.”
+    ! word about town: Jasper P. betrayed a secret Susannah had confided.
+[D17 12h] > go tavern
+    you make your way to the Tavern.
+[D17 12h] > eat
+    a hot meal (£1.5). Hunger 83%; £36.3 left.
+[D17 13h] > ask wren t. about case
+    Wren T. has nothing more for you — or knows nothing yet.
+[D17 13h] > go mill
+    you make your way to the Mill.
+[D17 14h] > ask edith about cornelius
+    Edith shrugs: nothing they care to say about Cornelius.
+[D17 14h] > go post
+    you make your way to the Post Office.
+[D17 14h] > search
+    you poke around and find nothing of note.
+[D17 15h] > search
+    you poke around and find nothing of note.
+[D17 16h] > search
+    you poke around and find nothing of note.
+[D17 17h] > search
+    you poke around and find nothing of note.
+[D17 18h] > search
+    you poke around and find nothing of note.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D17 19h] > search
+    you poke around and find nothing of note.
+[D17 20h] > search
+    you poke around and find nothing of note.
+[D17 21h] > search
+    you poke around and find nothing of note.
+    ! It comes out in the telling: Horace kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+[D17 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 9%.
+      you wake hungry — best eat before the day runs you down.
+    ! A letter comes for you, from Barnaby C. (letters)
+[D18 07h] > go tavern
+    you make your way to the Tavern.
+[D18 08h] > go Office
+    you make your way to the Post Office.
+[D18 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £44.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby V. confronted Alden over the talk going round.”
+[D18 12h] > go tavern
+    you make your way to the Tavern.
+[D18 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £43.0 left.
+[D18 13h] > ask barnaby c. about cornelius
+    Barnaby C., of Cornelius: “Cornelius Wick quarrelled with Lottie Thorn near Tavern, at first light”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D18 13h] > go post
+    you make your way to the Post Office.
+[D18 14h] > search
+    you poke around and find nothing of note.
+[D18 15h] > search
+    you poke around and find nothing of note.
+[D18 16h] > go tavern
+    you make your way to the Tavern.
+[D18 16h] > eat
+    a hot meal (£1.5). Hunger 84%; £41.5 left.
+[D18 17h] > ask barnaby c. about case
+    Barnaby C. has nothing more for you — or knows nothing yet.
+[D18 17h] > go mill
+    you make your way to the Mill.
+[D18 17h] > go store
+    you make your way to the General Store.
+[D18 18h] > search
+    you poke around and find nothing of note.
+[D18 19h] > search
+    you poke around and find nothing of note.
+[D18 20h] > search
+    you poke around and find nothing of note.
+[D18 21h] > search
+    you poke around and find nothing of note.
+[D18 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 28%.
+[D19 07h] > go tavern
+    you make your way to the Tavern.
+[D19 07h] > eat
+    a hot meal (£1.5). Hunger 75%; £40.0 left.
+[D19 07h] > ask wren t. about cornelius
+    Wren T. shrugs: nothing they care to say about Cornelius.
+[D19 08h] > go Office
+    you make your way to the Post Office.
+[D19 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £48.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Winifred M. confronted Florence over the talk going round.”
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Florence £16.2 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. betrayed a secret Alden C. had confided.”
+[D19 12h] > search
+    you poke around and find nothing of note.
+[D19 13h] > search
+    you poke around and find nothing of note.
+[D19 14h] > search
+    you poke around and find nothing of note.
+[D19 15h] > search
+    you poke around and find nothing of note.
+[D19 16h] > search
+    you poke around and find nothing of note.
+[D19 17h] > go tavern
+    you make your way to the Tavern.
+[D19 17h] > eat
+    a hot meal (£1.5). Hunger 83%; £46.7 left.
+[D19 18h] > ask barnaby c. about case
+    Barnaby C. has nothing more for you — or knows nothing yet.
+[D19 18h] > go mill
+    you make your way to the Mill.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D19 19h] > go store
+    you make your way to the General Store.
+[D19 19h] > search
+    you poke around and find nothing of note.
+[D19 20h] > search
+    you poke around and find nothing of note.
+[D19 21h] > search
+    you poke around and find nothing of note.
+[D19 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 32%.
+    ! word about town: Wren T. takes Winifred R. in hand over Verity — bound over and watched. The menace is checked before it could come to its worst.
+[D20 07h] > go tavern
+    you make your way to the Tavern.
+[D20 07h] > eat
+    a hot meal (£1.5). Hunger 79%; £45.2 left.
+[D20 08h] > go Office
+    you make your way to the Post Office.
+[D20 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £53.4 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Jasper P. lent Nan £18.5 in a hard week.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: The Midsummer revels! The square fills with the whole village — music, drink, and every tongue wagging.
+[D20 12h] > search
+    you poke around and find nothing of note.
+[D20 13h] > search
+    you poke around and find nothing of note.
+[D20 14h] > search
+    you poke around and find nothing of note.
+[D20 15h] > search
+    you poke around and find nothing of note.
+[D20 16h] > search
+    you poke around and find nothing of note.
+[D20 17h] > search
+    you poke around and find nothing of note.
+[D20 18h] > go tavern
+    you make your way to the Tavern.
+[D20 18h] > eat
+    a hot meal (£1.5). Hunger 85%; £51.9 left.
+[D20 19h] > go post
+    you make your way to the Post Office.
+[D20 19h] > search
+    you poke around and find nothing of note.
+[D20 20h] > search
+    you poke around and find nothing of note.
+[D20 21h] > search
+    you poke around and find nothing of note.
+[D20 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 36%.
+    ! word about town: the Mill was WRECKED in the night — Edith is ruined for weeks. By whom, no one saw.
+    ! Jasper H. takes you aside: a hard week — could you lend £4.7? (lend jasper h.)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Winifred Rooke came to blows with Cornelius Wick near Horace Bram's cottage, by an unsigned note” (about Winifred R.)
+[D21 07h] > go tavern
+    you make your way to the Tavern.
+[D21 07h] > eat
+    a hot meal (£1.5). Hunger 83%; £50.4 left.
+[D21 08h] > go Office
+    you make your way to the Post Office.
+[D21 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £58.6 in your pocket.
+[D21 12h] > search
+    you poke around and find nothing of note.
+[D21 13h] > search
+    you poke around and find nothing of note.
+[D21 14h] > search
+    you poke around and find nothing of note.
+[D21 15h] > search
+    you poke around and find nothing of note.
+[D21 16h] > search
+    you poke around and find nothing of note.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D21 17h] > search
+    you poke around and find nothing of note.
+[D21 18h] > search
+    you poke around and find nothing of note.
+[D21 19h] > go tavern
+    you make your way to the Tavern.
+[D21 20h] > eat
+    a hot meal (£1.5). Hunger 85%; £57.1 left.
+[D21 20h] > go mill
+    you make your way to the Mill.
+[D21 20h] > go store
+    you make your way to the General Store.
+[D21 21h] > search
+    you poke around and find nothing of note.
+[D21 22h] > sleep
+    you sleep 9 hour(s) rough, at the General Store. Energy 100%, hunger 43%.
+    ! Rent day: £8 to the tavern keeper. £49.1 left.
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D22 07h] > search
+    you poke around and find nothing of note.
+[D22 08h] > go Office
+    you make your way to the Post Office.
+[D22 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £57.3 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby V. and Winifred M. have started courting.”
+    ! word about town: Market day! The square fills with stalls and gossip.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D22 12h] > go tavern
+    you make your way to the Tavern.
+[D22 12h] > eat
+    a hot meal (£1.5). Hunger 69%; £55.8 left.
+[D22 13h] > ask barnaby c. about silas
+    Barnaby C., of Silas: “Silas Wick was seen talking with a private shame near the Market Square, Monday night”
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D22 13h] > go post
+    you make your way to the Post Office.
+[D22 13h] > search
+    you poke around and find nothing of note.
+[D22 14h] > search
+    you poke around and find nothing of note.
+[D22 15h] > search
+    you poke around and find nothing of note.
+[D22 16h] > search
+    you poke around and find nothing of note.
+    ! word about town: Cornelius Wick was seen buying a heavy iron cudgel at the store — an odd purchase, folk thought.
+[D22 17h] > search
+    you poke around and find nothing of note.
+[D22 18h] > search
+    you poke around and find nothing of note.
+[D22 19h] > search
+    you poke around and find nothing of note.
+[D22 20h] > go tavern
+    you make your way to the Tavern.
+[D22 21h] > eat
+    a hot meal (£1.5). Hunger 85%; £54.3 left.
+[D22 21h] > go mill
+    you make your way to the Mill.
+[D22 22h] > sleep
+    you sleep 9 hour(s) rough, at the Mill. Energy 100%, hunger 48%.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Verity Bram came to blows with Winifred Rooke near the tavern's back room, to their face” (about Verity)
+[D23 07h] > go post
+    you make your way to the Post Office.
+[D23 07h] > search
+    you poke around and find nothing of note.
+[D23 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £62.5 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Jasper P. lent Alden C. £18.1 in a hard week.”
+[D23 12h] > go tavern
+    you make your way to the Tavern.
+[D23 12h] > eat
+    a hot meal (£1.5). Hunger 73%; £61.0 left.
+[D23 13h] > ask wren t. about case
+    Wren T. has nothing more for you — or knows nothing yet.
+[D23 13h] > go mill
+    you make your way to the Mill.
+[D23 14h] > ask edith about silas
+    Edith shrugs: nothing they care to say about Silas.
+[D23 14h] > go post
+    you make your way to the Post Office.
+[D23 14h] > search
+    you poke around and find nothing of note.
+[D23 15h] > search
+    you poke around and find nothing of note.
+    ! uneasy talk: There is worried talk about Horace: hard words thrown in public, and those who wish them well are uneasy.
+[D23 16h] > search
+    tucked away, you find it: “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.”
+    ! ✦ 'The Case That Haunts Me' — you gather what you can (three clues).
+    ! word about town: Rue is spoken of now as The Case That Haunts Me.
+    ! ★ ASPIRATION FULFILLED — you are The Case That Haunts Me. The valley will remember it.
+[D23 17h] > search
+    you poke around and find nothing of note.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D23 18h] > search
+    you poke around and find nothing of note.
+[D23 19h] > search
+    you poke around and find nothing of note.
+[D23 20h] > search
+    you poke around and find nothing of note.
+[D23 21h] > go tavern
+    you make your way to the Tavern.
+[D23 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the Post Office was WRECKED in the night — Cornelius is ruined for weeks. By whom, no one saw.
+[D24 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £59.5 left.
+[D24 07h] > ask winifred h. about cornelius
+    Winifred H. shrugs: nothing they care to say about Cornelius.
+[D24 08h] > go Office
+    you make your way to the Post Office.
+[D24 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £67.7 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Alden betrayed a secret Prudence had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Edith lent Nan £12.4 in a hard week.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D24 12h] > go tavern
+    you make your way to the Tavern.
+[D24 12h] > eat
+    a hot meal (£1.5). Hunger 78%; £66.2 left.
+[D24 13h] > go post
+    you make your way to the Post Office.
+[D24 13h] > search
+    you poke around and find nothing of note.
+[D24 14h] > search
+    you poke around and find nothing of note.
+[D24 15h] > search
+    you poke around and find nothing of note.
+[D24 16h] > search
+    you poke around and find nothing of note.
+[D24 17h] > search
+    you poke around and find nothing of note.
+[D24 18h] > search
+    you poke around and find nothing of note.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D24 19h] > search
+    you poke around and find nothing of note.
+    ! word about town: Winifred M. and Florence danced every dance at the dance; the town noted it.
+[D24 20h] > search
+    you poke around and find nothing of note.
+    ! uneasy talk: Horace has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D24 21h] > search
+    you poke around and find nothing of note.
+    ! word about town: Prudence and Ezra danced every dance at the dance; the town noted it.
+[D24 22h] > sleep
+    you sleep 9 hour(s) rough, at the Post Office. Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: the Mill was WRECKED in the night — Edith is ruined for weeks. By whom, no one saw.
+    ! You never helped Jasper H. It is remembered.
+    ! Word reaches you: someone tried to draw Horace out after dark, and Horace would not go. Your warning is holding.
+[D25 07h] > go tavern
+    you make your way to the Tavern.
+[D25 08h] > go Office
+    you make your way to the Post Office.
+[D25 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £74.4 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Hattie betrayed a secret Nan had confided.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D25 12h] > go tavern
+    you make your way to the Tavern.
+[D25 12h] > eat
+    a hot meal (£1.5). Hunger 48%; £72.9 left.
+[D25 13h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D25 13h] > defend cordelia
+    there's no talk against Cordelia that needs answering just now.
+[D25 13h] > give barnaby c. a ribbon
+    you give Barnaby C. a length of fine ribbon. Barnaby C. is touched, and thanks you kindly. (£68.9 left)
+[D25 13h] > treat jasper p.
+    you stand Jasper P. a drink; they warm to you. (£66.9 left)
+[D25 14h] > praise cordelia
+    you put in a good word for Cordelia where it will be heard. Their standing rises, and they know whom to thank.
+[D25 16h] > eat
+    a hot meal (£1.5). Hunger 85%; £65.4 left.
+[D25 16h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D25 16h] > console wren t.
+    you sit with Wren T. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D25 18h] > reconcile barnaby c. and alden
+    Barnaby C. and Alden bear each other no grudge to mend.
+[D25 18h] > give clara a ribbon
+    you give Clara a length of fine ribbon. Clara is touched, and thanks you kindly. (£61.4 left)
+[D25 19h] > treat amos f.
+    you stand Amos F. a drink; they warm to you. (£59.4 left)
+[D25 19h] > match barnaby c. and alden
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D25 19h] > chat cordelia about family
+    Cordelia speaks of their own: family — Cornelius.
+[D25 19h] > talk wren t.
+    you pass the time with Wren T.; nothing new surfaces.
+[D25 20h] > console ezra
+    you sit with Ezra and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! Word reaches you: someone tried to draw Horace out after dark, and Horace would not go. Your warning is holding.
+[D25 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 26%.
+    ! word about town: Barnaby Coombe's cottage was WRECKED in the night — Lottie V. is ruined for weeks. By whom, no one saw.
+    ! word about town: the Schoolhouse was WRECKED in the night — Alden is ruined for weeks. By whom, no one saw.
+    ! A letter comes for you, from Barnaby C. (letters)
+    ! Word reaches you: someone tried to draw Horace out after dark, and Horace would not go. Your warning is holding.
+[D26 07h] > eat
+    a hot meal (£1.5). Hunger 74%; £57.9 left.
+[D26 07h] > bonds
+    YOUR CIRCLE  (folk climb the ladder as trust & warmth grow)
+      A FRIEND — they'll pass you the time, and a kindness
+          Barnaby C.
+      AN ACQUAINTANCE — a face you know
+          Alden, Cordelia, Cornelius, Florence, Horace, Wren T.
+[D26 07h] > praise barnaby v.
+    you put in a good word for Barnaby V. where it will be heard. Their standing rises, and they know whom to thank.
+[D26 09h] > go Office
+    you make your way to the Post Office.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D26 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £62.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Thaddeus betrayed a secret Jasper H. had confided.”
+[D26 12h] > reconcile winifred h. and cornelius
+    Winifred H. and Cornelius bear each other no grudge to mend.
+[D26 12h] > match winifred h. and cornelius
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D26 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D26 12h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D26 12h] > praise winifred h.
+    you put in a good word for Winifred H. where it will be heard. Their standing rises, and they know whom to thank.
+[D26 14h] > chat winifred h. about family
+    Winifred H. speaks of their own: family — Thaddeus; partner — Amos F.; family — Ezra; family — Jasper F.; family — Alden F.
+[D26 15h] > go tavern
+    you make your way to the Tavern.
+[D26 15h] > console barnaby c.
+    you sit with Barnaby C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D26 17h] > eat
+    a hot meal (£1.5). Hunger 84%; £60.5 left.
+[D26 17h] > give hattie a ribbon
+    you give Hattie a length of fine ribbon. Hattie is touched, and thanks you kindly. (£56.5 left)
+[D26 18h] > treat barnaby c.
+    you stand Barnaby C. a drink; they are glad of your company. (£54.5 left)
+    ! ✦ 'The Heart of the Town' — you become someone's confidant.
+    ! ✦ Barnaby C. reckons you've the makings of it — 'The Heart of the Town'. Set your heart on it? (aspire matchmaker)
+    ! ♥ Barnaby C. is now a confidant — they tell you straight, and bring you what they hear.
+[D26 18h] > praise nan
+    you put in a good word for Nan where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D26 20h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D26 20h] > reconcile wren t. and barnaby c.
+    Wren T. and Barnaby C. bear each other no grudge to mend.
+[D26 20h] > console hattie c.
+    you sit with Hattie C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! It comes out in the telling: Horace kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+[D26 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 30%.
+    ! word about town: Lottie Vane has died in the night.
+    ! word about town:   Lottie Vane's estate (£11.8) passes to Barnaby C., Prudence, Barnaby V., Alden C., Elias, Hattie C.
+    ! word about town: Wren T. takes Barnaby V. in hand over Verity — bound over and watched. The menace is checked before it could come to its worst.
+    ! ♥ Barnaby C. sought you out to ask you along of an evening — glad of you. (bonds)
+[D27 07h] > eat
+    a hot meal (£1.5). Hunger 78%; £53.0 left.
+[D27 08h] > go Office
+    you make your way to the Post Office.
+[D27 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £61.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Alden C. £14.1 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Alden confronted Ezra over the talk going round — though the tale never came from them.”
+[D27 12h] > aspirations
+    TITLES EARNED: Master of the Trade, The Case That Haunts Me
+    
+    ASPIRATIONS  (✦ set your heart with 'aspire <name>')
+       A Roof of My Own  (0/3)  — Stop being a lodger; put down roots in the valley.
+          · take a cottage of your own
+          · make it snug — a fire, a garden
+          · own it outright, no rent again
+       Beloved of the Valley  (1/3)  — Become the soul the whole town is fond of.
+          ✔ make a true friend
+          · be counted a friend by three
+          · become the heart of the town
+       A Heart to Come Home To  (0/2)  — Find someone to share the hearth with.
+          · win someone's affection
+          · be betrothed
+       A Living off the Land  (0/4)  — Coax a living out of your own dirt.
+          · turn your first soil
+          · bring in a harvest
+          · set a table from your own larder
+          · keep a beast in the coop
+       A Practised Hand  (2/3)  — Grow skilled at the work of a life.
+          ✔ reach level 2 in a skill
+          · reach level 3 in three skills
+          ✔ master a skill (level 5)
+       The Full Cabinet  (0/5)  — Know the valley completely — every wild thing, fish, and relic.
+          · spot your first wild thing
+          · land a fish
+          · unearth a relic from the old ground
+          · forage a whole season through
+          · give a specimen to the town's cabinet
+       The Village Entertainer  (0/3)  — Take up a turn — the fiddle, a song, a tale — and move a room.
+          · grow skilled at a hobby (level 2)
+          · perform to a room
+          · become a known performer (level 4)
+       A Bond Beyond Words  (1/3)  — Gather the quiet companionships — a faithful beast, warm letters.
+          · take in an animal companion
+          · win its whole heart
+          ✔ become someone folk write to
+       Seen the Wider World  (0/3)  — There's a world beyond the valley — a market town, a fair, the sea. Go and see it, and carry the valley's trade to it.
+          · journey beyond the valley
+          · carry your wares to a wider market
+          · see all the neighbouring places
+       The One They Never Suspected  (0/3)  — There is a darker way to be remembered — or rather, not. Do a wrong the valley would damn, cool the talk to nothing, and stand a pillar all the while.
+          · do a wrong the valley would damn you for
+          · let the talk of it die back to nothing
+          · and stand respected all the while — the last soul they'd suspect
+       The Heart of the Town  (1/3)  — Be the one the valley confides in — and the one who brings hearts together.
+          ✔ become someone's confidant
+          · spark a courtship between two souls
+          · hold three confidants at once
+       A Life Worth Remembering  (1/3)  — Know who you are and why you came — and keep the moments that make a life more than the wrongs done in it.
+          · come to the valley with a past of your own
+          ✔ keep the memory book (record a moment)
+          · fill it with a life's moments
+       Keeper of the Valley's Memory  (0/3)  — Learn the old tales — and lay to rest the griefs beneath them.
+          · hear a legend of the valley
+          · come to know half its tales
+          · lay an old grief to rest
+       A Family Line  (0/3)  — Raise up children, and a name the valley will remember.
+          · welcome a child into your household
+          · raise them — teach, and play
+          · see a child come of age
+       A Home to Be Proud Of  (0/4)  — Make a place that is handsomely, unmistakably yours.
+          · set your first proper piece
+          · furnish a room all of a piece
+          · make the whole home handsome
+          · have friends round to see it
+       Pillar of the Community  (0/3)  — Leave the valley better than you found it — build, mend, endow.
+          · take up a town work
+          · see a civic project through
+          · finish three — reshape the town
+     ★ Master of the Trade  (3/3)  — Learn a craft until the work has no more to teach you.
+          ✔ take up a trade
+          ✔ be trusted at it
+          ✔ master it
+     ★ The Case That Haunts Me  (3/3)  — There is something wrong in the valley. See it through.
+          ✔ a case touches you
+          ✔ gather what you can (three clues)
+          ✔ see it through — name them, or stop it
+[D27 12h] > talk winifred h.
+    you pass the time with Winifred H.; nothing new surfaces.
+[D27 13h] > console cornelius
+    you sit with Cornelius and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D27 15h] > defend winifred h.
+    you stand up for Winifred H. and put the whisperers in their place. They won't forget who took their side.
+[D27 17h] > go square
+    you make your way to the Market Square.
+[D27 17h] > treat hattie
+    the standing of drinks is done at the Tavern.
+[D27 17h] > praise wren p.
+    you put in a good word for Wren P. where it will be heard. Their standing rises, and they know whom to thank.
+[D27 19h] > go tavern
+    you make your way to the Tavern.
+[D27 19h] > eat
+    a hot meal (£1.5). Hunger 81%; £59.7 left.
+[D27 20h] > console jasper p.
+    you sit with Jasper P. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D27 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 37%.
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Alden C. has broken: says Lottie V. has been moving against Alden, and that they had a hand in covering it.” (about Amos F.)
+[D28 07h] > eat
+    a hot meal (£1.5). Hunger 85%; £58.2 left.
+[D28 07h] > treat alden f.
+    you stand Alden F. a drink; they warm to you. (£56.2 left)
+[D28 07h] > praise jasper h.
+    you put in a good word for Jasper H. where it will be heard. Their standing rises, and they know whom to thank.
+[D28 09h] > go Office
+    you make your way to the Post Office.
+[D28 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £60.3 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Hattie £11 in a hard week.”
+      a letter crosses the counter: “A letter across the counter hints: Wren T. warned Alden of danger.”
+[D28 12h] > console winifred h.
+    you sit with Winifred H. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: Nan betrayed a secret Reuben had confided.
+[D28 14h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 14h] > give cornelius a ribbon
+    you give Cornelius a length of fine ribbon. Cornelius is touched, and thanks you kindly. (£56.3 left)
+[D28 14h] > treat winifred h.
+    the standing of drinks is done at the Tavern.
+[D28 14h] > reconcile winifred h. and cornelius
+    Winifred H. and Cornelius bear each other no grudge to mend.
+[D28 14h] > chat cornelius about family
+    Cornelius speaks of their own: partner — Verity; family — Cordelia; family — Lottie W.; family — Silas.
+    ! ♥ Cornelius is now a friend — they'll pass you the time, and a kindness.
+[D28 15h] > go store
+    you make your way to the General Store.
+[D28 15h] > memoir
+    THE MEMORY BOOK
+    
+      Day 1: The first green came back to the valley. It always surprises me.
+      Day 13: They began to call me Master of the Trade. I did not ask them to — which is how I know I earned it.
+      Day 15: High summer, and the whole valley out of doors. A good time to be among folk.
+      Day 15: The case that haunted me was seen through at last. I can look at the lanes again and see only lanes.
+      Day 23: They began to call me The Case That Haunts Me. I did not ask them to — which is how I know I earned it.
+[D28 15h] > defend thaddeus
+    there's no talk against Thaddeus that needs answering just now.
+[D28 15h] > give alden f. a ribbon
+    you give Alden F. a length of fine ribbon. Alden F. is touched, and thanks you kindly. (£52.3 left)
+[D28 16h] > match wren t. and nan
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D28 16h] > praise wren t.
+    you put in a good word for Wren T. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D28 18h] > chat jasper p. about work
+    Jasper P. is shopkeeper at the General Store, 08:00–18:00 most days.
+[D28 18h] > talk jasper h.
+    you pass the time with Jasper H.; nothing new surfaces.
+[D28 19h] > go tavern
+    you make your way to the Tavern.
+[D28 19h] > eat
+    a hot meal (£1.5). Hunger 87%; £50.8 left.
+[D28 19h] > give jasper p. a ribbon
+    you give Jasper P. a length of fine ribbon. Jasper P. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£46.8 left)
+[D28 20h] > reconcile wren t. and barnaby c.
+    Wren T. and Barnaby C. bear each other no grudge to mend.
+[D28 20h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D28 20h] > chat alden f. about past
+    Alden F. waves it away. “Old stories, for old friends.”
+[D28 20h] > talk lottie w.
+    you pass the time with Lottie W.; nothing new surfaces.
+[D28 21h] > match barnaby c. and cordelia
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D28 21h] > defend hattie
+    you stand up for Hattie and put the whisperers in their place. They won't forget who took their side.
+[D28 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 42%.
+    ! Rent day: £8 to the tavern keeper. £38.8 left.
+    ! Thaddeus asks a kindness: carry a parcel to Cornelius when you can. (deliver cornelius)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Jasper Fenwick came to blows with Winifred Rooke near the Tavern, to their face” (about Jasper F.)
+    ! word about town: Prudence, 65 now, has taken ill and keeps to bed.
+[D29 07h] > treat clara
+    you stand Clara a drink; they warm to you. (£36.8 left)
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D29 07h] > praise elias
+    you put in a good word for Elias where it will be heard. Their standing rises, and they know whom to thank.
+[D29 09h] > go Office
+    you make your way to the Post Office.
+[D29 09h] > work
+    you work the post clerk's shift (3h) and earn £6.1. £42.9 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Winifred M. lent Jasper H. £8.1 in a hard week.”
+[D29 12h] > go tavern
+    you make your way to the Tavern.
+[D29 13h] > eat
+    a hot meal (£1.5). Hunger 66%; £41.4 left.
+[D29 13h] > projects
+    CIVIC PROJECTS  (lead a work with 'contribute <name>')
+     · The Village Green  [··········] 0/12
+          Turf and plant the bare square into a green folk will gather on.
+     · Mend the Old Bridge  [··········] 0/16
+          Rebuild the crossing to the far ground — the mill, the crossroads.
+     · Endow the Cabinet  [··········] 0/5
+          Give the town a real cabinet — specimens under glass for all.
+     · Revive the Lost Revel  [··········] 0/6
+          Cater a forgotten feast-day back to life from your own larder.
+     · The Neighbours' Watch  [··········] 0/18
+          Rally the town to look out for one another after dark.
+[D29 13h] > treat barnaby c.
+    you stand Barnaby C. a drink; they are glad of your company. (£39.4 left)
+[D29 14h] > match barnaby c. and thaddeus
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D29 14h] > chat florence about work
+    Florence is convalescent — the days keep themselves.
+[D29 14h] > talk cordelia
+    you pass the time with Cordelia; nothing new surfaces.
+[D29 15h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D29 15h] > defend barnaby c.
+    you stand up for Barnaby C. and put the whisperers in their place. They won't forget who took their side.
+    ! ♥ Barnaby C. is now a bosom friend — they'll vouch for you, and warn you of harm.
+[D29 17h] > give cordelia a ribbon
+    you give Cordelia a length of fine ribbon. Cordelia is touched, and thanks you kindly. (£35.4 left)
+[D29 17h] > treat ezra
+    you stand Ezra a drink; they warm to you. (£33.4 left)
+[D29 17h] > praise wren p.
+    you put in a good word for Wren P. where it will be heard. Their standing rises, and they know whom to thank.
+[D29 19h] > chat barnaby c. about life
+    Barnaby C. talks easily of themselves: Barnaby Coombe, 34, old family; by nature diligent, honest; keeps with the Market. What they want, if you ask: to make a name at their craft.
+[D29 20h] > talk jasper c.
+    you pass the time with Jasper C.; nothing new surfaces.
+[D29 20h] > eat
+    a hot meal (£1.5). Hunger 86%; £31.9 left.
+    ! word about town: Winifred H. betrayed a secret Amos F. had confided.
+[D29 21h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D29 21h] > give barnaby c. a ribbon
+    you give Barnaby C. a length of fine ribbon. Barnaby C. is touched, and thanks you kindly. (£27.9 left)
+[D29 21h] > treat edith
+    you stand Edith a drink; they warm to you. (£25.9 left)
+[D29 21h] > praise hattie
+    you put in a good word for Hattie where it will be heard. Their standing rises, and they know whom to thank.
+[D29 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 44%.
+    ! Prudence asks a kindness: carry a parcel to Ezra when you can. (deliver ezra)
+[D30 07h] > talk alden c.
+    you pass the time with Alden C.; nothing new surfaces.
+[D30 08h] > go Office
+    you make your way to the Post Office.
+[D30 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £34.1 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Wren T. warned Cornelius of danger.”
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D30 12h] > go tavern
+    you make your way to the Tavern.
+[D30 13h] > eat
+    a hot meal (£1.5). Hunger 71%; £32.6 left.
+[D30 13h] > hobbies
+    HOBBIES  (practise, then 'perform' to a room)
+      the fiddle    ▰▱▱▱▱ lvl 1  0/6 to next  — shines at dance
+      singing       ▰▱▱▱▱ lvl 1  0/6 to next  — shines at choir
+      tale-telling  ▰▱▱▱▱ lvl 1  0/6 to next  — shines at club
+      whittling     ▰▱▱▱▱ lvl 1  0/6 to next  — shines at market
+[D30 13h] > go square
+    you make your way to the Market Square.
+[D30 13h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D30 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D30 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D30 18h] > treat wren t.
+    the standing of drinks is done at the Tavern.
+[D30 18h] > praise amos s.
+    you put in a good word for Amos S. where it will be heard. Their standing rises, and they know whom to thank.
+[D30 20h] > chat elias about work
+    Elias is child — the days keep themselves.
+[D30 21h] > talk florence s.
+    you pass the time with Florence S.; nothing new surfaces.
+[D30 21h] > go tavern
+    you make your way to the Tavern.
+[D30 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Barnaby C. takes you aside — they trust you, and they're uneasy: “Jasper Pike has a secret: a private shame near the Market Square, Monday night” (about Jasper P.)
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D31 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £31.1 left.
+[D31 07h] > treat jasper c.
+    you stand Jasper C. a drink; they warm to you. (£29.1 left)
+[D31 07h] > praise nan
+    you put in a good word for Nan where it will be heard. Their standing rises, and they know whom to thank.
+[D31 09h] > go Office
+    you make your way to the Post Office.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D31 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £33.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Lottie W. £13.4 in a hard week.”
+[D31 12h] > go tavern
+    you make your way to the Tavern.
+[D31 12h] > eat
+    a hot meal (£1.5). Hunger 78%; £31.7 left.
+[D31 13h] > give jasper f. a ribbon
+    you give Jasper F. a length of fine ribbon. Jasper F. thanks you politely; it is not quite to their taste. You sense a silver trinket would sit better with them. (£27.7 left)
+[D31 13h] > treat amos f.
+    you stand Amos F. a drink; they warm to you. (£25.7 left)
+[D31 13h] > praise jasper p.
+    you put in a good word for Jasper P. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: Cornelius betrayed a secret Barnaby C. had confided.
+[D31 15h] > chat barnaby c. about past
+    Barnaby C. tells it slowly: “Barnaby C. lent Lottie W. £13.4 in a hard week.”
+[D31 16h] > family
+    YOUR HOUSEHOLD
+      no spouse yet (court / propose)
+      no children yet — you'd want a spouse to raise a child with, first.
+[D31 16h] > console barnaby c.
+    you sit with Barnaby C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D31 18h] > defend silas
+    you stand up for Silas and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D31 20h] > give alden f. a ribbon
+    you give Alden F. a length of fine ribbon. Alden F. is touched, and thanks you kindly. (£21.7 left)
+    ! word about town: Cornelius Wick was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+[D31 20h] > treat wren t.
+    you stand Wren T. a drink; they warm to you. (£19.7 left)
+[D31 20h] > praise barnaby c.
+    you put in a good word for Barnaby C. where it will be heard. Their standing rises, and they know whom to thank.
+[D31 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 4%.
+      you wake hungry — best eat before the day runs you down.
+[D32 07h] > eat
+    a hot meal (£1.5). Hunger 52%; £18.2 left.
+[D32 08h] > go Office
+    you make your way to the Post Office.
+[D32 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £26.4 in your pocket.
+[D32 12h] > go tavern
+    you make your way to the Tavern.
+[D32 13h] > eat
+    a hot meal (£1.5). Hunger 81%; £24.9 left.
+    ! word about town: Cordelia betrayed a secret Barnaby V. had confided.
+[D32 13h] > praise reuben
+    you put in a good word for Reuben where it will be heard. Their standing rises, and they know whom to thank.
+[D32 15h] > chat wren p. about family
+    Wren P. speaks of their own: family — Jasper P.
+[D32 16h] > talk alden
+    you pass the time with Alden; nothing new surfaces.
+[D32 16h] > console wren p.
+    you sit with Wren P. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! uneasy talk: There is worried talk about Horace: hard words thrown in public, and those who wish them well are uneasy.
+[D32 18h] > defend barnaby v.
+    you stand up for Barnaby V. and put the whisperers in their place. They won't forget who took their side.
+[D32 20h] > give clara a ribbon
+    you give Clara a length of fine ribbon. Clara is touched, and thanks you kindly. (£20.9 left)
+[D32 20h] > treat jasper p.
+    you stand Jasper P. a drink; they are glad of your company. (£18.9 left)
+    ! ✦ 'Beloved of the Valley' — you be counted a friend by three.
+    ! ♥ Jasper P. is now a friend — they'll pass you the time, and a kindness.
+[D32 21h] > reconcile wren t. and winifred h.
+    Wren T. and Winifred H. bear each other no grudge to mend.
+[D32 21h] > chat wren p. about family
+    Wren P. speaks of their own: family — Jasper P.
+[D32 21h] > talk reuben
+    you pass the time with Reuben; nothing new surfaces.
+[D32 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 11%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Barnaby V. will not forgive Cordelia — and has begun to talk.
+    ! A letter comes for you, from Barnaby C. (letters)
+    ! You never helped Thaddeus. It is remembered.
+    ! Barnaby C. asks a kindness: carry a parcel to Horace when you can. (deliver horace)
+    ! word about town: Cornelius was glimpsed near the millpond after dark, where they had no business.
+    ! uneasy talk: Horace has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+[D33 07h] > eat
+    a hot meal (£1.5). Hunger 59%; £17.4 left.
+[D33 07h] > give florence s. a ribbon
+    you give Florence S. a length of fine ribbon. Florence S. is touched, and thanks you kindly. (£13.4 left)
+[D33 08h] > go Office
+    you make your way to the Post Office.
+[D33 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £21.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Amos S. lent Winifred H. £18.3 in a hard week.”
+[D33 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D33 12h] > talk winifred h.
+    you pass the time with Winifred H.; nothing new surfaces.
+[D33 13h] > go tavern
+    you make your way to the Tavern.
+[D33 13h] > eat
+    a hot meal (£1.5). Hunger 85%; £20.1 left.
+[D33 13h] > give barnaby c. a ribbon
+    you give Barnaby C. a length of fine ribbon. Barnaby C. is touched, and thanks you kindly. (£16.1 left)
+[D33 14h] > reconcile barnaby c. and cordelia
+    Barnaby C. and Cordelia bear each other no grudge to mend.
+[D33 14h] > match barnaby c. and cordelia
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D33 14h] > chat ezra about past
+    Ezra waves it away. “Old stories, for old friends.”
+[D33 14h] > talk jasper h.
+    you pass the time with Jasper H.; nothing new surfaces.
+    ! word about town: Cordelia betrayed a secret Winifred M. had confided.
+[D33 15h] > console thaddeus
+    you sit with Thaddeus and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D33 17h] > defend ezra
+    you stand up for Ezra and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D33 19h] > give alden a ribbon
+    you give Alden a length of fine ribbon. Alden is touched, and thanks you kindly. (£12.1 left)
+[D33 19h] > treat thaddeus
+    you stand Thaddeus a drink; they warm to you. (£10.1 left)
+[D33 20h] > praise amos f.
+    you put in a good word for Amos F. where it will be heard. Their standing rises, and they know whom to thank.
+[D33 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 17%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Humiliation sits ill with Alden; their eye keeps drifting to the Smithy.
+    ! ♥ Barnaby C. sought you out to ask you along of an evening — glad of you. (bonds)
+    ! You never helped Prudence. It is remembered.
+    ! Word reaches you: someone tried to draw Horace out after dark, and Horace would not go. Your warning is holding.
+[D34 07h] > eat
+    a hot meal (£1.5). Hunger 65%; £8.6 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D34 07h] > console ezra
+    you sit with Ezra and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! ✦ 'Beloved of the Valley' — you become the heart of the town.
+    ! word about town: Rue is spoken of now as Beloved of the Valley.
+    ! ★ ASPIRATION FULFILLED — you are Beloved of the Valley. The valley will remember it.
+[D34 09h] > go Office
+    you make your way to the Post Office.
+[D34 09h] > work
+    you work the post clerk's shift (3h) and earn £6.1. £14.7 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Verity betrayed a secret Silas had confided.”
+      among the post, it is THERE: “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+    ! word about town: Winifred H. betrayed a secret Jasper F. had confided.
+[D34 12h] > treasures
+    What you treasure:
+      ♥ a whittled figure from Barnaby C.
+[D34 12h] > praise winifred h.
+    you put in a good word for Winifred H. where it will be heard. Their standing rises, and they know whom to thank.
+    ! ♥ Winifred H. is now a friend — they'll pass you the time, and a kindness.
+[D34 14h] > go tavern
+    you make your way to the Tavern.
+[D34 15h] > eat
+    a hot meal (£1.5). Hunger 83%; £13.2 left.
+[D34 15h] > console hattie c.
+    you sit with Hattie C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D34 17h] > defend hattie
+    you stand up for Hattie and put the whisperers in their place. They won't forget who took their side.
+[D34 19h] > give florence a ribbon
+    you give Florence a length of fine ribbon. Florence's face lights up — it is just the thing. They will keep it. (£9.2 left)
+[D34 20h] > treat cornelius
+    you stand Cornelius a drink; they are glad of your company. (£7.2 left)
+[D34 20h] > praise elias
+    you put in a good word for Elias where it will be heard. Their standing rises, and they know whom to thank.
+    ! Word reaches you: someone tried to draw Horace out after dark, and Horace would not go. Your warning is holding.
+    ! word about town: the Smithy was WRECKED in the night — sprung joints, fouled works. Clara is ruined for weeks. By whom, no one saw.
+[D34 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 21%.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+    ! Cornelius takes you aside — they trust you, and they're uneasy: “Horace Bram came to blows with Cornelius Wick near the millpond, by an unsigned note” (about Horace)
+    ! Word reaches you: someone tried to draw Horace out after dark, and Horace would not go. Your warning is holding.
+[D35 07h] > eat
+    a hot meal (£1.5). Hunger 69%; £5.7 left.
+[D35 07h] > console elias
+    you sit with Elias and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D35 09h] > go Office
+    you make your way to the Post Office.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D35 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £9.8 in your pocket.
+[D35 12h] > treat winifred h.
+    the standing of drinks is done at the Tavern.
+[D35 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D35 12h] > chat winifred h. about life
+    Winifred H. talks easily of themselves: Winifred Harrow, 27, newcomer; by nature gossipy, honest; keeps with the Watch. What they want, if you ask: to be loved by the whole valley.
+[D35 12h] > talk winifred h.
+    you pass the time with Winifred H.; nothing new surfaces.
+    ! word about town: Barnaby C. betrayed a secret Alden C. had confided.
+[D35 13h] > console winifred h.
+    you sit with Winifred H. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D35 15h] > go tavern
+    you make your way to the Tavern.
+[D35 15h] > eat
+    a hot meal (£1.5). Hunger 86%; £8.3 left.
+[D35 16h] > treat barnaby c.
+    you stand Barnaby C. a drink; they are glad of your company. (£6.3 left)
+[D35 16h] > praise cornelius
+    you put in a good word for Cornelius where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D35 18h] > catalogue
+    THE CATALOGUE  (0/32 known)
+      season now: autumn
+      WILD THINGS (forage):
+        spring  (0/4): —
+        summer  (0/4): —
+        autumn  (0/4): —
+        winter  (0/4): —
+      FISH (0/8): —
+      RELICS (0/8): —
+[D35 18h] > talk verity
+    you pass the time with Verity; nothing new surfaces.
+[D35 19h] > reconcile wren t. and nan
+    Wren T. and Nan bear each other no grudge to mend.
+[D35 19h] > defend barnaby c.
+    you stand up for Barnaby C. and put the whisperers in their place. They won't forget who took their side.
+[D35 21h] > give jasper h. a ribbon
+    you give Jasper H. a length of fine ribbon. Jasper H.'s face lights up — it is just the thing. They will keep it. (£2.3 left)
+[D35 21h] > treat lottie w.
+    you stand Lottie W. a drink; they warm to you. (£0.3 left)
+[D35 21h] > praise jasper h.
+    you put in a good word for Jasper H. where it will be heard. Their standing rises, and they know whom to thank.
+    ! It comes out in the telling: Horace kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+[D35 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 24%.
+    ! word about town: Wren T. takes Horace in hand over Cornelius — bound over and watched. The menace is checked before it could come to its worst.
+    ! ♥ Barnaby C. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+    ! word about town: Rue cannot make the rent; the room at the Tavern is let to another.
+    ! You cannot make the rent (£8 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+    ! Winifred H. takes you aside — they trust you, and they're uneasy: “Clara Thorn came to blows with Cornelius Wick near the millpond, by an unsigned note” (about Clara)
+    ! Wren T. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D36 07h] > eat
+    a hot meal (£1.5). Hunger 72%; £3.8 left.
+[D36 08h] > go Office
+    you make your way to the Post Office.
+[D36 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £12.0 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Winifred H. betrayed a secret Jasper F. had confided.”
+[D36 12h] > give cornelius a ribbon
+    you give Cornelius a length of fine ribbon. Cornelius is touched, and thanks you kindly. (£8.0 left)
+[D36 13h] > treat winifred h.
+    the standing of drinks is done at the Tavern.
+[D36 13h] > praise cornelius
+    you put in a good word for Cornelius where it will be heard. Their standing rises, and they know whom to thank.
+[D36 15h] > chat winifred h. about work
+    Winifred H. is postman at the Post Office, 07:00–15:00 most days.
+[D36 15h] > go square
+    you make your way to the Market Square.
+[D36 15h] > console jasper c.
+    you sit with Jasper C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: Cordelia betrayed a secret Winifred M. had confided.
+[D36 17h] > go tavern
+    you make your way to the Tavern.
+[D36 18h] > eat
+    a hot meal (£1.5). Hunger 81%; £6.5 left.
+[D36 18h] > match winifred h. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D36 18h] > praise clara
+    you put in a good word for Clara where it will be heard. Their standing rises, and they know whom to thank.
+[D36 20h] > chat cordelia about friends
+    Cordelia counts as friends: Winifred H., Reuben, Horace, Prudence, Alden, Amos F., Verity, Amos S., Susannah, Winifred R., Lottie T., Winifred M., Lottie V., Jasper H., Ezra, Jasper F., Lottie W., Jasper C., Alden C., Elias, Silas, Alden F., Hattie, Hattie C., Florence S.
+    ! ♥ Cordelia is now a friend — they'll pass you the time, and a kindness.
+[D36 21h] > talk florence
+    you pass the time with Florence; nothing new surfaces.
+[D36 21h] > folklore
+    THE VALLEY'S LEGENDS  (0/6 known)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+       · (a tale you've not yet heard)
+[D36 21h] > defend barnaby c.
+    you stand up for Barnaby C. and put the whisperers in their place. They won't forget who took their side.
+[D36 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 30%.
+    ! word about town: Winifred M. will not forgive Cordelia — and has begun to talk.
+    ! You never helped Barnaby C. It is remembered.
+    ! Alden F. asks a kindness: carry a parcel to Clara when you can. (deliver clara)
+[D37 07h] > eat
+    a hot meal (£1.5). Hunger 78%; £5.0 left.
+[D37 08h] > go Office
+    you make your way to the Post Office.
+[D37 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £13.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Hattie C. £19 in a hard week.”
+[D37 12h] > talk cornelius
+    you pass the time with Cornelius; nothing new surfaces.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D37 12h] > console winifred h.
+    you sit with Winifred H. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! ♥ Winifred H. is now a confidant — they tell you straight, and bring you what they hear.
+[D37 14h] > defend cornelius
+    you stand up for Cornelius and put the whisperers in their place. They won't forget who took their side.
+    ! ✦ 'The Heart of the Town' — you hold three confidants at once.
+    ! ♥ Cornelius is now a confidant — they tell you straight, and bring you what they hear.
+[D37 16h] > go church
+    you make your way to the Church.
+[D37 17h] > treat wren p.
+    the standing of drinks is done at the Tavern.
+[D37 17h] > praise winifred h.
+    you put in a good word for Winifred H. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D37 19h] > go tavern
+    you make your way to the Tavern.
+[D37 19h] > eat
+    a hot meal (£1.5). Hunger 80%; £11.7 left.
+[D37 20h] > console hattie c.
+    you sit with Hattie C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: Cordelia betrayed a secret Thaddeus had confided.
+[D37 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 36%.
+    ! word about town: Winifred M. will not forgive Cordelia — and has begun to talk.
+    ! ♥ Barnaby C. drew you aside and told you something they'd tell few — they trust you with it. (bonds)
+[D38 07h] > eat
+    a hot meal (£1.5). Hunger 84%; £10.2 left.
+[D38 07h] > treat thaddeus
+    you stand Thaddeus a drink; they warm to you. (£8.2 left)
+[D38 08h] > go Office
+    you make your way to the Post Office.
+[D38 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £16.4 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Alden confronted Clara over the talk going round — though the tale never came from them.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D38 12h] > pay rent
+    you settle the last of it — £8. Your room is yours again.
+[D38 12h] > console winifred h.
+    you sit with Winifred H. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D38 14h] > defend cornelius
+    you stand up for Cornelius and put the whisperers in their place. They won't forget who took their side.
+[D38 16h] > casebook
+    CASEBOOK
+    ★ THE CASE:
+        “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.” (per Winifred H.)
+        “The store ledger shows Cornelius bought a vial of laudanum shortly before.” (per Nan)
+        “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.” (per Winifred H.)
+        “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.” (per Winifred H.)
+    — Horace Bram:
+        “Horace Bram came to blows with Cornelius Wick near the millpond, by an unsigned note” (per Cornelius) [night of day 34]
+        “Horace Bram was seen loitering near Cornelius Wick near the Post Office, again” (witnessed) [morning of day 6]
+    — Amos Fenwick:
+        “Alden C. has broken: says Lottie V. has been moving against Alden, and that they had a hand in covering it.” (per Barnaby C.) [night of day 17]
+        “A letter across the counter hints: Thaddeus lent Amos F. £12.9 in a hard week.” (witnessed) [midday of day 6]
+        “A letter across the counter hints: Amos F. and Clara once courted; it ended badly.” (witnessed) [morning of day 12]
+    — Winifred Rooke:
+        “Winifred Rooke came to blows with Cornelius Wick near Horace Bram's cottage, by an unsigned note” (per Barnaby C.) [night of day 16]
+        “A letter across the counter hints: Thaddeus lent Winifred R. £15.2 in a hard week.” (witnessed) [morning of day 10]
+    — Rue Vessel:
+        “Rue Vessel came to blows with Alden Dell near the churchyard, by an unsigned note” (per Winifred H.) [night of day 14]
+    — Alden Dell:
+        “Alden Dell came to blows with a private shame near the churchyard, once” (per Jasper C.) [morning of day 3]
+        “A letter across the counter hints: Alden confronted Ezra over the talk going round — though the tale never came from them.” (witnessed) [morning of day 27]
+        “A letter across the counter hints: Alden confronted Clara over the talk going round — though the tale never came from them.” (witnessed) [morning of day 38]
+    — Jasper Fenwick:
+        “Jasper Fenwick came to blows with Winifred Rooke near the Tavern, on market day” (per Barnaby C.) [midday of day 19]
+        “A letter across the counter hints: Winifred H. betrayed a secret Jasper F. had confided.” (witnessed) [midday of day 36]
+    — Clara Thorn:
+        “Clara Thorn came to blows with Cornelius Wick near the millpond, by an unsigned note” (per Winifred H.) [night of day 33]
+    — Jasper Yarrow:
+        “Jasper Yarrow came to blows with Alden Dell near the churchyard, late one evening” (per Cornelius) [morning of day 1]
+    — Verity Bram:
+        “Verity Bram was heard threatening Winifred Rooke near the tavern's back room, to their face” (per Barnaby C.) [midday of day 14]
+        “Verity Bram has a secret: a private shame near the Tavern, once” (per Barnaby C.) [evening of day 2]
+        “A letter across the counter hints: Jasper P. lent Verity £14.2 in a hard week.” (witnessed) [morning of day 3]
+        “A letter across the counter hints: Lottie W. betrayed a secret Verity had confided.” (witnessed) [morning of day 5]
+    — Lottie Vane:
+        “Lottie Vane was heard threatening Barnaby V. near the mill, late one evening” (per Alden) [morning of day 7]
+        “A letter across the counter hints: Cordelia lent Lottie V. £13.9 in a hard week.” (witnessed) [midday of day 2]
+        “A letter across the counter hints: Elias betrayed a secret Lottie V. had confided.” (witnessed) [morning of day 5]
+        “A letter across the counter hints: Bad blood hardens: Lottie V. and Alden are enemies now.” (witnessed) [midday of day 11]
+    — Alden Coombe:
+        “Alden Coombe has a secret: a private shame near Barnaby Coombe's cottage, Sunday night” (per Barnaby C.) [morning of day 6]
+        “Alden Coombe has a secret: a private shame near the Tavern, once” (per Barnaby C.) [midday of day 5]
+        “A letter across the counter hints: Reuben lent Alden C. £16 in a hard week.” (witnessed) [morning of day 6]
+        “A letter across the counter hints: Lottie V. betrayed a secret Alden C. had confided.” (witnessed) [morning of day 10]
+        “A letter across the counter hints: Barnaby C. betrayed a secret Alden C. had confided.” (witnessed) [morning of day 19]
+        “A letter across the counter hints: Jasper P. lent Alden C. £18.1 in a hard week.” (witnessed) [midday of day 23]
+        “A letter across the counter hints: Barnaby C. lent Alden C. £14.1 in a hard week.” (witnessed) [morning of day 27]
+        ✗ CONTRADICTION: “A letter across the counter hints: Reuben lent Alden C. £16 in a hard week.” vs “Alden Coombe has a secret: a private shame near Barnaby Coombe's cottage, Sunday night”
+    — Jasper Pike:
+        “Jasper Pike has a secret: a private shame near the Market Square, Monday night” (per Barnaby C.) [midday of day 1]
+    — (unclear):
+        “the Mill was wrecked in the night — by someone.” (witnessed) [night of day 20]
+        “the Post Office was wrecked in the night — by someone.” (witnessed) [night of day 23]
+        “the Mill was wrecked in the night — by someone.” (witnessed) [night of day 24]
+        “Alden Dell's cottage was entered in the night — a shutter forced; a silver trinket is gone.” (witnessed) [night of day 24]
+        “Barnaby Coombe's cottage was wrecked in the night — by someone.” (witnessed) [night of day 25]
+        “the Schoolhouse was wrecked in the night — by someone.” (witnessed) [night of day 25]
+        “the Smithy was wrecked in the night — by someone.” (witnessed) [evening of day 34]
+    — Cornelius Wick:
+        “Cornelius Wick quarrelled with Horace Bram near Tavern, Thu day” (witnessed) [midday of day 32]
+        “Cornelius Wick was heard threatening Barnaby V. near the tavern's back room, late one evening” (witnessed) [morning of day 13]
+        “Cornelius Wick quarrelled with Lottie Thorn near Tavern, at first light” (per Barnaby C.) [evening of day 6]
+        “Cornelius Wick was seen talking with Horace Bram near the mill, Tue evening” (per Barnaby C.) [evening of day 9]
+        “A letter across the counter hints: Cornelius and Lottie T. once courted; it ended badly.” (witnessed) [morning of day 1]
+        “A letter across the counter hints: Bad blood hardens: Cornelius and Horace are enemies now.” (witnessed) [morning of day 8]
+    — Winifred Harrow:
+        “Winifred Harrow was seen loitering near Amos Fenwick near the mill, again” (witnessed) [morning of day 34]
+        “A letter across the counter hints: Winifred H. owes Wren P. a debt of £21.” (witnessed) [morning of day 1]
+        “A letter across the counter hints: Amos S. lent Winifred H. £18.3 in a hard week.” (witnessed) [morning of day 33]
+    — Elias Coombe:
+        “Elias Coombe was seen loitering near Alden Dell near the Tavern, again” (witnessed) [morning of day 29]
+    — Silas Wick:
+        “Silas Wick was seen talking with a private shame near the Market Square, Monday night” (per Barnaby C.) [evening of day 8]
+        “A letter across the counter hints: Cornelius betrayed a secret Silas had confided.” (witnessed) [morning of day 13]
+        “A letter across the counter hints: Verity betrayed a secret Silas had confided.” (witnessed) [morning of day 34]
+    — Reuben Coombe:
+        “A letter across the counter hints: Reuben and Edith have feuded for years.” (witnessed) [midday of day 1]
+        “A letter across the counter hints: Edith betrayed a secret Reuben had confided.” (witnessed) [midday of day 13]
+    — Cordelia Wick:
+        “A letter across the counter hints: Cordelia owes Winifred M. a debt of £20.” (witnessed) [morning of day 2]
+        “A letter across the counter hints: Cordelia has paid Winifred M. back the £20 owed — a weight off both their shoulders.” (witnessed) [morning of day 6]
+    — Nan Thorn:
+        “A letter across the counter hints: Jasper H. betrayed a secret Nan had confided.” (witnessed) [morning of day 3]
+        “A letter across the counter hints: Nan owes Thaddeus a debt of £45.” (witnessed) [morning of day 4]
+        “A letter across the counter hints: Wren P. lent Nan £12.9 in a hard week.” (witnessed) [midday of day 8]
+        “A letter across the counter hints: Nan has paid Thaddeus back the £45 owed — a weight off both their shoulders.” (witnessed) [morning of day 16]
+        “A letter across the counter hints: Nan and Thaddeus have a new child, Hattie. The valley wets the baby's head.” (witnessed) [midday of day 17]
+        “A letter across the counter hints: Jasper P. lent Nan £18.5 in a hard week.” (witnessed) [midday of day 20]
+        “A letter across the counter hints: Edith lent Nan £12.4 in a hard week.” (witnessed) [morning of day 24]
+        “A letter across the counter hints: Hattie betrayed a secret Nan had confided.” (witnessed) [morning of day 25]
+    — Ezra Fenwick:
+        “A letter across the counter hints: Wren P. lent Ezra £12 in a hard week.” (witnessed) [morning of day 4]
+        “A letter across the counter hints: Jasper F. betrayed a secret Ezra had confided.” (witnessed) [morning of day 13]
+    — Florence Bram:
+        “A letter across the counter hints: Thaddeus lent Florence £9.4 in a hard week.” (witnessed) [morning of day 5]
+        “A letter across the counter hints: Wren P. lent Florence £16.8 in a hard week.” (witnessed) [morning of day 11]
+        “A letter across the counter hints: Barnaby C. lent Florence £16.2 in a hard week.” (witnessed) [morning of day 19]
+    — Barnaby Coombe:
+        “A letter across the counter hints: Cornelius betrayed a secret Barnaby C. had confided.” (witnessed) [morning of day 9]
+        “A letter across the counter hints: Alden C. betrayed a secret Barnaby C. had confided.” (witnessed) [midday of day 16]
+    — Lottie Wick:
+        “A letter across the counter hints: Clara lent Lottie W. £12.1 in a hard week.” (witnessed) [morning of day 12]
+        “A letter across the counter hints: Edith lent Lottie W. £8.8 in a hard week.” (witnessed) [morning of day 17]
+        “A letter across the counter hints: Barnaby C. lent Lottie W. £13.4 in a hard week.” (witnessed) [morning of day 31]
+    — Jasper Harrow:
+        “A letter across the counter hints: Nan betrayed a secret Jasper H. had confided.” (witnessed) [midday of day 14]
+        “A letter across the counter hints: Thaddeus betrayed a secret Jasper H. had confided.” (witnessed) [morning of day 26]
+        “A letter across the counter hints: Winifred M. lent Jasper H. £8.1 in a hard week.” (witnessed) [morning of day 29]
+    — Barnaby Vane:
+        “A letter across the counter hints: Barnaby V. confronted Alden over the talk going round.” (witnessed) [morning of day 18]
+        “A letter across the counter hints: Barnaby V. and Winifred M. have started courting.” (witnessed) [morning of day 22]
+    — Winifred Marsh:
+        “A letter across the counter hints: Winifred M. confronted Florence over the talk going round.” (witnessed) [morning of day 19]
+    — Prudence Vane:
+        “A letter across the counter hints: Alden betrayed a secret Prudence had confided.” (witnessed) [morning of day 24]
+    — Hattie Harrow:
+        “A letter across the counter hints: Barnaby C. lent Hattie £11 in a hard week.” (witnessed) [morning of day 28]
+    — Wren Thorn:
+        “A letter across the counter hints: Wren T. warned Alden of danger.” (witnessed) [midday of day 28]
+        “A letter across the counter hints: Wren T. warned Cornelius of danger.” (witnessed) [morning of day 30]
+    — Hattie Coombe:
+        “A letter across the counter hints: Barnaby C. lent Hattie C. £19 in a hard week.” (witnessed) [midday of day 37]
+[D38 16h] > go square
+    you make your way to the Market Square.
+[D38 16h] > praise silas
+    you put in a good word for Silas where it will be heard. Their standing rises, and they know whom to thank.
+[D38 18h] > chat hattie c. about work
+    Hattie C. is child — the days keep themselves.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+[D38 19h] > go tavern
+    you make your way to the Tavern.
+[D38 19h] > eat
+    a hot meal (£1.5). Hunger 85%; £6.9 left.
+    ! word about town: Elias and Silas danced every dance at the dance; the town noted it.
+    ! word about town: Alden and Elias danced every dance at the dance; the town noted it.
+[D38 20h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D38 20h] > give hattie a ribbon
+    you give Hattie a length of fine ribbon. Hattie is touched, and thanks you kindly. (£2.9 left)
+[D38 20h] > reconcile wren t. and barnaby c.
+    Wren T. and Barnaby C. bear each other no grudge to mend.
+[D38 20h] > praise florence
+    you put in a good word for Florence where it will be heard. Their standing rises, and they know whom to thank.
+[D38 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 40%.
+    ! word about town: Wren T. takes Edith in hand over Winifred M. — bound over and watched. The menace is checked before it could come to its worst.
+    ! Jasper F. takes you aside: a hard week — could you lend £4.5? (lend jasper f.)
+[D39 07h] > eat
+    a hot meal (£1.5). Hunger 88%; £1.4 left.
+[D39 08h] > go Office
+    you make your way to the Post Office.
+[D39 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £9.6 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Edith came to harm in the night — and Winifred M. had been circling them for weeks.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D39 12h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D39 12h] > treat cornelius
+    the standing of drinks is done at the Tavern.
+[D39 12h] > praise winifred h.
+    you put in a good word for Winifred H. where it will be heard. Their standing rises, and they know whom to thank.
+    ! ♥ Winifred H. is now a bosom friend — they'll vouch for you, and warn you of harm.
+[D39 14h] > match winifred h. and cornelius
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D39 14h] > talk winifred h.
+    you pass the time with Winifred H.; nothing new surfaces.
+[D39 15h] > console cornelius
+    you sit with Cornelius and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D39 17h] > go tavern
+    you make your way to the Tavern.
+[D39 17h] > reconcile barnaby c. and cornelius
+    Barnaby C. and Cornelius bear each other no grudge to mend.
+[D39 17h] > treat winifred h.
+    you stand Winifred H. a drink; they are glad of your company. (£7.6 left)
+[D39 17h] > board
+    THE BOARD
+      This case turns on: motive, means, opportunity.
+      One witness will not be enough. OPPORTUNITY needs CORROBORATION — a second, independent sighting — before it will hold.
+      Horace         motive ·   means ·   opportunity ✔
+      Clara          motive ·   means ·   opportunity ✔
+      Cornelius      motive ✔   means ·   opportunity ·
+[D39 17h] > chat cordelia about past
+    Cordelia tells it slowly: “Cordelia owes Winifred M. a debt of £20.”
+[D39 18h] > talk verity
+    you pass the time with Verity; nothing new surfaces.
+[D39 18h] > console cordelia
+    you sit with Cordelia and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D39 20h] > eat
+    a hot meal (£1.5). Hunger 85%; £6.1 left.
+[D39 21h] > match nan and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D39 21h] > treat reuben
+    you stand Reuben a drink; they warm to you. (£4.1 left)
+[D39 21h] > praise jasper c.
+    you put in a good word for Jasper C. where it will be heard. Their standing rises, and they know whom to thank.
+[D39 23h] > sleep
+    you sleep 8 hour(s) in your room at the Tavern. Energy 100%, hunger 44%.
+    ! word about town: Humiliation sits ill with Alden; their eye keeps drifting to the Draper's.
+    ! ♥ Barnaby C. has left a small something on your step — a token, no occasion but your friendship. (bonds)
+    ! word about town: Trouble does not sleep long in the valley: something new is moving under the surface.
+[D40 07h] > talk horace
+    you pass the time with Horace; nothing new surfaces.
+[D40 08h] > go Office
+    you make your way to the Post Office.
+[D40 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £12.3 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Alden confronted Hattie C. over the talk going round.”
+      a letter crosses the counter: “A letter across the counter hints: Alden confronted Jasper C. over the talk going round.”
+    ! word about town: The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+[D40 12h] > go tavern
+    you make your way to the Tavern.
+[D40 12h] > eat
+    a hot meal (£1.5). Hunger 72%; £10.8 left.
+[D40 13h] > go square
+    you make your way to the Market Square.
+[D40 13h] > compete
+    You take your turn at the harvest-home contest. No prize today, but the doing of it was its own reward — and folk saw you try.
+[D40 15h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 16h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 17h] > wait 1
+    you let 1 hour(s) pass among folk — a drink, the mood of the room lifts you.
+[D40 18h] > give ezra a ribbon
+    you give Ezra a length of fine ribbon. Ezra is touched, and thanks you kindly. (£6.8 left)
+[D40 18h] > go store
+    you make your way to the General Store.
+[D40 19h] > go tavern
+    you make your way to the Tavern.
+    ! word about town: Cards night at the Tavern — coin on the table and eyes across it.
+[D40 19h] > chat cordelia about work
+    Cordelia is tavern keeper at the Tavern, 11:00–23:00 most days.
+[D40 19h] > larder
+    Your holding (autumn):
+      larder: bare
+[D40 19h] > reconcile wren t. and barnaby c.
+    Wren T. and Barnaby C. bear each other no grudge to mend.
+[D40 19h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D40 19h] > give silas a ribbon
+    you give Silas a length of fine ribbon. Silas's face lights up — it is just the thing. They will keep it. (£2.8 left)
+[D40 20h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D40 20h] > praise wren p.
+    you put in a good word for Wren P. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: the Draper's was WRECKED in the night — sprung joints, fouled works. Wren P. is ruined for weeks. By whom, no one saw.
+[D40 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 1%.
+      you wake hungry — best eat before the day runs you down.
+    ! You never helped Alden F. It is remembered.
+    ! Wren T. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+[D41 07h] > eat
+    a hot meal (£1.5). Hunger 49%; £6.3 left.
+[D41 07h] > console elias
+    you sit with Elias and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D41 09h] > go Office
+    you make your way to the Post Office.
+[D41 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £10.4 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Lottie V. and Barnaby C. have a new child, Hattie C. The valley wets the baby's head.”
+      a letter crosses the counter: “A letter across the counter hints: Barnaby C. lent Hattie £22.1 in a hard week.”
+[D41 12h] > go tavern
+    you make your way to the Tavern.
+[D41 12h] > eat
+    a hot meal (£1.5). Hunger 79%; £8.9 left.
+[D41 12h] > chat elias about family
+    Elias speaks of their own: family — Lottie V.; family — Barnaby C.; family — Alden C.; family — Hattie C.
+[D41 13h] > reconcile barnaby c. and cordelia
+    Barnaby C. and Cordelia bear each other no grudge to mend.
+[D41 13h] > match barnaby c. and cordelia
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D41 13h] > defend winifred m.
+    you stand up for Winifred M. and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Cornelius betrayed a secret Lottie W. had confided.
+    ! word about town: Cornelius Wick was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+[D41 15h] > give cordelia a ribbon
+    you give Cordelia a length of fine ribbon. Cordelia is touched, and thanks you kindly. (£4.9 left)
+[D41 15h] > treat barnaby c.
+    you stand Barnaby C. a drink; they are glad of your company. (£2.9 left)
+[D41 16h] > praise thaddeus
+    you put in a good word for Thaddeus where it will be heard. Their standing rises, and they know whom to thank.
+    ! ♥ Thaddeus is now a friend — they'll pass you the time, and a kindness.
+[D41 18h] > chat clara about past
+    Clara waves it away. “Old stories, for old friends.”
+[D41 18h] > talk reuben
+    you pass the time with Reuben; nothing new surfaces.
+[D41 19h] > console winifred m.
+    you sit with Winifred M. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D41 21h] > rooms
+    you lodge at the Tavern — no rooms of your own yet.
+[D41 21h] > give jasper c. a ribbon
+    a decent a length of fine ribbon would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D41 21h] > treat silas
+    you stand Silas a drink; they warm to you. (£0.9 left)
+[D41 21h] > match winifred h. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D41 21h] > reconcile winifred h. and barnaby c.
+    Winifred H. and Barnaby C. bear each other no grudge to mend.
+[D41 21h] > talk silas
+    you pass the time with Silas; nothing new surfaces.
+[D41 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 6%.
+      you wake hungry — best eat before the day runs you down.
+    ! ♥ Barnaby C. drew you aside and told you something they'd tell few — they trust you with it. (bonds)
+[D42 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 24%.
+    ! uneasy talk: There is worried talk about Horace: hard words thrown in public, and those who wish them well are uneasy.
+[D42 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 42%.
+[D42 08h] > go Office
+    you make your way to the Post Office.
+[D42 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £9.1 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia betrayed a secret Barnaby C. had confided.”
+      among the post, it is THERE: “A letter in the post reveals Cornelius's reason to act to settle a feud with Horace that had festered for years.”
+      a letter crosses the counter: “A letter across the counter hints: Elias confronted Barnaby C. over the talk going round.”
+[D42 12h] > go tavern
+    you make your way to the Tavern.
+[D42 12h] > eat
+    a hot meal (£1.5). Hunger 72%; £7.6 left.
+[D42 13h] > pay rent
+    you owe nothing at present. Rent falls due weekly.
+[D42 13h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D42 13h] > give ezra a ribbon
+    you give Ezra a length of fine ribbon. Ezra is touched, and thanks you kindly. (£3.6 left)
+[D42 13h] > treat barnaby c.
+    you stand Barnaby C. a drink; they are glad of your company. (£1.6 left)
+[D42 14h] > reconcile barnaby c. and horace
+    Barnaby C. and Horace bear each other no grudge to mend.
+[D42 14h] > chat hattie about past
+    Hattie waves it away. “Old stories, for old friends.”
+[D42 14h] > talk hattie c.
+    you pass the time with Hattie C.; nothing new surfaces.
+[D42 15h] > console florence s.
+    you sit with Florence S. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: The choir gathers at the Church; voices carry out over the lane.
+[D42 17h] > defend lottie w.
+    you stand up for Lottie W. and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Edith betrayed a secret Jasper C. had confided.
+    ! word about town: Alden C. betrayed a secret Hattie C. had confided.
+[D42 19h] > give alden a ribbon
+    a decent a length of fine ribbon would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D42 19h] > furniture
+    PIECES TO BE HAD  (place <name>)
+      the hearth-room:
+          an oak settle  — rustic, £18
+          a braided hearth-rug  — rustic, £8
+          a wing-back armchair  — genteel, £24
+          a mantel clock  — genteel, £30
+      the bedchamber:
+          a good quilted bed  — rustic, £28
+          a linen press  — genteel, £20
+          a marble washstand  — genteel, £16
+      the kitchen:
+          a Welsh dresser  — rustic, £22
+          a rack of copper pans  — rustic, £10
+          a turned spice-rack  — genteel, £9
+      the parlour:
+          a cabinet of curios  — curio, £26
+          botanical prints  — genteel, £14
+          a ship in a bottle  — curio, £7
+          a little pianoforte  — genteel, £40
+[D42 19h] > praise cordelia
+    you put in a good word for Cordelia where it will be heard. Their standing rises, and they know whom to thank.
+    ! ♥ Cordelia is now a confidant — they tell you straight, and bring you what they hear.
+[D42 21h] > match nan and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D42 21h] > talk elias
+    you pass the time with Elias; nothing new surfaces.
+[D42 21h] > eat
+    a hot meal (£1.5). Hunger 87%; £0.1 left.
+[D42 22h] > sleep
+    you sleep 9 hour(s) in your room at the Tavern. Energy 100%, hunger 51%.
+    ! word about town: Wren T. takes Winifred M. in hand over Edith — bound over and watched. The menace is checked before it could come to its worst.
+    ! A letter comes for you, from Winifred H. (letters)
+    ! word about town: Rue cannot make the rent; the room at the Tavern is let to another.
+    ! You cannot make the rent (£8 owed). No room tonight — you sleep where you can, and folk notice who walks late. (pay what you can with 'pay rent'; 'labor' for day-work)
+    ! You never helped Jasper F. It is remembered.
+    ! Thaddeus takes you aside — they trust you, and they're uneasy: “Amos S. has broken: says Verity has been moving against Winifred R., and that they had a hand in covering it.” (about Alden C.)
+    ! uneasy talk: Horace has felt watched of late — something moved by their fence after dark, where nothing should. Their friends are afraid for them.
+    ! word about town: Jasper C. has come of age — a child of the valley no longer.
+    ! ♥ Jasper C. is now a friend — they'll pass you the time, and a kindness.
+[D43 07h] > give jasper c. a ribbon
+    a decent a length of fine ribbon would cost you £4 — you haven't got it. (or make one: craft/cook)
+    ! ✦ 'A Life Worth Remembering' — you fill it with a life's moments.
+[D43 07h] > reconcile jasper c. and silas
+    Jasper C. and Silas bear each other no grudge to mend.
+[D43 07h] > praise wren t.
+    you put in a good word for Wren T. where it will be heard. Their standing rises, and they know whom to thank.
+[D43 09h] > go Office
+    you make your way to the Post Office.
+[D43 09h] > work
+    you work the post clerk's shift (3h) and earn £6.1. £6.2 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Cordelia betrayed a secret Winifred M. had confided.”
+[D43 12h] > go tavern
+    you make your way to the Tavern.
+[D43 13h] > eat
+    a hot meal (£1.5). Hunger 76%; £4.7 left.
+[D43 13h] > match barnaby c. and alden
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D43 13h] > treat alden
+    you stand Alden a drink; they warm to you. (£2.7 left)
+[D43 13h] > praise florence
+    you put in a good word for Florence where it will be heard. Their standing rises, and they know whom to thank.
+[D43 15h] > chat barnaby c. about friends
+    Barnaby C. counts as friends: Wren T., Winifred H., Horace, Alden, Amos F., Verity, Cornelius, Susannah, Winifred R., Lottie T., Winifred M., Barnaby V., Florence, Jasper H., Ezra, Jasper F., Lottie W., Jasper C., Silas, Alden F., Hattie, Florence S.
+[D43 16h] > talk horace
+    you pass the time with Horace; nothing new surfaces.
+[D43 16h] > console cordelia
+    you sit with Cordelia and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D43 18h] > defend silas
+    you stand up for Silas and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: Amos Fenwick's cottage was WRECKED in the night — Ezra is ruined for weeks. By whom, no one saw.
+[D43 20h] > reconcile wren t. and winifred h.
+    Wren T. and Winifred H. bear each other no grudge to mend.
+[D43 21h] > treat cordelia
+    you stand Cordelia a drink; they are glad of your company. (£0.7 left)
+[D43 21h] > praise amos s.
+    you put in a good word for Amos S. where it will be heard. Their standing rises, and they know whom to thank.
+[D43 23h] > sleep
+    you sleep 8 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! Word reaches you: Horace has taken to locking the larder and minding every plate set before them. Your warning is holding.
+[D44 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 23%.
+[D44 07h] > eat
+    no coin — you make do with scraps and charity. Hunger 41%.
+[D44 08h] > go Office
+    you make your way to the Post Office.
+[D44 08h] > work
+    you work the post clerk's shift (4h) and earn £8.2. £8.9 in your pocket.
+      a letter crosses the counter: “A letter across the counter hints: Hattie C. betrayed a secret Alden C. had confided.”
+      a letter crosses the counter: “A letter across the counter hints: Wren T. lent Winifred H. £21.8 in a hard week.”
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D44 12h] > go tavern
+    you make your way to the Tavern.
+[D44 13h] > eat
+    a hot meal (£1.5). Hunger 71%; £7.4 left.
+[D44 13h] > chat cordelia about friends
+    Cordelia counts as friends: Winifred H., Reuben, Horace, Prudence, Alden, Amos F., Verity, Amos S., Susannah, Winifred R., Lottie T., Winifred M., Lottie V., Jasper H., Ezra, Jasper F., Lottie W., Jasper C., Alden C., Elias, Silas, Alden F., Hattie, Hattie C., Florence S.
+    ! ♥ Cordelia is now a bosom friend — they'll vouch for you, and warn you of harm.
+[D44 14h] > talk jasper h.
+    you pass the time with Jasper H.; nothing new surfaces.
+[D44 14h] > console cordelia
+    you sit with Cordelia and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D44 16h] > reconcile barnaby c. and alden
+    Barnaby C. and Alden bear each other no grudge to mend.
+[D44 16h] > give florence s. a ribbon
+    you give Florence S. a length of fine ribbon. Florence S. is touched, and thanks you kindly. (£3.4 left)
+[D44 17h] > match barnaby c. and cordelia
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D44 17h] > praise winifred m.
+    you put in a good word for Winifred M. where it will be heard. Their standing rises, and they know whom to thank.
+    ! word about town: The grange sups together at the Tavern — trade talk and long tables.
+[D44 19h] > chat hattie c. about work
+    Hattie C. is child — the days keep themselves.
+[D44 19h] > talk jasper p.
+    you pass the time with Jasper P.; nothing new surfaces.
+[D44 20h] > console alden c.
+    you sit with Alden C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+    ! word about town: Amos Fenwick's cottage was WRECKED in the night — Ezra is ruined for weeks. By whom, no one saw.
+    ! word about town: Cordelia betrayed a secret Reuben had confided.
+[D44 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 2%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Thaddeus has learned of Nan and Jasper C. — and the whole valley soon will.
+    ! Cornelius takes you aside: a hard week — could you lend £5.5? (lend cornelius)
+    ! Wren T. presses £5 into your hand — parish relief for the hard-up. “No one goes without in this valley, not while there's a loaf to share.”
+    ! Word reaches you: Horace has taken to locking the larder and minding every plate set before them. Your warning is holding.
+    ! It comes out in the telling: Horace kept among folk and barred the door because YOU warned them. Whatever was meant for them never found its moment.
+[D45 07h] > eat
+    a hot meal (£1.5). Hunger 50%; £6.9 left.
+    ! (You were dead on your feet just then — are you sure you got that right?)
+[D45 07h] > treat horace
+    you stand Horace a drink; they warm to you. (£4.9 left)
+[D45 07h] > praise thaddeus
+    you put in a good word for Thaddeus where it will be heard. Their standing rises, and they know whom to thank.
+[D45 09h] > go Office
+    you make your way to the Post Office.
+    ! word about town: A grey storm rolls off the fells; folk keep indoors.
+[D45 10h] > work
+    you work the post clerk's shift (2h) and earn £4.1. £9.0 in your pocket.
+[D45 12h] > go tavern
+    you make your way to the Tavern.
+[D45 12h] > eat
+    a hot meal (£1.5). Hunger 78%; £7.5 left.
+[D45 13h] > give cordelia a ribbon
+    you give Cordelia a length of fine ribbon. Cordelia is touched, and thanks you kindly. (£3.5 left)
+    ! word about town: Cordelia betrayed a secret Clara had confided.
+[D45 13h] > treat winifred m.
+    you stand Winifred M. a drink; they warm to you. (£1.5 left)
+[D45 13h] > praise florence
+    you put in a good word for Florence where it will be heard. Their standing rises, and they know whom to thank.
+    ! ♥ Florence is now a friend — they'll pass you the time, and a kindness.
+[D45 15h] > chat verity about life
+    Verity talks easily of themselves: Verity Bram, 30, old family; by nature gossipy, greedy; keeps with the Church. What they want, if you ask: to make a name at their craft.
+[D45 16h] > talk wren t.
+    you pass the time with Wren T.; nothing new surfaces.
+[D45 16h] > console barnaby c.
+    you sit with Barnaby C. and let them talk it out. The weight on them eases; they will not forget the kindness.
+[D45 18h] > defend cordelia
+    you stand up for Cordelia and put the whisperers in their place. They won't forget who took their side.
+    ! word about town: A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+    ! word about town: Ezra Fenwick has died in the night.
+[D45 20h] > give cordelia a ribbon
+    a decent a length of fine ribbon would cost you £4 — you haven't got it. (or make one: craft/cook)
+[D45 20h] > treat wren t.
+    a round costs £2 — you haven't got it.
+[D45 20h] > match wren t. and barnaby c.
+    matchmaking is for two who are both free to be courted — one of them is already spoken for.
+[D45 20h] > chat amos s. about life
+    Amos S. talks easily of themselves: Amos Sedge, 34, newcomer; by nature diligent, secretive; keeps with the Watch. What they want, if you ask: to make a name at their craft.
+    ! word about town: Winifred M. and Silas danced every dance at the dance; the town noted it.
+[D45 21h] > reconcile wren t. and barnaby c.
+    Wren T. and Barnaby C. bear each other no grudge to mend.
+[D45 21h] > console amos f.
+    you pass a gentle word with Amos F. — a small warmth between you.
+[D45 22h] > sleep
+    you sleep 9 hour(s) rough, at the Tavern (no room to your name). Energy 100%, hunger 5%.
+      you wake hungry — best eat before the day runs you down.
+    ! word about town: Whatever there was between Nan and Jasper C. has curdled — they cannot bear the sight of one another now.
+    ## GAME OVER (time): The days you gave yourself are spent.
+
+## final status
+Day 46 Thu 07:20 (winter) — the Tavern
+  energy 100%  hunger 5%  spirits 0%  (worn down — your memory for detail suffers)
+  £1.5; standing 65; trade: master post clerk (08–12 at the Post Office)
+  living in a room at the Tavern
+  rent £8 due in 4 day(s); ARREARS £8 — you sleep rough
+  known as: Master of the Trade, The Case That Haunts Me, Beloved of the Valley
+
+## town chronicle (events)
+  Day 35 Sun 19:10 [care] Rue spoke up for Barnaby C. against the talk going round.
+  Day 35 Sun 21:50 [care] Rue speaks warmly of Jasper H. about the town.
+  Day 36 Mon 00:00 [event] Wren T. takes Horace in hand over Cornelius — bound over and watched. The menace is checked before it could come to its worst.
+  Day 36 Mon 00:00 [event] Rue cannot make the rent; the room at the Tavern is let to another.
+  Day 36 Mon 13:10 [care] Rue speaks warmly of Cornelius about the town.
+  Day 36 Mon 16:20 [betrayal] Cordelia betrayed a secret Winifred M. had confided.
+  Day 36 Mon 18:30 [care] Rue speaks warmly of Clara about the town.
+  Day 36 Mon 21:30 [care] Rue spoke up for Barnaby C. against the talk going round.
+  Day 37 Tue 00:00 [event] Winifred M. will not forgive Cordelia — and has begun to talk.
+  Day 37 Tue 14:50 [care] Rue spoke up for Cornelius against the talk going round.
+  Day 37 Tue 17:30 [care] Rue speaks warmly of Winifred H. about the town.
+  Day 37 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 37 Tue 21:30 [betrayal] Cordelia betrayed a secret Thaddeus had confided.
+  Day 38 Wed 00:00 [event] Winifred M. will not forgive Cordelia — and has begun to talk.
+  Day 38 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 38 Wed 14:40 [care] Rue spoke up for Cornelius against the talk going round.
+  Day 38 Wed 16:50 [care] Rue speaks warmly of Silas about the town.
+  Day 38 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 38 Wed 19:30 [event] Elias and Silas danced every dance at the dance; the town noted it.
+  Day 38 Wed 19:50 [event] Alden and Elias danced every dance at the dance; the town noted it.
+  Day 38 Wed 20:30 [care] Rue speaks warmly of Florence about the town.
+  Day 39 Thu 00:00 [event] Wren T. takes Edith in hand over Winifred M. — bound over and watched. The menace is checked before it could come to its worst.
+  Day 39 Thu 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 39 Thu 12:30 [care] Rue speaks warmly of Winifred H. about the town.
+  Day 39 Thu 21:40 [care] Rue speaks warmly of Jasper C. about the town.
+  Day 40 Fri 00:00 [event] Humiliation sits ill with Alden; their eye keeps drifting to the Draper's.
+  Day 40 Fri 00:00 [event] Trouble does not sleep long in the valley: something new is moving under the surface.
+  Day 40 Fri 12:00 [event] The Harvest Feast! The square fills with the whole village — music, drink, and every tongue wagging.
+  Day 40 Fri 19:00 [event] Cards night at the Tavern — coin on the table and eyes across it.
+  Day 40 Fri 20:10 [care] Rue speaks warmly of Wren P. about the town.
+  Day 41 Sat 13:30 [care] Rue spoke up for Winifred M. against the talk going round.
+  Day 41 Sat 13:40 [betrayal] Cornelius betrayed a secret Lottie W. had confided.
+  Day 41 Sat 15:20 [event] Cornelius Wick was seen buying a vial of laudanum at the store — an odd purchase, folk thought.
+  Day 41 Sat 16:10 [care] Rue speaks warmly of Thaddeus about the town.
+  Day 42 Sun 17:00 [event] The choir gathers at the Church; voices carry out over the lane.
+  Day 42 Sun 17:10 [care] Rue spoke up for Lottie W. against the talk going round.
+  Day 42 Sun 17:40 [betrayal] Edith betrayed a secret Jasper C. had confided.
+  Day 42 Sun 18:40 [betrayal] Alden C. betrayed a secret Hattie C. had confided.
+  Day 42 Sun 19:10 [care] Rue speaks warmly of Cordelia about the town.
+  Day 43 Mon 00:00 [event] Wren T. takes Winifred M. in hand over Edith — bound over and watched. The menace is checked before it could come to its worst.
+  Day 43 Mon 00:00 [event] Rue cannot make the rent; the room at the Tavern is let to another.
+  Day 43 Mon 06:00 [event] Jasper C. has come of age — a child of the valley no longer.
+  Day 43 Mon 07:20 [care] Rue speaks warmly of Wren T. about the town.
+  Day 43 Mon 13:50 [care] Rue speaks warmly of Florence about the town.
+  Day 43 Mon 18:50 [care] Rue spoke up for Silas against the talk going round.
+  Day 43 Mon 21:20 [care] Rue speaks warmly of Amos S. about the town.
+  Day 44 Tue 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 44 Tue 17:00 [care] Rue speaks warmly of Winifred M. about the town.
+  Day 44 Tue 18:00 [event] The grange sups together at the Tavern — trade talk and long tables.
+  Day 44 Tue 21:10 [betrayal] Cordelia betrayed a secret Reuben had confided.
+  Day 45 Wed 00:00 [betrayal] Thaddeus has learned of Nan and Jasper C. — and the whole valley soon will.
+  Day 45 Wed 07:50 [care] Rue speaks warmly of Thaddeus about the town.
+  Day 45 Wed 10:00 [event] A grey storm rolls off the fells; folk keep indoors.
+  Day 45 Wed 13:00 [betrayal] Cordelia betrayed a secret Clara had confided.
+  Day 45 Wed 13:40 [care] Rue speaks warmly of Florence about the town.
+  Day 45 Wed 18:40 [care] Rue spoke up for Cordelia against the talk going round.
+  Day 45 Wed 19:00 [event] A dance in the square — a fiddle, a lantern or two, and the young out in their best.
+  Day 45 Wed 20:30 [death] Ezra Fenwick has died in the night.
+  Day 45 Wed 20:40 [event] Winifred M. and Silas danced every dance at the dance; the town noted it.
+  Day 46 Thu 00:00 [feud] Whatever there was between Nan and Jasper C. has curdled — they cannot bear the sight of one another now.

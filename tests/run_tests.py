@@ -4279,7 +4279,7 @@ class TestWebSurface(unittest.TestCase):
             ws.do("wait 6")
         blob = ws.api_save()
         data = json.loads(blob)
-        self.assertEqual(data["v"], 2)
+        self.assertEqual(data["v"], 3)
         self.assertIn("z", data)
         self.assertIn("stamp", data["meta"])
         plain = json.dumps(snapshot.to_state(ws.GAME["sim"]))
@@ -4290,6 +4290,46 @@ class TestWebSurface(unittest.TestCase):
         self.assertEqual(r["view"]["clock"]["stamp"], before)
         r = json.loads(ws.api_load(blob))
         self.assertEqual(r["view"]["clock"]["stamp"], before)
+        # a v2 save (compressed, not packed) still loads
+        import base64, zlib
+        v2 = json.dumps({"v": 2, "meta": data["meta"], "z": base64.b64encode(
+            zlib.compress(plain.encode("utf-8"))).decode("ascii")})
+        r = json.loads(ws.api_load(v2))
+        self.assertEqual(r["view"]["clock"]["stamp"], before)
+
+    def test_packed_snapshot_round_trips_exactly(self):
+        """snapshot.pack is lossless: unpack(pack(s)) is s, the packed form
+        is smaller, and a town loaded from it carries on identically."""
+        sim = Sim(9, 12, Tuning(), with_mystery=True)
+        player_mod.make_player(sim)
+        for _ in range(4 * TICKS_PER_DAY):
+            sim.step()
+        st = json.loads(json.dumps(snapshot.to_state(sim)))
+        packed = json.loads(json.dumps(snapshot.pack(st)))
+        self.assertEqual(json.dumps(snapshot.unpack(packed), sort_keys=True),
+                         json.dumps(st, sort_keys=True))
+        self.assertLess(len(json.dumps(packed)), len(json.dumps(st)) * 0.8)
+        a = snapshot.from_state(st, Tuning())
+        b = snapshot.from_state(packed, Tuning())
+        for _ in range(TICKS_PER_DAY):
+            a.step(); b.step()
+        self.assertEqual(json.dumps(snapshot.to_state(a), sort_keys=True),
+                         json.dumps(snapshot.to_state(b), sort_keys=True))
+
+    def test_new_web_game_opens_in_the_morning(self):
+        """U3: the first screen is the town at 07:00, not a dark midnight, and
+        the newcomer wakes with the usual fresh needs and no stale notices."""
+        from clients import web_state as ws
+        v = ws.new_game(2, 45)
+        self.assertTrue(v["clock"]["stamp"].endswith("07:00"))
+        p = ws.GAME["player"]
+        self.assertEqual(p.location, "the Tavern")
+        self.assertEqual(p.action, "idle")
+        self.assertEqual(p.needs, {"energy": 0.95, "hunger": 0.9,
+                                   "social": 0.8, "fun": 0.8})
+        up = [r for r in ws.GAME["sim"].residents
+              if not r.is_player and r.alive and r.action != "sleep"]
+        self.assertGreater(len(up), 5)
 
     # ----------------------------------------------- fullpass fixes, round 2
     def test_prowler_reaches_a_private_cottage_and_quarrels_on_the_doorstep(self):

@@ -406,7 +406,9 @@ def determinism_check(steps=("wait 4", "talk x", "sleep", "work", "wait 6")):
     """A loaded save must continue exactly like the live game."""
     sim, p = ws.GAME["sim"], ws.GAME["player"]
     blob = snapshot.to_state(sim)
-    twin = snapshot.from_state(json.loads(json.dumps(blob)), ws._tuning())   # the web game's tuning (acts on)
+    # through the packed form the web save writes (snapshot.pack), so the check
+    # also proves the compact encoding loses nothing
+    twin = snapshot.from_state(json.loads(json.dumps(snapshot.pack(blob))), ws._tuning())   # the web game's tuning (acts on)
     tp = next(r for r in twin.residents if r.is_player)
     for c in steps:
         repl.execute(sim, p, c)

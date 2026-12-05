@@ -136,7 +136,7 @@ function render(v) {
   v.notices.forEach((n) => { addLine(n, "note"); readSigns.push(n); });
   if (readSigns.length > 24) readSigns.splice(0, readSigns.length - 24);
   renderSigns(v);
-  autosave();
+  saveSoon();
   if (v.over) gameOver(v.over);
 }
 
@@ -517,6 +517,23 @@ function renderSigns(v) {
 
 /* ------------------------------------------------------- save / load ---- */
 const SP = "hh:save:", AUTO = "hh:autosave";
+// A save costs a few hundred ms in Pyodide late in a game, so it waits for
+// a quiet moment (~1.5 s after the last command, or the tab hidden/closed)
+// instead of running after every command.
+let saveDirty = false, saveTimer = null;
+function saveSoon() {
+  saveDirty = true;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flushSave, 1500);
+}
+function flushSave() {
+  clearTimeout(saveTimer); saveTimer = null;
+  if (!saveDirty) return;
+  saveDirty = false;
+  autosave();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) flushSave(); });
+window.addEventListener("pagehide", flushSave);
 // a failed autosave must not go unnoticed: say so (once, until one succeeds)
 let autosaveWarned = false;
 function autosave() {
@@ -697,6 +714,7 @@ function resetComp() { comp = null; $("comphint").classList.add("hidden"); }
 
 /* ------------------------------------------------------------- game over */
 function gameOver(over) {
+  flushSave();
   const titles = {
     slain: "A LIFE CUT SHORT", jailed: "THE LOCK-UP", time: "THE DAYS ARE SPENT",
   };

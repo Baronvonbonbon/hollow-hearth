@@ -31,6 +31,12 @@ victim's cottage, and a victim who stayed home couldn't be confronted. Crimes
 now take place in 43% of closed cases (up from 16%) and 5 were solved (up from
 1). A collapsed plan is now told as a near miss.
 
+**Round 3** (results in `fullpass/round3/`):
+- Autosave happens only at quiet moments, never on every step.
+- New games open at 07:00.
+- Web saves are packed losslessly (v3): about 28% smaller around day 40,
+  and they grow about 40% more slowly.
+
 ## Casual 100-day life (2026-07-07)
 
 Summary: [CASUAL-100.md](CASUAL-100.md) · transcript: `casual100.log` · town
